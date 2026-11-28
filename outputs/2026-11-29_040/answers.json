@@ -191,7 +191,7 @@
      "id": 1,
      "type": "色",
      "label": "びくのひもが紫",
-     "line": "左上の、びくの、ひもが、むらさきに、なりました。",
+     "line": "左上の、ひもが、紫になりました。",
      "box_px": [
       130,
       420,
@@ -845,7 +845,7 @@
   },
   {
    "q": 7,
-   "scene": "そりで道具を運ぶ氷上",
+   "scene": "氷上のそり",
    "level": "中級",
    "hint_diff": null,
    "image_size": [
@@ -866,7 +866,7 @@
      "id": 1,
      "type": "形",
      "label": "たも網の枠が四角い",
-     "line": "左上の、たも網の、わくが、四角くなりました。",
+     "line": "左上の、網の、枠が、四角くなりました。",
      "box_px": [
       165,
       430,
@@ -904,7 +904,7 @@
      "id": 2,
      "type": "色",
      "label": "ジャグが黒い",
-     "line": "右の、ジャグが、黒くなりました。",
+     "line": "左の、ジャグが、黒くなりました。",
      "box_px": [
       205,
       965,
@@ -994,44 +994,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 88,
+   "outside_box_pixels_diff_gt15": 87,
    "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "風見の矢が反対",
-     "line": "左上の、風見の、矢が、逆向きになりました。",
+     "type": "形",
+     "label": "風見の矢が短い",
+     "line": "左上の、矢が、短くなりました。",
      "box_px": [
-      280,
+      105,
       605,
-      375,
-      685
+      380,
+      690
      ],
      "box_screen": [
-      145,
+      54,
       313,
-      194,
-      354
+      197,
+      357
      ],
      "circle_a_screen": [
-      145,
+      54,
       313,
-      194,
-      354
+      197,
+      357
      ],
      "circle_b_screen": [
-      145,
+      54,
       313,
-      194,
-      354
+      197,
+      357
      ],
-     "object_w_px": 62,
-     "object_picture_width_pct": 3.34,
-     "object_screen_width_pct": 1.67,
-     "in_level_range": false,
+     "object_w_px": 125,
+     "object_picture_width_pct": 6.73,
+     "object_screen_width_pct": 3.37,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "5",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 101,
+   "outside_box_pixels_diff_gt15": 53,
    "outside_box_max_distance_px": 8.0,
    "answers": [
     {
@@ -1173,38 +1173,38 @@
     {
      "id": 2,
      "type": "色",
-     "label": "水差しの持ち手が水色",
-     "line": "右の、水差しの、持ち手が、水色になりました。",
+     "label": "石が緑",
+     "line": "右上の、石が、緑になりました。",
      "box_px": [
-      1420,
-      925,
-      1650,
-      1180
+      1430,
+      495,
+      1600,
+      630
      ],
      "box_screen": [
-      734,
-      478,
-      853,
-      610
+      740,
+      256,
+      828,
+      326
      ],
      "circle_a_screen": [
-      734,
-      478,
-      853,
-      610
+      740,
+      256,
+      828,
+      326
      ],
      "circle_b_screen": [
-      734,
-      478,
-      853,
-      610
+      740,
+      256,
+      828,
+      326
      ],
-     "object_w_px": 70,
-     "object_picture_width_pct": 3.77,
-     "object_screen_width_pct": 1.89,
-     "in_level_range": false,
+     "object_w_px": 135,
+     "object_picture_width_pct": 7.27,
+     "object_screen_width_pct": 3.64,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "4",
      "made_by": "gemini",
      "note": ""
     },
@@ -1264,14 +1264,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 179,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 159,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
      "type": "形",
      "label": "街灯の笠が四角い",
-     "line": "左上の、街灯の、かさが、四角くなりました。",
+     "line": "左上の、街灯が、四角くなりました。",
      "box_px": [
       195,
       0,
@@ -1307,39 +1307,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ポールが水色",
-     "line": "左の、ポールが、水色になりました。",
+     "type": "模様",
+     "label": "車止めに黄色い印",
+     "line": "左下の、車止めに、黄色い印が、つきました。",
      "box_px": [
-      200,
-      1030,
-      400,
-      1290
+      465,
+      1885,
+      590,
+      2005
      ],
      "box_screen": [
-      103,
-      533,
-      207,
-      667
+      241,
+      975,
+      305,
+      1037
      ],
      "circle_a_screen": [
-      103,
-      533,
-      207,
-      667
+      241,
+      975,
+      305,
+      1037
      ],
      "circle_b_screen": [
-      103,
-      533,
-      207,
-      667
+      241,
+      975,
+      305,
+      1037
      ],
-     "object_w_px": 80,
-     "object_picture_width_pct": 4.31,
-     "object_screen_width_pct": 2.16,
+     "object_w_px": 96,
+     "object_picture_width_pct": 5.17,
+     "object_screen_width_pct": 2.59,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "3",
+     "in_safe_y": false,
+     "edit_version": "5",
      "made_by": "gemini",
      "note": ""
     },

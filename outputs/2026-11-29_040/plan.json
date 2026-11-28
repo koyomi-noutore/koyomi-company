@@ -1804,7 +1804,7 @@
   "op": "わかさぎづりの、まちがいさがし、じゅうもん。",
   "op2": "だんだん、むずかしくなります。",
   "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
-  "u2": "わかさぎは、かんじで、こうぎょと、かきます。",
+  "u2": "わかさぎは、かんじで、おおやけ、という字に、さかな、とかきます。",
   "u3": "こうは、おおやけ、という、いみです。",
   "u4": "かすみがうらの、わかさぎが、しょうぐんけに、けんじょうされたから、というせつが、あります。",
   "e1": "これで、じゅうもん、おしまいです。",
@@ -1845,22 +1845,22 @@
   "q7_card": "ななもんめ、ちゅうきゅう。こおりの、そりです。",
   "q7_go": "もうすこしです。ななもんめ、どうぞ。",
   "q7_ans1": "ひだりうえの、あみの、わくが、しかくく、なりました。",
-  "q7_ans2": "みぎの、ジャグが、くろく、なりました。",
+  "q7_ans2": "ひだりの、ジャグが、くろく、なりました。",
   "q7_ans3": "ひだりしたの、スパイクが、かたほう、なくなりました。",
   "q8_card": "はちもんめ、じょうきゅう。つりぐやの、まえです。",
   "q8_go": "では、はちもんめ。どうぞ。",
-  "q8_ans1": "ひだりうえの、やが、ぎゃくむきに、なりました。",
+  "q8_ans1": "ひだりうえの、やが、みじかく、なりました。",
   "q8_ans2": "みぎの、リールが、きいろく、なりました。",
   "q8_ans3": "みぎしたの、こしかけに、あなが、あきました。",
   "q9_card": "きゅうもんめ、じょうきゅう。こはんの、ベンチです。",
   "q9_go": "つぎは、きゅうもんめです。どうぞ。",
   "q9_ans1": "ひだりうえの、ごみばこの、ふたが、まるく、なりました。",
-  "q9_ans2": "みぎの、みずさしの、もちてが、みずいろに、なりました。",
+  "q9_ans2": "みぎうえの、いしが、みどりに、なりました。",
   "q9_ans3": "ひだりの、くいの、ゆきが、なくなりました。",
   "q10_card": "じゅうもんめ、じょうきゅう。ゆきの、こはんの、かえりみちです。",
   "q10_go": "さいごの、じゅうもんめ。どうぞ。",
   "q10_ans1": "ひだりうえの、がいとうが、しかくく、なりました。",
-  "q10_ans2": "ひだりの、ポールが、みずいろに、なりました。",
+  "q10_ans2": "ひだりしたの、くるまどめに、きいろい、しるしが、つきました。",
   "q10_ans3": "みぎしたの、ゆきの、やまに、てぶくろが、のりました。"
  },
  "voice": {
@@ -2279,7 +2279,7 @@
      "id": 2,
      "type": "色",
      "label": "ジャグが黒い",
-     "line": "右の、ジャグが、黒くなりました。",
+     "line": "左の、ジャグが、黒くなりました。",
      "box": [
       205,
       965,
@@ -2324,17 +2324,17 @@
    "diffs": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "風見の矢が反対",
-     "line": "左上の、矢が、逆向きになりました。",
+     "type": "形",
+     "label": "風見の矢が短い",
+     "line": "左上の、矢が、短くなりました。",
      "box": [
-      280,
+      105,
       605,
-      375,
-      685
+      380,
+      690
      ],
-     "object_w": 62,
-     "src": "1"
+     "object_w": 125,
+     "src": "5"
     },
     {
      "id": 2,
@@ -2375,7 +2375,9 @@
     2088
    ],
    "edit_prompts": {
-    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the round seat of the small wooden stool at the lower right now has a clear round hand-hole cut in the middle of the seat (stool unchanged otherwise);"
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the round seat of the small wooden stool at the lower right now has a clear round hand-hole cut in the middle of the seat (stool unchanged otherwise);",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small iron weather vane arrow at the upper left is mirrored left-right: the arrowhead (the pointed tip) is now at the LEFT end and the feathered tail at the RIGHT end (it was the opposite). The pole stays the same, same place, same size;",
+    "5": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small iron weather vane arrow at the upper left is made clearly SHORTER: about 55 percent of its original length, with the arrowhead still pointing to the right and the pole unchanged, same place;"
    }
   },
   {
@@ -2403,16 +2405,16 @@
     {
      "id": 2,
      "type": "色",
-     "label": "水差しの持ち手が水色",
-     "line": "右の、水差しの、持ち手が、水色になりました。",
+     "label": "石が緑",
+     "line": "右上の、石が、緑になりました。",
      "box": [
-      1420,
-      925,
-      1650,
-      1180
+      1430,
+      495,
+      1600,
+      630
      ],
-     "object_w": 70,
-     "src": "3"
+     "object_w": 135,
+     "src": "4"
     },
     {
      "id": 3,
@@ -2439,7 +2441,8 @@
     2088
    ],
    "edit_prompts": {
-    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the handle of the small ceramic water pitcher at the middle right becomes bright light blue (only the handle; the pitcher body unchanged); (b) the white snow cap on top of the small snow-covered post at the middle left is removed, leaving the bare wooden post top (post unchanged otherwise);"
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the handle of the small ceramic water pitcher at the middle right becomes bright light blue (only the handle; the pitcher body unchanged); (b) the white snow cap on top of the small snow-covered post at the middle left is removed, leaving the bare wooden post top (post unchanged otherwise);",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round gray stone at the upper right becomes clearly moss green (same shape, same place);"
    }
   },
   {
@@ -2466,17 +2469,17 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ポールが水色",
-     "line": "左の、ポールが、水色になりました。",
+     "type": "模様",
+     "label": "車止めに黄色い印",
+     "line": "左下の、車止めに、黄色い印が、つきました。",
      "box": [
-      200,
-      1030,
-      400,
-      1290
+      465,
+      1885,
+      590,
+      2005
      ],
-     "object_w": 80,
-     "src": "3"
+     "object_w": 96,
+     "src": "5"
     },
     {
      "id": 3,
@@ -2504,7 +2507,8 @@
    ],
    "edit_prompts": {
     "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the middle one of the three short wooden posts connected by a rope at the middle left becomes bright light blue (only that post; the rope and the other posts unchanged); (b) the wooden hoop band around the small wooden bucket carried by the man becomes bright yellow (bucket unchanged);",
-    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) a small blue knitted mitten lying on the snow pile at the lower right is added (the mitten rests on top of the small snow pile, clearly visible, about the size of a small fist);"
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) a small blue knitted mitten lying on the snow pile at the lower right is added (the mitten rests on top of the small snow pile, clearly visible, about the size of a small fist);",
+    "5": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) a small bright yellow square reflector sticker (about one tenth of the block's width) is added on the front face of the concrete road stopper block at the lower left; the block itself stays gray and unchanged;"
    }
   }
  ],
