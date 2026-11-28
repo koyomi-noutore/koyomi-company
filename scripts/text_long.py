@@ -352,6 +352,9 @@ def check_cross(folder, P):
         rows.append(f"| {i} | {Q['level']} | {Q['across']}／{Q['down']} | {a}（{wa}・{wd}） | {'・'.join(oa) or 'なし'} | {'・'.join(od) or 'なし'} | {'・'.join(sorted(both))} |")
     if len(set(words)) != len(words):
         bad.append("同じ言葉が2回出ている")
+    shapes = [Q[k] for Q in Qs for k in ("across", "down")]
+    if len(set(shapes)) != len(shapes):     # 2026-11-29 監査 X6-2：□の入った形（ひ□き など）も1回の動画で1度まで
+        bad.append("同じ形（○□○）が2回出ている：" + "・".join(sorted({x for x in shapes if shapes.count(x) > 1})))
     if len({Q["answer"] for Q in Qs}) != n:
         bad.append("同じ答えの字が2問ある")
     md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
