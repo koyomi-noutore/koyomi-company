@@ -29,3 +29,5 @@
 {"time": "2026-11-28T15:55:54+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 708, "output_tokens": 1120, "total_tokens": 2090}
 {"time": "2026-11-28T16:52:34+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 705, "output_tokens": 1120, "total_tokens": 2113}
 {"time": "2026-11-28T17:12:27+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 718, "output_tokens": 1120, "total_tokens": 2066}
+{"time": "2026-11-28T17:40:18+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 714, "output_tokens": 1120, "total_tokens": 2067}
+{"time": "2026-11-28T17:40:18+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 718, "output_tokens": 1120, "total_tokens": 2036}

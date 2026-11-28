@@ -1776,7 +1776,7 @@
   "q2_ans3": "みぎしたの、とびいしが、ひとつ、ふえました。",
   "q3_card": "さんもんめ、しょきゅう。いけの、ほとりです。",
   "q3_go": "つづいて、さんもんめ。どうぞ。",
-  "q3_ans1": "ひだりうえの、てみずばちが、しかくに、なりました。",
+  "q3_ans1": "ひだりうえの、ちょうずばちが、しかくく、なりました。",
   "q3_ans2": "みぎの、ベンチが、あかく、なりました。",
   "q3_ans3": "ひだりしたの、つばきが、しろく、なりました。",
   "q4_card": "よんもんめ、ちゅうきゅう。にわの、どうぐごやです。",
@@ -1786,7 +1786,7 @@
   "q4_ans3": "みぎしたの、かわらが、いちまい、へりました。",
   "q5_card": "ごもんめ、ちゅうきゅう。いどばたの、つばきです。",
   "q5_go": "ごもんめ、どうぞ。",
-  "q5_ans1": "ひだりうえの、つららが、いっぽん、へりました。",
+  "q5_ans1": "ひだりの、ポンプの、うでが、なくなりました。",
   "q5_ans2": "みぎの、たらいが、みずいろに、なりました。",
   "q5_ans3": "ひだりしたの、わらのたばの、ひもが、あおく、なりました。",
   "q6_card": "ろくもんめ、ちゅうきゅう。ゆきがこいの、にわです。",
@@ -1799,7 +1799,7 @@
   "q7_ans1": "ひだりうえの、すばこが、ピンクに、なりました。",
   "q7_ans2": "ひだりの、ゆうびんうけの、やねが、まるく、なりました。",
   "q7_ans3": "みぎしたの、にわげたが、かたほう、なくなりました。",
-  "q8_card": "はちもんめ、じょうきゅう。おちつばきを、ひろいます。",
+  "q8_card": "はちもんめ、じょうきゅう。おちつばきを、ひろう、にわです。",
   "q8_go": "では、はちもんめ。どうぞ。",
   "q8_ans1": "ひだりうえの、ししおどしが、ぎゃくむきに、なりました。",
   "q8_ans2": "みぎの、こけだまが、ひとつ、へりました。",
@@ -1813,7 +1813,7 @@
   "q10_go": "さいごの、じゅうもんめ。どうぞ。",
   "q10_ans1": "ちゅうおうの、うえの、もんの、とに、とってが、つきました。",
   "q10_ans2": "みぎの、もんちゅうの、かざりが、あかく、なりました。",
-  "q10_ans3": "みぎしたの、たいらないしが、ひとつ、ふえました。"
+  "q10_ans3": "ひだりしたの、おちつばきが、ふえました。"
  },
  "voice": {
   "provider": "fish",
@@ -2030,12 +2030,12 @@
      "label": "金づちの柄が短い",
      "line": "左上の、金づちの、柄が、短くなりました。",
      "box": [
-      230,
-      115,
-      420,
+      235,
+      110,
+      440,
       225
      ],
-     "object_w": 175,
+     "object_w": 165,
      "src": "1"
     },
     {
@@ -2091,16 +2091,16 @@
     {
      "id": 1,
      "type": "なくなる",
-     "label": "つららが1本減る",
-     "line": "左上の、つららが、1本減りました。",
+     "label": "ポンプの腕がない",
+     "line": "左の、ポンプの、腕が、なくなりました。",
      "box": [
-      95,
-      855,
-      340,
-      1095
+      365,
+      770,
+      650,
+      1165
      ],
-     "object_w": 225,
-     "src": "1"
+     "object_w": 140,
+     "src": "3"
     },
     {
      "id": 2,
@@ -2141,7 +2141,8 @@
     2088
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the string tied around the small bundle of straw at the lower left becomes bright blue (straw unchanged, same place);"
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the string tied around the small bundle of straw at the lower left becomes bright blue (straw unchanged, same place);",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the curved iron lever handle on top of the old hand pump inside the well house is removed (the pump top is plain iron; nothing remains of the handle);"
    }
   },
   {
@@ -2268,7 +2269,7 @@
   },
   {
    "q": 8,
-   "scene": "落ち椿を拾う",
+   "scene": "落ち椿を拾う庭",
    "level": "上級",
    "go": "では、8問目。どうぞ。",
    "prompt": "Scene: an elderly Japanese woman with a gentle smile (sage green coat, brown scarf) standing in the CENTER holding a small wooden tray with a few fallen red camellia flowers, under a snow-dusted camellia tree with red flowers; the woman and the tree together fill more than half of the picture; her feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: VERY SMALL, about one thirty-fifth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small bamboo shishi-odoshi water spout with the bamboo tube tilted to the left; (upper right, on the snow) a small snow-covered bamboo fence; (middle left, on the snow) a small round stone; (middle right, on the snow) three small round green moss balls on a flat stone; (lower left, on the snow) a small wooden stake in the snow; (lower right, on the snow) a small snow-covered tree stump; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
@@ -2433,16 +2434,16 @@
     {
      "id": 3,
      "type": "数",
-     "label": "平らな石が増える",
-     "line": "右下の、平らな石が、1つ増えました。",
+     "label": "落ちた椿が増える",
+     "line": "左下の、落ち椿が、増えました。",
      "box": [
-      1460,
-      1740,
-      1610,
-      1870
+      500,
+      1900,
+      700,
+      2040
      ],
-     "object_w": 109,
-     "src": "1"
+     "object_w": 100,
+     "src": "3"
     }
    ],
    "answers_intro": "答えです。",
@@ -2453,7 +2454,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) one small red camellia flower is added lying on the snow at the lower left of the picture (a single fallen camellia flower with a few green leaves; nothing else changes);"
+   }
   }
  ],
  "thumbnail": {
