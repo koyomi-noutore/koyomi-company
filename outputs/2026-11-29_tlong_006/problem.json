@@ -58,6 +58,11 @@
   "rest": "何問わかる？",
   "bottom": [
    "ひらがな十字"
+  ],
+  "band": "yellow",
+  "hook": [
+   "答え",
+   "わかる？"
   ]
  },
  "description": {

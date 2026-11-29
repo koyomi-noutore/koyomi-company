@@ -5,6 +5,8 @@
      記録が型1（"type": 1）なら、下の段の文字が中央ぞろえで、縁取りを含めて x 320〜960（画面の半分以下）に収まっているかも確かめる（2026-11-28 CEO）。
   2) 記録の有無にかかわらず画像も見る：角の中で「白・黄・赤の文字の色」で、すぐ近く（4画素以内）に黒い縁取りがある画素を数え、
      LIMIT を超えたら不合格（文字の縁取りの形。絵の雪や線だけでは、ほとんど0になる）。
+  3) 新しい標準（2026-11-30 CEO。記録に "std"）：下の段は中央ぞろえ・8文字まで・画面の中に収まる。右下の時間表示に少しかかるのはよいので、
+     下の段の箱が角に入るのは許し、2) の画素の判定は使わない。上の帯の字の形（縁取りを除く）は帯（高さ172px）の中に収まること。
 不合格が1枚でもあれば終了コード1。make_episode.py の thumb_guard（サムネを作った直後・アップロードの前）と
 youtube_upload.upload（長尺のサムネを付けるとき）、text_long.py のサムネ作成で、thumb_same_check.py と一緒に呼ぶ。"""
 import json
@@ -44,6 +46,8 @@ def check(path):
     if rec.exists():
         r = json.loads(rec.read_text(encoding="utf-8"))
         sw, sh = r.get("size", [W, H])
+        if r.get("std"):
+            return check_std(r, sw, sh)
         x0, y0, x1, y1 = corner(sw, sh)
         for b in r.get("boxes", []):
             if b[2] > x0 and b[3] > y0:
@@ -60,6 +64,37 @@ def check(path):
     if n > LIMIT:
         why.append(f"右下の角に文字らしい画素が {n} 個（上限 {LIMIT}）")
     return not why, n, why
+
+
+STD_BAND = 172
+STD_BOTTOM_MAX = 8
+
+
+def check_std(r, sw, sh):
+    """新しい標準（2026-11-30）の記録を確かめる。戻り値は check と同じ形（文字の画素は使わないので -1）。"""
+    why = []
+    if r.get("kind") not in ("spot", "quiz"):
+        why.append(f"種類（kind）が spot／quiz でない（{r.get('kind')}）")
+    t = r.get("bottom_text", "")
+    if not t or len(t) > STD_BOTTOM_MAX:
+        why.append(f"下の段「{t}」が{len(t)}文字（1〜{STD_BOTTOM_MAX}文字）")
+    b = r.get("bottom_box")
+    if not b:
+        why.append("下の段の箱の記録がない")
+    else:
+        if abs((b[0] + b[2]) / 2 - sw / 2) > 4:
+            why.append(f"下の段 {b} が中央ぞろえでない")
+        if b[0] < 0 or b[2] > sw or b[3] > sh or b[1] < sh / 2:
+            why.append(f"下の段 {b} が画面の下半分の中に収まらない")
+    tops = r.get("top_glyph_boxes") or []
+    if not tops:
+        why.append("上の帯の文字の記録がない")
+    for g in tops:
+        if g[1] < 0 or g[3] > STD_BAND or g[0] < 0 or g[2] > sw:
+            why.append(f"上の帯の字 {g} が帯（高さ{STD_BAND}）からはみ出す")
+    if r.get("band") not in ("yellow", "black"):
+        why.append(f"帯の色が yellow／black でない（{r.get('band')}）")
+    return not why, -1, why
 
 
 if __name__ == "__main__":

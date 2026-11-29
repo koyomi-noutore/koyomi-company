@@ -2996,7 +2996,13 @@
   "style": "band",
   "type": 1,
   "question": 1,
-  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
+  "note": "型1（thumb_band.make_type1・左右とも元の絵）",
+  "band": "yellow",
+  "hook": [
+   "全部",
+   "見つかる？"
+  ],
+  "std": "2026-11-30"
  },
  "unchiku_source": "日本ニット工業組合連合会「ニットの歴史」ほか：「メリヤス」はスペイン語のmedias・ポルトガル語のmeias（靴下）に由来し、江戸時代に靴下などの編み物とともに伝わったとされる（諸説あり）。"
 }

@@ -957,10 +957,183 @@ def write_description(P, folder, chapters, total):
 ENDING_AT = [0.0]
 
 
-def make_thumbnail(P, folder):
-    """サムネ（thumbnail-title.md の標準：黒帯。左右とも同じ絵）。thumb_band.make を使い、絵だけ問題の画面に差し替える。1枚でよい。"""
+# ===== サムネの新しい標準（2026-11-30 CEO。knowledge/episode-checklist.md【最新・サムネの標準】・見本 outputs/prototypes/thumb_big_2026-11-30/v6_pref・v6_sil）=====
+# 左右に並べない。白いカードに少し難しい1問を大きく。上の帯・下の段は thumb_band の std_finish（間違い探しと同じ）。
+# problem.json の thumbnail に "hook": [赤の語, 残り]・"band": "yellow"／"black" を書くと新しい標準で作る（"std_q" で問を選べる。無ければ「ふつう」の最初の問）。
+STD_BOTTOM = {"pref_long": "都道府県クイズ", "sil_long": "シルエットクイズ", "kanji_long": "漢字間違いさがし", "chigau_long": "ちがうのどーれだ",
+              "cross_long": "ひらがな十字", "mushi_long": "虫めがねクイズ"}
+CARD = (150, 194, 1130, 558)          # 白いカード（1280×720 の画素）
+INK, MUTED, BOXRED = (30, 40, 60), (60, 70, 90), (200, 30, 40)
+
+
+def fB(size):
+    import thumb_band as TB
+    from PIL import ImageFont
+    return ImageFont.truetype(TB.F, size)
+
+
+def std_base():
+    """背景（うすい水色に雪）と白いカード。見本 v6_pref と同じ。"""
+    im = Image.new("RGB", (1280, 720), (236, 242, 248)); d = ImageDraw.Draw(im)
+    rnd = random.Random(3)
+    for _ in range(120):
+        x, y = rnd.randint(0, 1280), rnd.randint(172, 720); r = rnd.randint(2, 5)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255))
+    x0, y0, x1, y1 = CARD
+    d.rounded_rectangle((x0 + 8, y0 + 10, x1 + 8, y1 + 10), radius=36, fill=(190, 200, 215))
+    d.rounded_rectangle(CARD, radius=36, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
+    return im, d
+
+
+def std_pick(P):
+    Th = P["thumbnail"]
+    if Th.get("std_q"):
+        return Th["std_q"], P["questions"][Th["std_q"] - 1]
+    for i, Q in enumerate(P["questions"], 1):
+        if Q.get("level") == "ふつう" and "pic" not in Q:
+            return i, Q
+    raise SystemExit("サムネの問が選べません（problem.json の thumbnail.std_q で選ぶ）")
+
+
+def boxes_row(d, n, box, kanji, cx, cy, size, gap):
+    """□を n 個と字 kanji（県など）を、中心 (cx, cy) に横に並べる。"""
+    ft = fB(size); kb = d.textbbox((0, 0), kanji, font=ft); kw = kb[2] - kb[0]
+    total = box * n + gap * n + kw; x = cx - total / 2
+    for _ in range(n):
+        d.rounded_rectangle((x, cy - box / 2, x + box, cy + box / 2), radius=16, outline=BOXRED, width=11); x += box + gap
+    d.text((x - kb[0], cy - (kb[3] - kb[1]) / 2 - kb[1]), kanji, font=ft, fill=INK)
+
+
+def card_pref(d, im, P, Q):
+    """ヒント＋□□県（県の名前は全部かくす。見本 v6_pref）。"""
+    x0, y0, x1, y1 = CARD
+    a = Q["a"]; suf = a[-1]
+    if suf not in "県府都道" or a[-1] == "市" or a[-1] == "区":
+        raise SystemExit(f"都道府県の答えでない問（{a}）。thumbnail.std_q で県の問を選ぶ")
+    name = a[:-1] if a != "北海道" else "北海"
+    suf = a[len(name):]
+    hint = "ヒント：" + Q["clue"]
+    s = 48
+    while d.textlength(hint, font=fB(s)) > (x1 - x0) - 80: s -= 2
+    d.text(((x0 + x1) / 2, y0 + 58), hint, font=fB(s), fill=MUTED, anchor="mm")
+    boxes_row(d, len(name), 170 if len(name) <= 2 else 140, suf, (x0 + x1) / 2, (y0 + 85 + y1 - 18) / 2 + 4, 170 if len(name) <= 2 else 140, 26)
+    return {"answer_hidden": True}
+
+
+def card_kanji(d, im, P, Q):
+    """漢字の間違い探しの1問：同じ言葉を4つ並べ、1つに違う字（問題の1つ目の違い）を入れる。答えの印は付けない。"""
+    x0, y0, x1, y1 = CARD
+    w = Q["word"]; r, c, sub = Q["diffs"][0][:3]
+    odd = w[:c] + sub + w[c + 1:]
+    d.text(((x0 + x1) / 2, y0 + 44), "ちがう字が まざっているよ", font=fB(40), fill=MUTED, anchor="mm")
+    words = [w] * 4
+    words[(r + c) % 4] = odd
+    size = 118
+    cols = [(x0 + x1) / 2 - 235, (x0 + x1) / 2 + 235]; rows = [y0 + 150, y0 + 285]
+    for k, ww in enumerate(words):
+        d.text((cols[k % 2], rows[k // 2]), ww, font=fB(size), fill=INK, anchor="mm")
+    return {"odd_word": odd}
+
+
+def card_chigau(d, im, P, Q):
+    """ちがうのどーれだの1問：同じ字が散らばる中に違う字が1つ（問題と同じ字・置き方は散らし）。答えの印は付けない。"""
+    x0, y0, x1, y1 = CARD
+    sc = 1.6                       # 動画の画面（2倍）より字を大きく見せる
+    cw, chh = int((x1 - x0) * sc), int((y1 - y0) * sc)
+    sub = Image.new("RGB", (cw, chh), (255, 255, 255))
+    Qt = dict(Q, n=min(Q["n"], 6), size=[int(v * 1.0) for v in Q["size"]], tilt=Q.get("tilt", 12))
+    for k in range(200):
+        try:
+            lay = scatter(dict(Qt, seed=Qt["seed"] + 100 * k), area=(50, 30, cw - 50, chh - 30), canvas=(cw, chh)); break
+        except SystemExit:
+            continue
+    else:
+        raise SystemExit("サムネの字が置ききれない")
+    for ch, cx, cy, sz, ang in lay:
+        g = glyph(ch, sz, ang, Q["weight"])
+        sub.paste(g, (int(cx - g.width / 2), int(cy - g.height / 2)), g)
+    sub = sub.resize(((x1 - x0) - 20, (y1 - y0) - 20), Image.LANCZOS)
+    im.paste(sub, (x0 + 10, y0 + 10))
+    return {"main": Q["main"], "odd": Q["odd"]}
+
+
+def card_cross(d, im, P, Q):
+    """ひらがな十字の1問（真ん中は□。答えは入れない）。"""
+    x0, y0, x1, y1 = CARD
+    cs = 108; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    for dx, dy, ch in [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]:
+        x, y = cx + dx * cs, cy + dy * cs
+        d.rounded_rectangle((x - cs / 2 + 4, y - cs / 2 + 4, x + cs / 2 - 4, y + cs / 2 - 4), 16, fill=(255, 255, 255), outline=(120, 140, 170), width=4)
+        if ch == "□":
+            d.rounded_rectangle((x - 38, y - 38, x + 38, y + 38), 10, outline=BOXRED, width=9)
+        else:
+            d.text((x, y), ch, font=fB(86), fill=INK, anchor="mm")
+    d.text((cx - cs * 1.5 - 30, cy), "よこ→", font=fB(40), fill=MUTED, anchor="rm")
+    d.text((cx + cs * 0.5 + 30, cy - cs), "↓たて", font=fB(40), fill=MUTED, anchor="lm")
+    return {}
+
+
+def card_sil(d, im, P, Q):
+    """シルエット：左に県の形・右に□□県（見本 v6_sil）。県の形は japan.geojson から。無ければ作らない。"""
+    g = [p for p in (Path(__file__).parent / "japan.geojson", Path(__file__).parent.parent / "outputs/prototypes/thumb_big_2026-11-30/japan.geojson") if p.exists()]
+    if not g:
+        raise SystemExit("japan.geojson が無いので、シルエットのサムネは作りません（報告する）")
+    import math
+    gj = json.loads(g[0].read_text(encoding="utf-8"))
+    a = Q["a"]; feat = [x for x in gj["features"] if x["properties"].get("nam_ja") == a][0]
+    polys = feat["geometry"]["coordinates"] if feat["geometry"]["type"] == "MultiPolygon" else [feat["geometry"]["coordinates"]]
+    def area(r): return abs(sum(r[i][0] * r[i - 1][1] - r[i - 1][0] * r[i][1] for i in range(len(r)))) / 2
+    rings = [p[0] for p in polys]; mx = max(area(r) for r in rings); rings = [r for r in rings if area(r) > mx * 0.002]
+    lat0 = sum(p[1] for r in rings for p in r) / sum(len(r) for r in rings); k = math.cos(math.radians(lat0))
+    pts = [(p[0] * k, -p[1]) for r in rings for p in r]
+    minx = min(p[0] for p in pts); maxx = max(p[0] for p in pts); miny = min(p[1] for p in pts); maxy = max(p[1] for p in pts)
+    x0, y0, x1, y1 = CARD
+    bw, bh = 420, (y1 - y0) - 40; sc = min(bw / (maxx - minx), bh / (maxy - miny))
+    ox = x0 + 50 + (bw - (maxx - minx) * sc) / 2; oy = y0 + (y1 - y0 - (maxy - miny) * sc) / 2
+    for r in rings:
+        d.polygon([(ox + (p[0] * k - minx) * sc, oy + (-p[1] - miny) * sc) for p in r], fill=(40, 55, 85))
+    name = a[:-1]
+    boxes_row(d, len(name), 130, a[-1], x1 - 55 - (130 * len(name) + 16 * len(name) + 140) / 2, (y0 + y1) / 2, 140, 16)
+    return {}
+
+
+STD_CARDS = {"pref_long": card_pref, "kanji_long": card_kanji, "chigau_long": card_chigau, "cross_long": card_cross, "sil_long": card_sil}
+
+
+def std_thumbnail(P, folder, card=None, out=None):
+    """新しい標準の文字クイズのサムネを <回>/thumbnail.jpg に作り、確かめる。card＝カードを描く関数（省くと kind ごと）。"""
     import thumb_band as TB
     Th = P["thumbnail"]
+    kind = P["kind"]
+    card = card or STD_CARDS.get(kind)
+    if card is None:
+        raise SystemExit(f"新しい標準のサムネが無い種類（{kind}）")
+    bottom = Th.get("bottom_std") or STD_BOTTOM[kind]
+    im, d = std_base()
+    if kind == "mushi_long":
+        qi, Q = Th["q"], P["questions"][Th["q"] - 1]
+    else:
+        qi, Q = std_pick(P)
+    extra = card(d, im, P, Q) or {}
+    extra.update({"q": qi, "puzzle_kind": kind})
+    out = Path(out or Path(folder) / "thumbnail.jpg")
+    rec = TB.std_finish(im, out, "quiz", Th.get("band", "yellow"), tuple(Th["hook"]), bottom, extra)
+    import thumb_badge_check as Tb
+    ok, n, why = Tb.check(out)
+    print(f"サムネ（新しい標準・{rec['band']}・{''.join(rec['hook'])}・{bottom}・第{qi}問）：{'合格' if ok else '不合格'} {out}")
+    if not ok:
+        sys.exit("サムネが確認に通りません：" + "／".join(why))
+    return rec
+
+
+def make_thumbnail(P, folder):
+    """サムネ（thumbnail-title.md の標準：黒帯。左右とも同じ絵）。thumb_band.make を使い、絵だけ問題の画面に差し替える。1枚でよい。
+    2026-11-30：problem.json の thumbnail に "hook" があれば新しい標準（std_thumbnail）。"""
+    import thumb_band as TB
+    Th = P["thumbnail"]
+    if "hook" in Th:
+        std_thumbnail(P, folder)
+        return
     Q = P["questions"][Th["q"] - 1]
     pw, ph, top = 636, 720 - 170, 170
     sc = 2

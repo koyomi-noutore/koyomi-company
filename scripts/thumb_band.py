@@ -190,3 +190,123 @@ def main(E, q, emph, rest, c_arg, sub="ab"):
 
 if __name__ == "__main__":
     main(*sys.argv[1:])
+
+
+# ===== サムネの新しい標準（2026-11-30 CEO決定。knowledge/episode-checklist.md【最新・サムネの標準】）=====
+# 見本：outputs/prototypes/thumb_big_2026-11-30/（v6_spot・v7_spot_black・v6_pref・v6_sil）。
+# 上の帯：高さ172px・文字170px（帯の幅に収まるまで小さく）。最初の強調の語は赤。文字（字の形）は帯に収め、白い縁取りだけが帯の下にはみ出す。
+#   黄帯：赤（白い縁取り）＋黒（白い縁取り）。黒帯：赤（白い縁取り）＋白（縁取りなし）。
+# 下の段：120px・白文字＋黒い太い縁取り・中央ぞろえ・8文字まで（9文字以上なら止める）。右下の時間表示に少しかかるのはよい。
+# 書体：CEOの指定は Noto Sans CJK JP Black。この機械には無いので、同じ書体の日本語版 NotoSansJP_900Black（F）を使う。
+STD_BAND = 172
+STD_TOP_SIZE = 170
+STD_TOP_MAXW = 1230
+STD_BOTTOM_SIZE = 120
+STD_BOTTOM_STROKE = 10
+STD_BOTTOM_MAX = 8
+STD_BOTTOM_BASE = 702             # 下の段の字の下の端（y）
+STD_COLORS = {"yellow": (255, 214, 0), "black": (20, 20, 20)}
+STD_RED, STD_BLK = (220, 20, 30), (20, 20, 20)
+STD_HOOK = ("全部", "見つかる？")
+STD_SPOT_BOTTOM = "間違いさがし"
+STD_PW = 636                      # 間違い探し：左右の絵の幅（真ん中の8pxは黒い仕切り。thumb_same_check の並べ方と同じ）
+
+
+def std_band(d, band, hook):
+    """上の帯を描き、記録用の箱を返す。hook＝(赤の語, 残り)。"""
+    if band not in STD_COLORS:
+        raise SystemExit(f"帯の色は yellow か black（{band}）")
+    d.rectangle((0, 0, 1280, STD_BAND), fill=STD_COLORS[band])
+    emph, rest = hook
+    size = STD_TOP_SIZE
+    while True:
+        ft = ImageFont.truetype(F, size)
+        tw = d.textlength(emph + rest, font=ft)
+        bb = d.textbbox((0, 0), emph + rest, font=ft)
+        h = bb[3] - bb[1]
+        if (tw <= STD_TOP_MAXW and h <= STD_BAND - 8) or size <= 60:
+            break
+        size -= 2
+    x = (1280 - tw) / 2
+    y = (STD_BAND - h) / 2 - bb[1]            # 字の形を帯の上下の中央に（帯の中に収める）
+    glyph_boxes, stroke_boxes = [], []
+    for t, c in ((emph, STD_RED), (rest, STD_BLK)):
+        if not t:
+            continue
+        if band == "black" and c == STD_BLK:
+            d.text((x, y), t, font=ft, fill=(255, 255, 255)); sw = 0
+        else:
+            sw = 9
+            d.text((x, y), t, font=ft, fill=c, stroke_width=sw, stroke_fill=(255, 255, 255))
+        glyph_boxes.append([int(v) for v in d.textbbox((x, y), t, font=ft)])
+        stroke_boxes.append([int(v) for v in d.textbbox((x, y), t, font=ft, stroke_width=sw)])
+        x += d.textlength(t, font=ft)
+    return {"top_size": size, "top_glyph_boxes": glyph_boxes, "top_boxes": stroke_boxes}
+
+
+def std_bottom(d, txt):
+    """下の段（中央ぞろえ）。8文字まで。9文字以上は止める。"""
+    if len(txt) > STD_BOTTOM_MAX:
+        raise SystemExit(f"下の段は{STD_BOTTOM_MAX}文字まで（「{txt}」は{len(txt)}文字。2026-11-30 CEO）")
+    ft = ImageFont.truetype(F, STD_BOTTOM_SIZE)
+    gb = d.textbbox((0, 0), txt, font=ft)
+    x = (1280 - (gb[2] - gb[0])) / 2 - gb[0]
+    y = STD_BOTTOM_BASE - gb[3]
+    d.text((x, y), txt, font=ft, fill=(255, 255, 255), stroke_width=STD_BOTTOM_STROKE, stroke_fill=(0, 0, 0))
+    return [int(v) for v in d.textbbox((x, y), txt, font=ft, stroke_width=STD_BOTTOM_STROKE)]
+
+
+def std_bottom_top():
+    """下の段の文字（縁取りを含む）の上の端 y。主役をこれより上に収める。"""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    ft = ImageFont.truetype(F, STD_BOTTOM_SIZE)
+    gb = d.textbbox((0, 0), STD_SPOT_BOTTOM, font=ft)
+    return STD_BOTTOM_BASE - (gb[3] - gb[1]) - STD_BOTTOM_STROKE
+
+
+def std_finish(T, out, kind, band, hook, bottom, extra=None):
+    """帯と下の段を描いて保存し、<サムネ>.text.json（文字の箱・種類）を書く。kind＝"spot"（間違い探し）か "quiz"（文字クイズ）。"""
+    d = ImageDraw.Draw(T)
+    rec = {"size": [1280, 720], "std": "2026-11-30", "kind": kind, "band": band, "hook": list(hook), "bottom_text": bottom}
+    rec.update(std_band(d, band, hook))
+    bb = std_bottom(d, bottom)
+    rec["bottom_box"] = bb
+    rec["boxes"] = rec["top_boxes"] + [bb]
+    if extra:
+        rec.update(extra)
+    out = Path(out)
+    T.save(out, quality=97, subsampling=0)
+    if out.stat().st_size >= 2_000_000:
+        T.save(out, quality=90, subsampling=0)
+    Path(str(out) + ".text.json").write_text(json.dumps(rec, ensure_ascii=False))
+    return rec
+
+
+def make_std(out, ep, q=1, band="yellow", hook=STD_HOOK, bottom=STD_SPOT_BOTTOM, pic_path=None, sat=1.15):
+    """間違い探しのサムネ（新しい標準）。左右とも元の絵 q{q}_a.png（違いゼロ）。
+    主役（<絵>.subject.json の箱）を上の帯の下〜下の段の文字の上に収める。記録が無ければ今の切り出し（答えの範囲から。pics と同じ）。"""
+    ep = Path(ep); pic_path = Path(pic_path) if pic_path else ep / f"q{q}_a.png"
+    a = Image.open(pic_path).convert("RGB")
+    ph = 720 - STD_BAND
+    sb = subject_box(pic_path)
+    if sb is not None:
+        box = crop_for_subject(a.size[0], a.size[1], sb, std_bottom_top() - (STD_BAND - TOP_H), pw=STD_PW, ph=ph)
+    else:   # 今の切り出し（pics と同じ：答えの範囲を少し広げ、縦は少し下へ）
+        ans = json.loads((ep / "answers.json").read_text(encoding="utf-8"))
+        A = next(x for x in ans["questions"] if x["q"] == q); W, H = a.size
+        bx = [x["box_px"] for x in A["answers"]]
+        x0 = min(v[0] for v in bx); y0 = min(v[1] for v in bx); x1 = max(v[2] for v in bx); y1 = max(v[3] for v in bx)
+        r = STD_PW / ph
+        w = max(x1 - x0, (y1 - y0) * r) * 1.3; h = w / r
+        if w > W: w, h = W, W / r
+        if h > H: h, w = H, H * r
+        cx = min(max((x0 + x1) / 2, w / 2), W - w / 2); cy = min(max((y0 + y1) / 2 + h * 0.08, h / 2), H - h / 2)
+        box = (int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))
+    im = neutral(a).crop(box).resize((STD_PW, ph), Image.LANCZOS)
+    im = ImageEnhance.Color(im).enhance(sat); im = ImageEnhance.Contrast(im).enhance(1.15)
+    im = im.filter(ImageFilter.UnsharpMask(2, 130, 2))
+    T = Image.new("RGB", (1280, 720), WT)
+    T.paste(im, (0, STD_BAND)); T.paste(im, (1280 - STD_PW, STD_BAND))
+    ImageDraw.Draw(T).rectangle([STD_PW, STD_BAND, 1280 - STD_PW, 720], fill=(30, 30, 30))
+    return std_finish(T, out, "spot", band, tuple(hook), bottom,
+                      {"q": q, "pic": pic_path.name, "subject_box_src": sb, "crop_src": list(box)})
