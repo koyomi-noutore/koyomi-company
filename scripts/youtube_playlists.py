@@ -87,7 +87,7 @@ def targets(folder, short):
     ep = Path(folder).resolve()
     if ep.name.startswith("short"):
         ep = ep.parent
-    if re.match(r"\d{4}-\d{2}-\d{2}_mushi_\d+$", ep.name):   # 虫めがねクイズのショート（2026-11-25 CEO：専用の再生リスト）
+    if re.match(r"\d{4}-\d{2}-\d{2}_(mushi|mlong)_\d+$", ep.name):   # 虫めがねクイズのショート（2026-11-25 CEO：専用の再生リスト）・長尺 mlong（2026-11-30 同じ再生リスト）
         return ["mushi"]
     if re.match(r"\d{4}-\d{2}-\d{2}_(text|tlong)_\d+$", ep.name):   # 文字の脳トレのショート・長尺（2026-11-25 CEO：長尺も同じ再生リスト）
         return ["text"]
