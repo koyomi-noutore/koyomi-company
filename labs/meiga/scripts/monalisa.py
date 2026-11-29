@@ -47,13 +47,22 @@ SENT = [
     ("loop", "つまり、この絵を世界一有名にしたのは、描いたダ・ヴィンチではなく、盗んだ男だったんです。", False),
 ]
 
-STYLE = ("Painted in the manner of Leonardo da Vinci, matching the color and surface of the first reference image "
-         "(the Mona Lisa): sfumato - soft smoky transitions with no hard outlines, muted earthy palette of umber, ochre, "
-         "olive green and hazy grey-blue, aerial perspective haze, warm dim light, the surface of an aged Renaissance oil "
-         "painting on a wooden panel with fine craquelure and visible glazes. It must NOT look like a photograph, a film "
-         "still, a 3D render or a digital illustration. Yet it has real depth and perspective, seen from the eye level of "
-         "a person standing in the scene (first-person view). Vertical 9:16 composition. No captions, no watermark.")
-CONT = ("The other reference image(s) show the previous moment of the same story: keep the same place, architecture, "
+# v2（11/30 Ichiro：スフマートを強く。本物の絵を画風の見本として渡す）
+# 見本は3枚：絵の全体・顔の拡大・背景の風景の拡大（スフマートがいちばん分かる所）
+STYLE_REFS = [REF, os.path.join(W, "style_face.jpg"), os.path.join(W, "style_land.jpg")]
+STYLE = ("STYLE (most important): the first three reference images are the style sample - Leonardo da Vinci's Mona Lisa, "
+         "its face and its background landscape. Paint this new scene with exactly that technique, as if Leonardo himself "
+         "painted it: sfumato everywhere - no outlines and no hard edges at all, every form dissolves softly into the next "
+         "like smoke; light and shadow melt gradually through many thin translucent glazes; a soft hazy veil over the whole "
+         "picture, distant parts fading into blue-green mist (aerial perspective); muted earthy palette only - umber, ochre, "
+         "brownish yellow, olive and dull green, smoky grey-blue, no bright or saturated colors, no pure white; warm dim "
+         "light; the surface of an old oil painting on a poplar panel with fine craquelure and aged yellowed varnish. "
+         "Faces and hands are rendered softly as in the Mona Lisa, with gentle smoky shading. "
+         "AVOID: crisp details, sharp lines, photographic lighting, photorealism, a 19th-century academic realist look, "
+         "a film still, a 3D render, digital illustration. "
+         "The scene is seen in first person from the eye level of a person standing there, with real depth. "
+         "Vertical 9:16 composition. No captions, no watermark. ")
+CONT = ("The reference image(s) after the first three show the previous moment of the same story: keep the same place, architecture, "
         "lighting and the same man (white work smock, dark moustache) so this looks like the next moment. ")
 
 # 場面の静止画：プロンプト、つながりの参考（前の場面）、寄っていく点（0〜1）
@@ -106,8 +115,8 @@ def stage_img():
         p = os.path.join(W, k + ".png")
         if os.path.exists(p):
             continue
-        refs = [REF] + [os.path.join(W, r + ".png") for r in s["refs"]]
-        V.image(s["img"] + (CONT if s["refs"] else "") + STYLE, p, refs=refs, size="2K", what=f"{TAG} {k} 静止画")
+        refs = STYLE_REFS + [os.path.join(W, r + ".png") for r in s["refs"]]
+        V.image(STYLE + s["img"] + (CONT if s["refs"] else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画v2（スフマート）")
         print("image", k)
 
 # ---------- 声と時間割 ----------
@@ -222,7 +231,7 @@ def stage_still():
     span = {k: (a, b) for k, a, b in spans}
     t_hook_end = span["hook"][1]; XF = 0.5
     nfr = int(T * FPS)
-    final = os.path.join(OUT, "M1_モナ・リザ_静止画版.mp4")
+    final = os.path.join(OUT, "M1_モナ・リザ_静止画版v2.mp4")
     wav = os.path.join(W, "still.wav")
     # 音
     audio = np.zeros(int((T + 0.2) * SR), np.float32)

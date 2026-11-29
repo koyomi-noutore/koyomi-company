@@ -13,6 +13,7 @@ USD_JPY = 150
 PRICE = {                  # 2026-11 時点の調べ（USD）
     "gemini-3-pro-image": 0.134,        # 1K/2K 1枚
     "veo-3.1-fast-generate-001": 0.10,  # 720p・音あり 1秒
+    "veo-3.1-generate-001": 0.40,       # 標準版 720p・音あり 1秒
 }
 _info = json.loads(base64.b64decode(os.environ["VERTEX_SA_KEY_B64"]))
 PROJECT = _info["project_id"]
@@ -85,11 +86,12 @@ def image(prompt, out_path, refs=(), aspect="9:16", what="画像", size=None):
     _log(what, m, "1枚", jpy, "画像が返らず")
     raise RuntimeError("画像が返らなかった: " + r.text[:300])
 
-def video(prompt, first_frame, out_path, sec=8, aspect="9:16", audio=True, what="動画", last_frame=None):
-    """Veo 3.1 Fast（720p）で、静止画を1コマ目にした動画を作る。"""
-    m = "veo-3.1-fast-generate-001"; jpy = _check(PRICE[m] * sec)
-    b64 = lambda p: base64.b64encode(open(p, "rb").read()).decode()
-    mime = lambda p: "image/png" if p.endswith(".png") else "image/jpeg"
+def video(prompt, first_frame, out_path, sec=8, aspect="9:16", audio=True, what="動画", last_frame=None,
+          model="veo-3.1-fast-generate-001"):
+    """Veo 3.1（既定は Fast・720p）で、静止画を1コマ目にした動画を作る。last_frame で最後のコマも指定できる。"""
+    m = model; jpy = _check(PRICE[m] * sec)
+    b64 = lambda p: _small_jpeg(p, 1280)
+    mime = lambda p: "image/jpeg"
     inst = {"prompt": prompt, "image": {"bytesBase64Encoded": b64(first_frame), "mimeType": mime(first_frame)}}
     if last_frame:
         inst["lastFrame"] = {"bytesBase64Encoded": b64(last_frame), "mimeType": mime(last_frame)}
