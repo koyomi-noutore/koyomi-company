@@ -88,6 +88,9 @@ def main():
                     if local and local.exists():
                         dd = diff(im, Image.open(local))
                         has = f"自作（手元と一致 差{dd}）" if dd < 12 else f"手元と不一致（差{dd}）"
+                        # YouTube の画像は再圧縮で左右の差が 4〜6 に上がることがある。手元と一致し、手元が合格なら左右同じと判断（2026-11-29 監査の判断）
+                        if dd < 12 and not ok1 and Tc.check(local)[0]:
+                            same = f"OK（YouTube {d}・手元 {Tc.check(local)[1]} 合格）"
                     else:
                         has = "手元のサムネなし"
                 else:

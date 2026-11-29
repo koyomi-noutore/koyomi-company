@@ -66,3 +66,4 @@
 | 2026-11-29 22:39 | k0ysgoR32kc | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-25_tlong_003/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
 | 2026-11-29 22:39 | FbB5B-hGk6A | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-26_w10_005/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
 | 2026-11-29 22:39 | MHjCj1QBeDk | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（サムネなし） → 型1／中央ぞろえの新サムネ（2026-11-28_tlong_004/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:43 | FbB5B-hGk6A | 非公開（予約） | サムネ | 下の段が主役（白菜）にかかる型1 → 白菜を帯と文字のあいだに収めた型1（主役の位置の記録 q1_a.png.subject.json、preflight 合格） | 監査 S1（departments/audit/2026-11-29_stock_fix_audit.md） | — | 事業部長 |

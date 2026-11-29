@@ -80,9 +80,15 @@ def thumb_problems(thumb):
 
 
 def picture_problems(folder):
+    """⑤ 数値の一次チェック。品質監査が目で見て「自然な一つの場面」と判定した絵は、<回>/natural_ok.json（監査が書く。
+    {"files": ["q4_a.png", ...], "by": "品質監査", "date": ..., "record": "監査の記録のパス"}）にあれば通す（数値の誤検出のため）。"""
     import picture_natural_check as NC
+    ok_rec = Path(folder) / "natural_ok.json"
+    ok = set(json.loads(ok_rec.read_text(encoding="utf-8")).get("files", [])) if ok_rec.exists() else set()
     out = []
     for qa in sorted(Path(folder).glob("q*_a.png")):
+        if qa.name in ok:
+            continue
         out += ["⑤絵：" + x for x in NC.image_problems(qa)]
     return out
 

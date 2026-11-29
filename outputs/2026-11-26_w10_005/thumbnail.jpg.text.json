@@ -1,1 +1,1 @@
-{"size": [1280, 720], "boxes": [[340, 595, 940, 713]], "bottom_centered": true, "type": 1, "subject_box_src": null, "crop_src": null}
+{"size": [1280, 720], "boxes": [[340, 595, 940, 713]], "bottom_centered": true, "type": 1, "subject_box_src": [420, 720, 1450, 1530], "crop_src": [311, 720, 1558, 1798]}
