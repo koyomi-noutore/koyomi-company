@@ -53,11 +53,15 @@ rings=[p[0] for p in polys]; mx=max(area(r) for r in rings); rings=[r for r in r
 lat0=sum(p[1] for r in rings for p in r)/sum(len(r) for r in rings); k=math.cos(math.radians(lat0))
 pts=[(p[0]*k,-p[1]) for r in rings for p in r]
 minx=min(p[0] for p in pts); maxx=max(p[0] for p in pts); miny=min(p[1] for p in pts); maxy=max(p[1] for p in pts)
-bw,bh=560,345; sc=min(bw/(maxx-minx),bh/(maxy-miny))
-ox=cx0+60+(bw-(maxx-minx)*sc)/2; oy=cy0+(cy1-cy0-(maxy-miny)*sc)/2
+bw,bh=440,345; sc=min(bw/(maxx-minx),bh/(maxy-miny))
+ox=cx0+40+(bw-(maxx-minx)*sc)/2; oy=cy0+(cy1-cy0-(maxy-miny)*sc)/2
 for r in rings:
     xy=[(ox+(p[0]*k-minx)*sc, oy+(-p[1]-miny)*sc) for p in r]
     d.polygon(xy,fill=(40,55,85))
-fq=f(260); qb=d.textbbox((0,0),'？',font=fq)
-d.text((cx1-330-qb[0],cy0+(cy1-cy0-(qb[3]-qb[1]))//2-qb[1]),'？',font=fq,fill=(200,30,40))
+fk2=f(150); box2=140; g2=18
+kb=d.textbbox((0,0),'県',font=fk2); kw=kb[2]-kb[0]
+total=box2*2+kw+g2*2; x=cx1-60-total; cy=(cy0+cy1)//2; by=cy-box2//2
+for _ in range(2):
+    d.rounded_rectangle((x,by,x+box2,by+box2),radius=14,outline=(200,30,40),width=10); x+=box2+g2
+d.text((x-kb[0],cy-(kb[3]-kb[1])//2-kb[1]),'県',font=fk2,fill=(30,40,60))
 im.save('thumb_silhouette.jpg',quality=92)
