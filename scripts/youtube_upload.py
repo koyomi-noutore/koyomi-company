@@ -143,6 +143,8 @@ def upload(folder, thumbnail=None, short=False):
         rec["playlists_error"] = str(e)[:200]
     if short:
         rec["thumbnail_note"] = "0:00 の画面（thumb0.jpg、動画の最初の1コマ）を thumbnails.set で設定"
+    else:   # 終了画面の要素は API で設定できない（knowledge/endscreen.md、2026-11-30 CEO）。最後の20秒は終了画面の標準（preflight ⑥で確認済み）
+        rec["endscreen"] = "終了画面：CEOがStudioで設定（動画からインポート）"
     (folder / "upload.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     try:   # 2026-11-27 CEO決定：アップロードのときに予約まで済ませる（scripts/auto_schedule.py。空いている枠へ）
         import auto_schedule
@@ -151,6 +153,8 @@ def upload(folder, thumbnail=None, short=False):
         rec["schedule_error"] = str(e)[:200]
     (folder / "upload.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(rec, ensure_ascii=False))
+    if not short:
+        print(rec["endscreen"])
 
 
 def update_metadata(folder):

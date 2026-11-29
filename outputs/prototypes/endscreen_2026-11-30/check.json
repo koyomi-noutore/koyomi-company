@@ -1,0 +1,52 @@
+{
+ "video": "/root/.cache/koyomi/endscreen_proto/video.mp4",
+ "sec": 26.0,
+ "theme": "winter_A",
+ "frames": [
+  {
+   "from_end": 19.5,
+   "video_left": 0.0,
+   "video_right": 0.0,
+   "subscribe": 0.0,
+   "outside_zone": 0.00223,
+   "white_outside_zone": 14
+  },
+  {
+   "from_end": 15.0,
+   "video_left": 0.0,
+   "video_right": 0.0,
+   "subscribe": 0.0,
+   "outside_zone": 0.00223,
+   "white_outside_zone": 14
+  },
+  {
+   "from_end": 10.0,
+   "video_left": 0.0,
+   "video_right": 0.0,
+   "subscribe": 0.0,
+   "outside_zone": 0.00223,
+   "white_outside_zone": 14
+  },
+  {
+   "from_end": 5.0,
+   "video_left": 0.0,
+   "video_right": 0.0,
+   "subscribe": 0.0,
+   "outside_zone": 0.00223,
+   "white_outside_zone": 14
+  },
+  {
+   "from_end": 0.6,
+   "video_left": 0.0,
+   "video_right": 0.0,
+   "subscribe": 0.0,
+   "outside_zone": 0.00223,
+   "white_outside_zone": 14
+  }
+ ],
+ "ok": true,
+ "problems": [],
+ "frame_png_at_sec": 1166.0,
+ "episode": "2026-11-30_044",
+ "note": "試しの26秒（音なし）。完成済みの動画は書き出し直していない"
+}

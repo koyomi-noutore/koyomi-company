@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
+import endscreen_template as ES
 import mushimegane_shorts as M          # 先に読む（M が T.WORK を書きかえるので、あとで直す）
 import text_long as TL
 import text_shorts as T
@@ -311,11 +312,18 @@ def build(folder):
         d = say(f"end{j + 1}", at)
         texts.append((at, at + 0.3 + d + 0.3, V[f"end{j + 1}"][2][0]))
         at += 0.3 + d + 0.7
-    e_len = max(P["ending"].get("min_len", 20.0), at - e0 + 1.0)
+    # 最後の20秒は終了画面の標準（scripts/endscreen_template.py・knowledge/endscreen.md。2026-11-30 CEO）。エンディングは20秒以上にする
+    e_len = max(ES.DURATION, P["ending"].get("min_len", 20.0), at - e0 + 1.0)
     en = P["ending"]
-    for k in range(int(e_len * 10)):
+    e_n, es_k, es_im = int(e_len * 10), int(e_len * 10) - int(ES.DURATION * 10), {}
+    for k in range(e_n):
         tt = k / 10
         cur = next((s for a, b, s in texts if a <= e0 + tt < b), None)
+        if k >= es_k:          # 終了画面：季節の背景＋字幕は subtitle_zone の中だけ（枠と丸の中・こよみ先生の絵は出さない）
+            if cur not in es_im:
+                es_im[cur] = ES.frame(theme=TH(), subtitle=cur)
+            seq.append((es_im[cur], 0.1))
+            continue
         seq.append((TL.card_frame([(en["title"], 150, TH()["accent"]), (en["sub"], 80, TH()["ink"]), (en["note"], 64, TH()["accent2"])], "smile", cur, tt), 0.1))
     t += int(e_len * 10) / 10
     total = t
