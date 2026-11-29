@@ -1,0 +1,492 @@
+{
+ "id": "tlong_010",
+ "kind": "chigau_long",
+ "series": "ちがうのどーれだ 漢字版 その3",
+ "season": "冬",
+ "count": 20,
+ "think": 15,
+ "opening": {
+  "title": "ちがうのどーれだ",
+  "count": "全20問",
+  "sub": "1つだけ違う漢字をさがそう",
+  "line": [
+   "全部で20問。さっそく、1問目です。",
+   "ぜんぶで、にじゅうもん。さっそく、いちもんめです。"
+  ]
+ },
+ "breaks": {
+  "8": {
+   "title": "ここから「ふつう」",
+   "sub": "字の形が、もっと似てきます",
+   "line": [
+    "ここからは、ふつうの問題です。",
+    "ここからは、ふつうの、もんだいです。"
+   ]
+  },
+  "15": {
+   "title": "ここから「むずかしい」",
+   "sub": "字が増えて、考える時間も長くします",
+   "line": [
+    "ここからは、むずかしい問題です。",
+    "ここからは、むずかしい、もんだいです。"
+   ]
+  }
+ },
+ "ending": {
+  "title": "おつかれさまでした",
+  "sub": "20問、いくつわかりましたか？",
+  "note": "ほかの脳トレもどうぞ",
+  "min_len": 20.0,
+  "lines": [
+   [
+    "全部で20問、おつかれさまでした。いくつ、わかりましたか？",
+    "ぜんぶで、にじゅうもん。おつかれさまでした。いくつ、わかりましたか？"
+   ],
+   [
+    "ほかにも、脳トレがたくさんあります。画面の動画を、クリックしてくださいね。",
+    "ほかにも、のうトレが、たくさんあります。がめんの、どうがを、クリックしてくださいね。"
+   ],
+   [
+    "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "チャンネルとうろくと、ベルで、まいあさ、はちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。"
+   ]
+  ]
+ },
+ "thumbnail": {
+  "q": 9,
+  "emph": "60代70代",
+  "rest": "何問わかる？",
+  "bottom": [
+   "ちがうのどーれだ"
+  ],
+  "n": 6,
+  "size": [
+   210,
+   260
+  ],
+  "seed": 5,
+  "odd_i": 2,
+  "tilt": 12
+ },
+ "description": {
+  "title": "【ちがうのどーれだ】高齢者の認知症予防｜1つだけ別の漢字は？全20問",
+  "body": "同じ漢字がたくさん散らばる中に、形の似た字が1つだけ混ざっています。どれか、探してみましょう。全20問。やさしい問題から始まり、ふつう、むずかしいの順に進みます。\nシニアの方の脳トレ・頭の体操に。高齢者のレクリエーションやデイサービスでも、みんなで楽しめます。\n\n【あそびかた】\n・1問ごとに、同じ漢字がたくさん並びます。その中の、違う字を1つ探してください。\n・15秒ほど考えたら、答え合わせです（ふつうは18秒、むずかしい問題は20秒）。\n・わかったら、コメントで教えてくださいね。\n\n音声：Fish Audio",
+  "tags": [
+   "ちがうのどーれだ",
+   "漢字 仲間はずれ",
+   "仲間はずれ探し",
+   "漢字クイズ",
+   "間違い探し 高齢者",
+   "脳トレ",
+   "頭の体操",
+   "高齢者 レクリエーション",
+   "デイサービス レクリエーション",
+   "レクリエーション",
+   "シニア 脳トレ",
+   "クイズ",
+   "高齢者 脳トレ"
+  ]
+ },
+ "questions": [
+  {
+   "level": "やさしい",
+   "main": "中",
+   "odd": "虫",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 31,
+   "odd_i": 2,
+   "think": 15,
+   "main_text": "「中」",
+   "main_voice": "なか",
+   "odd_text": "「虫」",
+   "odd_voice": "むし",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "石",
+   "odd": "右",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 32,
+   "odd_i": 1,
+   "think": 15,
+   "main_text": "「石」",
+   "main_voice": "いし",
+   "odd_text": "「右」",
+   "odd_voice": "みぎ",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "早",
+   "odd": "草",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 33,
+   "odd_i": 3,
+   "think": 15,
+   "main_text": "「早口」の「早」",
+   "main_voice": "はやくちの、はや",
+   "odd_text": "「草」",
+   "odd_voice": "くさ",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "上",
+   "odd": "止",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 34,
+   "odd_i": 2,
+   "think": 15,
+   "main_text": "「上」",
+   "main_voice": "うえ",
+   "odd_text": "「止まる」の「止」",
+   "odd_voice": "とまるの、と",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "名",
+   "odd": "各",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 35,
+   "odd_i": 1,
+   "think": 15,
+   "main_text": "「名前」の「名」",
+   "main_voice": "なまえの、な",
+   "odd_text": "「各駅」の「各」",
+   "odd_voice": "かくえきの、かく",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "字",
+   "odd": "学",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 36,
+   "odd_i": 3,
+   "think": 15,
+   "main_text": "「文字」の「字」",
+   "main_voice": "もじの、じ",
+   "odd_text": "「学ぶ」の「学」",
+   "odd_voice": "まなぶの、まな",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "目",
+   "odd": "自",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 37,
+   "odd_i": 2,
+   "think": 15,
+   "main_text": "「目」",
+   "main_voice": "め",
+   "odd_text": "「自分」の「自」",
+   "odd_voice": "じぶんの、じ",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "力",
+   "odd": "刀",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 38,
+   "odd_i": 1,
+   "think": 18,
+   "main_text": "「力」",
+   "main_voice": "ちから",
+   "odd_text": "「刀」",
+   "odd_voice": "かたな",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "休",
+   "odd": "体",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 39,
+   "odd_i": 3,
+   "think": 18,
+   "main_text": "「休む」の「休」",
+   "main_voice": "やすむの、やす",
+   "odd_text": "「体」",
+   "odd_voice": "からだ",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "汗",
+   "odd": "汁",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 40,
+   "odd_i": 2,
+   "think": 18,
+   "main_text": "「汗」",
+   "main_voice": "あせ",
+   "odd_text": "「みそ汁」の「汁」",
+   "odd_voice": "みそしるの、しる",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "坂",
+   "odd": "板",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 41,
+   "odd_i": 1,
+   "think": 18,
+   "main_text": "「坂」",
+   "main_voice": "さか",
+   "odd_text": "「板」",
+   "odd_voice": "いた",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "甲",
+   "odd": "申",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 42,
+   "odd_i": 3,
+   "think": 18,
+   "main_text": "「甲羅」の「甲」",
+   "main_voice": "こうらの、こう",
+   "odd_text": "「申す」の「申」",
+   "odd_voice": "もうすの、もう",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "晴",
+   "odd": "清",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 43,
+   "odd_i": 2,
+   "think": 18,
+   "main_text": "「晴れ」の「晴」",
+   "main_voice": "はれの、は",
+   "odd_text": "「清い」の「清」",
+   "odd_voice": "きよいの、きよ",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "沈",
+   "odd": "枕",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 44,
+   "odd_i": 1,
+   "think": 18,
+   "main_text": "「沈む」の「沈」",
+   "main_voice": "しずむの、しず",
+   "odd_text": "「枕」",
+   "odd_voice": "まくら",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "往",
+   "odd": "住",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 45,
+   "odd_i": 3,
+   "think": 20,
+   "main_text": "「往復」の「往」",
+   "main_voice": "おうふくの、おう",
+   "odd_text": "「住む」の「住」",
+   "odd_voice": "すむの、す",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "古",
+   "odd": "占",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 46,
+   "odd_i": 2,
+   "think": 20,
+   "main_text": "「古い」の「古」",
+   "main_voice": "ふるいの、ふる",
+   "odd_text": "「占い」の「占」",
+   "odd_voice": "うらないの、うら",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "粉",
+   "odd": "紛",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 47,
+   "odd_i": 1,
+   "think": 20,
+   "main_text": "「粉雪」の「粉」",
+   "main_voice": "こなゆきの、こな",
+   "odd_text": "「紛れる」の「紛」",
+   "odd_voice": "まぎれるの、まぎ",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "析",
+   "odd": "折",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 48,
+   "odd_i": 3,
+   "think": 20,
+   "main_text": "「分析」の「析」",
+   "main_voice": "ぶんせきの、せき",
+   "odd_text": "「折る」の「折」",
+   "odd_voice": "おるの、お",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "暑",
+   "odd": "署",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 49,
+   "odd_i": 2,
+   "think": 20,
+   "main_text": "「暑い」の「暑」",
+   "main_voice": "あついの、あつ",
+   "odd_text": "「警察署」の「署」",
+   "odd_voice": "けいさつしょの、しょ",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "積",
+   "odd": "績",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 50,
+   "odd_i": 1,
+   "think": 20,
+   "main_text": "「面積」の「積」",
+   "main_voice": "めんせきの、せき",
+   "odd_text": "「成績」の「績」",
+   "odd_voice": "せいせきの、せき",
+   "origin": "new"
+  }
+ ]
+}
