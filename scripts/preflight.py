@@ -6,8 +6,10 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
 確かめること：
   ① 声に渡した文に「だい○もん」が無い（BAD_VOICE。ダイヤモンドと聞こえる。声は「○もんめ」）。
      回のフォルダの json/md と、作業フォルダ（~/.cache/koyomi/<回>/）の voice.json・voice_*.json を読む。
-  ② 長尺のサムネは左右が同じ絵（thumb_same_check.py）
-  ③ 長尺のサムネの右下の角に文字が無い（thumb_badge_check.py）
+  ② 長尺のサムネは左右が同じ絵（thumb_same_check.py）。2026-11-30 の新しい標準では間違い探し（記録の kind=spot）だけ。
+     文字クイズ（kind=quiz）は左右に並べないので対象外。ただし絵の回（q*_a.png がある回）で kind=quiz の記録なら不合格。
+  ③ 長尺のサムネの右下の角に文字が無い（thumb_badge_check.py）。新しい標準（記録に std）では、下の段は8文字まで・中央ぞろえ・
+     上の帯の字が帯に収まる（下の段が右下の時間表示に少しかかるのはよい）
   ④ 長尺はサムネ画像がある（サムネの無い長尺は、上げない・予約しない）
   ⑤ 絵を使う回（q*_a.png がある）は、アップロードのとき picture_natural_check.py の絵の確認も通す
      （⑤はアップロードのときだけ。在庫のサムネの差し替えやタイトルの変更では、もう出ている絵なので見ない）
@@ -64,12 +66,14 @@ def check_text(text, where="声に渡す文"):
         raise SystemExit(f"{where}に「{m.group(0)}」があります（だい○もん＝ダイヤモンドと聞こえる。「○もんめ」にする。2026-11-29 CEO）：{text}")
 
 
-def thumb_problems(thumb):
+def thumb_problems(thumb, folder=None):
     import thumb_same_check as Tc
     import thumb_badge_check as Tb
     out = []
     if thumb is None or not Path(thumb).exists():
         return [f"④サムネ：画像がない（{thumb}）。サムネの無い長尺は上げない・予約しない"]
+    if folder is not None and any(Path(folder).glob("q*_a.png")) and Tc.kind_of(thumb) == "quiz":
+        out.append(f"②サムネ：間違い探しの回なのに、記録の種類が quiz（左右の確認を飛ばせない）{thumb}")
     ok, d = Tc.check(thumb)
     if not ok:
         out.append(f"②サムネ：左右が同じ絵でない（差={d}）{thumb}")
@@ -99,7 +103,7 @@ def check(folder, action="upload", thumb=None, short=False):
     if not short:
         if thumb is None and (folder / "thumbnail.jpg").exists():
             thumb = folder / "thumbnail.jpg"
-        P += thumb_problems(thumb)
+        P += thumb_problems(thumb, folder)
     if action == "upload":
         P += picture_problems(folder)
     return P

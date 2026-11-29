@@ -2348,7 +2348,7 @@
  "thumbnail": {
   "style": "band",
   "question": 1,
-  "band": "yellow",
+  "band": "black",
   "top": [
    "60代70代",
    " 全部見つけられる？"
@@ -2359,6 +2359,11 @@
   ],
   "big_text": "間違いさがし",
   "highlight": "間違いさがし",
-  "note": "scripts/thumb_band.py（黄帯・左右とも元の絵＝違いゼロ）"
+  "note": "scripts/thumb_band.py（黄帯・左右とも元の絵＝違いゼロ）",
+  "hook": [
+   "上級",
+   "あり！"
+  ],
+  "std": "2026-11-30"
  }
 }

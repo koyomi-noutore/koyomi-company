@@ -193,13 +193,22 @@ def plan_thumb(ep):
 
 
 def thumbnail(ep, font):
+    c = plan_thumb(ep)
+    # 2026-11-30 CEO：サムネの新しい標準（thumb_band.make_std）。plan.json の thumbnail に hook（例 ["全部","見つかる？"]）と band（yellow／black）を書く。
+    # style が band で、古い型（type 1 や top）の指定が無いときも新しい標準で作る。
+    if "hook" in c or c.get("type") == "std" or (c.get("style") == "band" and "type" not in c and "top" not in c):
+        import thumb_band as B
+        B.make_std(ep / "thumbnail.jpg", ep, c.get("question", 1), c.get("band", "yellow"), tuple(c.get("hook", B.STD_HOOK)),
+                   c.get("bottom_std", B.STD_SPOT_BOTTOM))
+        log(f"サムネ：{ep / 'thumbnail.jpg'}（thumb_band.make_std・新しい標準 {c.get('band', 'yellow')}）")
+        thumb_guard(ep, "サムネを作った直後", files=[ep / "thumbnail.jpg"])
+        return
     # テストと比較の案（<回>/ab/thumb_A.jpg）があれば、それをアップロード用のサムネにする（2026-11-14 監査：旧型で上書きしていた）
     if (ep / "ab" / "thumb_A.jpg").exists():
         (ep / "thumbnail.jpg").write_bytes((ep / "ab" / "thumb_A.jpg").read_bytes())
         log(f"サムネ：{ep / 'thumbnail.jpg'}（ab/thumb_A.jpg を写した）")
     elif plan_thumb(ep).get("style") == "band":     # 2026-11-26 つないだ長尺：サムネの標準（黄帯・左右とも元の絵）
         import thumb_band as B
-        c = plan_thumb(ep)
         if c.get("type", 1) == 1:      # 2026-11-28 CEO決定：型1が標準（上の黄帯「60代70代 全部見つけられる？」・下は「間違いさがし」だけ）
             B.make_type1(ep / "thumbnail.jpg", ep, c["question"])
         else:

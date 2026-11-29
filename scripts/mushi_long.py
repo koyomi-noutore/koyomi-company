@@ -353,9 +353,44 @@ def write_description(P, folder, chapters, total):
     p.write_text(s, encoding="utf-8")
 
 
-def make_thumbnail(P, folder):
-    """サムネの絵：黒い正方形を虫めがねでのぞいた所（答えの全体は見せない）。左右とも同じ絵で TL.TB_make に渡す。"""
+def std_card(d, im, P, Q):
+    """新しい標準（2026-11-30）のカード：左に黒い正方形を虫めがねでのぞいた所（答えの全体は見せない）、右に「この○○ なーんだ？」。"""
     Th = P["thumbnail"]
+    i = P["questions"].index(Q) + 1
+    x0, y0, x1, y1 = TL.CARD
+    s2 = (y1 - y0) - 36
+    pic = Image.open(pic_path(folder_of(P), i)).convert("RGB").resize((s2, s2), Image.LANCZOS)
+    pos = Th.get("pos", [0.42, 0.42])
+    sq = Image.new("RGB", (s2, s2), M.BLACK)
+    r = Th.get("lens", 0.42) * s2 / 2
+    cx, cy = pos[0] * s2, pos[1] * s2
+    mask = Image.new("L", (s2, s2), 0)
+    ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+    sq.paste(pic, (0, 0), mask)
+    ox, oy = x0 + 70, y0 + 18
+    im.paste(sq, (ox, oy))
+    M.LENS_D = round(2 * r)
+    M.magnifier(im, ox + cx, oy + cy)
+    d = ImageDraw.Draw(im)
+    tx = (ox + s2 + x1) / 2
+    k = f"この{Q['kind']}"
+    d.text((tx, (y0 + y1) / 2 - 62), k, font=TL.fB(96 if len(k) <= 4 else 80), fill=TL.INK, anchor="mm")
+    d.text((tx, (y0 + y1) / 2 + 62), "なーんだ？", font=TL.fB(84), fill=TL.BOXRED, anchor="mm")
+    return {"pic": pic_path(folder_of(P), i).name}
+
+
+def folder_of(P):
+    return P["_folder"]
+
+
+def make_thumbnail(P, folder):
+    """サムネの絵：黒い正方形を虫めがねでのぞいた所（答えの全体は見せない）。左右とも同じ絵で TL.TB_make に渡す。
+    2026-11-30：problem.json の thumbnail に "hook" があれば新しい標準（白いカードに虫めがねの1問。TL.std_thumbnail）。"""
+    Th = P["thumbnail"]
+    if "hook" in Th:
+        P["_folder"] = str(folder)
+        TL.std_thumbnail(P, folder, card=std_card)
+        return
     i = Th["q"]
     Q = P["questions"][i - 1]
     pw, ph, sc = 636, 550, 2
