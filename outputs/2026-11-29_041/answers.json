@@ -184,8 +184,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 383,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 27,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
@@ -195,25 +195,25 @@
      "box_px": [
       120,
       485,
-      335,
+      385,
       740
      ],
      "box_screen": [
       62,
       251,
-      173,
+      199,
       383
      ],
      "circle_a_screen": [
       62,
       251,
-      173,
+      199,
       383
      ],
      "circle_b_screen": [
       62,
       251,
-      173,
+      199,
       383
      ],
      "object_w_px": 185,
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 123,
+   "outside_box_pixels_diff_gt15": 92,
    "outside_box_max_distance_px": 6.0,
    "answers": [
     {
@@ -636,32 +636,32 @@
      "label": "茶入れに丸い印",
      "line": "右の、茶入れに、白い丸い印が、つきました。",
      "box_px": [
-      1490,
-      835,
-      1665,
-      935
+      1530,
+      850,
+      1630,
+      940
      ],
      "box_screen": [
-      771,
-      432,
-      861,
-      484
+      791,
+      440,
+      843,
+      486
      ],
      "circle_a_screen": [
-      771,
-      432,
-      861,
-      484
+      791,
+      440,
+      843,
+      486
      ],
      "circle_b_screen": [
-      771,
-      432,
-      861,
-      484
+      791,
+      440,
+      843,
+      486
      ],
-     "object_w_px": 134,
-     "object_picture_width_pct": 7.22,
-     "object_screen_width_pct": 3.61,
+     "object_w_px": 90,
+     "object_picture_width_pct": 4.85,
+     "object_screen_width_pct": 2.42,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "2",

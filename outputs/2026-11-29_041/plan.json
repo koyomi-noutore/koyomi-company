@@ -208,7 +208,9 @@
    ]
   ],
   "go_delay": 2.8,
-  "ans_shift": {}
+  "ans_shift": {
+   "q3_ans2": 0.15
+  }
  },
  "lines": {
   "opening": [
@@ -2185,7 +2187,7 @@
      "box": [
       120,
       485,
-      335,
+      385,
       740
      ],
      "object_w": 185,
@@ -2400,12 +2402,12 @@
      "label": "茶入れに丸い印",
      "line": "右の、茶入れに、白い丸い印が、つきました。",
      "box": [
-      1490,
-      835,
-      1665,
-      935
+      1530,
+      850,
+      1630,
+      940
      ],
-     "object_w": 134,
+     "object_w": 90,
      "src": "2",
      "_pos": "MR"
     },
@@ -2435,7 +2437,7 @@
     2088
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) a wide white band (a ring) is painted around the middle of the black tea caddy at the middle right, clearly visible (same shape and place);"
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tea caddy at the middle right stays plain glossy black everywhere EXCEPT one single small round white dot (about one third of the caddy's width) painted at the center of its front; NO red band, NO stripe, NO ring, NO other mark of any color: the lid line and everything else stay exactly as in the original, only the one white dot is new (same shape and place);"
    }
   },
   {
