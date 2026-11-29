@@ -112,7 +112,7 @@ def _change_of(label):
     """違いの変化の種類（言い方が違っても同じ変化なら同じ値。組Fの「ゆずが2つ浮かぶ」と第5回「ゆずが3つ」、組Hの「小さな雪だるまが増える」と「手すりに雪だるま」）。"""
     lab = str(label)
     tail = lab.split("が", 1)[1] if "が" in lab else lab
-    if re.search(r"ない|いない|なくな|減|消え|片方", tail):
+    if re.search(r"ない|いない|なくな|減|へる|へっ|消え|片方", tail):
         return "なくなる"
     if re.search(r"増え|ふえ|浮か|[0-9０-９一二三四五]+(つ|個|本|枚|匹|羽|輪)", tail) or ("が" not in lab and "に" in lab):
         return "増える"
@@ -121,7 +121,9 @@ def _change_of(label):
     for c in _COLORS:
         if c in tail:
             return "色:" + c
-    return tail
+    t2 = re.sub(r"(の形|形|かたち)$", "", tail)            # 「丸い」と「丸い形」は同じ変化（2026-11-30 第42回監査）
+    t2 = re.sub(r"(になる|になった|になって|に|い|く|な)$", "", t2)
+    return t2 or tail
 
 
 def index_problems(out):
