@@ -9,3 +9,11 @@
 | 2026-11-28 08:17 | W1星月夜 s1_window 動画 | veo-3.1-fast-generate-001 | 8秒 | 120円 |
 | 2026-11-28 08:18 | W1星月夜 s2_village 動画 | veo-3.1-fast-generate-001 | 8秒 | 120円 |
 | 2026-11-28 08:19 | W1星月夜 s2_village 動画 | veo-3.1-fast-generate-001 | 8秒 | 120円 |
+| 2026-11-29 23:14 | M1モナ・リザ s2a 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:39 | M1モナ・リザ s2b 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:40 | M1モナ・リザ s3a 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:47 | M1モナ・リザ s3b 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:48 | M1モナ・リザ s4a 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:56 | M1モナ・リザ s4b 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:58 | M1モナ・リザ s4c 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-11-29 23:59 | M1モナ・リザ s5 静止画 | gemini-3-pro-image | 1枚 | 20円 |

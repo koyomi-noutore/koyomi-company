@@ -29,10 +29,19 @@ def spent_jpy():
         return 0
     return sum(int(m) for m in re.findall(r"\|\s*(\d+)円\s*\|\s*$", open(COST_LOG).read(), re.M))
 
+PIECE = None  # 1本ごとの上限：("記録の内容に含まれる語", 円)。例 ("モナ・リザ", 1500)
+
+def spent_piece(tag):
+    if not os.path.exists(COST_LOG):
+        return 0
+    return sum(int(m) for ln in open(COST_LOG) if tag in ln for m in re.findall(r"\|\s*(\d+)円\s*\|\s*$", ln))
+
 def _check(usd):
     jpy = round(usd * USD_JPY)
     if spent_jpy() + jpy > BUDGET_JPY:
         raise SystemExit(f"予算の上限 {BUDGET_JPY}円 を超えるので止めます（使用済み {spent_jpy()}円、今回 {jpy}円）")
+    if PIECE and spent_piece(PIECE[0]) + jpy > PIECE[1]:
+        raise SystemExit(f"この1本の上限 {PIECE[1]}円 を超えるので止めます（{PIECE[0]} 使用済み {spent_piece(PIECE[0])}円、今回 {jpy}円）")
     return jpy
 
 def _log(what, model, qty, jpy, note=""):
@@ -44,15 +53,23 @@ def _log(what, model, qty, jpy, note=""):
         now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
         f.write(f"| {now} | {what}{('（' + note + '）') if note else ''} | {model} | {qty} | {jpy}円 |\n")
 
-def image(prompt, out_path, refs=(), aspect="9:16", what="画像"):
+def _small_jpeg(path, side=1024):
+    """参考画像は長い辺1024pxのJPEGにして送る（大きいPNGのままだと 429 が続いた）。"""
+    import io
+    from PIL import Image
+    im = Image.open(path).convert("RGB"); im.thumbnail((side, side))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=90)
+    return base64.b64encode(b.getvalue()).decode()
+
+def image(prompt, out_path, refs=(), aspect="9:16", what="画像", size=None):
     """Gemini 3 Pro Image で1枚作る。refs は参考画像（画風の手本）のパス。"""
     m = "gemini-3-pro-image"; jpy = _check(PRICE[m])
-    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(open(p, "rb").read()).decode()}} for p in refs]
+    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": _small_jpeg(p)}} for p in refs]
     parts.append({"text": prompt})
     body = {"contents": [{"role": "user", "parts": parts}],
-            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect}}}
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": dict({"aspectRatio": aspect}, **({"imageSize": size} if size else {}))}}
     url = f"https://aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/global/publishers/google/models/{m}:generateContent"
-    for wait in (20, 40, 80, 160, 0):  # 429（共有の枠が混んでいる）は待って再試行
+    for wait in (20, 40, 60, 90, 120, 0):  # 429（共有の枠が混んでいる）は待って再試行
         r = requests.post(url, headers=_h(), json=body, timeout=300)
         if r.status_code != 429 or not wait:
             break
