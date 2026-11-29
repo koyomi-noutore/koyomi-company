@@ -1,0 +1,588 @@
+{
+ "id": "tlong_011",
+ "kind": "chigau_long",
+ "series": "ちがうのどーれだ その2（漢字と絵）",
+ "season": "冬",
+ "count": 20,
+ "think": 15,
+ "opening": {
+  "title": "ちがうのどーれだ",
+  "count": "全20問",
+  "sub": "1つだけ違う漢字や絵をさがそう",
+  "line": [
+   "全部で20問。さっそく、1問目です。",
+   "ぜんぶで、にじゅうもん。さっそく、いちもんめです。"
+  ]
+ },
+ "breaks": {
+  "8": {
+   "title": "ここから「ふつう」",
+   "sub": "字や絵が、もっと似てきます",
+   "line": [
+    "ここからは、ふつうの問題です。",
+    "ここからは、ふつうの、もんだいです。"
+   ]
+  },
+  "15": {
+   "title": "ここから「むずかしい」",
+   "sub": "数が増えて、考える時間も長くします",
+   "line": [
+    "ここからは、むずかしい問題です。",
+    "ここからは、むずかしい、もんだいです。"
+   ]
+  }
+ },
+ "ending": {
+  "title": "おつかれさまでした",
+  "sub": "20問、いくつわかりましたか？",
+  "note": "ほかの脳トレもどうぞ",
+  "min_len": 20.0,
+  "lines": [
+   [
+    "全部で20問、おつかれさまでした。いくつ、わかりましたか？",
+    "ぜんぶで、にじゅうもん。おつかれさまでした。いくつ、わかりましたか？"
+   ],
+   [
+    "ほかにも、脳トレがたくさんあります。画面の動画を、クリックしてくださいね。",
+    "ほかにも、のうトレが、たくさんあります。がめんの、どうがを、クリックしてくださいね。"
+   ],
+   [
+    "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "チャンネルとうろくと、ベルで、まいあさ、はちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。"
+   ]
+  ]
+ },
+ "thumbnail": {
+  "q": 9,
+  "emph": "60代70代",
+  "rest": "何問わかる？",
+  "bottom": [
+   "ちがうのどーれだ"
+  ],
+  "n": 6,
+  "size": [
+   210,
+   260
+  ],
+  "seed": 5,
+  "odd_i": 2,
+  "tilt": 12
+ },
+ "description": {
+  "title": "【ちがうのどーれだ】高齢者の認知症予防｜漢字と絵で1つだけ別なのは？全20問",
+  "body": "同じ漢字や同じ絵がたくさん並ぶ中に、1つだけ違うものが混ざっています。どれか、探してみましょう。全20問。漢字の問題と絵の問題がまざって出ます。やさしい問題から始まり、ふつう、むずかしいの順に進みます。\nシニアの方の脳トレ・頭の体操に。高齢者のレクリエーションやデイサービスでも、みんなで楽しめます。\n\n【あそびかた】\n・漢字の問題は、形の似た字が1つだけ混ざっています。\n・絵の問題は、1つだけ色の違うところがあります。\n・15秒ほど考えたら、答え合わせです（ふつうは18秒、むずかしい問題は20秒）。\n・わかったら、コメントで教えてくださいね。\n\n音声：Fish Audio",
+  "tags": [
+   "ちがうのどーれだ",
+   "仲間はずれ探し",
+   "漢字クイズ",
+   "絵の間違い探し",
+   "間違い探し 高齢者",
+   "脳トレ",
+   "頭の体操",
+   "高齢者 レクリエーション",
+   "デイサービス レクリエーション",
+   "レクリエーション",
+   "シニア 脳トレ",
+   "クイズ",
+   "高齢者 脳トレ"
+  ]
+ },
+ "questions": [
+  {
+   "level": "やさしい",
+   "main": "犬",
+   "odd": "太",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 61,
+   "odd_i": 1,
+   "think": 15,
+   "main_text": "「犬」",
+   "main_voice": "いぬ",
+   "odd_text": "「太陽」の「太」",
+   "odd_voice": "たいよう、の、たい",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "think": 15,
+   "pic": {
+    "id": "tl011_kendama",
+    "what": "けん玉",
+    "what_voice": "けんだま",
+    "prompt": "A single traditional Japanese kendama toy: a light natural wooden handle and cross-piece with cups, and one round shiny bright red ball attached by a short string, simple flat illustration, clean bold dark outlines, soft shading, front view, centered, on a plain pure white background. No text, no letters, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      340,
+      15
+     ],
+     "sat_min": 110,
+     "val_min": 70,
+     "to": 220
+    },
+    "cols": 5,
+    "rows": 2,
+    "pic_h": 220,
+    "odd_at": [
+     1,
+     3
+    ],
+    "ans_text": "玉が、青いけん玉でした。",
+    "ans_voice": "たまが、あおい、けんだまでした。",
+    "change": "けん玉の玉",
+    "frac": [
+     0.015,
+     0.6
+    ]
+   },
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "玉",
+   "odd": "主",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 63,
+   "odd_i": 2,
+   "think": 15,
+   "main_text": "「玉」",
+   "main_voice": "たま",
+   "odd_text": "「主人」の「主」",
+   "odd_voice": "しゅじんの、しゅ",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "文",
+   "odd": "丈",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 64,
+   "odd_i": 1,
+   "think": 15,
+   "main_text": "「作文」の「文」",
+   "main_voice": "さくぶんの、ぶん",
+   "odd_text": "「丈夫」の「丈」",
+   "odd_voice": "じょうぶの、じょう",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "think": 15,
+   "pic": {
+    "id": "tl011_mejiro",
+    "what": "メジロ",
+    "what_voice": "めじろ",
+    "prompt": "A single small Japanese white-eye bird (mejiro) perched on a short plain brown twig, olive yellow-green back and head, a clear white ring around its eye, pale yellow throat, simple flat illustration, clean bold dark outlines, soft shading, side view, centered, on a plain pure white background. No text, no letters, no flowers, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      45,
+      90
+     ],
+     "sat_min": 60,
+     "val_min": 40,
+     "to": 50
+    },
+    "cols": 5,
+    "rows": 2,
+    "pic_h": 220,
+    "odd_at": [
+     0,
+     1
+    ],
+    "ans_text": "体が、緑色のメジロでした。",
+    "ans_voice": "からだが、みどりいろの、めじろでした。",
+    "change": "メジロの体",
+    "frac": [
+     0.015,
+     0.65
+    ]
+   },
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "旧",
+   "odd": "旦",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 66,
+   "odd_i": 2,
+   "think": 15,
+   "main_text": "「旧暦」の「旧」",
+   "main_voice": "きゅうれきの、きゅう",
+   "odd_text": "「元旦」の「旦」",
+   "odd_voice": "がんたんの、たん",
+   "origin": "new"
+  },
+  {
+   "level": "やさしい",
+   "main": "今",
+   "odd": "令",
+   "n": 6,
+   "size": [
+    215,
+    275
+   ],
+   "tilt": 10,
+   "weight": "700Bold",
+   "seed": 67,
+   "odd_i": 1,
+   "think": 15,
+   "main_text": "「今」",
+   "main_voice": "いま",
+   "odd_text": "「命令」の「令」",
+   "odd_voice": "めいれいの、れい",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "think": 18,
+   "pic": {
+    "id": "tl011_boushi",
+    "what": "帽子",
+    "what_voice": "ぼうし",
+    "prompt": "A single knitted winter wool beanie hat, the hat body is solid navy blue with simple rib knit texture, and one big fluffy bright yellow pompom on the top, simple flat illustration, clean bold dark outlines, soft shading, front view, centered, on a plain pure white background. No text, no letters, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      40,
+      70
+     ],
+     "sat_min": 90,
+     "val_min": 90,
+     "to": 290
+    },
+    "cols": 6,
+    "rows": 2,
+    "pic_h": 200,
+    "odd_at": [
+     1,
+     4
+    ],
+    "ans_text": "てっぺんの玉が、ピンクの帽子でした。",
+    "ans_voice": "てっぺんの、たまが、ぴんくの、ぼうしでした。",
+    "change": "帽子のてっぺんの玉"
+   },
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "鳴",
+   "odd": "鳩",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 69,
+   "odd_i": 2,
+   "think": 18,
+   "main_text": "「鳴く」の「鳴」",
+   "main_voice": "なくの、な",
+   "odd_text": "「鳩」",
+   "odd_voice": "はと",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "晴",
+   "odd": "暗",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 70,
+   "odd_i": 1,
+   "think": 18,
+   "main_text": "「晴天」の「晴」",
+   "main_voice": "せいてんの、せい",
+   "odd_text": "「明暗」の「暗」",
+   "odd_voice": "めいあんの、あん",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "think": 18,
+   "pic": {
+    "id": "tl011_koma",
+    "what": "こま",
+    "what_voice": "こま",
+    "prompt": "A single traditional Japanese wooden spinning top (koma) seen from a slight side angle, its body painted with four clear horizontal color stripes from top to bottom: red, yellow, green, blue, with a short dark wooden spindle on top, simple flat illustration, clean bold dark outlines, soft shading, centered, on a plain pure white background. No text, no letters, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      90,
+      160
+     ],
+     "sat_min": 80,
+     "val_min": 60,
+     "to": 170
+    },
+    "cols": 6,
+    "rows": 2,
+    "pic_h": 200,
+    "odd_at": [
+     0,
+     2
+    ],
+    "ans_text": "緑のしまが、むらさきのこまでした。",
+    "ans_voice": "みどりの、しまが、むらさきの、こまでした。",
+    "change": "こまの緑のしま"
+   },
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "輪",
+   "odd": "論",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 72,
+   "odd_i": 2,
+   "think": 18,
+   "main_text": "「車輪」の「輪」",
+   "main_voice": "しゃりんの、りん",
+   "odd_text": "「理論」の「論」",
+   "odd_voice": "りろんの、ろん",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "main": "待",
+   "odd": "持",
+   "n": 7,
+   "size": [
+    190,
+    245
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 73,
+   "odd_i": 1,
+   "think": 18,
+   "main_text": "「待つ」の「待」",
+   "main_voice": "まつの、たい",
+   "odd_text": "「持つ」の「持」",
+   "odd_voice": "もつの、じ",
+   "origin": "new"
+  },
+  {
+   "level": "ふつう",
+   "think": 18,
+   "pic": {
+    "id": "tl011_kokeshi",
+    "what": "こけし",
+    "what_voice": "こけし",
+    "prompt": "A single traditional Japanese kokeshi wooden doll standing upright: round head with black hair and a gentle face, cylindrical light wooden body painted with three large red plum flowers and simple green leaves, simple flat illustration, clean bold dark outlines, soft shading, front view, centered, on a plain pure white background. No text, no letters, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      340,
+      15
+     ],
+     "sat_min": 110,
+     "val_min": 60,
+     "to": 265
+    },
+    "cols": 6,
+    "rows": 2,
+    "pic_h": 200,
+    "odd_at": [
+     1,
+     5
+    ],
+    "ans_text": "花が、むらさきのこけしでした。",
+    "ans_voice": "はなが、むらさきの、こけしでした。",
+    "change": "こけしの花"
+   },
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "think": 20,
+   "pic": {
+    "id": "tl011_yukiusagi",
+    "what": "雪うさぎ",
+    "what_voice": "ゆきうさぎ",
+    "prompt": "A single Japanese snow rabbit (yukiusagi): a white oval snow mound shaped like a rabbit, with two bright red round berry eyes and two long green leaves as ears, sitting on a small round wooden plate, simple flat illustration, clean bold dark outlines, soft shading, side view, centered, on a plain pure white background. No text, no letters, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      75,
+      160
+     ],
+     "sat_min": 60,
+     "val_min": 40,
+     "to": -75,
+     "sat_mul": 1.6
+    },
+    "cols": 6,
+    "rows": 3,
+    "pic_h": 150,
+    "odd_at": [
+     2,
+     1
+    ],
+    "ans_text": "耳の葉っぱが、茶色の雪うさぎでした。",
+    "ans_voice": "みみの、はっぱが、ちゃいろの、ゆきうさぎでした。",
+    "change": "雪うさぎの耳の葉"
+   },
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "険",
+   "odd": "検",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 76,
+   "odd_i": 1,
+   "think": 20,
+   "main_text": "「険しい」の「険」",
+   "main_voice": "けわしいの、けん",
+   "odd_text": "「検査」の「検」",
+   "odd_voice": "けんさの、けん",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "think": 20,
+   "pic": {
+    "id": "tl011_daruma",
+    "what": "だるま",
+    "what_voice": "だるま",
+    "prompt": "A single traditional Japanese red daruma doll, round red body, white face area with both eyes painted black, black eyebrows and beard, and a golden yellow pattern on its belly, simple flat illustration, clean bold dark outlines, soft shading, front view, centered, on a plain pure white background. No text, no letters, no kanji, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      38,
+      65
+     ],
+     "sat_min": 80,
+     "val_min": 80,
+     "to": 0,
+     "sat_mul": 0.08
+    },
+    "cols": 6,
+    "rows": 3,
+    "pic_h": 150,
+    "odd_at": [
+     1,
+     4
+    ],
+    "ans_text": "おなかの模様が、白いだるまでした。",
+    "ans_voice": "おなかの、もようが、しろい、だるまでした。",
+    "change": "だるまのおなかの模様"
+   },
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "復",
+   "odd": "複",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 78,
+   "odd_i": 2,
+   "think": 20,
+   "main_text": "「往復」の「復」",
+   "main_voice": "おうふくの、ふく",
+   "odd_text": "「複数」の「複」",
+   "odd_voice": "ふくすうの、ふく",
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "think": 20,
+   "pic": {
+    "id": "tl011_suzu",
+    "what": "鈴",
+    "what_voice": "すず",
+    "prompt": "A single round golden Japanese bell (suzu) with a slit opening at the bottom, hanging from a short braided cord that is bright red with a small tassel, simple flat illustration, clean bold dark outlines, soft shading, front view, centered, on a plain pure white background. No text, no letters, no ground shadow, nothing else in the picture.",
+    "recolor": {
+     "hue": [
+      340,
+      15
+     ],
+     "sat_min": 110,
+     "val_min": 70,
+     "to": 135,
+     "region": [
+      0,
+      0,
+      1,
+      0.5
+     ]
+    },
+    "cols": 6,
+    "rows": 3,
+    "pic_h": 150,
+    "odd_at": [
+     0,
+     3
+    ],
+    "ans_text": "ひもが、緑色の鈴でした。",
+    "ans_voice": "ひもが、みどりいろの、すずでした。",
+    "change": "鈴のひも"
+   },
+   "origin": "new"
+  },
+  {
+   "level": "むずかしい",
+   "main": "壊",
+   "odd": "壌",
+   "n": 8,
+   "size": [
+    180,
+    230
+   ],
+   "tilt": 15,
+   "weight": "700Bold",
+   "seed": 80,
+   "odd_i": 3,
+   "think": 20,
+   "main_text": "「壊れる」の「壊」",
+   "main_voice": "こわれるの、かい",
+   "odd_text": "「土壌」の「壌」",
+   "odd_voice": "どじょう、の、じょう",
+   "origin": "new"
+  }
+ ]
+}

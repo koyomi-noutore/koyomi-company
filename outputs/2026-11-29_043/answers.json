@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 2056,
+   "outside_box_pixels_diff_gt15": 680,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -130,39 +130,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "毛糸の帽が青",
-     "line": "飼育員の、毛糸の帽子が、青く、なりました。",
+     "type": "なくなる",
+     "label": "岩の雪がない",
+     "line": "岩の、雪が、なくなりました。",
      "box_px": [
-      1210,
-      660,
-      1425,
-      870
+      390,
+      510,
+      610,
+      630
      ],
      "box_screen": [
-      626,
-      341,
-      737,
-      450
+      202,
+      264,
+      316,
+      326
      ],
      "circle_a_screen": [
-      626,
-      341,
-      737,
-      450
+      202,
+      264,
+      316,
+      326
      ],
      "circle_b_screen": [
-      626,
-      341,
-      737,
-      450
+      202,
+      264,
+      316,
+      326
      ],
-     "object_w_px": 185,
-     "object_picture_width_pct": 9.97,
-     "object_screen_width_pct": 4.98,
+     "object_w_px": 220,
+     "object_picture_width_pct": 11.85,
+     "object_screen_width_pct": 5.93,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "r11",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -671,7 +671,7 @@
     {
      "id": 3,
      "type": "形",
-     "label": "棚のポットが細長い",
+     "label": "棚のやかんが細長い",
      "line": "棚の、やかんが、細長く、なりました。",
      "box_px": [
       1626,
@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 410,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 282,
+   "outside_box_max_distance_px": 9.0,
    "answers": [
     {
      "id": 1,
@@ -806,38 +806,38 @@
     {
      "id": 3,
      "type": "増える",
-     "label": "小鳥が増える",
-     "line": "右の、さくに、小鳥が、増えました。",
+     "label": "木に鳥の巣が増える",
+     "line": "右の、木に、鳥の巣が、増えました。",
      "box_px": [
-      1541,
-      947,
-      1675,
-      1070
+      1560,
+      490,
+      1760,
+      650
      ],
      "box_screen": [
-      797,
-      490,
-      866,
-      553
+      807,
+      253,
+      910,
+      336
      ],
      "circle_a_screen": [
-      797,
-      490,
-      866,
-      553
+      807,
+      253,
+      910,
+      336
      ],
      "circle_b_screen": [
-      797,
-      490,
-      866,
-      553
+      807,
+      253,
+      910,
+      336
      ],
-     "object_w_px": 100,
-     "object_picture_width_pct": 5.39,
-     "object_screen_width_pct": 2.69,
-     "in_level_range": false,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,120 +1129,120 @@
     1971
    ],
    "scale_to_screen": 0.58252,
-   "outside_box_pixels_diff_gt15": 243,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 331,
+   "outside_box_max_distance_px": 5.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "奥の植木鉢が青",
-     "line": "奥の、植木鉢が、青く、なりました。",
+     "type": "形",
+     "label": "門の札が丸い",
+     "line": "門の、ふだが、丸く、なりました。",
      "box_px": [
-      1570,
-      780,
-      1700,
-      915
+      1425,
+      465,
+      1525,
+      760
      ],
      "box_screen": [
-      854,
-      386,
-      930,
-      465
+      770,
+      203,
+      828,
+      375
      ],
      "circle_a_screen": [
-      854,
-      386,
-      930,
-      465
+      770,
+      203,
+      828,
+      375
      ],
      "circle_b_screen": [
-      854,
-      386,
-      930,
-      465
-     ],
-     "object_w_px": 110,
-     "object_picture_width_pct": 6.67,
-     "object_screen_width_pct": 3.34,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "4",
-     "made_by": "gemini",
-     "note": ""
-    },
-    {
-     "id": 2,
-     "type": "色",
-     "label": "窓口のやかんが緑",
-     "line": "窓口の、やかんが、緑に、なりました。",
-     "box_px": [
-      366,
-      1044,
-      520,
-      1145
-     ],
-     "box_screen": [
-      153,
-      540,
-      242,
-      599
-     ],
-     "circle_a_screen": [
-      153,
-      540,
-      242,
-      599
-     ],
-     "circle_b_screen": [
-      153,
-      540,
-      242,
-      599
+      770,
+      203,
+      828,
+      375
      ],
      "object_w_px": 120,
      "object_picture_width_pct": 7.28,
      "object_screen_width_pct": 3.64,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "サドルが紫",
+     "line": "自転車の、サドルが、紫に、なりました。",
+     "box_px": [
+      590,
+      1805,
+      760,
+      1915
+     ],
+     "box_screen": [
+      283,
+      983,
+      382,
+      1047
+     ],
+     "circle_a_screen": [
+      283,
+      983,
+      382,
+      1047
+     ],
+     "circle_b_screen": [
+      283,
+      983,
+      382,
+      1047
+     ],
+     "object_w_px": 140,
+     "object_picture_width_pct": 8.5,
+     "object_screen_width_pct": 4.25,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "雪だるまの腕がない",
-     "line": "雪だるまの、腕の枝が、なくなりました。",
+     "type": "色",
+     "label": "アーチの石が青",
+     "line": "アーチの、石が、青く、なりました。",
      "box_px": [
-      1115,
-      1745,
-      1230,
-      1860
+      1045,
+      50,
+      1205,
+      210
      ],
      "box_screen": [
-      589,
-      948,
-      656,
-      1015
+      548,
+      -39,
+      641,
+      54
      ],
      "circle_a_screen": [
-      589,
-      948,
-      656,
-      1015
+      548,
+      -39,
+      641,
+      54
      ],
      "circle_b_screen": [
-      589,
-      948,
-      656,
-      1015
+      548,
+      -39,
+      641,
+      54
      ],
-     "object_w_px": 90,
-     "object_picture_width_pct": 5.46,
-     "object_screen_width_pct": 2.73,
+     "object_w_px": 140,
+     "object_picture_width_pct": 8.5,
+     "object_screen_width_pct": 4.25,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "r9",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1981,
+   "outside_box_pixels_diff_gt15": 1918,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1345,39 +1345,39 @@
     },
     {
      "id": 3,
-     "type": "数",
-     "label": "りんごが増える",
-     "line": "箱の、りんごが、増えました。",
+     "type": "一部欠け",
+     "label": "にんじんの葉がない",
+     "line": "にんじんの、葉が、なくなりました。",
      "box_px": [
-      1300,
-      1690,
-      1650,
-      1900
+      610,
+      1480,
+      780,
+      1610
      ],
      "box_screen": [
-      672,
-      874,
-      853,
-      983
+      316,
+      766,
+      403,
+      833
      ],
      "circle_a_screen": [
-      672,
-      874,
-      853,
-      983
+      316,
+      766,
+      403,
+      833
      ],
      "circle_b_screen": [
-      672,
-      874,
-      853,
-      983
+      316,
+      766,
+      403,
+      833
      ],
      "object_w_px": 140,
      "object_picture_width_pct": 7.54,
      "object_screen_width_pct": 3.77,
      "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
