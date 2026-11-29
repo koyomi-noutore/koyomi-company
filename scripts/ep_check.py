@@ -234,6 +234,9 @@ def numeric(out_dir, work):
     blocking += repeat_problems()
     blocking += index_problems(out)
     blocking += subtitle_problems(out)
+    import picture_natural_check as _NC   # 2026-11-29 CEO緊急：白い面に物が並ぶ・左右対称の絵は止める（数値の一次チェック。最後は目で見る）
+    for qa in sorted(out.glob("q*_a.png")):
+        blocking += _NC.image_problems(qa)
     vj = work / "voice" / "voice.json"
     import ep_timeline as T
     problems += [f"読み・間：{p}" for p in T.readings_check(out / "readings_check.md")]
