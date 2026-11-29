@@ -62,10 +62,10 @@ def _small_jpeg(path, side=1024):
     b = io.BytesIO(); im.save(b, "JPEG", quality=90)
     return base64.b64encode(b.getvalue()).decode()
 
-def image(prompt, out_path, refs=(), aspect="9:16", what="画像", size=None):
+def image(prompt, out_path, refs=(), aspect="9:16", what="画像", size=None, ref_side=1024):
     """Gemini 3 Pro Image で1枚作る。refs は参考画像（画風の手本）のパス。"""
     m = "gemini-3-pro-image"; jpy = _check(PRICE[m])
-    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": _small_jpeg(p)}} for p in refs]
+    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": _small_jpeg(p, ref_side)}} for p in refs]
     parts.append({"text": prompt})
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": dict({"aspectRatio": aspect}, **({"imageSize": size} if size else {}))}}

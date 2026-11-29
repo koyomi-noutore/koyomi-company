@@ -10,6 +10,7 @@
   - `vertex.py`：Vertex AI（Gemini 3 Pro Image・Veo 3.1 Fast 720p）の共通部品。費用を `cost_log.md` に自動で書き、上限3,000円を超える前に止める。鍵は環境変数 `VERTEX_SA_KEY_B64` からメモリ上でだけ読む。
   - `world_starry.py`：試作W1（星月夜：H4のフック→白→目を開く→ゴッホの画風の一人称の世界）。`img`→`vid`→`build` の順に実行。作ったものは作り直さない。
   - `monalisa.py`：試作M1（モナ・リザ・台本v7、縦1080×1920）。`img`→`still`（静止画版）→ Ichiro OK のあと `vid`→`build`。制作メモは `docs/m1_monalisa_notes.md`。
+  - `monalisa_v3.py`：M1の静止画v3（Veoなし。展示室はマスター1枚から作ったカット a〜e を同じ構図で重ねて切り替える）。前に `monalisa.py gallery` を実行する。
   - 必要なもの：Python（numpy, opencv-python, pillow, pyopenjtalk）、ffmpeg、Noto Serif CJK フォント。
   - 実行時、`ROOT`（scripts の1つ上＝labs/meiga）の `src/` から絵を読み、`out/` と `work/` に書き出す。
 - `cost_log.md`：Vertex AIの費用記録（見込み額。正式な額はGoogle Cloudの請求で確認）。

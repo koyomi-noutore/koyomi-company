@@ -127,6 +127,74 @@ def stage_img():
         V.image(STYLE + s["img"] + (CONT if s["refs"] else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画" + ("v3（群衆）" if k in ("s4b", "s4c") else "v2（スフマート）"))
         print("image", k)
 
+# ---------- 展示室：マスター1枚から作る（knowledge/production_rules.md 2章、11/30 Ichiro） ----------
+# マスター＝s2a（休館日の展示室の引き）。立ち位置・目線の高さはこの絵で固定。ほかの展示室のカットは新しく生成しない。
+# 編集はマスター（またはd）を土台に Gemini で行い、変えた範囲（REGION）だけをマスターに貼り戻す → 部屋は1画素も変わらない。
+G = os.path.join(W, "gallery"); os.makedirs(G, exist_ok=True)
+MASTER = os.path.join(W, "s2a.png")
+ML = (0.452, 0.468, 0.548, 0.545)     # マスターの中のモナ・リザ（x0, y0, x1, y1：幅・高さに対する割合）
+DOOR = (0.62, 0.40, 0.82, 0.60)
+KEEP = ("Edit this exact image. Keep the room completely unchanged: same camera position, same eye level, same framing, "
+        "same walls, paintings, frames, door, skylight, floor, bench, light and colors, pixel for pixel. Change only what "
+        "is described. Keep the same soft Leonardo-like oil painting style, haze and craquelure. ")
+EDITS = {  # 名前: (土台, 指示, 貼り戻す範囲)
+    "b": ("a", "The tall double door on the right is now open, and a man in a long white work smock (a museum glazier's "
+          "overall) with a dark moustache has just stepped in through it, standing in the doorway, "
+          "not looking at the viewer. Size: he is a normal adult, about four fifths of the door's height - the top of "
+          "his head is level with the top edge of the small portrait of the woman on the left wall (that portrait is "
+          "about 77 cm tall), and his feet are on the floor at the threshold.", (0.58, 0.37, 0.87, 0.67)),
+    "c": ("a", "The same man in the long white work smock now stands at the wall right in front of the small portrait of "
+          "the woman (the Mona Lisa), seen from behind, lifting the portrait off its hooks with both hands. He is the same "
+          "small size as a person standing at that wall would be.", (0.36, 0.40, 0.64, 0.68)),
+    "d": ("a", "Remove the small portrait of the woman (the Mona Lisa) from the wall. Where it hung there is now an empty "
+          "patch of wall with four bare iron hooks clearly visible and a slightly lighter rectangle where the picture was. "
+          "Nobody is in the room.", (0.43, 0.445, 0.57, 0.565)),
+    "e": ("d", "A crowd of Parisians of 1911 has rushed into the room and stands on the floor in front of the far wall, "
+          "seen from behind: men in dark suits with bowler hats and straw boaters, women in long dark dresses and "
+          "wide-brimmed hats. Some point at the empty patch of wall. Nobody wears white or light-colored clothes. The "
+          "empty patch of wall with the four hooks stays clearly visible above their heads. The nearest people are a few "
+          "meters in front of the viewer.", (0.0, 0.47, 1.0, 1.0)),
+}
+
+def region_mask(shape, reg, feather=0.012):
+    H, Wd = shape[:2]; m = np.zeros((H, Wd), np.float32)
+    x0, y0, x1, y1 = reg; m[int(y0 * H):int(y1 * H), int(x0 * Wd):int(x1 * Wd)] = 1
+    f = feather * Wd
+    return cv2.GaussianBlur(m, (0, 0), f)[..., None] if f > 0 else m[..., None]
+
+def stage_gallery():
+    """展示室のカット a〜e を作り、一覧画像（配置・大きさ・光の確認用）を書き出す。"""
+    import vertex as V
+    V.PIECE = (TAG, CAP)
+    src = {"a": MASTER}
+    a = cv2.imread(MASTER).astype(np.float32)
+    for k, (base, ins, reg) in EDITS.items():
+        raw = os.path.join(G, k + "_raw.png"); out = os.path.join(G, k + ".png")
+        if not os.path.exists(raw):
+            V.image(KEEP + ins, raw, refs=[src[base]], size="2K", ref_side=2048, what=f"{TAG} 展示室{k} 編集")
+        b = cv2.imread(src[base]).astype(np.float32); e = cv2.imread(raw).astype(np.float32)
+        e = cv2.resize(e, (b.shape[1], b.shape[0]), interpolation=cv2.INTER_CUBIC)
+        out_side = 1 - region_mask(b.shape, reg, 0)
+        drift = float((np.abs(e - b)[..., :] * out_side).sum() / (out_side.sum() * 3 + 1e-6))
+        m = region_mask(b.shape, reg)
+        cv2.imwrite(out, np.clip(b * (1 - m) + e * m, 0, 255).astype(np.uint8))
+        src[k] = out
+        print(f"{k}: 範囲の外の差（編集でずれた量、0〜255）={drift:.1f}")
+    # 一覧画像：a〜e を同じ大きさで並べ、モナ・リザの位置と扉に線を引く
+    tiles = []
+    F = ImageFont.truetype(FONT, 34)
+    for k in "abcde":
+        im = cv2.imread(src[k]); H, Wd = im.shape[:2]
+        im = cv2.resize(im, (432, 774)); h, w = im.shape[:2]
+        for (x0, y0, x1, y1), col in ((ML, (0, 0, 255)), (DOOR, (255, 160, 0))):
+            cv2.rectangle(im, (int(x0 * w), int(y0 * h)), (int(x1 * w), int(y1 * h)), col, 1)
+        cv2.line(im, (0, int(0.60 * h)), (w, int(0.60 * h)), (0, 255, 255), 1)  # 床と壁の境
+        pim = Image.fromarray(im[..., ::-1]); d = ImageDraw.Draw(pim)
+        d.text((10, 8), k, font=F, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+        tiles.append(np.asarray(pim)[..., ::-1])
+    sheet = os.path.join(OUT, "compare", "M1_展示室カット一覧_a-e.jpg"); os.makedirs(os.path.dirname(sheet), exist_ok=True)
+    cv2.imwrite(sheet, np.hstack(tiles), [cv2.IMWRITE_JPEG_QUALITY, 88]); print("sheet", sheet)
+
 # ---------- 声と時間割 ----------
 SPEED = 1.2   # 台本の約55秒に近づける（0.95だと86秒）。前後の無音を切った上で、落ち着いた語りを保てる速さ
 def tts(text):
@@ -223,6 +291,7 @@ _img = {}
 # ---------- ぼかし処理（スフマート）：絵の中の世界の全コマ（静止画もVeoも）に同じようにかける ----------
 SFUMATO = False
 def sfumato(f):
+    f = np.asarray(f, np.float32)
     soft = cv2.GaussianBlur(f, (0, 0), 2.5)                       # 輪郭を溶かす（1080幅で）
     f = f * 0.35 + soft * 0.65
     small = cv2.resize(f, (OW // 8, OH // 8), interpolation=cv2.INTER_AREA)
@@ -387,4 +456,4 @@ def stage_still(veo=False):
     return final
 
 if __name__ == "__main__":
-    {"img": stage_img, "still": stage_still, "vid": stage_vid, "build": lambda: stage_still(True)}[sys.argv[1]]()
+    {"img": stage_img, "still": stage_still, "vid": stage_vid, "build": lambda: stage_still(True), "gallery": stage_gallery}[sys.argv[1]]()
