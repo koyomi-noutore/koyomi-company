@@ -2203,9 +2203,14 @@
  ],
  "thumbnail": {
   "style": "band",
-  "type": 1,
+  "type": "std",
   "question": 8,
-  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
+  "band": "yellow",
+  "hook": [
+   "全部",
+   "見つかる？"
+  ],
+  "note": "新しい標準（2026-11-30・thumb_band.make_std）：黄帯・全部見つかる？・左右とも元の絵（違いゼロ）・主役は q8_a.png.subject.json"
  },
  "images": {
   "model": "gemini-3-pro-image",
