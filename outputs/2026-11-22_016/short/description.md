@@ -1,6 +1,6 @@
 # 016 ショート1 投稿用メタデータ（第2問 茶だんすの棚）
 
-- 長尺：https://youtu.be/y7HkpdDWrkE（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/eW0Os6PyE9E（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 続きの問題は長い動画で（全5問）
 【間違い探し】こたつで冬支度｜シニアの脳トレ全5問
-https://youtu.be/y7HkpdDWrkE
+https://youtu.be/eW0Os6PyE9E
 
 こよみ先生のまいにち脳トレ：毎日朝8時半に新しい問題をお届けします。
 
