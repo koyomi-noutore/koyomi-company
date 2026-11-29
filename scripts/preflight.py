@@ -1,0 +1,123 @@
+"""YouTube に出す出口の確認を1か所にまとめる（2026-11-29 CEO：くり返したミス2つを根本から止める。knowledge/episode-checklist.md【厳守・全経路共通】）。
+
+YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadata・retitle_and_thumbnail、short_thumb0.py、auto_schedule.book）は、
+送る前に必ず gate() を呼ぶ。不合格なら送らない（SystemExit）。出口を通らない方法で YouTube に送ってはいけない。
+
+確かめること：
+  ① 声に渡した文に「だい○もん」が無い（BAD_VOICE。ダイヤモンドと聞こえる。声は「○もんめ」）。
+     回のフォルダの json/md と、作業フォルダ（~/.cache/koyomi/<回>/）の voice.json・voice_*.json を読む。
+  ② 長尺のサムネは左右が同じ絵（thumb_same_check.py）
+  ③ 長尺のサムネの右下の角に文字が無い（thumb_badge_check.py）
+  ④ 長尺はサムネ画像がある（サムネの無い長尺は、上げない・予約しない）
+  ⑤ 絵を使う回（q*_a.png がある）は、アップロードのとき picture_natural_check.py の絵の確認も通す
+     （⑤はアップロードのときだけ。在庫のサムネの差し替えやタイトルの変更では、もう出ている絵なので見ない）
+ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
+
+使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+# 「だい○もん」（だい、よんもん／だいよんもん／だい じゅうもん 等）。「○もんめ」は通す。ep_timeline.py もこれを使う（定義は1か所）
+BAD_VOICE = re.compile(r"だい[、 ]?(いち|に|さん|よん|ご|ろく|なな|はち|きゅう|じゅう)[ぁ-ん]*?もん(?!め)")
+CACHE = Path.home() / ".cache" / "koyomi"
+
+
+def voice_texts(folder):
+    """声に渡した文の記録を集める（ファイル名, 文）。"""
+    folder = Path(folder)
+    files = [p for p in folder.rglob("*") if p.is_file() and p.suffix in (".json", ".md", ".jsonl") and "old" not in p.parts[-2]
+             and p.stat().st_size < 5_000_000]
+    w = CACHE / folder.name
+    if w.exists():
+        files += [p for p in w.rglob("voice*.json") if p.is_file()]
+    for p in files:
+        try:
+            t = p.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        if p.name == "plan.json":   # 読みの対照表（readings）は辞書なので見ない。声に渡すのは timeline・voice_override・voice.json の文
+            try:
+                j = json.loads(t); j.pop("readings", None); t = json.dumps(j, ensure_ascii=False)
+            except Exception:
+                pass
+        yield p, t
+
+
+def voice_problems(folder):
+    out = []
+    for p, t in voice_texts(folder):
+        m = BAD_VOICE.search(t)
+        if m:
+            out.append(f"①声：{p}：「{m.group(0)}」（だい○もん。声は「○もんめ」にする）")
+    return out
+
+
+def check_text(text, where="声に渡す文"):
+    """声を作る直前に呼ぶ（ep_voice.tts・showa_quiz.tts など全ての声の仕組み）。"""
+    m = BAD_VOICE.search(text or "")
+    if m:
+        raise SystemExit(f"{where}に「{m.group(0)}」があります（だい○もん＝ダイヤモンドと聞こえる。「○もんめ」にする。2026-11-29 CEO）：{text}")
+
+
+def thumb_problems(thumb):
+    import thumb_same_check as Tc
+    import thumb_badge_check as Tb
+    out = []
+    if thumb is None or not Path(thumb).exists():
+        return [f"④サムネ：画像がない（{thumb}）。サムネの無い長尺は上げない・予約しない"]
+    ok, d = Tc.check(thumb)
+    if not ok:
+        out.append(f"②サムネ：左右が同じ絵でない（差={d}）{thumb}")
+    ok2, n, why = Tb.check(thumb)
+    if not ok2:
+        out.append(f"③サムネ：右下の角に文字（{'／'.join(why)}）{thumb}")
+    return out
+
+
+def picture_problems(folder):
+    import picture_natural_check as NC
+    out = []
+    for qa in sorted(Path(folder).glob("q*_a.png")):
+        out += ["⑤絵：" + x for x in NC.image_problems(qa)]
+    return out
+
+
+def check(folder, action="upload", thumb=None, short=False):
+    folder = Path(folder)
+    P = voice_problems(folder)
+    if not short:
+        if thumb is None and (folder / "thumbnail.jpg").exists():
+            thumb = folder / "thumbnail.jpg"
+        P += thumb_problems(thumb)
+    if action == "upload":
+        P += picture_problems(folder)
+    return P
+
+
+def gate(folder, action="upload", thumb=None, short=False):
+    P = check(folder, action, thumb, short)
+    print(f"出口の確認（{action}）：{'合格' if not P else '不合格'} {folder}" + ("" if short else f"  サムネ={thumb or Path(folder) / 'thumbnail.jpg'}"))
+    if P:
+        raise SystemExit("YouTube に送りません（scripts/preflight.py。2026-11-29 CEO【厳守・全経路共通】）：\n  " + "\n  ".join(P))
+
+
+def gate_thumb_only(thumb):
+    """回のフォルダが分からないサムネの設定（長尺）のとき：②③④だけ。"""
+    P = thumb_problems(thumb)
+    if P:
+        raise SystemExit("サムネを設定しません（scripts/preflight.py）：\n  " + "\n  ".join(P))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    short = "--short" in a
+    th = a[a.index("--thumb") + 1] if "--thumb" in a else None
+    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--thumb")]
+    P = check(pos[0], pos[1] if len(pos) > 1 else "upload", th, short)
+    print("合格" if not P else "不合格\n  " + "\n  ".join(P))
+    sys.exit(1 if P else 0)

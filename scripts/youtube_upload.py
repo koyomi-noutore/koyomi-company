@@ -52,8 +52,15 @@ def read_metadata(desc_md):
     return title, desc, tags
 
 
-def set_thumbnail(video_id, path, tok):
-    """サムネを設定する（thumbnails.set）。"""
+def set_thumbnail(video_id, path, tok, short=False, folder=None):
+    """サムネを設定する（thumbnails.set）。2026-11-29：送る前に scripts/preflight.py を必ず通す。
+    長尺（short=False）は②左右が同じ絵 ③右下の角に文字なし ④画像がある。folder を渡すと①声の「だい○もん」も見る。
+    ショートのサムネ（0秒目の画面）は short=True で呼ぶ（②③は対象外）。"""
+    import preflight
+    if folder is not None:
+        preflight.gate(folder, "thumbnail", thumb=None if short else path, short=short)
+    elif not short:
+        preflight.gate_thumb_only(path)
     data = Path(path).read_bytes()
     req = urllib.request.Request(
         f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media",
@@ -82,8 +89,8 @@ def upload(folder, thumbnail=None, short=False):
     folder = Path(folder)
     if not short and (thumbnail is None or not Path(thumbnail).exists()):
         sys.exit("サムネがありません（サムネなしでアップロードしない：.claude/agents/production.md）")
-    if not short:   # 長尺のサムネの確認（左右が同じ絵：2026-11-24、右下の角に文字なし：2026-11-28 CEO決定）。どこから呼ばれても上げる前に止める
-        thumb_checks(thumbnail)
+    import preflight   # 2026-11-29 CEO【厳守・全経路共通】：出口の確認を1か所に（声の「だい○もん」・サムネ左右・右下・サムネあり・自然な絵）
+    preflight.gate(folder, "upload", thumb=None if short else thumbnail, short=short)
     video = folder / "video.mp4"
     title, desc, tags = read_metadata(folder / "description.md")
     body = {
@@ -125,7 +132,7 @@ def upload(folder, thumbnail=None, short=False):
         thumbnail = folder / "thumb0.jpg"
         import subprocess
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(thumbnail)], check=True)
-    th = set_thumbnail(vid, thumbnail, access_token())
+    th = set_thumbnail(vid, thumbnail, access_token(), short=short, folder=folder)
     rec = {"video_id": vid, "url": f"https://youtu.be/{vid}", "studio": f"https://studio.youtube.com/video/{vid}/edit",
            "privacy": result["status"]["privacyStatus"], "title": result["snippet"]["title"],
            "thumbnail": bool(th.get("items")), "short": short, "category": result["snippet"].get("categoryId")}
@@ -151,6 +158,8 @@ def update_metadata(folder):
     例：長尺を上げ直したあと、ショートの説明欄の長尺のURLを新しくする（2026-11-18 第10回）。公開状態は変えない。"""
     folder = Path(folder)
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
+    import preflight   # 2026-11-29：タイトルの変更も出口の確認を通す
+    preflight.gate(folder, "title", short=bool(json.loads((folder / "upload.json").read_text(encoding="utf-8")).get("short")))
     title, desc, tags = read_metadata(folder / "description.md")
     tok = access_token()
     with urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}",
@@ -170,6 +179,8 @@ def retitle_and_thumbnail(folder, thumbnail):
     videos.update の snippet は全体を置き換えるので、いまの snippet を読んでタイトルだけ変えて送る（説明欄・タグは変えない）。"""
     folder = Path(folder)
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
+    import preflight   # 2026-11-29：タイトルとサムネの差し替えも出口の確認を通す
+    preflight.gate(folder, "title", thumb=thumbnail)
     title = read_metadata(folder / "description.md")[0]
     tok = access_token()
     with urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}",
@@ -182,7 +193,7 @@ def retitle_and_thumbnail(folder, thumbnail):
                                  headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8"})
     with urllib.request.urlopen(req, timeout=60) as r:
         new = json.load(r)["snippet"]["title"]
-    th = set_thumbnail(vid, thumbnail, tok)
+    th = set_thumbnail(vid, thumbnail, tok, folder=folder)
     rec = {"video_id": vid, "old_title": old, "title": new, "thumbnail": str(Path(thumbnail).name), "thumbnail_set": bool(th.get("items"))}
     with open(folder / "retitle_log.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")

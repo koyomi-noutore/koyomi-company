@@ -39,6 +39,7 @@ def balance():
 
 
 def tts(text, out_wav):
+    import preflight; preflight.check_text(text)   # 2026-11-29 CEO：全ての声はここを通る。「だい○もん」は作らない
     body = {"text": text, "reference_id": MODEL_ID, "format": "wav", "prosody": {"speed": SPEED}}
     req = urllib.request.Request(f"{API}/v1/tts", data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {_key()}", "model": TTS_MODEL, "Content-Type": "application/json"})

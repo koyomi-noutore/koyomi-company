@@ -118,7 +118,7 @@ def sentences(t):
 
 
 BAD_SPLITS = ("にはいる", "にいる")
-BAD_VOICE = re.compile(r"だい[、 ]?(いち|に|さん|よん|ご|ろく|なな|はち|きゅう|じゅう)[ぁ-ん]*?もん(?!め)")   # 2026-11-29：「だい○もん」は声に渡さない（ダイヤモンドと聞こえる）
+from preflight import BAD_VOICE   # 2026-11-29：「だい○もん」は声に渡さない（ダイヤモンドと聞こえる）。定義は scripts/preflight.py の1か所
 
 
 def voice_problems():
