@@ -1,0 +1,1387 @@
+{
+ "screen": {
+  "size": [
+   1920,
+   1080
+  ],
+  "picture_size_on_screen": [
+   960,
+   1080
+  ],
+  "safe_y_on_screen": [
+   54,
+   918
+  ],
+  "level_range_pct_of_screen_width": {
+   "やさしい": [
+    6.0,
+    8.0
+   ],
+   "初級": [
+    5.0,
+    6.0
+   ],
+   "中級": [
+    4.0,
+    5.0
+   ],
+   "上級": [
+    3.0,
+    4.0
+   ]
+  }
+ },
+ "note": "box_px・circle_px は 8:9 に切り抜いた高解像度の絵（qN_a.png、1856×2088）のピクセル。content_px はそのうち画面に出す範囲（白いふちを除いた8:9）。*_screen は画面の上での座標（右の絵は x に960を足す）。object_screen_width_pct は、変わる物そのものの幅を画面幅で割った値（難易度の基準）。object_picture_width_pct は片方の絵の幅で割った値（参考）。",
+ "questions": [
+  {
+   "q": 1,
+   "scene": "雪の和菓子屋の店先",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 246,
+   "outside_box_max_distance_px": 8.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "茶碗が黄色",
+     "line": "左上の、茶碗が、黄色に、なりました。",
+     "box_px": [
+      150,
+      550,
+      345,
+      705
+     ],
+     "box_screen": [
+      78,
+      284,
+      178,
+      365
+     ],
+     "circle_a_screen": [
+      78,
+      284,
+      178,
+      365
+     ],
+     "circle_b_screen": [
+      78,
+      284,
+      178,
+      365
+     ],
+     "object_w_px": 135,
+     "object_picture_width_pct": 7.27,
+     "object_screen_width_pct": 3.64,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "風呂敷が紫",
+     "line": "右の、風呂敷が、紫に、なりました。",
+     "box_px": [
+      1465,
+      1005,
+      1675,
+      1215
+     ],
+     "box_screen": [
+      758,
+      520,
+      866,
+      628
+     ],
+     "circle_a_screen": [
+      758,
+      520,
+      866,
+      628
+     ],
+     "circle_b_screen": [
+      758,
+      520,
+      866,
+      628
+     ],
+     "object_w_px": 176,
+     "object_picture_width_pct": 9.48,
+     "object_screen_width_pct": 4.74,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "手ぬぐいが赤",
+     "line": "左下の、手ぬぐいが、赤く、なりました。",
+     "box_px": [
+      150,
+      1395,
+      395,
+      1530
+     ],
+     "box_screen": [
+      78,
+      722,
+      204,
+      791
+     ],
+     "circle_a_screen": [
+      78,
+      722,
+      204,
+      791
+     ],
+     "circle_b_screen": [
+      78,
+      722,
+      204,
+      791
+     ],
+     "object_w_px": 206,
+     "object_picture_width_pct": 11.1,
+     "object_screen_width_pct": 5.55,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "scene": "蒸しまんじゅうの店",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 383,
+   "outside_box_max_distance_px": 12.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "木べらが反対向き",
+     "line": "左上の、木べらが、反対向きに、なりました。",
+     "box_px": [
+      120,
+      485,
+      335,
+      740
+     ],
+     "box_screen": [
+      62,
+      251,
+      173,
+      383
+     ],
+     "circle_a_screen": [
+      62,
+      251,
+      173,
+      383
+     ],
+     "circle_b_screen": [
+      62,
+      251,
+      173,
+      383
+     ],
+     "object_w_px": 185,
+     "object_picture_width_pct": 9.97,
+     "object_screen_width_pct": 4.98,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "麻袋が白",
+     "line": "右上の、麻袋が、白く、なりました。",
+     "box_px": [
+      1500,
+      545,
+      1735,
+      820
+     ],
+     "box_screen": [
+      776,
+      282,
+      897,
+      424
+     ],
+     "circle_a_screen": [
+      776,
+      282,
+      897,
+      424
+     ],
+     "circle_b_screen": [
+      776,
+      282,
+      897,
+      424
+     ],
+     "object_w_px": 185,
+     "object_picture_width_pct": 9.97,
+     "object_screen_width_pct": 4.98,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "巾着がピンク",
+     "line": "左下の、巾着が、ピンクに、なりました。",
+     "box_px": [
+      145,
+      1330,
+      365,
+      1560
+     ],
+     "box_screen": [
+      75,
+      688,
+      189,
+      807
+     ],
+     "circle_a_screen": [
+      75,
+      688,
+      189,
+      807
+     ],
+     "circle_b_screen": [
+      75,
+      688,
+      189,
+      807
+     ],
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "scene": "羊羹の店",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 197,
+   "outside_box_max_distance_px": 7.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "わらぐつが反対向き",
+     "line": "右上の、わらぐつの、向きが、反対に、なりました。",
+     "box_px": [
+      1485,
+      765,
+      1750,
+      1020
+     ],
+     "box_screen": [
+      768,
+      396,
+      905,
+      528
+     ],
+     "circle_a_screen": [
+      768,
+      396,
+      905,
+      528
+     ],
+     "circle_b_screen": [
+      768,
+      396,
+      905,
+      528
+     ],
+     "object_w_px": 237,
+     "object_picture_width_pct": 12.77,
+     "object_screen_width_pct": 6.38,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "羊羹が緑",
+     "line": "左の、羊羹が、緑に、なりました。",
+     "box_px": [
+      135,
+      1170,
+      365,
+      1315
+     ],
+     "box_screen": [
+      70,
+      605,
+      189,
+      680
+     ],
+     "circle_a_screen": [
+      70,
+      605,
+      189,
+      680
+     ],
+     "circle_b_screen": [
+      70,
+      605,
+      189,
+      680
+     ],
+     "object_w_px": 196,
+     "object_picture_width_pct": 10.56,
+     "object_screen_width_pct": 5.28,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "湯たんぽが黒",
+     "line": "右下の、湯たんぽが、黒く、なりました。",
+     "box_px": [
+      1480,
+      1510,
+      1745,
+      1705
+     ],
+     "box_screen": [
+      766,
+      781,
+      903,
+      882
+     ],
+     "circle_a_screen": [
+      766,
+      781,
+      903,
+      882
+     ],
+     "circle_b_screen": [
+      766,
+      781,
+      903,
+      882
+     ],
+     "object_w_px": 233,
+     "object_picture_width_pct": 12.55,
+     "object_screen_width_pct": 6.28,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "scene": "最中の店先",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 363,
+   "outside_box_max_distance_px": 12.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "増える",
+     "label": "最中が1つ増える",
+     "line": "右上の、最中が、1つ、増えました。",
+     "box_px": [
+      1480,
+      505,
+      1715,
+      685
+     ],
+     "box_screen": [
+      766,
+      261,
+      887,
+      354
+     ],
+     "circle_a_screen": [
+      766,
+      261,
+      887,
+      354
+     ],
+     "circle_b_screen": [
+      766,
+      261,
+      887,
+      354
+     ],
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "花瓶に波の模様",
+     "line": "左の、花瓶に、波の模様が、つきました。",
+     "box_px": [
+      195,
+      830,
+      360,
+      1180
+     ],
+     "box_screen": [
+      101,
+      429,
+      186,
+      610
+     ],
+     "circle_a_screen": [
+      101,
+      429,
+      186,
+      610
+     ],
+     "circle_b_screen": [
+      101,
+      429,
+      186,
+      610
+     ],
+     "object_w_px": 136,
+     "object_picture_width_pct": 7.33,
+     "object_screen_width_pct": 3.66,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "めん棒が縦向き",
+     "line": "右下の、めん棒が、縦向きに、なりました。",
+     "box_px": [
+      1435,
+      1470,
+      1775,
+      1720
+     ],
+     "box_screen": [
+      742,
+      760,
+      918,
+      890
+     ],
+     "circle_a_screen": [
+      742,
+      760,
+      918,
+      890
+     ],
+     "circle_b_screen": [
+      742,
+      760,
+      918,
+      890
+     ],
+     "object_w_px": 305,
+     "object_picture_width_pct": 16.43,
+     "object_screen_width_pct": 8.22,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "scene": "お茶席のひととき",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 123,
+   "outside_box_max_distance_px": 6.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "数",
+     "label": "落雁が1つ減る",
+     "line": "左上の、落雁が、1つ、減りました。",
+     "box_px": [
+      125,
+      165,
+      480,
+      400
+     ],
+     "box_screen": [
+      65,
+      85,
+      248,
+      207
+     ],
+     "circle_a_screen": [
+      65,
+      85,
+      248,
+      207
+     ],
+     "circle_b_screen": [
+      65,
+      85,
+      248,
+      207
+     ],
+     "object_w_px": 290,
+     "object_picture_width_pct": 15.62,
+     "object_screen_width_pct": 7.81,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "茶入れに丸い印",
+     "line": "右の、茶入れに、白い丸い印が、つきました。",
+     "box_px": [
+      1490,
+      835,
+      1665,
+      935
+     ],
+     "box_screen": [
+      771,
+      432,
+      861,
+      484
+     ],
+     "circle_a_screen": [
+      771,
+      432,
+      861,
+      484
+     ],
+     "circle_b_screen": [
+      771,
+      432,
+      861,
+      484
+     ],
+     "object_w_px": 134,
+     "object_picture_width_pct": 7.22,
+     "object_screen_width_pct": 3.61,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "茶筅が逆さ",
+     "line": "左下の、茶筅が、逆さに、なりました。",
+     "box_px": [
+      215,
+      1260,
+      370,
+      1535
+     ],
+     "box_screen": [
+      111,
+      652,
+      191,
+      794
+     ],
+     "circle_a_screen": [
+      111,
+      652,
+      191,
+      794
+     ],
+     "circle_b_screen": [
+      111,
+      652,
+      191,
+      794
+     ],
+     "object_w_px": 117,
+     "object_picture_width_pct": 6.3,
+     "object_screen_width_pct": 3.15,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "scene": "大福づくりの作業場",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 1004,
+   "outside_box_max_distance_px": 12.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "木の盆が黒",
+     "line": "右上の、木の盆が、黒く、なりました。",
+     "box_px": [
+      1395,
+      855,
+      1770,
+      1050
+     ],
+     "box_screen": [
+      722,
+      442,
+      916,
+      543
+     ],
+     "circle_a_screen": [
+      722,
+      442,
+      916,
+      543
+     ],
+     "circle_b_screen": [
+      722,
+      442,
+      916,
+      543
+     ],
+     "object_w_px": 345,
+     "object_picture_width_pct": 18.59,
+     "object_screen_width_pct": 9.29,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "石臼の棒が長い",
+     "line": "左の、石臼の、棒が、長くなりました。",
+     "box_px": [
+      160,
+      1150,
+      455,
+      1405
+     ],
+     "box_screen": [
+      83,
+      595,
+      235,
+      727
+     ],
+     "circle_a_screen": [
+      83,
+      595,
+      235,
+      727
+     ],
+     "circle_b_screen": [
+      83,
+      595,
+      235,
+      727
+     ],
+     "object_w_px": 262,
+     "object_picture_width_pct": 14.12,
+     "object_screen_width_pct": 7.06,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "竹皮の包みが灰色",
+     "line": "右下の、包みが、灰色に、なりました。",
+     "box_px": [
+      1440,
+      1560,
+      1740,
+      1770
+     ],
+     "box_screen": [
+      745,
+      807,
+      900,
+      916
+     ],
+     "circle_a_screen": [
+      745,
+      807,
+      900,
+      916
+     ],
+     "circle_b_screen": [
+      745,
+      807,
+      900,
+      916
+     ],
+     "object_w_px": 259,
+     "object_picture_width_pct": 13.95,
+     "object_screen_width_pct": 6.98,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 7,
+   "scene": "和菓子屋の店の中",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 716,
+   "outside_box_max_distance_px": 13.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ひも巻きがオレンジ",
+     "line": "左上の、ひも巻きが、オレンジ色に、なりました。",
+     "box_px": [
+      120,
+      135,
+      335,
+      390
+     ],
+     "box_screen": [
+      62,
+      70,
+      173,
+      202
+     ],
+     "circle_a_screen": [
+      62,
+      70,
+      173,
+      202
+     ],
+     "circle_b_screen": [
+      62,
+      70,
+      173,
+      202
+     ],
+     "object_w_px": 177,
+     "object_picture_width_pct": 9.54,
+     "object_screen_width_pct": 4.77,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "増える",
+     "label": "重ねた箱が1つ増える",
+     "line": "右の、重ねた箱が、1つ、増えました。",
+     "box_px": [
+      1440,
+      585,
+      1735,
+      890
+     ],
+     "box_screen": [
+      745,
+      303,
+      897,
+      460
+     ],
+     "circle_a_screen": [
+      745,
+      303,
+      897,
+      460
+     ],
+     "circle_b_screen": [
+      745,
+      303,
+      897,
+      460
+     ],
+     "object_w_px": 266,
+     "object_picture_width_pct": 14.33,
+     "object_screen_width_pct": 7.17,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "筆が反対向き",
+     "line": "左下の、筆の、向きが、反対に、なりました。",
+     "box_px": [
+      70,
+      1255,
+      490,
+      1495
+     ],
+     "box_screen": [
+      36,
+      649,
+      253,
+      773
+     ],
+     "circle_a_screen": [
+      36,
+      649,
+      253,
+      773
+     ],
+     "circle_b_screen": [
+      36,
+      649,
+      253,
+      773
+     ],
+     "object_w_px": 385,
+     "object_picture_width_pct": 20.74,
+     "object_screen_width_pct": 10.37,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 8,
+   "scene": "和菓子屋の勝手口",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 183,
+   "outside_box_max_distance_px": 9.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "一部欠け",
+     "label": "大福にかじった跡",
+     "line": "右上の、大福に、かじった跡が、つきました。",
+     "box_px": [
+      1520,
+      395,
+      1705,
+      540
+     ],
+     "box_screen": [
+      786,
+      204,
+      882,
+      279
+     ],
+     "circle_a_screen": [
+      786,
+      204,
+      882,
+      279
+     ],
+     "circle_b_screen": [
+      786,
+      204,
+      882,
+      279
+     ],
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "木づちの頭に白い帯",
+     "line": "左の、木づちの、頭に、白い帯が、つきました。",
+     "box_px": [
+      185,
+      795,
+      340,
+      910
+     ],
+     "box_screen": [
+      96,
+      411,
+      176,
+      471
+     ],
+     "circle_a_screen": [
+      96,
+      411,
+      176,
+      471
+     ],
+     "circle_b_screen": [
+      96,
+      411,
+      176,
+      471
+     ],
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "砂糖つぼのふたが白",
+     "line": "右下の、砂糖つぼの、ふたが、白く、なりました。",
+     "box_px": [
+      1520,
+      1360,
+      1700,
+      1470
+     ],
+     "box_screen": [
+      786,
+      703,
+      879,
+      760
+     ],
+     "circle_a_screen": [
+      786,
+      703,
+      879,
+      760
+     ],
+     "circle_b_screen": [
+      786,
+      703,
+      879,
+      760
+     ],
+     "object_w_px": 145,
+     "object_picture_width_pct": 7.81,
+     "object_screen_width_pct": 3.91,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 9,
+   "scene": "雪の庭の一服",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 247,
+   "outside_box_max_distance_px": 12.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "鹿威しが反対向き",
+     "line": "左上の、鹿威しが、向きを、変えました。",
+     "box_px": [
+      165,
+      405,
+      420,
+      650
+     ],
+     "box_screen": [
+      85,
+      209,
+      217,
+      336
+     ],
+     "circle_a_screen": [
+      85,
+      209,
+      217,
+      336
+     ],
+     "circle_b_screen": [
+      85,
+      209,
+      217,
+      336
+     ],
+     "object_w_px": 146,
+     "object_picture_width_pct": 7.87,
+     "object_screen_width_pct": 3.93,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "水がめのつまみがない",
+     "line": "右の、水がめの、ふたの、つまみが、なくなりました。",
+     "box_px": [
+      1450,
+      890,
+      1690,
+      1010
+     ],
+     "box_screen": [
+      750,
+      460,
+      874,
+      522
+     ],
+     "circle_a_screen": [
+      750,
+      460,
+      874,
+      522
+     ],
+     "circle_b_screen": [
+      750,
+      460,
+      874,
+      522
+     ],
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "練り切りが白",
+     "line": "手元の、練り切りが、白く、なりました。",
+     "box_px": [
+      860,
+      860,
+      990,
+      975
+     ],
+     "box_screen": [
+      445,
+      445,
+      512,
+      504
+     ],
+     "circle_a_screen": [
+      445,
+      445,
+      512,
+      504
+     ],
+     "circle_b_screen": [
+      445,
+      445,
+      512,
+      504
+     ],
+     "object_w_px": 95,
+     "object_picture_width_pct": 5.12,
+     "object_screen_width_pct": 2.56,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 10,
+   "scene": "和菓子屋の帰り道",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 1141,
+   "outside_box_max_distance_px": 10.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "ポストの白い丸が四角",
+     "line": "右上の、ポストの、丸が、四角に、なりました。",
+     "box_px": [
+      1570,
+      125,
+      1660,
+      205
+     ],
+     "box_screen": [
+      812,
+      65,
+      859,
+      106
+     ],
+     "circle_a_screen": [
+      812,
+      65,
+      859,
+      106
+     ],
+     "circle_b_screen": [
+      812,
+      65,
+      859,
+      106
+     ],
+     "object_w_px": 50,
+     "object_picture_width_pct": 2.69,
+     "object_screen_width_pct": 1.35,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "手押し車の持ち手がつながる",
+     "line": "左の、手押し車の、持ち手が、つながりました。",
+     "box_px": [
+      235,
+      655,
+      410,
+      815
+     ],
+     "box_screen": [
+      122,
+      339,
+      212,
+      422
+     ],
+     "circle_a_screen": [
+      122,
+      339,
+      212,
+      422
+     ],
+     "circle_b_screen": [
+      122,
+      339,
+      212,
+      422
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "長ぐつがピンク",
+     "line": "右下の、長ぐつが、ピンクに、なりました。",
+     "box_px": [
+      1525,
+      1335,
+      1700,
+      1580
+     ],
+     "box_screen": [
+      789,
+      691,
+      879,
+      817
+     ],
+     "circle_a_screen": [
+      789,
+      691,
+      879,
+      817
+     ],
+     "circle_b_screen": [
+      789,
+      691,
+      879,
+      817
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

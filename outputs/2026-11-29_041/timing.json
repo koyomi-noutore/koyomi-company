@@ -1,0 +1,643 @@
+{
+ "runs": [
+  {
+   "step": "setup",
+   "detail": "setup",
+   "sec": 3.1,
+   "at": "2026-11-29T00:34:30+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base",
+   "sec": 83.8,
+   "at": "2026-11-29T00:35:54+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base 6 7 8 9 10",
+   "sec": 37.4,
+   "at": "2026-11-29T00:36:37+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base 1",
+   "sec": 32.3,
+   "at": "2026-11-29T00:37:48+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base 2 3 4 5 6 7 8 9 10",
+   "sec": 44.1,
+   "at": "2026-11-29T00:38:39+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base 3 6 8 9 10",
+   "sec": 11.2,
+   "at": "2026-11-29T00:38:52+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 3",
+   "sec": 34.8,
+   "at": "2026-11-29T00:39:29+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 4",
+   "sec": 6.2,
+   "at": "2026-11-29T00:39:35+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 7.0,
+   "at": "2026-11-29T00:39:42+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 7.4,
+   "at": "2026-11-29T00:39:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 9",
+   "sec": 34.0,
+   "at": "2026-11-29T00:40:24+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 10",
+   "sec": 6.0,
+   "at": "2026-11-29T00:40:30+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 4",
+   "sec": 5.7,
+   "at": "2026-11-29T00:40:39+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 6.7,
+   "at": "2026-11-29T00:40:45+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 5.9,
+   "at": "2026-11-29T00:40:51+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 10",
+   "sec": 34.9,
+   "at": "2026-11-29T00:41:26+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 4",
+   "sec": 38.1,
+   "at": "2026-11-29T00:42:30+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 7.3,
+   "at": "2026-11-29T00:42:37+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 5.9,
+   "at": "2026-11-29T00:42:43+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 26.2,
+   "at": "2026-11-29T00:43:34+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 6.0,
+   "at": "2026-11-29T00:43:40+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 29.0,
+   "at": "2026-11-29T00:44:38+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 2",
+   "sec": 27.6,
+   "at": "2026-11-29T00:46:46+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 3",
+   "sec": 27.7,
+   "at": "2026-11-29T00:47:14+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 4",
+   "sec": 36.4,
+   "at": "2026-11-29T00:47:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 7.5,
+   "at": "2026-11-29T00:47:58+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 7",
+   "sec": 6.8,
+   "at": "2026-11-29T00:48:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 7.3,
+   "at": "2026-11-29T00:48:12+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 30.6,
+   "at": "2026-11-29T00:49:02+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 7",
+   "sec": 7.5,
+   "at": "2026-11-29T00:49:10+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 7.4,
+   "at": "2026-11-29T00:49:18+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 7",
+   "sec": 26.5,
+   "at": "2026-11-29T00:50:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 7.3,
+   "at": "2026-11-29T00:50:11+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 29.5,
+   "at": "2026-11-29T00:51:01+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 2",
+   "sec": 28.4,
+   "at": "2026-11-29T00:51:57+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 3",
+   "sec": 7.4,
+   "at": "2026-11-29T00:52:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 5",
+   "sec": 6.1,
+   "at": "2026-11-29T00:52:11+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 5.7,
+   "at": "2026-11-29T00:52:16+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 3",
+   "sec": 28.1,
+   "at": "2026-11-29T00:53:05+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 5",
+   "sec": 5.6,
+   "at": "2026-11-29T00:53:10+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 7.4,
+   "at": "2026-11-29T00:53:18+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 5",
+   "sec": 28.3,
+   "at": "2026-11-29T00:54:06+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 6.1,
+   "at": "2026-11-29T00:54:12+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 28.2,
+   "at": "2026-11-29T00:55:00+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 5",
+   "sec": 35.5,
+   "at": "2026-11-29T00:55:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 5.7,
+   "at": "2026-11-29T00:55:56+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 38.4,
+   "at": "2026-11-29T00:56:54+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 6.0,
+   "at": "2026-11-29T00:57:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 29.6,
+   "at": "2026-11-29T00:57:59+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 29.3,
+   "at": "2026-11-29T00:59:41+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 9",
+   "sec": 29.5,
+   "at": "2026-11-29T01:00:11+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 10",
+   "sec": 5.5,
+   "at": "2026-11-29T01:00:16+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 10",
+   "sec": 27.3,
+   "at": "2026-11-29T01:01:03+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 1",
+   "sec": 31.4,
+   "at": "2026-11-29T01:02:33+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 2",
+   "sec": 28.3,
+   "at": "2026-11-29T01:03:01+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 3",
+   "sec": 9.6,
+   "at": "2026-11-29T01:03:11+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 4",
+   "sec": 34.0,
+   "at": "2026-11-29T01:03:45+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 5",
+   "sec": 8.1,
+   "at": "2026-11-29T01:03:53+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 6",
+   "sec": 8.9,
+   "at": "2026-11-29T01:04:02+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 7",
+   "sec": 8.1,
+   "at": "2026-11-29T01:04:10+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 8",
+   "sec": 8.3,
+   "at": "2026-11-29T01:04:19+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 9",
+   "sec": 32.3,
+   "at": "2026-11-29T01:04:51+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 10",
+   "sec": 8.9,
+   "at": "2026-11-29T01:05:00+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 3",
+   "sec": 9.5,
+   "at": "2026-11-29T01:05:12+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 5",
+   "sec": 36.2,
+   "at": "2026-11-29T01:05:48+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 6",
+   "sec": 7.9,
+   "at": "2026-11-29T01:05:56+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 7",
+   "sec": 8.2,
+   "at": "2026-11-29T01:06:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 8",
+   "sec": 9.4,
+   "at": "2026-11-29T01:06:14+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 10",
+   "sec": 32.6,
+   "at": "2026-11-29T01:06:47+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 3",
+   "sec": 35.4,
+   "at": "2026-11-29T01:07:47+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 6",
+   "sec": 8.1,
+   "at": "2026-11-29T01:07:55+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 7",
+   "sec": 8.5,
+   "at": "2026-11-29T01:08:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 8",
+   "sec": 8.6,
+   "at": "2026-11-29T01:08:13+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 6",
+   "sec": 30.5,
+   "at": "2026-11-29T01:09:08+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 7",
+   "sec": 9.5,
+   "at": "2026-11-29T01:09:18+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 8",
+   "sec": 28.1,
+   "at": "2026-11-29T01:09:46+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 7",
+   "sec": 33.7,
+   "at": "2026-11-29T01:10:45+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 3 2",
+   "sec": 29.0,
+   "at": "2026-11-29T01:12:29+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 4 2",
+   "sec": 28.5,
+   "at": "2026-11-29T01:12:58+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 5 2",
+   "sec": 8.6,
+   "at": "2026-11-29T01:13:06+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 5 2",
+   "sec": 36.8,
+   "at": "2026-11-29T01:13:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 9 2",
+   "sec": 8.8,
+   "at": "2026-11-29T01:13:59+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 9 2",
+   "sec": 30.7,
+   "at": "2026-11-29T01:14:54+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 3 2",
+   "sec": 30.2,
+   "at": "2026-11-29T01:16:54+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 9 2",
+   "sec": 29.8,
+   "at": "2026-11-29T01:17:24+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures",
+   "sec": 49.5,
+   "at": "2026-11-29T01:19:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 10 2",
+   "sec": 28.3,
+   "at": "2026-11-29T01:20:36+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures",
+   "sec": 48.6,
+   "at": "2026-11-29T01:21:25+00:00"
+  },
+  {
+   "step": "all",
+   "detail": "all",
+   "sec": 48.9,
+   "at": "2026-11-29T01:22:22+00:00"
+  },
+  {
+   "step": "all",
+   "detail": "all",
+   "sec": 48.8,
+   "at": "2026-11-29T01:23:25+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 8.9,
+   "at": "2026-11-29T01:23:43+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice",
+   "sec": 126.3,
+   "at": "2026-11-29T01:25:50+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "audio",
+   "sec": 2.0,
+   "at": "2026-11-29T01:25:52+00:00"
+  },
+  {
+   "step": "書き出し",
+   "detail": "video",
+   "sec": 561.0,
+   "at": "2026-11-29T01:35:13+00:00"
+  },
+  {
+   "step": "書き出し",
+   "detail": "thumbnail",
+   "sec": 0.0,
+   "at": "2026-11-29T01:35:13+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 11.1,
+   "at": "2026-11-29T01:35:24+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 6 2",
+   "sec": 30.2,
+   "at": "2026-11-29T01:36:39+00:00"
+  },
+  {
+   "step": "all",
+   "detail": "all",
+   "sec": 660.5,
+   "at": "2026-11-29T01:47:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 2 2",
+   "sec": 27.7,
+   "at": "2026-11-29T01:48:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 8.6,
+   "at": "2026-11-29T01:49:34+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice",
+   "sec": 1.5,
+   "at": "2026-11-29T01:49:35+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "audio",
+   "sec": 6.5,
+   "at": "2026-11-29T01:49:42+00:00"
+  },
+  {
+   "step": "書き出し",
+   "detail": "video",
+   "sec": 581.9,
+   "at": "2026-11-29T01:59:24+00:00"
+  },
+  {
+   "step": "書き出し",
+   "detail": "thumbnail",
+   "sec": 0.9,
+   "at": "2026-11-29T01:59:25+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 14.8,
+   "at": "2026-11-29T01:59:40+00:00"
+  }
+ ],
+ "total_sec_by_step": {
+  "setup": 3.1,
+  "絵": 1898.4,
+  "all": 758.2,
+  "音声": 136.3,
+  "書き出し": 1143.8,
+  "監査（数値チェック）": 25.9
+ },
+ "total_sec_all": 3965.7
+}
