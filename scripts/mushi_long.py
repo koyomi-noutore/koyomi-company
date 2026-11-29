@@ -219,6 +219,29 @@ def load_pic(folder, i):
 
 
 # ---------- 動画 ----------
+class Seq:
+    """コマを作ったらすぐ jpg に書く（3,000コマ以上を手元に持つと記憶が足りない）。seq[k][0] で書いた絵を読み直す。"""
+    def __init__(self, tmp):
+        self.tmp, self.dts = tmp, []
+
+    def append(self, x):
+        im, dt = x
+        im.save(self.tmp / f"{len(self.dts):05d}.jpg", quality=90)
+        self.dts.append(dt)
+
+    def __len__(self):
+        return len(self.dts)
+
+    def __getitem__(self, k):
+        k = k % len(self.dts)
+        return (Image.open(self.tmp / f"{k:05d}.jpg").convert("RGB"), self.dts[k])
+
+    def __iadd__(self, xs):
+        for x in xs:
+            self.append(x)
+        return self
+
+
 def build(folder):
     folder = Path(folder).resolve()
     if not check(folder):
@@ -229,7 +252,11 @@ def build(folder):
         if not pic_path(folder, i).exists():
             sys.exit(f"絵がない：{pic_path(folder, i)}（pics を先に）")
     V = {key: (*T.voice("mlong", key, line[1]), line) for key, line in lines_of(P).items()}
-    seq, voices, chapters = [], [], []
+    tmp = WORK / f"_{P['id']}"
+    tmp.mkdir(parents=True, exist_ok=True)
+    for p in tmp.iterdir():
+        p.unlink()
+    seq, voices, chapters = Seq(tmp), [], []
     ev = {"start": [0.0], "solve_end": [], "pon": [], "think": []}
     t = 0.0
 
@@ -292,13 +319,7 @@ def build(folder):
         seq.append((TL.card_frame([(en["title"], 150, TH()["accent"]), (en["sub"], 80, TH()["ink"]), (en["note"], 64, TH()["accent2"])], "smile", cur, tt), 0.1))
     t += int(e_len * 10) / 10
     total = t
-    tmp = WORK / f"_{P['id']}"
-    tmp.mkdir(parents=True, exist_ok=True)
-    for p in tmp.iterdir():
-        p.unlink()
-    lst = []
-    for k, (im, dt) in enumerate(seq):
-        p = tmp / f"{k:05d}.jpg"; im.save(p, quality=90); lst.append(f"file '{p}'\nduration {dt:.4f}\n")
+    lst = [f"file '{tmp / f'{k:05d}.jpg'}'\nduration {dt:.4f}\n" for k, dt in enumerate(seq.dts)]
     (tmp / "list.txt").write_text("".join(lst) + f"file '{tmp / f'{len(seq) - 1:05d}.jpg'}'\n", encoding="utf-8")
     TL.mix_audio(voices, ev, total, tmp / "mix.wav")
     T.readings_check("mlong", voices, folder)
