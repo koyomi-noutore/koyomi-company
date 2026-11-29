@@ -236,15 +236,16 @@ def upgrade(sid, tok):
                                                  "data": [{"range": f"'{STOCK}'!A2:D3", "values": stock_formulas()}]})
 
 
-def mark_deleted(sid, tok, ids, value=None):
-    """指定した動画の行の枠を「削除」にする（CEOの指示があったときだけ使う。予定日が入っている行は変えない）。"""
+def mark_deleted(sid, tok, ids, value=None, gone=()):
+    """指定した動画の行の枠を「削除」にする（CEOの指示があったときだけ使う。予定日が入っている行は変えない）。
+    gone（YouTube から実際に削除済みで見つからない動画）は、予定日が入っていても枠だけ「削除」にする（予定日はそのまま残す。2026-11-29 CEO許可の削除）。"""
     base = f"https://sheets.googleapis.com/v4/spreadsheets/{sid}"
     cur = call(base + f"/values/{urllib.parse.quote(LIST)}!A2:F", tok).get("values", [])
     data, done = [], []
     for i, r in enumerate(cur):
         r = r + [""] * (6 - len(r))
         if r[0] in ids:
-            if r[4]:
+            if r[4] and r[0] not in gone:
                 print("予定日が入っているので変えない：", r[0], r[4], r[5])
                 continue
             data.append({"range": f"'{LIST}'!F{i + 2}", "values": [[value or DELETE]]})
@@ -456,7 +457,9 @@ def main():
     first = setup(sid, tok)
     upgrade(sid, tok)
     if a.mark_deleted:
-        print("「削除」にした行：", mark_deleted(sid, tok, set(a.mark_deleted)))
+        ids = set(a.mark_deleted)
+        gone = ids - set(youtube_videos(sorted(ids)))   # YouTube に無い（削除済み）の動画は、予定日があっても枠を「削除」にしてよい
+        print("「削除」にした行：", mark_deleted(sid, tok, ids, gone=gone))
     if a.mark_used10:
         print("「10問版」にした行：", mark_deleted(sid, tok, set(a.mark_used10), USED10))
     have = call(f"https://sheets.googleapis.com/v4/spreadsheets/{sid}/values/{urllib.parse.quote(LIST)}!A2:A", tok).get("values", [])
