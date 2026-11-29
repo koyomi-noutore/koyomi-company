@@ -35,11 +35,11 @@ UPPER_MAX = 4.0   # 上級（第5問）の大きさの上限（2026-11-25 CEO決
 MIN_BOX_CHANGE_PCT = 4.0   # 答えの範囲の中で変わった画素の割合の下限（合格した回の最小は約6%、見えなかった薪2.7%・つらら1.9%）
 
 
-_ATTR = ("向き", "色", "形", "数", "模様", "大きさ", "柄", "中", "上", "下", "横", "前", "後ろ", "うしろ", "奥", "手前", "左", "右", "端", "先", "底", "内側", "外側", "まわり", "そば", "場所", "位置", "しま", "しま模様", "水玉", "長さ", "高さ", "太さ", "量", "本数", "枚数", "個数", "絵", "線", "すじ", "口", "ふち", "縁", "先っぽ")   # 2026-11-26 監査 W10-4-1「毛布のしまの場所」                 # 「〜の向き」のように、物ではなく性質を指す語
+_ATTR = ("向き", "色", "形", "数", "模様", "大きさ", "柄", "中", "上", "下", "横", "前", "後ろ", "うしろ", "奥", "手前", "左", "右", "端", "先", "底", "内側", "外側", "まわり", "そば", "場所", "位置", "しま", "しま模様", "水玉", "長さ", "高さ", "太さ", "量", "本数", "枚数", "個数", "絵", "線", "すじ", "口", "ふち", "縁", "先っぽ", "束", "腕", "山", "端っこ", "かけら")   # 2026-11-26 監査 W10-4-1「毛布のしまの場所」                 # 「〜の向き」のように、物ではなく性質を指す語
 _ALIAS = {"長ぐつ": "長靴", "ながぐつ": "長靴", "カップ": "コップ", "おわん": "わん", "お椀": "わん", "椀": "わん", "お茶わん": "茶わん",
           "どんぐり": "どんぐり", "かご": "かご", "籠": "かご", "ひしゃく": "ひしゃく", "柄杓": "ひしゃく",
           "手袋": "手ぶくろ", "てぶくろ": "手ぶくろ", "ミトン": "手ぶくろ", "湯呑み": "湯のみ", "湯飲み": "湯のみ", "桶": "おけ", "提灯": "ちょうちん",
-          "徳利": "とっくり", "お猪口": "おちょこ", "草履": "ぞうり", "下駄": "げた", "鉢植え": "植木鉢", "盆栽": "植木鉢", "鉢": "植木鉢", "長靴": "長靴", "葉っぱ": "葉", "ランタン": "ランプ", "しいたけ": "きのこ", "しめじ": "きのこ", "まつたけ": "きのこ"}   # 表記ゆれを同じ物として数える（2026-11-26）
+          "徳利": "とっくり", "お猪口": "おちょこ", "草履": "ぞうり", "下駄": "げた", "鉢植え": "植木鉢", "盆栽": "植木鉢", "鉢": "植木鉢", "長靴": "長靴", "葉っぱ": "葉", "帽": "帽子", "ぼうし": "帽子", "毛糸の帽": "帽子", "ニット帽": "帽子", "ポット": "やかん", "鉄びん": "やかん", "ランタン": "ランプ", "しいたけ": "きのこ", "しめじ": "きのこ", "まつたけ": "きのこ"}   # 表記ゆれを同じ物として数える（2026-11-26）
 
 
 def _object_of(label):
@@ -71,7 +71,14 @@ def _objects_of(label):
 
 def _same_obj(a, b):
     """同じ物か。表記の一方がもう一方を含む（植木／植木鉢、みかん／みかん箱）なら同じ物と数える（2026-11-26 監査 W10-3-1）。"""
-    return a == b or (min(len(a), len(b)) >= 2 and (a in b or b in a))
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    if len(short) < 2 or short not in long_:
+        return False
+    if re.fullmatch(r"[ぁ-ん]{1,3}", short):   # 「まり」と「かたまり」、「うさぎ」と「雪うさぎ」のような、ひらがなの短い語の含み合いは別の物（2026-11-29）
+        return False
+    return long_.startswith(short) or long_.endswith(short)
 
 
 def repeat_problems():
@@ -122,14 +129,20 @@ def index_problems(out):
     物が同じでも変化がちがえば重ならないと数える（組A〜Eの見方）。今の回と、元にした2回の行は比べない。"""
     sw = out / "swaps.json"
     idx = Path(__file__).resolve().parent.parent / "knowledge/episode-index.md"
-    if not sw.exists() or not idx.exists():
+    if not idx.exists():
         return []
-    try:
-        swaps = json.loads(sw.read_text(encoding="utf-8"))
-    except Exception:
-        return []
-    swaps = swaps if isinstance(swaps, list) else swaps.get("swaps", [])
     from episode_plan import plan as _plan
+    if sw.exists():
+        try:
+            swaps = json.loads(sw.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+        swaps = swaps if isinstance(swaps, list) else swaps.get("swaps", [])
+    elif not _plan().get("combined"):
+        # 新しく描く回（2026-11-29 監査 第43回）：全部の違いを過去の回と比べる
+        swaps = [{"q": Q["q"], "id": d["id"], "label": d.get("label", "")} for Q in _plan()["questions"] for d in Q.get("diffs", [])]
+    else:
+        return []
     src = [Path(x).name for x in (_plan().get("combined") or {}).get("sources", [])]
     past = []
     for line in idx.read_text(encoding="utf-8").splitlines():
