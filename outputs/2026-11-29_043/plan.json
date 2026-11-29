@@ -6,12 +6,12 @@
  ],
  "note": "新しく描く全10問の長尺（2026-11-29 CEO指示）。冬の動物園。タイトルの型A。",
  "youtube": {
-  "title": "【間違い探し】60代70代の認知症予防｜鍋料理と餅つき 簡単〜難しい全10問",
+  "title": "【間違い探し】高齢者の認知症予防｜冬の動物園 全10問",
   "description_file": "description.md",
   "publish_plan": "未定（CEOが決める）"
  },
  "screens": {
-  "opening_title": "鍋料理と餅つきの間違い探し　全10問",
+  "opening_title": "冬の動物園の間違い探し　全10問",
   "opening_sub": "やさしい問題から 順番に",
   "unchiku_header": "こよみ先生の 冬の小話",
   "unchiku_slides": [
@@ -48,7 +48,7 @@
     "until": 15,
     "texts": [
      [
-      "「霜柱」を 踏んだことは ありますか？",
+      "日本でいちばん 古い動物園は？",
       960,
       330,
       100,
@@ -60,7 +60,7 @@
       6
      ],
      [
-      "冬の朝の 楽しみです",
+      "どこでしょう",
       960,
       520,
       100,
@@ -77,7 +77,7 @@
     "until": 25,
     "texts": [
      [
-      "地面の水が 冷やされて",
+      "東京の 上野動物園",
       960,
       330,
       100,
@@ -89,7 +89,7 @@
       6
      ],
      [
-      "細い氷の柱に なります",
+      "明治15年に 開園しました",
       960,
       520,
       100,
@@ -106,7 +106,7 @@
     "until": 40,
     "texts": [
      [
-      "サクサクと 楽しい音",
+      "140年以上 愛されています",
       960,
       330,
       100,
@@ -118,7 +118,7 @@
       6
      ],
      [
-      "足もとに 気をつけて",
+      "冬の動物園も 楽しいですね",
       960,
       520,
       100,
@@ -135,22 +135,22 @@
   "ending_titles": [
    [
     "30個",
-    "冬の達人"
+    "動物園の園長"
    ],
    [
     "22〜29個",
-    "冬の名探偵"
+    "ベテラン飼育員"
    ],
    [
     "11〜21個",
-    "こたつの名人"
+    "新人飼育員"
    ],
    [
     "0〜10個",
-    "雪だるま見習い"
+    "見習い飼育員"
    ]
   ],
-  "ending_note": "雪だるま見習いも、毎日ためせば 名人です",
+  "ending_note": "見習い飼育員も、毎日ためせば 園長です",
   "ending_next": "ほかの間違い探しも どうぞ",
   "owl_layout": "bottom",
   "endscreen_at": 9.0,
@@ -217,7 +217,7 @@
    {
     "id": "op",
     "at": 0.0,
-    "text": "冬の間違い探し、全10問。",
+    "text": "冬の動物園で、間違い探し。",
     "face": "smile",
     "until": 3.9
    },
@@ -241,21 +241,21 @@
    {
     "id": "u2",
     "at": 7.0,
-    "text": "「霜柱」を、踏んだことはありますか？",
+    "text": "日本でいちばん古い動物園は、どこでしょう？",
     "face": "think",
     "until": 15.0
    },
    {
     "id": "u3",
     "at": 15.0,
-    "text": "霜柱は、地面の中の水が、冷たい空気で冷やされて、細い氷の柱になったものです。",
+    "text": "東京の上野動物園で、明治15年に開園しました。",
     "face": "surprise",
     "until": 25.0
    },
    {
     "id": "u4",
     "at": 25.0,
-    "text": "冬の朝のサクサクという音は、楽しいですね。足もとにご注意を。",
+    "text": "140年以上、愛されています。",
     "face": "wink",
     "until": 32.0
    }
@@ -1427,56 +1427,66 @@
   ]
  ],
  "voice_override": {
-  "q1_card": "1問目、やさしい。なべのざいりょうです。",
-  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
-  "q2_card": "2問目、やさしいもんだい。もちつきの、おにわです。",
-  "q2_go": "では、2問目。どうぞ。",
-  "q2_ans1": "みぎうえの、おけが、あおくなりました。",
-  "q2_ans2": "ひだりうえの、ざるが、なくなりました。",
-  "q2_ans3": "ひだりの、こしかけが、みどりに、なりました。",
-  "q3_card": "3問目、しょきゅう。ふゆのしょくたくのこばちです。",
-  "q3_go": "つぎは、3問目です。どうぞ。",
-  "q4_card": "4問目、しょきゅう。かまどと、せいろです。",
-  "q4_go": "4問目も、みっつ、さがしてください。どうぞ。",
-  "q4_ans1": "まきの、たばが、なくなりました。",
-  "q4_ans2": "みぎの、ひしゃくが、ピンクに、なりました。",
-  "q4_ans3": "せいろの、ふたが、みどりいろになりました。",
-  "q5_card": "5問目、しょきゅう。だいどころのたなです。",
-  "q5_go": "さあ、5問目。どうぞ。",
-  "q6_card": "6問目、しょきゅう。えんがわの、おもちです。",
-  "q6_go": "ゆっくり、6問目。どうぞ。",
-  "q6_ans1": "ひだりうえの、かごが、なくなりました。",
-  "q6_ans2": "みぎの、げたが、あおく、なりました。",
-  "q6_ans3": "うえきばちが、しろくなりました。",
-  "q7_card": "7問目、ちゅうきゅう。ふゆのだいどころのこものだなです。",
-  "q7_go": "もうすこしです。7問目、どうぞ。",
-  "q8_card": "8問目、ちゅうきゅう。どまの、おもちまるめです。",
-  "q8_go": "では、8問目。どうぞ。",
-  "q8_ans1": "みぎうえの、しゃもじが、なくなりました。",
-  "q8_ans2": "ひだりの、あんこが、だいこんおろしに、なりました。",
-  "q8_ans3": "きなこの、うつわが、むらさきに、なりました。",
-  "q9_card": "9問目、じょうきゅう。こたつでなべです。",
-  "q9_go": "つぎは、9問目です。どうぞ。",
-  "q10_card": "10問目、じょうきゅう。のきしたの、どうぐだなです。",
-  "q10_go": "10問目も、みっつ、さがしてください。どうぞ。",
-  "q10_ans1": "スプーンが、はんたいに、かたむきました。",
-  "q10_ans2": "てすりに、ゆきだるまが、ふえました。",
-  "q10_ans3": "せいろの、ゆげが、すくなくなりました。",
-  "op": "ふゆの、まちがいさがし、10問。",
+  "op": "ふゆの、どうぶつえんで、まちがいさがし。",
   "op2": "だんだん、むずかしくなります。",
   "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
-  "u2": "しもばしらを、ふんだことは、ありますか？",
-  "u3": "しもばしらは、じめんのなかのみずが、つめたいくうきでひやされて、ほそいこおりの、はしらになったものです。",
-  "u4": "ふゆのあさの、さくさくというおとは、たのしいですね。あしもとに、ごちゅういを。",
+  "u2": "にほんで、いちばんふるい、どうぶつえんは、どこでしょう？",
+  "u3": "とうきょうの、うえのどうぶつえんで、めいじじゅうごねんに、かいえんしました。",
+  "u4": "ひゃくよんじゅうねんいじょう、あいされています。",
   "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうのしょーごーです。",
   "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
   "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
   "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
-  "q3_ans2": "まどのそとの、えだが、いっぽん、ふえました。",
-  "q3_ans3": "はくさいが、あかくなりました。",
-  "q9_ans1": "ガスの、ひが、あかくなりました。",
-  "q9_ans2": "あかい、みが、きいろくなりました。",
-  "q9_ans3": "まどべに、こけしが、ふえました。"
+  "q1_card": "1問目、やさしい。カピバラの、ろてんぶろです。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q1_ans1": "おけが、むらさきに、なりました。",
+  "q1_ans2": "おくの、カピバラが、いなくなりました。",
+  "q1_ans3": "みぎの、ぼうしが、あおく、なりました。",
+  "q2_card": "2問目、やさしい。ペンギンの、えさやりです。",
+  "q2_go": "では、2問目。どうぞ。",
+  "q2_ans1": "すばこの、やねが、みどりに、なりました。",
+  "q2_ans2": "ほらあなが、しかくに、なりました。",
+  "q2_ans3": "プールに、ペンギンが、ふえました。",
+  "q3_card": "3問目、しょきゅう。ゆきの、さるやまです。",
+  "q3_go": "つぎは、3問目です。どうぞ。",
+  "q3_ans1": "タイヤが、あおく、なりました。",
+  "q3_ans2": "ておしぐるまが、みどりに、なりました。",
+  "q3_ans3": "いけのふちに、こざるが、ふえました。",
+  "q4_card": "4問目、しょきゅう。ぞうごやの、えさやりです。",
+  "q4_go": "4問目も、みっつ、さがしてください。どうぞ。",
+  "q4_ans1": "ボールが、きいろに、なりました。",
+  "q4_ans2": "ランプの、かさが、まるく、なりました。",
+  "q4_ans3": "ひだりうえの、つぼが、なくなりました。",
+  "q5_card": "5問目、しょきゅう。えんないの、ばいてんです。",
+  "q5_go": "さあ、5問目。どうぞ。",
+  "q5_ans1": "てまえの、バッグが、みどりに、なりました。",
+  "q5_ans2": "かみコップが、なくなりました。",
+  "q5_ans3": "たなの、やかんが、ほそながく、なりました。",
+  "q6_card": "6問目、しょきゅう。きりんに、えさやりです。",
+  "q6_go": "ゆっくり、6問目。どうぞ。",
+  "q6_ans1": "ふみだいが、みどりに、なりました。",
+  "q6_ans2": "かべの、ヒーターが、まるく、なりました。",
+  "q6_ans3": "みぎの、さくに、ことりが、ふえました。",
+  "q7_card": "7問目、ちゅうきゅう。ふれあいコーナーの、うさぎです。",
+  "q7_go": "もうすこしです。7問目、どうぞ。",
+  "q7_ans1": "かべの、ぼうしが、しまもように、なりました。",
+  "q7_ans2": "うさぎが、いなくなりました。",
+  "q7_ans3": "みずいれが、しかくい、かたちに、なりました。",
+  "q8_card": "8問目、ちゅうきゅう。ほっきょくぐまの、ゆきあそびです。",
+  "q8_go": "では、8問目。どうぞ。",
+  "q8_ans1": "いけに、こおりが、ふえました。",
+  "q8_ans2": "バケツが、あおく、なりました。",
+  "q8_ans3": "こどもの、マフラーが、きいろに、なりました。",
+  "q9_card": "9問目、じょうきゅう。どうぶつえんの、いりぐちです。",
+  "q9_go": "つぎは、9問目です。どうぞ。",
+  "q9_ans1": "おくの、うえきばちが、あおく、なりました。",
+  "q9_ans2": "まどぐちの、やかんが、みどりに、なりました。",
+  "q9_ans3": "ゆきだるまの、うでの、えだが、なくなりました。",
+  "q10_card": "10問目、じょうきゅう。えさづくりの、へやです。",
+  "q10_go": "10問目も、みっつ、さがしてください。どうぞ。",
+  "q10_ans1": "はかりの、もじばんが、きいろに、なりました。",
+  "q10_ans2": "ガラスの、びんが、なくなりました。",
+  "q10_ans3": "はこの、りんごが、ふえました。"
  },
  "voice": {
   "provider": "fish",
@@ -1492,7 +1502,50 @@
    "level": "やさしい",
    "prompt": "Scene: a winter morning at the capybara enclosure of a zoo in Japan. Three capybaras soak peacefully in a stone-edged warm pool with gentle steam rising, and several yellow yuzu fruits float on the water. A young zoo keeper (dark green jacket, white rubber boots, gray knitted cap, smiling) kneels at the edge of the pool and skims fallen leaves from the water with a long-handled net. Beside the keeper on the stone paving stand a wooden bucket holding carrots and a sweet potato, and a small wooden stool with a thermos flask and a tea cup on it. Behind the pool are mossy rocks with a little snow, a low wooden fence, a small wooden shelter with a tiled roof, bare trees, and a wheelbarrow of hay beside the shelter. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) all the yellow yuzu fruits floating on the water become bright green (same shapes, same places); (b) the smaller capybara at the back of the pool is removed completely and the water, steam and stone edge continue naturally; (c) the small wooden stool with the thermos flask and tea cup on it is removed completely together with the thermos and cup, and the stone paving continues naturally.",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "おけが紫",
+     "line": "おけが、紫に、なりました。",
+     "box": [
+      935,
+      1690,
+      1243,
+      1976
+     ],
+     "object_w": 300,
+     "src": "5"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "カピバラがいない",
+     "line": "奥の、カピバラが、いなくなりました。",
+     "box": [
+      721,
+      963,
+      1144,
+      1326
+     ],
+     "object_w": 360,
+     "src": "3"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "毛糸の帽が青",
+     "line": "右の、帽子が、青く、なりました。",
+     "box": [
+      1210,
+      660,
+      1425,
+      870
+     ],
+     "object_w": 185,
+     "src": "r11"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1502,7 +1555,28 @@
     1856,
     2088
    ],
-   "retries": {},
+   "retries": {
+    "r1": {
+     "crop": [
+      1350,
+      520,
+      1856,
+      920
+     ],
+     "aspect": "5:4",
+     "prompt": "Edit this illustration and make exactly this one change: the metal wheelbarrow becomes bright yellow (same shape, same place; the hay in it stays). Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. No text."
+    },
+    "r11": {
+     "crop": [
+      1100,
+      560,
+      1600,
+      1010
+     ],
+     "aspect": "5:4",
+     "prompt": "Edit this illustration and make exactly this one change: the gray knitted cap on the keeper's head becomes bright blue (same shape, same place). Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. No text."
+    }
+   },
    "edit_prompts": {
     "2": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the gray-blue metal wheelbarrow of hay at the upper right becomes bright yellow (same shape, same place, the hay stays).",
     "3": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the smaller capybara at the back of the warm pool is removed completely and the water, steam and stone edge continue naturally (all yellow yuzu fruits stay exactly as they are).",
@@ -1516,9 +1590,53 @@
    "level": "やさしい",
    "prompt": "Scene: the penguin pool of a zoo in Japan on a cold winter day. Five Humboldt penguins stand and waddle on a rocky ledge beside a clear blue pool, and two swim in the water. A zoo keeper (navy jacket, white rubber boots, knitted cap, smiling) crouches on the ledge holding a silver bucket of small silver fish and offers one fish to a penguin. Beside the keeper are a blue plastic crate, a green hose coiled on a hook on the stone wall, and a small wooden nest house with a tiled roof. In front is a low wooden rail fence with a path, and behind are snowy rocks, a stone wall and bare trees. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tiled roof of the small wooden nest house at the right becomes bright green (same shape); (b) the leftmost penguin standing on the rocky ledge is removed completely and the snowy rocks continue naturally; (c) one more small penguin swims in the open water of the pool to the right of the penguin that is already swimming (same style, fully in the water).",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "巣箱の屋根が緑",
+     "line": "巣箱の屋根が、緑に、なりました。",
+     "box": [
+      1471,
+      627,
+      1850,
+      877
+     ],
+     "object_w": 300,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "ほら穴が四角い",
+     "line": "ほら穴が、四角く、なりました。",
+     "box": [
+      106,
+      611,
+      518,
+      1048
+     ],
+     "object_w": 330,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "増える",
+     "label": "泳ぐペンギンが増える",
+     "line": "プールに、ペンギンが、増えました。",
+     "box": [
+      684,
+      1405,
+      1061,
+      1642
+     ],
+     "object_w": 300,
+     "src": "1",
+     "context": "ペンギンのプールの水の中を泳いでいる。水面に体が出ている。"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "では、2問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1537,15 +1655,59 @@
    "level": "初級",
    "prompt": "Scene: the monkey mountain of a zoo in Japan after a light snowfall. About six Japanese macaques sit close together on snowy rocks and on a wooden platform, one eating a sweet potato, one sitting on a car tire that hangs from a wooden frame. A zoo keeper (long brown coat, gray scarf, rubber boots) stands on the path at the foot of the rocks pushing a snow shovel and a wheelbarrow of sweet potatoes beside him. A small wooden hut with a tiled roof stands at the top of the rocks, a shallow stone pool with a thin layer of ice lies in front, and behind are bare trees and a wire fence. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the black car tire hanging from the wooden frame becomes bright blue (the monkey inside stays); (b) the sweet potatoes in the wheelbarrow beside the keeper are removed completely so the wheelbarrow is empty; (c) one more small Japanese macaque sits on the stone rim of the shallow pool at the lower left (same style).",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "タイヤが青",
+     "line": "タイヤが、青く、なりました。",
+     "box": [
+      1030,
+      500,
+      1496,
+      1060
+     ],
+     "object_w": 400,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "手押し車が緑",
+     "line": "手押し車が、緑に、なりました。",
+     "box": [
+      1441,
+      1459,
+      1812,
+      1807
+     ],
+     "object_w": 370,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "増える",
+     "label": "子ザルが増える",
+     "line": "池のふちに、子ザルが、増えました。",
+     "box": [
+      607,
+      1505,
+      987,
+      1948
+     ],
+     "object_w": 300,
+     "src": "1",
+     "context": "石組みの池のふちの雪の上にすわっている。サル山の岩のそば。"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "つぎは、3問目です。どうぞ。",
    "hint_diff": null,
    "content_box": [
-    0,
-    0,
-    1856,
-    2088
+    28,
+    31,
+    1828,
+    2056
    ],
    "retries": {},
    "edit_prompts": {
@@ -1558,9 +1720,52 @@
    "level": "初級",
    "prompt": "Scene: inside the elephant house of a zoo in Japan on a winter afternoon, warmed by a heater. An Asian elephant stands behind thick horizontal iron bars and reaches its trunk toward a zoo keeper (blue overalls, white rubber boots, cap) who stands on the concrete floor and holds out a bunch of hay. Beside the keeper are a wheelbarrow of hay, a big blue rubber ball, a green hose coiled on a wall hook and a metal bucket. A large metal heater lamp with a shade hangs from a ceiling beam, and a wooden stool stands by a stack of hay bales. Large windows show a snowy yard. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the blue rubber ball on the floor becomes bright yellow (same shape, same place); (b) the cone-shaped shade of the heater lamp hanging from the ceiling beam becomes a round dome-shaped globe shade (same place, same cord); (c) the small clay pot on the wooden wall shelf at the upper left is removed completely and the shelf continues naturally.",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ボールが黄色",
+     "line": "ボールが、黄色に、なりました。",
+     "box": [
+      380,
+      1647,
+      659,
+      1923
+     ],
+     "object_w": 260,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "照明の傘が丸い",
+     "line": "ランプの、かさが、丸く、なりました。",
+     "box": [
+      999,
+      229,
+      1429,
+      492
+     ],
+     "object_w": 350,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "つぼがない",
+     "line": "左上の、つぼが、なくなりました。",
+     "box": [
+      6,
+      387,
+      214,
+      616
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "4問目も、3つ、探してください。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1576,9 +1781,52 @@
    "level": "初級",
    "prompt": "Scene: a small wooden refreshment stand inside a zoo on a winter afternoon. A cheerful elderly woman in a green apron and white headscarf stands behind the counter and pours hot tea from a big kettle into a paper cup for a grandfather and a small child, who wear thick coats and mufflers and wait in front of the counter. On the counter are a stack of paper cups, a basket of tangerines, a tray of steamed buns and a steaming pot. Behind her, a shelf holds jars and cups and a kettle sits on a small stove. A wooden bench with a bag and a thermos stands beside the stand, and a snowy path with bare trees and a lamp post is behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the cream tote bag on the wooden bench at the lower left becomes bright green; (b) the stack of paper cups on the counter is removed completely and the counter top continues naturally; (c) the round silver kettle on the top wooden shelf at the right changes into a tall slender coffee-pot shape (same color, same place).",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "トートバッグが緑",
+     "line": "手前の、バッグが、緑に、なりました。",
+     "box": [
+      166,
+      1636,
+      467,
+      1942
+     ],
+     "object_w": 300,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "紙コップがない",
+     "line": "紙コップが、なくなりました。",
+     "box": [
+      790,
+      890,
+      985,
+      1200
+     ],
+     "object_w": 190,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "棚のポットが細長い",
+     "line": "棚の、やかんが、細長く、なりました。",
+     "box": [
+      1626,
+      511,
+      1794,
+      697
+     ],
+     "object_w": 150,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "さあ、5問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1594,9 +1842,53 @@
    "level": "初級",
    "prompt": "Scene: the giraffe yard of a zoo in Japan in winter. A tall giraffe leans its long neck over a wooden fence and eats leaves from the hand of a zoo keeper (brown coat, gray knitted cap, rubber boots) who stands on a small wooden step stool. A big barn with wide wooden doors and a tiled roof stands behind, with a heater lamp on its wall. In the yard are a wooden trough with hay, a wheelbarrow of leafy branches, patches of snow on the ground, and a metal bucket by the fence post. Bare trees and a pale blue sky are behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the metal bucket standing on the ground at the lower left becomes bright blue; (b) the leafy branches in the wheelbarrow are removed completely so the wheelbarrow is empty; (c) one small brown sparrow sits on top of one of the wooden fence posts at the right.",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "踏み台が緑",
+     "line": "踏み台が、緑に、なりました。",
+     "box": [
+      535,
+      1617,
+      890,
+      1909
+     ],
+     "object_w": 330,
+     "src": "3"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "ヒーターが丸い",
+     "line": "かべの、ヒーターが、丸く、なりました。",
+     "box": [
+      33,
+      543,
+      315,
+      801
+     ],
+     "object_w": 270,
+     "src": "4"
+    },
+    {
+     "id": 3,
+     "type": "増える",
+     "label": "小鳥が増える",
+     "line": "右の、さくに、小鳥が、増えました。",
+     "box": [
+      1541,
+      947,
+      1675,
+      1070
+     ],
+     "object_w": 100,
+     "src": "1",
+     "context": "牧場のさくの杭の上にとまっている。雪の季節の小鳥。"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "ゆっくり、6問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1617,9 +1909,52 @@
    "level": "中級",
    "prompt": "Scene: the petting corner of a zoo in Japan on a winter day, a sunny wooden hut open at the front with straw on the floor. An elderly woman (lavender coat, cream scarf) sits on a low wooden bench and gently strokes a white rabbit on her lap, while a small child in a blue padded coat kneels on the straw and offers a carrot to a brown rabbit. Several more rabbits rest on the straw. A low wooden fence surrounds the corner. Nearby are a basket of carrots, a hay feeder fixed to the fence, a small wooden rabbit house with a tiled roof, a water bowl, and scarves and hats hanging from wooden hooks on the wall. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the blue knitted hat hanging on the wall hook becomes yellow and white striped; (b) the brown rabbit at the lower left on the straw is removed completely and the straw continues naturally; (c) the round water bowl at the lower right becomes a square bowl (same color, same place).",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "帽子が縞模様",
+     "line": "壁の、帽子が、しま模様に、なりました。",
+     "box": [
+      1518,
+      234,
+      1658,
+      469
+     ],
+     "object_w": 140,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "うさぎがいない",
+     "line": "うさぎが、いなくなりました。",
+     "box": [
+      87,
+      1342,
+      510,
+      1595
+     ],
+     "object_w": 300,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "水入れが四角い",
+     "line": "水入れが、四角く、なりました。",
+     "box": [
+      1352,
+      1849,
+      1764,
+      2082
+     ],
+     "object_w": 330,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "もうすこしです。7問目、どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1638,19 +1973,76 @@
    "level": "中級",
    "prompt": "Scene: the polar bear enclosure of a zoo in Japan in winter. A big polar bear sits on a snowy rock holding a large blue rubber ball in its paws, with a pool of clear water and floating chunks of ice in front. At the right side, a zoo keeper (navy jacket, rubber boots, knitted cap) stands beside a wooden tool shed and fills a metal bucket. Behind the shed lean a snow shovel and a broom. On the path in the foreground a child and a grandfather in coats and scarves look at the bear over a low wall. A plain blue and gray cloth bag sits on the wall. Bare trees and snowy rocks are behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the gray cloth bag on the low stone wall at the lower part becomes bright green; (b) the straw broom leaning at the right against the shed is removed completely and the wall continues naturally; (c) the blue ball the polar bear holds gets white stripes (same shape, same place).",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "増える",
+     "label": "氷のかたまりが増える",
+     "line": "池に、氷が、増えました。",
+     "box": [
+      750,
+      1440,
+      950,
+      1560
+     ],
+     "object_w": 140,
+     "src": "r8",
+     "context": "池の水面に浮かんでいる。ほかの氷のかたまりと同じ種類の氷。"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "バケツが青",
+     "line": "バケツが、青く、なりました。",
+     "box": [
+      1502,
+      824,
+      1647,
+      1044
+     ],
+     "object_w": 150,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "子どものマフラーが黄色",
+     "line": "子どものマフラーが、黄色に、なりました。",
+     "box": [
+      1088,
+      1553,
+      1279,
+      1760
+     ],
+     "object_w": 160,
+     "src": "3"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "では、8問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
-    0,
-    0,
-    1856,
-    2088
+    28,
+    31,
+    1828,
+    2056
    ],
-   "retries": {},
+   "retries": {
+    "r8": {
+     "crop": [
+      400,
+      1400,
+      1000,
+      1800
+     ],
+     "aspect": "3:2",
+     "prompt": "Edit this illustration and make exactly this one change: one more small flat chunk of floating ice (a white block, similar to the other ice blocks) floats on the open water at the right part of this picture. Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. No text."
+    }
+   },
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the metal bucket the keeper is filling at the right becomes bright blue (same shape, same place)."
+    "2": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the metal bucket the keeper is filling at the right becomes bright blue (same shape, same place).",
+    "3": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the blue and white striped scarf worn by the small child at the lower left becomes plain bright yellow (same shape, same place).",
+    "4": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: one more small chunk of floating ice (a flat white block of ice, similar to the others) floats on the water at the left side of the pool."
    }
   },
   {
@@ -1659,22 +2051,77 @@
    "level": "上級",
    "prompt": "Scene: the entrance of a zoo in Japan on a winter morning. An elderly ticket seller (navy uniform and cap) sits in a small wooden ticket booth with a window and hands tickets to a couple in coats and scarves. A stone gate with a plain blank arch stands behind the booth. Around it are a wooden bench with a folded blanket, a bicycle rack with two bicycles, a small snowman, a street lamp, potted evergreen shrubs dusted with snow, and a green trash bin. A kettle on a tiny stove and a cup stand inside the booth. A snowy path leads to the gate, and bare trees stand behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the snowman gets a small blue knitted hat on its head; (b) the clay flower pot of the small evergreen shrub at the right of the booth becomes bright blue; (c) the small kettle on the tiny stove inside the ticket booth is removed completely (the stove stays).",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "奥の植木鉢が青",
+     "line": "奥の、植木鉢が、青く、なりました。",
+     "box": [
+      1570,
+      780,
+      1700,
+      915
+     ],
+     "object_w": 110,
+     "src": "4"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "窓口のやかんが緑",
+     "line": "窓口の、やかんが、緑に、なりました。",
+     "box": [
+      366,
+      1044,
+      520,
+      1145
+     ],
+     "object_w": 120,
+     "src": "3"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "雪だるまの腕がない",
+     "line": "雪だるまの、腕の枝が、なくなりました。",
+     "box": [
+      1115,
+      1745,
+      1230,
+      1860
+     ],
+     "object_w": 90,
+     "src": "r9"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "つぎは、9問目です。どうぞ。",
    "hint_diff": null,
    "content_box": [
-    0,
-    0,
-    1856,
-    2088
+    104,
+    117,
+    1752,
+    1971
    ],
-   "retries": {},
+   "retries": {
+    "r9": {
+     "crop": [
+      1050,
+      1650,
+      1450,
+      2050
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this illustration and make exactly this one change: the stick arm on the left side of the snowman is removed completely (only the snowman body remains there, on white snow); the right stick arm stays. Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. No text."
+    }
+   },
    "edit_prompts": {
     "2": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the square lantern at the top of the street lamp on the left changes into a perfectly round ball-shaped lantern (same color, same pole, same place).",
     "3": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the small silver kettle on the tiny stove inside the ticket booth becomes bright green (same shape, same place).",
     "4": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the clay pot of the taller small potted evergreen at the far upper right, next to the stone wall, becomes bright blue (same shape, same place; the plant stays green).",
-    "5": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: one small brown sparrow sits on the snowy top of the stone wall at the right of the gate (small, in the same style)."
+    "5": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: one small brown sparrow sits on the snowy top of the stone wall at the right of the gate (small, in the same style).",
+    "6": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the stick arm on the left side of the snowman is removed completely and only the snowman body remains there."
    }
   },
   {
@@ -1683,9 +2130,52 @@
    "level": "上級",
    "prompt": "Scene: the feed preparation room of a zoo in Japan on a winter day. A zoo keeper (white apron, gray cap, rubber boots) stands at a big wooden table and chops carrots and cabbage with a large knife. On and around the table are metal tubs of cut vegetables and small fish, a balance scale, and a wooden crate of apples. A kettle steams on a small gas stove against the wall. Wooden shelves hold plain sacks of grain, enamel bowls and tin cups, a hay bale sits in a corner, and rubber boots and a coat hang from hooks. A window shows a snowy yard with a bare tree. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, bags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the leftmost tin cup on the wooden shelf above the stove becomes bright blue; (b) one of the two rubber boots standing on the floor at the left is removed completely and the floor continues naturally; (c) two more apples are added to the wooden crate of apples at the lower right.",
-   "diffs": [],
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "はかりの文字盤が黄色",
+     "line": "はかりの、文字盤が、黄色に、なりました。",
+     "box": [
+      1335,
+      1190,
+      1515,
+      1365
+     ],
+     "object_w": 145,
+     "src": "r10"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "ガラスびんがない",
+     "line": "ガラスの、びんが、なくなりました。",
+     "box": [
+      612,
+      345,
+      750,
+      530
+     ],
+     "object_w": 92,
+     "src": "3"
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "りんごが増える",
+     "line": "箱の、りんごが、増えました。",
+     "box": [
+      1300,
+      1690,
+      1650,
+      1900
+     ],
+     "object_w": 140,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "10問目も、3つ、探してください。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1693,27 +2183,29 @@
     1856,
     2088
    ],
-   "retries": {},
+   "retries": {
+    "r10": {
+     "crop": [
+      1250,
+      1000,
+      1750,
+      1450
+     ],
+     "aspect": "5:4",
+     "prompt": "Edit this illustration and make exactly this one change: the round dial face of the kitchen balance scale becomes bright yellow (same shape, same place). Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. No text."
+    }
+   },
    "edit_prompts": {
-    "3": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the right one of the two glass jars standing on the middle wooden shelf above the stove is removed completely and the shelf continues naturally (the left jar stays)."
+    "3": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the right one of the two glass jars standing on the middle wooden shelf above the stove is removed completely and the shelf continues naturally (the left jar stays).",
+    "4": "Edit this illustration and make exactly this change, and nothing else. Keep the same outlines, colors and style. The change must be clearly visible. Do not move any object. Change: the round dial face of the kitchen balance scale on the right side of the table becomes bright yellow (same shape, same place)."
    }
   }
  ],
  "thumbnail": {
   "style": "band",
-  "question": 1,
-  "band": "yellow",
-  "top": [
-   "60代70代",
-   " 全部見つけられる？"
-  ],
-  "bottom": [
-   "間違いさがし",
-   " 全10問"
-  ],
-  "big_text": "間違いさがし",
-  "highlight": "間違いさがし",
-  "note": "scripts/thumb_band.py（黄帯・左右とも元の絵＝違いゼロ）"
+  "type": 1,
+  "question": 8,
+  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
  },
  "images": {
   "model": "gemini-3-pro-image",
@@ -1722,5 +2214,6 @@
   "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
   "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
   "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (the animals and the people busy with what they are doing, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. "
- }
+ },
+ "unchiku_source": "上野動物園の公式サイト（1882年（明治15年）3月20日開園、日本で最初の動物園）"
 }
