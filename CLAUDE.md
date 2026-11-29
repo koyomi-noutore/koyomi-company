@@ -74,3 +74,12 @@ logs/meetings/          会議の議事録
 outputs/                完成物（台本・絵・動画・メタデータ）
 scripts/                制作・投稿・分析のプログラム
 ```
+
+## 9. YouTubeコンサルタント（外部の相談役、2026-11-29 CEO決定）
+- 全YouTubeチャンネル共通の「YouTubeコンサルタント」が、非公開リポジトリ **`ichiro-labs/youtube-consultant`** にいる。中身：`CONSULTANT.md`（行動原則・診断の手順）、`knowledge/`（YouTube戦略の知識ベース。毎月27日に更新）、`channels/koyomi/`・`channels/meiga/`（チャンネル別の診断・台帳）。
+- **次の判断の前には、必ずコンサルタントを参照する**：サムネ・タイトルの型、KPIの目標、戦略の優先順、テストと比較の設計と判定、ショートと長尺の配分、新ジャンル・新形式、収益化（YPP）に関わること。マーケティング部と事業部長は、週次の会議の前に読む。
+- 読み方：セッションに `ichiro-labs/youtube-consultant` が無ければ、`add_repo`（読み取り）で追加して `/home/claude/youtube-consultant` に浅くcloneし、`CONSULTANT.md` → `knowledge/` → `channels/koyomi/` の順に読む。読めない場合は「コンサル未参照」と報告に明記して進める。
+- **非公開の情報をこのリポジトリ（公開）に写さない。** コンサルの知識・診断は参照するだけにし、要約や引用もこのリポジトリには書かない。
+- 週次の数字（表示回数・クリック率・エンゲージビュー・平均視聴時間・登録・ショートの視聴した割合・関連動画のクリック）は、マーケティング部が `youtube-consultant` の `channels/koyomi/ledger.md` にも1週1行で追記する（書き込めない場合は報告に書く）。
+- コンサルの助言とCEOの決定が食い違う場合は、CEOの決定が優先。食い違いは会議で報告する。
+- 名画（`labs/meiga/`）の作業も同じルールに従う（参照先は `channels/meiga/`）。
