@@ -3,7 +3,7 @@ import random, json, math
 F='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 def f(s): return ImageFont.truetype(F,s,index=0)
 W,H=1280,720
-BAND=172; BOT_S=115; TOPS=170
+BAND=172; BOT_S=120; TOPS=170
 def tw(d,t,ft): b=d.textbbox((0,0),t,font=ft); return b[2]-b[0]
 def outline_text(d,x,y,t,ft,fill,w=7):
     for dx in range(-w,w+1):
