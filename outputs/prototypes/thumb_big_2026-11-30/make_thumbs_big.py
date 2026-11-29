@@ -3,7 +3,7 @@ import random, json, math
 F='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 def f(s): return ImageFont.truetype(F,s,index=0)
 W,H=1280,720
-BAND=140; BOT_S=115; TOPS=170
+BAND=172; BOT_S=115; TOPS=170
 def tw(d,t,ft): b=d.textbbox((0,0),t,font=ft); return b[2]-b[0]
 def outline_text(d,x,y,t,ft,fill,w=7):
     for dx in range(-w,w+1):
@@ -31,7 +31,7 @@ def quiz_base(parts,btxt):
         x,y=random.randint(0,W),random.randint(BAND,H); r=random.randint(2,5)
         d.ellipse((x-r,y-r,x+r,y+r),fill=(255,255,255))
     s=top_band(d,parts)
-    cx0,cy0,cx1,cy1=150,215,1130,565
+    cx0,cy0,cx1,cy1=150,212,1130,568
     d.rounded_rectangle((cx0+8,cy0+10,cx1+8,cy1+10),radius=36,fill=(190,200,215))
     d.rounded_rectangle((cx0,cy0,cx1,cy1),radius=36,fill=(255,255,255),outline=(120,140,170),width=5)
     bx=bottom(d,btxt)
@@ -78,7 +78,7 @@ pw=636; ph=H-BAND
 sx0,sy0,sx1,sy1=sub; scw=src.size[0]
 cw=src.size[0]; ch=int(cw*ph/pw); scl=pw/cw
 cxm=(sx0+sx1)//2; x0=max(0,min(src.size[0]-cw,cxm-cw//2))
-y0=max(0,min(src.size[1]-ch, sy0-int(48/scl)))
+y0=max(0,min(src.size[1]-ch, sy0-int(15/scl)))
 crop=src.crop((x0,y0,x0+cw,y0+ch)).resize((pw,ph))
 im.paste(crop,(0,BAND)); im.paste(crop,(W-pw,BAND))
 d.rectangle((pw,BAND,W-pw,H),fill=(30,30,30))
