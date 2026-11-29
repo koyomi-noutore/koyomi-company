@@ -237,11 +237,50 @@ def layout(Q):
     return _LAY[key]
 
 
+# ---------- 絵の問題（2026-11-30 行46：ちがうのどーれだ その2「漢字と絵をまぜる」） ----------
+# 問題の定義に "pic" があれば絵の問題。同じ絵を cols×rows に並べ、1つだけ一部の色をプログラムで変える（chigau_pic_shorts.make_pics と同じ方法）。
+# pic＝{"id", "what", "what_voice", "prompt", "recolor", "cols", "rows", "odd_at":[行,列], "pic_h", "ans_text", "ans_voice", "change"（同じ変化を2問で使わない確かめ用）}
+PIC = {}
+
+
+def pic_pair(Q):
+    """（ふつうの絵, 違う絵, 色を変えた画素の割合〔絵の中の物の画素に対して〕）。元の絵が無いときだけ画像APIを1回使う。"""
+    P_ = Q["pic"]
+    if P_["id"] not in PIC:
+        keep = T.WORK
+        import chigau_pic_shorts as CP
+        T.WORK = keep                      # chigau_shorts の import が声の置き場を変えるので戻す（声は text_long の置き場で作る）
+        CP.WORK.mkdir(parents=True, exist_ok=True)
+        (a, o), m, bb = CP.make_pics(P_)
+        src = np.array(Image.open(CP.WORK / f"{P_['id']}_src.png").convert("RGB"))
+        ink = (src.min(axis=2) < 215)[bb[1]:bb[3], bb[0]:bb[2]].sum()
+        PIC[P_["id"]] = (a, o, float(m[bb[1]:bb[3], bb[0]:bb[2]].sum() / max(ink, 1)))
+    return PIC[P_["id"]]
+
+
+def pic_cells(Q):
+    P_ = Q["pic"]
+    x0, y0, x1, y1 = AREA
+    cw, ch = (x1 - x0) / P_["cols"], (y1 - y0) / P_["rows"]
+    return [(r, c, x0 + cw * (c + .5), y0 + ch * (r + .5)) for r in range(P_["rows"]) for c in range(P_["cols"])]
+
+
 def chigau_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
     """ちがうのどーれだ：同じ字がたくさん散らばる中に、違う字が1つ。state＝1で赤丸。"""
     im = Image.new("RGB", (W, H), TH["bg"])
     d = ImageDraw.Draw(im)
     header(d, i, n, Q, remain, think)
+    if "pic" in Q:                    # 絵の問題：台紙は白（絵の背景が白のため）
+        tc(d, (1130, 118), "ちがうのどーれだ？", 66, TH["ink"])
+        d.rounded_rectangle((160, 215, 1760, 800), 44, fill=(255, 255, 255), outline=TH["edge"], width=6)
+        a, o, _ = pic_pair(Q)
+        for r, c, cx, cy in pic_cells(Q):
+            p = o if [r, c] == list(Q["pic"]["odd_at"]) else a
+            im.paste(p, (int(cx - p.width / 2), int(cy - p.height / 2)))
+            if p is o and state:
+                r_ = int(max(p.width, p.height) * 0.6)
+                d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), outline=TH["alert"], width=12)
+        return speaker(im, face, sub, one_line=True)
     tc(d, (1230 if rule else 1130, 118), "一つだけ違う字があるよ" if rule else "ちがうのどーれだ？", 56 if rule else 66, TH["ink"])
     d.rounded_rectangle((160, 215, 1760, 800), 44, fill=TH["panel"], outline=TH["edge"], width=6)
     for ch, cx, cy, sz, ang in layout(Q):
@@ -443,6 +482,11 @@ def lines_of(P):
     kanji = P["kind"] == "kanji_long"
     for i, Q in enumerate(P["questions"], 1):
         Q["_i"] = i
+        if P["kind"] == "chigau_long" and "pic" in Q:
+            pq = Q["pic"]
+            L[f"q{i:02d}_intro"] = (f"{i}問目です。違う{pq['what']}が、1つだけあります。どれでしょう？", f"{NUM[i]}もんめです。ちがう{pq['what_voice']}が、ひとつだけあります。どれでしょう？")
+            L[f"q{i:02d}_ans"] = (pq["ans_text"], pq["ans_voice"])
+            continue
         if P["kind"] == "chigau_long":
             L[f"q{i:02d}_intro"] = (f"{i}問目です。違う漢字が、1つだけあります。どれでしょう？", f"{Q.get('num_voice', NUM[i] + 'もんめです。')}ちがうかんじが、ひとつだけあります。どれでしょう？")
             L[f"q{i:02d}_ans"] = (f"{Q['main_text']}の中に、{Q['odd_text']}が、混ざっていました。", f"{Q['main_voice']}、のなかに、{Q['odd_voice']}、が、まざっていました。")
@@ -606,10 +650,48 @@ def check_chigau(folder, P):
         bad.append(f"問題数 {n} ≠ {P['count']}")
     if levels != sorted(levels, key=lambda x: ["やさしい", "ふつう", "むずかしい"].index(x)):
         bad.append("難しさの順（やさしい→ふつう）になっていない")
-    odds = [Q["odd"] for Q in Qs]
-    if len(set(odds)) != n or len({Q["main"] for Q in Qs}) != n:
+    KQ = [Q for Q in Qs if "pic" not in Q]
+    PQ = [Q for Q in Qs if "pic" in Q]
+    chars = [Q["main"] for Q in KQ] + [Q["odd"] for Q in KQ]
+    if len(set(chars)) != len(chars):
         bad.append("同じ字が複数の問にある（同じ物・同じ変化は1度まで）")
+    if len({Q["pic"]["what"] for Q in PQ}) != len(PQ) or len({Q["pic"]["change"] for Q in PQ}) != len(PQ):
+        bad.append("同じ絵・同じ変化が複数の問にある（同じ物・同じ変化は1度まで）")
+    used_pic = {}
+    for p_ in sorted(Path(folder).resolve().parent.glob("*_text_*/problem.json")):
+        try:
+            J = json.loads(p_.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if J.get("kind") == "pic":
+            used_pic[J["what"]] = p_.parent.name[-8:]
+    for w_ in ("みかん", "手袋"):
+        used_pic.setdefault(w_, "text_012/014")
     for i, Q in enumerate(Qs, 1):
+        if "pic" in Q:                 # 絵の問題：違う絵は1枚・色を変えた所の大きさ・ショートで使った絵と重ならない
+            pq = Q["pic"]
+            a, o, frac = pic_pair(Q)
+            lo, hi = pq.get("frac", [0.015, 0.45])
+            cells = pic_cells(Q)
+            cw = (AREA[2] - AREA[0]) / pq["cols"]; chh = (AREA[3] - AREA[1]) / pq["rows"]
+            if not (lo <= frac <= hi):
+                bad.append(f"{i}問目：{pq['what']} の色を変えた所 {frac:.3f}（{lo}〜{hi} にする）")
+            if a.width > cw - 10 or a.height > chh - 6:
+                bad.append(f"{i}問目：{pq['what']} の絵がマスより大きい（{a.width}×{a.height} > {cw:.0f}×{chh:.0f}）")
+            if sum(1 for r, c, *_ in cells if [r, c] == list(pq["odd_at"])) != 1:
+                bad.append(f"{i}問目：違う絵の場所 odd_at がマスにない")
+            if pq["what"] in used_pic:
+                bad.append(f"{i}問目：{pq['what']} はショート {used_pic[pq['what']]} で使った絵")
+            if np.abs(np.asarray(a, int) - np.asarray(o, int)).max() < 60:
+                bad.append(f"{i}問目：違う絵の色の変わり方が小さい")
+            for key in (f"q{i:02d}_intro", f"q{i:02d}_ans"):
+                vt = L[key][1]
+                if re.search(r"[\u4e00-\u9fff]", vt):
+                    bad.append(f"{key}：声の文に漢字が残っている：{vt}")
+                if "はいる" in vt or "にいる" in vt:
+                    bad.append(f"{key}：「入る」系の読みがある：{vt}")
+            rows.append(f"| {i} | {Q['level']} | 絵：{pq['what']}（{pq['change']}） | {len(cells)}枚（{pq['cols']}×{pq['rows']}）の中に1枚 | 色を変えた所 {frac:.1%} | 違う絵は1枚・マスの中 | — | 新しい絵 |")
+            continue
         m, o = Q["main"], Q["odd"]
         for ch in (m, o):
             if not has_glyph(ch):
@@ -651,6 +733,7 @@ def check_chigau(folder, P):
         bad.append(f"ショートで使った組 {reuse} 組（半分まで）")
     md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
           "scripts/text_long.py check の結果。各問「違う字は1個・字が重ならない・台紙の中に収まる・どちらの字もフォントにある・声の文に漢字なし・同じ字を2問で使わない」と、**幅300pxに縮めたときの字の形の違い**を数値で確かめた。",
+          "絵の問題（pic）は、同じ絵を並べて1枚だけ一部の色をプログラムで変えた。色を変えた所＝変えた画素÷絵の中の物の画素（1.5%〜45%）。",
           "形の違い＝同じ大きさで重ねたときの食い違い面積÷字のインク面積（40px で測定）。基準：0.30以上（参考：末/未 0.09＝小さすぎて差し戻し、牛/午 0.38＝合格、大/犬 0.14）。字は大きめ（190〜290px）で、回転は小さくした。", "",
           f"新しい組 {n - reuse} 組・ショートで使った組 {reuse} 組（半分まで）。", "",
           "| 問 | 難しさ | 組 | 数 | 形の違い | 確認 | 向き | 出どころ |", "|---|---|---|---|---|---|---|---|"] + rows
@@ -764,7 +847,7 @@ def build(folder):
         t0 = t
         frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame}.get(P["kind"], question_frame)
         think = Q.get("think", P.get("think", 15))
-        chapters.append((t0, f"{i}問目（{Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else Q['main'] + 'の中の1字')}）"))
+        chapters.append((t0, f"{i}問目（{Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else (Q['pic']['what'] if 'pic' in Q else Q['main'] + 'の中の1字'))}）"))
         ev["start"].append(t0)
         d = say(f"q{i:02d}_intro", t)
         ln = d + 0.3 + 0.5
