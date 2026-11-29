@@ -319,8 +319,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 2706,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 253,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
@@ -401,38 +401,38 @@
     {
      "id": 3,
      "type": "形",
-     "label": "ちょうちんが丸い",
-     "line": "右上の、ちょうちんが、丸くなりました。",
+     "label": "手ぬぐいが短い",
+     "line": "かべの、手ぬぐいが、短く、なりました。",
      "box_px": [
-      1440,
-      200,
-      1760,
-      700
+      1235,
+      725,
+      1335,
+      925
      ],
      "box_screen": [
-      745,
-      103,
-      910,
-      362
+      639,
+      375,
+      691,
+      478
      ],
      "circle_a_screen": [
-      745,
-      103,
-      910,
-      362
+      639,
+      375,
+      691,
+      478
      ],
      "circle_b_screen": [
-      745,
-      103,
-      910,
-      362
+      639,
+      375,
+      691,
+      478
      ],
-     "object_w_px": 270,
-     "object_picture_width_pct": 14.55,
-     "object_screen_width_pct": 7.27,
-     "in_level_range": false,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 392,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 639,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
@@ -767,39 +767,39 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "大根が1本減る",
-     "line": "上の、大根が、1本、へりました。",
+     "type": "なくなる",
+     "label": "雨どいの管がない",
+     "line": "雨どいの、パイプが、なくなりました。",
      "box_px": [
-      650,
-      360,
-      920,
-      640
+      1275,
+      485,
+      1415,
+      850
      ],
      "box_screen": [
-      336,
-      186,
-      476,
-      331
+      659,
+      251,
+      732,
+      440
      ],
      "circle_a_screen": [
-      336,
-      186,
-      476,
-      331
+      659,
+      251,
+      732,
+      440
      ],
      "circle_b_screen": [
-      336,
-      186,
-      476,
-      331
+      659,
+      251,
+      732,
+      440
      ],
-     "object_w_px": 240,
-     "object_picture_width_pct": 12.93,
-     "object_screen_width_pct": 6.47,
-     "in_level_range": false,
+     "object_w_px": 160,
+     "object_picture_width_pct": 8.62,
+     "object_screen_width_pct": 4.31,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },

@@ -1447,8 +1447,51 @@
    "scene": "温室の入口",
    "level": "やさしい",
    "prompt": "Scene: a snowy winter morning at the entrance of a big Victorian-style glass greenhouse in a botanical garden in Japan. An elderly Japanese gardener (navy jacket, green apron, gray knitted scarf, kind smile) pushes open the glass door with his shoulder while carrying a wooden crate of small seedlings in black pots with both hands; warm steam drifts out of the door. By the door on the stone step: a coiled green garden hose hanging on a wall hook, a burlap sack of soil leaning against the wall, a wooden bench against the glass wall with a small cushion, a round thermometer fixed on the door frame, and a wooden boot rack with two pairs of rubber boots. A hanging basket of ivy hangs from the porch beam. Behind him are the snowy garden path, bare trees and snow on the glass roof. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the coiled green garden hose hanging on the wall hook at the lower left becomes bright yellow (same shape, same place); (b) the hanging basket of ivy hanging from the porch beam at the top left is removed completely together with its hook and chains, and the beam and the wall behind continue naturally; (c) the blue cushion on the wooden bench inside the doorway becomes bright green (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ホースが黄色",
+     "line": "左下の、ホースが、黄色に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "つり下げのツタがない",
+     "line": "左上の、つり下げたツタが、なくなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "クッションが緑",
+     "line": "奥の、クッションが、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1465,8 +1508,51 @@
    "scene": "蘭の通路",
    "level": "やさしい",
    "prompt": "Scene: inside a warm greenhouse, a path lined with orchids. An elderly Japanese woman visitor (purple cardigan, gray scarf, gentle smile) stands on the gravel path and takes a photo with a small camera of pink moth orchids blooming on a tiered wooden stand. On the stand are more orchids in white ceramic pots, a watering mist bottle and a small pair of pruning shears. Next to the stand is a tall potted palm, and a wooden bench stands against the pillar with a folded cardigan on it. Ferns grow in hanging baskets from the iron frame, a round thermometer is fixed on the pillar, and the glass roof above is covered with a little snow, with the snowy garden seen through the glass. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the pink flowers of the large orchid plant in the middle of the tiered stand (the one right in front of the woman's camera) become bright yellow (same shapes, same places); (b) the folded blue jacket lying on the wooden bench at the lower left is removed completely, and the bench seat continues naturally; (c) the woman's purple cardigan becomes bright green (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "蘭が黄色",
+     "line": "まん中の、蘭の花が、黄色に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "ベンチの上着がない",
+     "line": "ベンチの上着が、なくなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "カーディガンが緑",
+     "line": "女の人の、カーディガンが、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1483,8 +1569,51 @@
    "scene": "霧吹きのシダ室",
    "level": "初級",
    "prompt": "Scene: inside a humid fern room of a greenhouse in winter. A Japanese greenhouse staff man (navy jacket, green apron, gray cap, smiling) holds a brass hand sprayer and mists a large hanging fern, with fine water drops in the air. Around him are tree ferns in big pots on the stone floor, hanging fern baskets from the iron beams, a wooden step stool beside him, a plain brown burlap sack leaning against a table (the sack has no printing at all), and a small electric fan standing on a shelf on the wall. On a work table at the side are a trowel, a ball of twine and a stack of black seedling pots. The glass wall behind shows snow falling softly outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small gray electric fan on the wall shelf at the right becomes bright blue (same shape, same place); (b) the small garden trowel lying on the work table at the right is turned around to point the opposite direction (blade and handle swapped sides), same place; (c) the purple-leaved hanging plant in the middle at the top becomes green-leaved (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "扇風機が青",
+     "line": "右の、扇風機が、青く、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "向き",
+     "label": "ごての向きが反対",
+     "line": "作業台の、ごてが、反対向きに、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "つり下げの草が緑",
+     "line": "上の、つり下げの草が、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1501,8 +1630,51 @@
    "scene": "サボテンのスケッチ",
    "level": "初級",
    "prompt": "Scene: inside the dry desert section of a greenhouse in winter. A grandmother (green sweater, gray hair in a bun) and her young grandson (blue jacket, brown trousers) sit side by side on a wooden bench; the boy draws a cactus in a sketchbook with a pencil, and the grandmother points at the plant with a smile. In front of them are cacti of many shapes in clay pots on a stone shelf: a big round cactus with yellow flowers, a tall tree-like cactus with arms, and small pink-flowered cacti. Gravel and rocks cover the ground, a round thermometer hangs on the wall, a coil of green rope lies by the bench, and a small lantern hangs from the iron frame. The glass wall behind shows a snowy garden. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the boy's blue jacket becomes bright green (same shape, same place); (b) the small round cactus with pink flowers in the small clay pot at the front-left edge of the stone shelf is removed completely together with its pot, and the stone shelf continues naturally; (c) the old-style lantern hanging at the top becomes a perfectly round ball-shaped lantern (same color, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "男の子の服が緑",
+     "line": "男の子の、服が、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "ピンクの花のサボテンがない",
+     "line": "手前の、サボテンが、なくなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "ランタンが丸い",
+     "line": "上の、ランタンが、丸くなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1519,8 +1691,51 @@
    "scene": "熱帯の池",
    "level": "初級",
    "prompt": "Scene: inside the tropical section of a greenhouse in winter. A Japanese greenhouse keeper (blue jacket, gray apron, rubber boots) crouches at the edge of a stone pond and scatters fish food by hand to colorful koi swimming in the clear water. Round green lily pads float on the pond with a pink water lily, and a small turtle rests on a rock in the pond. A small wooden arched bridge crosses a narrow part of the pond, big banana plants and palms stand behind, and a wooden box of fish food and a long-handled net rest on the stone edge next to the keeper. Steam rises gently, and the glass roof above has snow on it. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small turtle on the rock in the pond is removed completely, and the rock continues naturally; (b) the pink water lily flower at the lower left of the pond becomes bright yellow (same shape, same place); (c) the crouching keeper's blue jacket becomes purple (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "亀がいない",
+     "line": "岩の上の、亀が、いなくなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "睡蓮が黄色",
+     "line": "手前の、睡蓮が、黄色に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "作業着が紫",
+     "line": "しゃがんだ人の、作業着が、紫に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1537,8 +1752,51 @@
    "scene": "バナナの収穫",
    "level": "初級",
    "prompt": "Scene: inside the tropical house of a greenhouse in winter. A Japanese gardener (brown jacket, blue overalls, straw hat) stands on the ground and cuts a bunch of green bananas from a banana tree with a small curved pruning knife, holding the heavy bunch with one arm. Beside him are a wooden crate with big banana leaves, a rolled hose on a wall reel, a yellow hibiscus in a big pot, a wooden stool with a notebook on it, and a tall palm with green coconuts. A round thermometer is fixed on a pillar, and the glass roof is covered with snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the bunch of green bananas held by the man becomes ripe bright yellow (same shape, same place); (b) the man's blue overalls become green (same shape, same place); (c) all the yellow hibiscus flowers in the big pot at the lower left become bright pink (same shapes, same places).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "バナナが黄色",
+     "line": "バナナが、黄色に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "つなぎが緑",
+     "line": "男の人の、つなぎが、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "ハイビスカスがピンク",
+     "line": "ハイビスカスが、ピンクに、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1555,8 +1813,51 @@
    "scene": "植え替えの作業台",
    "level": "中級",
    "prompt": "Scene: a potting corner inside a greenhouse in winter. Two Japanese staff women (green aprons, one with gray hair tied back) stand at a long wooden workbench and repot a small green plant together, one pressing soil into a pot while the other holds the plant. On the bench are a soil trough, a stack of black seedling pots, a bundle of bamboo stakes in a tin can, a ball of twine, a pair of pruning shears, a wire sieve, and a small tray of seedlings. On the wall behind hang a trowel and a leather apron from hooks, a sack of soil leans at the bench leg, and a window beside them shows snowy trees outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown leather apron hanging on the wall at the top left becomes green (same shape, same place); (b) the shallow wooden tray of seedlings on the bench has only two seedlings left (the other seedlings are removed and the soil continues naturally); (c) the round wire sieve lying on the bench becomes a square wire sieve (same color, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "エプロンが緑",
+     "line": "壁の、エプロンが、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "苗の数が減る",
+     "line": "右の箱の、苗が、減りました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "ふるいが四角い",
+     "line": "ふるいが、四角く、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1573,8 +1874,51 @@
    "scene": "温室のカフェ",
    "level": "中級",
    "prompt": "Scene: a small cafe corner inside a greenhouse in winter. An elderly Japanese couple (the man in a brown cardigan, the woman in a blue sweater with a gray shawl) sit at a small round wooden table by a big glass window with a snowy garden behind. The woman pours tea from a ceramic teapot into a cup while the man looks at a small potted white cyclamen on the table. On the table are two cups, a sugar pot with a lid, a plate of cookies and a folded napkin. Beside the table stand a big potted lemon tree with yellow lemons, a wooden shelf with a few small plants and a cream-colored lamp hanging from the beam. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white cyclamen flowers in the small pot on the round table become bright pink (same shapes, same places); (b) all the yellow lemons on the lemon tree at the left become green (same shapes, same places); (c) the bunches of dried flowers hanging from the shelf at the upper right become purple (same shapes, same places).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "シクラメンがピンク",
+     "line": "テーブルの、シクラメンが、ピンクに、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "レモンが緑",
+     "line": "左の、レモンが、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "ドライフラワーが紫",
+     "line": "右上の、ドライフラワーが、紫に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1591,8 +1935,51 @@
    "scene": "雪の温室の小道",
    "level": "上級",
    "prompt": "Scene: a snowy path in a botanical garden in front of a big glass greenhouse, winter afternoon. An elderly Japanese couple (the man in a navy coat and gray scarf, the woman in a green coat and purple hat) walk slowly along the shoveled path toward the greenhouse door, the woman holding a paper cup of hot tea. At the side of the path are a small ticket hut with a window and a plain blank signboard on a post, a stone planter with winter pansies, a wooden bench with snow on it, a black iron lamp post, a green trash bin, and a bicycle rack with one bicycle. Snow-covered shrubs, bare trees and the glowing glass greenhouse fill the background. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white-gray door of the big greenhouse becomes green (same shape, same place); (b) the square window of the small ticket hut becomes a round window (same frame color, same place); (c) the black lantern head (the lamp hood) of the street lamp post becomes green (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "扉が緑",
+     "line": "温室の扉が、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "窓が丸い",
+     "line": "小屋の窓が、丸くなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "街灯の笠が緑",
+     "line": "街灯の笠が、緑に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
@@ -1609,8 +1996,51 @@
    "scene": "天窓の下のヤシ林",
    "level": "上級",
    "prompt": "Scene: inside the tallest hall of a greenhouse in winter, with palms reaching up to the glass roof. A Japanese gardener (navy jacket, green apron) opens a roof vent window with a long pole while an elderly man in a brown jacket sits on a stool and sketches a big palm in a sketchbook. Around them are a large tree fern, climbing vines on a trellis, three hanging baskets with ivy from the iron beams, a tool cart with a watering hose coiled on it, a round thermometer on a pillar, big clay pots with palms, and a small round stone fountain on the floor. Snow lies on the glass roof and the sky is pale. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
-   "edit_prompt": "",
-   "diffs": [],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the round thermometer on the wooden pillar becomes a square thermometer (same place); (b) the woven brown hanging basket at the upper right becomes black (the ivy stays the same, same place); (c) the pair of work gloves hanging on the handle of the tool cart becomes purple (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "温度計が四角い",
+     "line": "柱の温度計が、四角くなりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "つり下げの入れ物が黒",
+     "line": "右上の、つり下げの入れ物が、黒く、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "作業の手袋が紫",
+     "line": "台車の、手袋が、紫に、なりました。",
+     "box": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
    "answers_intro": "答えです。",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "hint_diff": null,
