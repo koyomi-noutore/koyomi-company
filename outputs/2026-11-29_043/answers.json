@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 680,
+   "outside_box_pixels_diff_gt15": 502,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -130,36 +130,36 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "岩の雪がない",
-     "line": "岩の、雪が、なくなりました。",
+     "type": "色",
+     "label": "岩のこけが青",
+     "line": "岩の、こけが、青く、なりました。",
      "box_px": [
-      390,
-      510,
-      610,
-      630
+      430,
+      545,
+      620,
+      705
      ],
      "box_screen": [
-      202,
-      264,
-      316,
-      326
+      222,
+      282,
+      321,
+      365
      ],
      "circle_a_screen": [
-      202,
-      264,
-      316,
-      326
+      222,
+      282,
+      321,
+      365
      ],
      "circle_b_screen": [
-      202,
-      264,
-      316,
-      326
+      222,
+      282,
+      321,
+      365
      ],
-     "object_w_px": 220,
-     "object_picture_width_pct": 11.85,
-     "object_screen_width_pct": 5.93,
+     "object_w_px": 215,
+     "object_picture_width_pct": 11.58,
+     "object_screen_width_pct": 5.79,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -994,7 +994,7 @@
     2056
    ],
    "scale_to_screen": 0.53333,
-   "outside_box_pixels_diff_gt15": 375,
+   "outside_box_pixels_diff_gt15": 259,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -1076,38 +1076,38 @@
     {
      "id": 3,
      "type": "色",
-     "label": "子どものマフラーが黄色",
-     "line": "子どものマフラーが、黄色に、なりました。",
+     "label": "おじいさんのマフラーが赤",
+     "line": "おじいさんの、マフラーが、赤く、なりました。",
      "box_px": [
-      1088,
-      1553,
-      1279,
-      1760
+      1335,
+      1335,
+      1525,
+      1550
      ],
      "box_screen": [
-      565,
-      812,
-      667,
-      922
+      697,
+      695,
+      798,
+      810
      ],
      "circle_a_screen": [
-      565,
-      812,
-      667,
-      922
+      697,
+      695,
+      798,
+      810
      ],
      "circle_b_screen": [
-      565,
-      812,
-      667,
-      922
+      697,
+      695,
+      798,
+      810
      ],
-     "object_w_px": 160,
-     "object_picture_width_pct": 8.89,
-     "object_screen_width_pct": 4.44,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.44,
+     "object_screen_width_pct": 4.72,
      "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "3",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,8 +1129,8 @@
     1971
    ],
    "scale_to_screen": 0.58252,
-   "outside_box_pixels_diff_gt15": 331,
-   "outside_box_max_distance_px": 5.0,
+   "outside_box_pixels_diff_gt15": 782,
+   "outside_box_max_distance_px": 6.0,
    "answers": [
     {
      "id": 1,
@@ -1199,10 +1199,10 @@
       382,
       1047
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 8.5,
-     "object_screen_width_pct": 4.25,
-     "in_level_range": false,
+     "object_w_px": 128,
+     "object_picture_width_pct": 7.77,
+     "object_screen_width_pct": 3.88,
+     "in_level_range": true,
      "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1211,8 +1211,8 @@
     {
      "id": 3,
      "type": "色",
-     "label": "アーチの石が青",
-     "line": "アーチの、石が、青く、なりました。",
+     "label": "アーチの石がピンク",
+     "line": "アーチの、石が、ピンクに、なりました。",
      "box_px": [
       1045,
       50,
@@ -1237,10 +1237,10 @@
       641,
       54
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 8.5,
-     "object_screen_width_pct": 4.25,
-     "in_level_range": false,
+     "object_w_px": 120,
+     "object_picture_width_pct": 7.28,
+     "object_screen_width_pct": 3.64,
+     "in_level_range": true,
      "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1345,9 +1345,9 @@
     },
     {
      "id": 3,
-     "type": "一部欠け",
-     "label": "にんじんの葉がない",
-     "line": "にんじんの、葉が、なくなりました。",
+     "type": "色",
+     "label": "にんじんの葉がピンク",
+     "line": "にんじんの、葉が、ピンクに、なりました。",
      "box_px": [
       610,
       1480,

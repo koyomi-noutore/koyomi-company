@@ -1,0 +1,3148 @@
+{
+ "episode": "2026-11-30_042",
+ "season": "冬",
+ "topics": [
+  "雪のバス停と田舎道"
+ ],
+ "note": "第42回（冬：雪のバス停と田舎道・全10問・新規）。画風は案Y（水彩・主役大きく）＋自然な一つの場面（見本：第44回の新方式）。サムネ・タイトルは仮。ショートは作らない。",
+ "youtube": {
+  "title": "【間違い探し】高齢者の認知症予防｜雪のバス停と田舎道 全10問",
+  "description_file": "description.md",
+  "publish_plan": "未定（CEOが決める）"
+ },
+ "screens": {
+  "opening_title": "雪のバス停と田舎道の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "バスの語源",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "知っていますか？",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "もとはラテン語の",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "「オムニバス」",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "「みんなのために」",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "という意味から",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "バス停の達人"
+   ],
+   [
+    "22〜29個",
+    "田舎道の名人"
+   ],
+   [
+    "11〜21個",
+    "雪道の見習い"
+   ],
+   [
+    "0〜10個",
+    "待合小屋でひと休み"
+   ]
+  ],
+  "ending_note": "見習いさんも、毎日ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "endscreen_at": 9.0,
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  }
+ },
+ "timeline": {
+  "total": 1176.0,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 589.0,
+   "7": 699.0,
+   "8": 809.0,
+   "9": 919.0,
+   "10": 1029.0
+  },
+  "unchiku": [
+   557.0,
+   589.0
+  ],
+  "ending": [
+   1139.0,
+   1176.0
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "バス停の間違い探し、10問。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [
+   {
+    "id": "u1",
+    "at": 0.0,
+    "text": "ここでひと休み。こよみ先生の季節のお話です。",
+    "face": "smile",
+    "until": 7.0
+   },
+   {
+    "id": "u2",
+    "at": 7.0,
+    "text": "バスの語源、知っていますか？",
+    "face": "think",
+    "until": 15.0
+   },
+   {
+    "id": "u3",
+    "at": 15.0,
+    "text": "もとは、ラテン語の、オムニバスで、「みんなのために」という意味でした。",
+    "face": "surprise",
+    "until": 25.0
+   },
+   {
+    "id": "u4",
+    "at": 25.0,
+    "text": "みんなの乗り物、という意味から、バスと呼ばれたと、言われます。",
+    "face": "wink",
+    "until": 32.0
+   }
+  ],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 10.2,
+    "text": "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "face": "smile",
+    "until": 21.0
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
+    "face": "wink",
+    "until": 36.0
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ]
+ },
+ "readings": [
+  [
+   "道しるべ",
+   "みちしるべ"
+  ],
+  [
+   "白菜を収穫して台車に積む",
+   "はくさいをしゅうかくしてだいしゃにつむ"
+  ],
+  [
+   "お地蔵さんの雪をはらう",
+   "おじぞうさんのゆきをはらう"
+  ],
+  [
+   "軒先に干し大根をつるす",
+   "のきさきにほしだいこんをつるす"
+  ],
+  [
+   "待合小屋でバスを待つ",
+   "まちあいごやでバスをまつ"
+  ],
+  [
+   "買い物から帰る田舎道",
+   "かいものからかえるいなかみち"
+  ],
+  [
+   "バス停で一服のお茶",
+   "バスていでいっぷくのおちゃ"
+  ],
+  [
+   "自転車を押して帰る",
+   "じてんしゃをおしてかえる"
+  ],
+  [
+   "雪かきをする朝",
+   "ゆきかきをするあさ"
+  ],
+  [
+   "バスに乗り込む",
+   "バスにのりこむ"
+  ],
+  [
+   "遠くの家の煙突",
+   "とおくのいえのえんとつ"
+  ],
+  [
+   "後ろの反射板",
+   "うしろのはんしゃばん"
+  ],
+  [
+   "首の手ぬぐい",
+   "くびのてぬぐい"
+  ],
+  [
+   "お地蔵さん",
+   "おじぞうさん"
+  ],
+  [
+   "薪を運ぶ",
+   "まきをはこぶ"
+  ],
+  [
+   "郵便受け",
+   "ゆうびんうけ"
+  ],
+  [
+   "干し大根",
+   "ほしだいこん"
+  ],
+  [
+   "積み石",
+   "つみいし"
+  ],
+  [
+   "道ばた",
+   "みちばた"
+  ],
+  [
+   "自転車",
+   "じてんしゃ"
+  ],
+  [
+   "縄の束",
+   "なわのたば"
+  ],
+  [
+   "反射板",
+   "はんしゃばん"
+  ],
+  [
+   "台車",
+   "だいしゃ"
+  ],
+  [
+   "頭巾",
+   "ずきん"
+  ],
+  [
+   "白菜",
+   "はくさい"
+  ],
+  [
+   "煙突",
+   "えんとつ"
+  ],
+  [
+   "地蔵",
+   "じぞう"
+  ],
+  [
+   "雪",
+   "ゆき"
+  ],
+  [
+   "松",
+   "まつ"
+  ],
+  [
+   "バス停",
+   "バスてい"
+  ],
+  [
+   "雪のバス停の間違い探し",
+   "ゆきのバスていのまちがいさがし"
+  ],
+  [
+   "呼ばれる",
+   "よばれる"
+  ],
+  [
+   "乗り物",
+   "のりもの"
+  ],
+  [
+   "乗れる",
+   "のれる"
+  ],
+  [
+   "意味",
+   "いみ"
+  ],
+  [
+   "語源",
+   "ごげん"
+  ],
+  [
+   "ラテン語",
+   "ラテンご"
+  ],
+  [
+   "水差し",
+   "みずさし"
+  ],
+  [
+   "窓の外",
+   "まどのそと"
+  ],
+  [
+   "家",
+   "いえ"
+  ],
+  [
+   "化粧水",
+   "けしょうすい"
+  ],
+  [
+   "青い線",
+   "あおいせん"
+  ],
+  [
+   "縁側の毛糸巻き",
+   "えんがわのけいとまき"
+  ],
+  [
+   "できたマフラー",
+   "できたマフラー"
+  ],
+  [
+   "鏡の前の帽子",
+   "かがみのまえのぼうし"
+  ],
+  [
+   "毛糸の棚",
+   "けいとのたな"
+  ],
+  [
+   "編んだ靴下の部屋干し",
+   "あんだくつしたのへやぼし"
+  ],
+  [
+   "夫のベスト",
+   "おっとのベスト"
+  ],
+  [
+   "夫婦",
+   "ふうふ"
+  ],
+  [
+   "知って",
+   "しって"
+  ],
+  [
+   "毛糸の巻き取り",
+   "けいとのまきとり"
+  ],
+  [
+   "毛糸玉を巻く",
+   "けいとだまをまく"
+  ],
+  [
+   "布団",
+   "ふとん"
+  ],
+  [
+   "箱のつまみ",
+   "はこのつまみ"
+  ],
+  [
+   "お菓子の器",
+   "おかしのうつわ"
+  ],
+  [
+   "お菓子",
+   "おかし"
+  ],
+  [
+   "こけし",
+   "こけし"
+  ],
+  [
+   "急須",
+   "きゅうす"
+  ],
+  [
+   "編みかけ",
+   "あみかけ"
+  ],
+  [
+   "石灯籠",
+   "いしどうろう"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "盆栽",
+   "ぼんさい"
+  ],
+  [
+   "毛糸玉",
+   "けいとだま"
+  ],
+  [
+   "水色",
+   "みずいろ"
+  ],
+  [
+   "器",
+   "うつわ"
+  ],
+  [
+   "四角く",
+   "しかくく"
+  ],
+  [
+   "丸い玉",
+   "まるいたま"
+  ],
+  [
+   "房",
+   "ふさ"
+  ],
+  [
+   "紺色",
+   "こんいろ"
+  ],
+  [
+   "引き出し",
+   "ひきだし"
+  ],
+  [
+   "開きました",
+   "ひらきました"
+  ],
+  [
+   "明かり",
+   "あかり"
+  ],
+  [
+   "小箱",
+   "こばこ"
+  ],
+  [
+   "布",
+   "ぬの"
+  ],
+  [
+   "模様",
+   "もよう"
+  ],
+  [
+   "魔法びん",
+   "まほうびん"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "穴",
+   "あな"
+  ],
+  [
+   "編み針",
+   "あみばり"
+  ],
+  [
+   "缶",
+   "かん"
+  ],
+  [
+   "丸い車",
+   "まるいくるま"
+  ],
+  [
+   "手ぶくろ",
+   "てぶくろ"
+  ],
+  [
+   "花びん",
+   "かびん"
+  ],
+  [
+   "湯のみ",
+   "ゆのみ"
+  ],
+  [
+   "机",
+   "つくえ"
+  ],
+  [
+   "右下",
+   "みぎした"
+  ],
+  [
+   "左下",
+   "ひだりした"
+  ],
+  [
+   "右上",
+   "みぎうえ"
+  ],
+  [
+   "左上",
+   "ひだりうえ"
+  ],
+  [
+   "緑",
+   "みどり"
+  ],
+  [
+   "青く",
+   "あおく"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "大きく",
+   "おおきく"
+  ],
+  [
+   "こたつで編み物",
+   "こたつであみもの"
+  ],
+  [
+   "縁側で毛糸玉を巻く",
+   "えんがわでけいとだまをまく"
+  ],
+  [
+   "夫婦で毛糸の巻き取り",
+   "ふうふでけいとのまきとり"
+  ],
+  [
+   "できたマフラーを広げる",
+   "できたマフラーをひろげる"
+  ],
+  [
+   "手芸箱の片づけ",
+   "しゅげいばこのかたづけ"
+  ],
+  [
+   "鏡の前で帽子をかぶる",
+   "かがみのまえでぼうしをかぶる"
+  ],
+  [
+   "お茶でひと休み",
+   "おちゃでひとやすみ"
+  ],
+  [
+   "毛糸を棚にしまう",
+   "けいとをたなにしまう"
+  ],
+  [
+   "編んだ靴下を干す",
+   "あんだくつしたをほす"
+  ],
+  [
+   "夫にベストを合わせる",
+   "おっとにベストをあわせる"
+  ],
+  [
+   "編み物の居間",
+   "あみもののいま"
+  ],
+  [
+   "編み物",
+   "あみもの"
+  ],
+  [
+   "編んだ",
+   "あんだ"
+  ],
+  [
+   "靴下",
+   "くつした"
+  ],
+  [
+   "江戸時代",
+   "えどじだい"
+  ],
+  [
+   "一緒",
+   "いっしょ"
+  ],
+  [
+   "言葉",
+   "ことば"
+  ],
+  [
+   "伝わった",
+   "つたわった"
+  ],
+  [
+   "言われます",
+   "いわれます"
+  ],
+  [
+   "スペイン語",
+   "スペインご"
+  ],
+  [
+   "雪の和菓子屋の店先",
+   "ゆきのわがしやのみせさき"
+  ],
+  [
+   "蒸しまんじゅうの店",
+   "むしまんじゅうのみせ"
+  ],
+  [
+   "羊羹の店",
+   "ようかんのみせ"
+  ],
+  [
+   "最中の店先",
+   "もなかのみせさき"
+  ],
+  [
+   "お茶席のひととき",
+   "おちゃせきのひととき"
+  ],
+  [
+   "大福づくりの作業場",
+   "だいふくづくりのさぎょうば"
+  ],
+  [
+   "和菓子屋の店の中",
+   "わがしやのみせのなか"
+  ],
+  [
+   "和菓子屋の勝手口",
+   "わがしやのかってぐち"
+  ],
+  [
+   "雪の庭の一服",
+   "ゆきのにわのいっぷく"
+  ],
+  [
+   "和菓子屋の帰り道",
+   "わがしやのかえりみち"
+  ],
+  [
+   "和菓子屋",
+   "わがしや"
+  ],
+  [
+   "和菓子",
+   "わがし"
+  ],
+  [
+   "羊羹",
+   "ようかん"
+  ],
+  [
+   "最中",
+   "もなか"
+  ],
+  [
+   "麻袋",
+   "あさぶくろ"
+  ],
+  [
+   "落雁",
+   "らくがん"
+  ],
+  [
+   "大福",
+   "だいふく"
+  ],
+  [
+   "小豆",
+   "あずき"
+  ],
+  [
+   "汁物",
+   "しるもの"
+  ],
+  [
+   "お坊さん",
+   "おぼうさん"
+  ],
+  [
+   "似せて",
+   "にせて"
+  ],
+  [
+   "肉",
+   "にく"
+  ],
+  [
+   "羊",
+   "ひつじ"
+  ],
+  [
+   "茶碗",
+   "ちゃわん"
+  ],
+  [
+   "風呂敷包み",
+   "ふろしきづつみ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "巾着",
+   "きんちゃく"
+  ],
+  [
+   "木べら",
+   "きべら"
+  ],
+  [
+   "湯たんぽ",
+   "ゆたんぽ"
+  ],
+  [
+   "切れ",
+   "きれ"
+  ],
+  [
+   "花瓶",
+   "かびん"
+  ],
+  [
+   "波",
+   "なみ"
+  ],
+  [
+   "めん棒",
+   "めんぼう"
+  ],
+  [
+   "縦向き",
+   "たてむき"
+  ],
+  [
+   "茶入れ",
+   "ちゃいれ"
+  ],
+  [
+   "茶筅",
+   "ちゃせん"
+  ],
+  [
+   "逆さ",
+   "さかさ"
+  ],
+  [
+   "石臼",
+   "いしうす"
+  ],
+  [
+   "棒",
+   "ぼう"
+  ],
+  [
+   "木の盆",
+   "きのぼん"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "竹の皮",
+   "たけのかわ"
+  ],
+  [
+   "灰色",
+   "はいいろ"
+  ],
+  [
+   "ひも巻き",
+   "ひもまき"
+  ],
+  [
+   "重ねた箱",
+   "かさねたはこ"
+  ],
+  [
+   "筆",
+   "ふで"
+  ],
+  [
+   "砂糖つぼ",
+   "さとうつぼ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "帯",
+   "おび"
+  ],
+  [
+   "練り切り",
+   "ねりきり"
+  ],
+  [
+   "手元",
+   "てもと"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "つながり",
+   "つながり"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "水がめ",
+   "みずがめ"
+  ],
+  [
+   "かじった跡",
+   "かじったあと"
+  ],
+  [
+   "つまみ",
+   "つまみ"
+  ],
+  [
+   "杵",
+   "きね"
+  ],
+  [
+   "鹿威し",
+   "ししおどし"
+  ],
+  [
+   "水がめ",
+   "みずがめ"
+  ],
+  [
+   "毛氈",
+   "もうせん"
+  ],
+  [
+   "手押し車",
+   "ておしぐるま"
+  ],
+  [
+   "車輪",
+   "しゃりん"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "ピンク",
+   "ピンク"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "同じ",
+   "おなじ"
+  ],
+  [
+   "縁側のみかんと猫",
+   "えんがわのみかんとねこ"
+  ],
+  [
+   "縁側のお茶の時間",
+   "えんがわのおちゃのじかん"
+  ],
+  [
+   "雪うさぎの耳の葉",
+   "ゆきうさぎのみみのは"
+  ],
+  [
+   "雪だるまと冬の朝",
+   "ゆきだるまとふゆのあさ"
+  ],
+  [
+   "こたつのみかん",
+   "こたつのみかん"
+  ],
+  [
+   "みかんの木の庭",
+   "みかんのきのにわ"
+  ],
+  [
+   "雪うさぎの縁側",
+   "ゆきうさぎのえんがわ"
+  ],
+  [
+   "縁側のひなた",
+   "えんがわのひなた"
+  ],
+  [
+   "みかん箱と猫",
+   "みかんばことねこ"
+  ],
+  [
+   "雪だるまの庭",
+   "ゆきだるまのにわ"
+  ],
+  [
+   "冬の朝の窓辺",
+   "ふゆのあさのまどべ"
+  ],
+  [
+   "時計の文字盤",
+   "とけいのもじばん"
+  ],
+  [
+   "雪だるまの鼻",
+   "ゆきだるまのはな"
+  ],
+  [
+   "間違い探し",
+   "まちがいさがし"
+  ],
+  [
+   "雪かきの道",
+   "ゆきかきのみち"
+  ],
+  [
+   "雪の玄関先",
+   "ゆきのげんかんさき"
+  ],
+  [
+   "麦わら帽子",
+   "むぎわらぼうし"
+  ],
+  [
+   "色えんぴつ",
+   "いろえんぴつ"
+  ],
+  [
+   "ひょうたん",
+   "ひょうたん"
+  ],
+  [
+   "手ぶくろ",
+   "てぶくろ"
+  ],
+  [
+   "七味入れ",
+   "しちみいれ"
+  ],
+  [
+   "はし置き",
+   "はしおき"
+  ],
+  [
+   "赤とんぼ",
+   "あかとんぼ"
+  ],
+  [
+   "お月さま",
+   "おつきさま"
+  ],
+  [
+   "火ばさみ",
+   "ひばさみ"
+  ],
+  [
+   "赤いふた",
+   "あかいふた"
+  ],
+  [
+   "大学いも",
+   "だいがくいも"
+  ],
+  [
+   "反対向き",
+   "はんたいむき"
+  ],
+  [
+   "昼ごはん",
+   "ひるごはん"
+  ],
+  [
+   "続いて",
+   "つづいて"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "休み場",
+   "やすみば"
+  ],
+  [
+   "飛ばし",
+   "とばし"
+  ],
+  [
+   "茶わん",
+   "ちゃわん"
+  ],
+  [
+   "鉢植え",
+   "はちうえ"
+  ],
+  [
+   "丸ごと",
+   "まるごと"
+  ],
+  [
+   "通り道",
+   "とおりみち"
+  ],
+  [
+   "大丈夫",
+   "だいじょうぶ"
+  ],
+  [
+   "難しい",
+   "むずかしい"
+  ],
+  [
+   "段の上",
+   "だんのうえ"
+  ],
+  [
+   "雪の上",
+   "ゆきのうえ"
+  ],
+  [
+   "植木鉢",
+   "うえきばち"
+  ],
+  [
+   "花びん",
+   "かびん"
+  ],
+  [
+   "湯のみ",
+   "ゆのみ"
+  ],
+  [
+   "赤い実",
+   "あかいみ"
+  ],
+  [
+   "長いす",
+   "ながいす"
+  ],
+  [
+   "新そば",
+   "しんそば"
+  ],
+  [
+   "干し柿",
+   "ほしがき"
+  ],
+  [
+   "鉄びん",
+   "てつびん"
+  ],
+  [
+   "酉の市",
+   "とりのいち"
+  ],
+  [
+   "飛び石",
+   "とびいし"
+  ],
+  [
+   "掛け軸",
+   "かけじく"
+  ],
+  [
+   "切り株",
+   "きりかぶ"
+  ],
+  [
+   "石灯籠",
+   "いしどうろう"
+  ],
+  [
+   "少なく",
+   "すくなく"
+  ],
+  [
+   "向いて",
+   "むいて"
+  ],
+  [
+   "まん中",
+   "まんなか"
+  ],
+  [
+   "ゆで卵",
+   "ゆでたまご"
+  ],
+  [
+   "右はし",
+   "みぎはし"
+  ],
+  [
+   "茶色い",
+   "ちゃいろい"
+  ],
+  [
+   "花びら",
+   "はなびら"
+  ],
+  [
+   "土なべ",
+   "どなべ"
+  ],
+  [
+   "玉ねぎ",
+   "たまねぎ"
+  ],
+  [
+   "変わり",
+   "かわり"
+  ],
+  [
+   "落ち葉",
+   "おちば"
+  ],
+  [
+   "黄色い",
+   "きいろい"
+  ],
+  [
+   "大きく",
+   "おおきく"
+  ],
+  [
+   "舞って",
+   "まって"
+  ],
+  [
+   "葉っぱ",
+   "はっぱ"
+  ],
+  [
+   "魔法瓶",
+   "まほうびん"
+  ],
+  [
+   "小さな",
+   "ちいさな"
+  ],
+  [
+   "第1問",
+   "だいいちもん"
+  ],
+  [
+   "第2問",
+   "だいにもん"
+  ],
+  [
+   "第3問",
+   "だいさんもん"
+  ],
+  [
+   "第4問",
+   "だいよんもん"
+  ],
+  [
+   "第5問",
+   "だいごもん"
+  ],
+  [
+   "60秒",
+   "ろくじゅうびょう"
+  ],
+  [
+   "30秒",
+   "さんじゅうびょう"
+  ],
+  [
+   "10秒",
+   "じゅうびょう"
+  ],
+  [
+   "小さく",
+   "ちいさく"
+  ],
+  [
+   "取っ手",
+   "とって"
+  ],
+  [
+   "木の札",
+   "きのふだ"
+  ],
+  [
+   "大きな",
+   "おおきな"
+  ],
+  [
+   "前かけ",
+   "まえかけ"
+  ],
+  [
+   "結び目",
+   "むすびめ"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "芋煮会",
+   "いもにかい"
+  ],
+  [
+   "秋景色",
+   "あきげしき"
+  ],
+  [
+   "地面",
+   "じめん"
+  ],
+  [
+   "里山",
+   "さとやま"
+  ],
+  [
+   "狩り",
+   "がり"
+  ],
+  [
+   "巣箱",
+   "すばこ"
+  ],
+  [
+   "長靴",
+   "ながぐつ"
+  ],
+  [
+   "毛糸",
+   "けいと"
+  ],
+  [
+   "山道",
+   "やまみち"
+  ],
+  [
+   "胞子",
+   "ほうし"
+  ],
+  [
+   "菌類",
+   "きんるい"
+  ],
+  [
+   "酵母",
+   "こうぼ"
+  ],
+  [
+   "仲間",
+   "なかま"
+  ],
+  [
+   "称号",
+   "しょうごう"
+  ],
+  [
+   "時計",
+   "とけい"
+  ],
+  [
+   "お盆",
+   "おぼん"
+  ],
+  [
+   "栄養",
+   "えいよう"
+  ],
+  [
+   "登録",
+   "とうろく"
+  ],
+  [
+   "毎朝",
+   "まいあさ"
+  ],
+  [
+   "動画",
+   "どうが"
+  ],
+  [
+   "画面",
+   "がめん"
+  ],
+  [
+   "挑戦",
+   "ちょうせん"
+  ],
+  [
+   "違い",
+   "ちがい"
+  ],
+  [
+   "1羽",
+   "いちわ"
+  ],
+  [
+   "小鳥",
+   "ことり"
+  ],
+  [
+   "左の",
+   "ひだりの"
+  ],
+  [
+   "急須",
+   "きゅうす"
+  ],
+  [
+   "屋根",
+   "やね"
+  ],
+  [
+   "小屋",
+   "こや"
+  ],
+  [
+   "縁側",
+   "えんがわ"
+  ],
+  [
+   "朝市",
+   "あさいち"
+  ],
+  [
+   "お皿",
+   "おさら"
+  ],
+  [
+   "1匹",
+   "いっぴき"
+  ],
+  [
+   "お茶",
+   "おちゃ"
+  ],
+  [
+   "金色",
+   "きんいろ"
+  ],
+  [
+   "熊手",
+   "くまで"
+  ],
+  [
+   "飾り",
+   "かざり"
+  ],
+  [
+   "白く",
+   "しろく"
+  ],
+  [
+   "掛け",
+   "かけ"
+  ],
+  [
+   "漬物",
+   "つけもの"
+  ],
+  [
+   "軍手",
+   "ぐんて"
+  ],
+  [
+   "茶色",
+   "ちゃいろ"
+  ],
+  [
+   "風鈴",
+   "ふうりん"
+  ],
+  [
+   "黒板",
+   "こくばん"
+  ],
+  [
+   "反対",
+   "はんたい"
+  ],
+  [
+   "片方",
+   "かたほう"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "赤く",
+   "あかく"
+  ],
+  [
+   "青く",
+   "あおく"
+  ],
+  [
+   "赤い",
+   "あかい"
+  ],
+  [
+   "筆箱",
+   "ふでばこ"
+  ],
+  [
+   "木箱",
+   "きばこ"
+  ],
+  [
+   "湯気",
+   "ゆげ"
+  ],
+  [
+   "紙袋",
+   "かみぶくろ"
+  ],
+  [
+   "消え",
+   "きえ"
+  ],
+  [
+   "付き",
+   "つき"
+  ],
+  [
+   "水筒",
+   "すいとう"
+  ],
+  [
+   "帽子",
+   "ぼうし"
+  ],
+  [
+   "上級",
+   "じょうきゅう"
+  ],
+  [
+   "中級",
+   "ちゅうきゅう"
+  ],
+  [
+   "初級",
+   "しょきゅう"
+  ],
+  [
+   "黒い",
+   "くろい"
+  ],
+  [
+   "一本",
+   "いっぽん"
+  ],
+  [
+   "高く",
+   "たかく"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "青い",
+   "あおい"
+  ],
+  [
+   "白い",
+   "しろい"
+  ],
+  [
+   "後半",
+   "こうはん"
+  ],
+  [
+   "最後",
+   "さいご"
+  ],
+  [
+   "難問",
+   "なんもん"
+  ],
+  [
+   "問題",
+   "もんだい"
+  ],
+  [
+   "答え",
+   "こたえ"
+  ],
+  [
+   "少し",
+   "すこし"
+  ],
+  [
+   "大根",
+   "だいこん"
+  ],
+  [
+   "小皿",
+   "こざら"
+  ],
+  [
+   "向き",
+   "むき"
+  ],
+  [
+   "一つ",
+   "ひとつ"
+  ],
+  [
+   "模様",
+   "もよう"
+  ],
+  [
+   "下駄",
+   "げた"
+  ],
+  [
+   "金属",
+   "きんぞく"
+  ],
+  [
+   "無く",
+   "なく"
+  ],
+  [
+   "増え",
+   "ふえ"
+  ],
+  [
+   "向い",
+   "むい"
+  ],
+  [
+   "金具",
+   "かなぐ"
+  ],
+  [
+   "一枚",
+   "いちまい"
+  ],
+  [
+   "真上",
+   "まうえ"
+  ],
+  [
+   "屋台",
+   "やたい"
+  ],
+  [
+   "銭湯",
+   "せんとう"
+  ],
+  [
+   "今日",
+   "きょう"
+  ],
+  [
+   "山門",
+   "さんもん"
+  ],
+  [
+   "川辺",
+   "かわべ"
+  ],
+  [
+   "お面",
+   "おめん"
+  ],
+  [
+   "銀色",
+   "ぎんいろ"
+  ],
+  [
+   "丸い",
+   "まるい"
+  ],
+  [
+   "手前",
+   "てまえ"
+  ],
+  [
+   "座る",
+   "すわる"
+  ],
+  [
+   "重ね",
+   "かさね"
+  ],
+  [
+   "減り",
+   "へり"
+  ],
+  [
+   "芋煮",
+   "いもに"
+  ],
+  [
+   "川原",
+   "かわら"
+  ],
+  [
+   "里芋",
+   "さといも"
+  ],
+  [
+   "夕方",
+   "ゆうがた"
+  ],
+  [
+   "山形",
+   "やまがた"
+  ],
+  [
+   "宮城",
+   "みやぎ"
+  ],
+  [
+   "牛肉",
+   "ぎゅうにく"
+  ],
+  [
+   "豚肉",
+   "ぶたにく"
+  ],
+  [
+   "土地",
+   "とち"
+  ],
+  [
+   "家庭",
+   "かてい"
+  ],
+  [
+   "岩",
+   "いわ"
+  ],
+  [
+   "栗",
+   "くり"
+  ],
+  [
+   "裏",
+   "うら"
+  ],
+  [
+   "皮",
+   "かわ"
+  ],
+  [
+   "石",
+   "いし"
+  ],
+  [
+   "木",
+   "き"
+  ],
+  [
+   "庭",
+   "にわ"
+  ],
+  [
+   "猫",
+   "ねこ"
+  ],
+  [
+   "実",
+   "み"
+  ],
+  [
+   "番",
+   "ばん"
+  ],
+  [
+   "柱",
+   "はしら"
+  ],
+  [
+   "棚",
+   "たな"
+  ],
+  [
+   "鈴",
+   "すず"
+  ],
+  [
+   "菊",
+   "きく"
+  ],
+  [
+   "器",
+   "うつわ"
+  ],
+  [
+   "花",
+   "はな"
+  ],
+  [
+   "前",
+   "まえ"
+  ],
+  [
+   "笠",
+   "かさ"
+  ],
+  [
+   "鉢",
+   "はち"
+  ],
+  [
+   "柿",
+   "かき"
+  ],
+  [
+   "台",
+   "だい"
+  ],
+  [
+   "軒",
+   "のき"
+  ],
+  [
+   "鐘",
+   "かね"
+  ],
+  [
+   "竹",
+   "たけ"
+  ],
+  [
+   "枝",
+   "えだ"
+  ],
+  [
+   "絵",
+   "え"
+  ],
+  [
+   "上",
+   "うえ"
+  ],
+  [
+   "緑",
+   "みどり"
+  ],
+  [
+   "机",
+   "つくえ"
+  ],
+  [
+   "数",
+   "かず"
+  ],
+  [
+   "形",
+   "かたち"
+  ],
+  [
+   "先",
+   "さき"
+  ],
+  [
+   "下",
+   "した"
+  ],
+  [
+   "輪",
+   "わ"
+  ],
+  [
+   "針",
+   "はり"
+  ],
+  [
+   "牛",
+   "うし"
+  ],
+  [
+   "左",
+   "ひだり"
+  ],
+  [
+   "右",
+   "みぎ"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "刃",
+   "は"
+  ],
+  [
+   "量",
+   "りょう"
+  ],
+  [
+   "苗",
+   "なえ"
+  ],
+  [
+   "丸",
+   "まる"
+  ],
+  [
+   "桶",
+   "おけ"
+  ],
+  [
+   "火",
+   "ひ"
+  ],
+  [
+   "葉",
+   "は"
+  ],
+  [
+   "色",
+   "いろ"
+  ],
+  [
+   "鍋",
+   "なべ"
+  ],
+  [
+   "畑",
+   "はたけ"
+  ],
+  [
+   "壁",
+   "かべ"
+  ],
+  [
+   "紋",
+   "もん"
+  ],
+  [
+   "星",
+   "ほし"
+  ],
+  [
+   "銀",
+   "ぎん"
+  ],
+  [
+   "味",
+   "あじ"
+  ],
+  [
+   "近い",
+   "ちかい"
+  ],
+  [
+   "細長",
+   "ほそなが"
+  ],
+  [
+   "松ぼっくり",
+   "まつぼっくり"
+  ],
+  [
+   "毛糸玉",
+   "けいとだま"
+  ],
+  [
+   "水玉",
+   "みずたま"
+  ],
+  [
+   "耳あて",
+   "みみあて"
+  ],
+  [
+   "細長い",
+   "ほそながい"
+  ],
+  [
+   "缶",
+   "かん"
+  ],
+  [
+   "紙ぶくろ",
+   "かみぶくろ"
+  ],
+  [
+   "雪玉",
+   "ゆきだま"
+  ],
+  [
+   "雪だるま",
+   "ゆきだるま"
+  ],
+  [
+   "雪の公園",
+   "ゆきのこうえん"
+  ],
+  [
+   "公園",
+   "こうえん"
+  ],
+  [
+   "丘",
+   "おか"
+  ],
+  [
+   "親子",
+   "おやこ"
+  ],
+  [
+   "由来",
+   "ゆらい"
+  ],
+  [
+   "東屋",
+   "あずまや"
+  ],
+  [
+   "玉が",
+   "たまが"
+  ],
+  [
+   "日本",
+   "にほん"
+  ],
+  [
+   "名前",
+   "なまえ"
+  ],
+  [
+   "似て",
+   "にて"
+  ],
+  [
+   "説",
+   "せつ"
+  ],
+  [
+   "多い",
+   "おおい"
+  ],
+  [
+   "腰かけ",
+   "こしかけ"
+  ],
+  [
+   "雪見障子",
+   "ゆきみしょうじ"
+  ],
+  [
+   "露天風呂",
+   "ろてんぶろ"
+  ],
+  [
+   "雪見",
+   "ゆきみ"
+  ],
+  [
+   "障子",
+   "しょうじ"
+  ],
+  [
+   "縁台",
+   "えんだい"
+  ],
+  [
+   "湯上がり",
+   "ゆあがり"
+  ],
+  [
+   "水差し",
+   "みずさし"
+  ],
+  [
+   "水色",
+   "みずいろ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "置物",
+   "おきもの"
+  ],
+  [
+   "雪景色",
+   "ゆきげしき"
+  ],
+  [
+   "景色",
+   "けしき"
+  ],
+  [
+   "部屋",
+   "へや"
+  ],
+  [
+   "座った",
+   "すわった"
+  ],
+  [
+   "上げる",
+   "あげる"
+  ],
+  [
+   "半分",
+   "はんぶん"
+  ],
+  [
+   "雪の庭",
+   "ゆきのにわ"
+  ],
+  [
+   "竹垣",
+   "たけがき"
+  ],
+  [
+   "2つ",
+   "ふたつ"
+  ],
+  [
+   "柄",
+   "え"
+  ],
+  [
+   "串",
+   "くし"
+  ],
+  [
+   "2本",
+   "にほん"
+  ],
+  [
+   "富士山",
+   "ふじさん"
+  ],
+  [
+   "湯船",
+   "ゆぶね"
+  ],
+  [
+   "脱衣所",
+   "だついじょ"
+  ],
+  [
+   "下駄箱",
+   "げたばこ"
+  ],
+  [
+   "洗い場",
+   "あらいば"
+  ],
+  [
+   "番台",
+   "ばんだい"
+  ],
+  [
+   "牛乳",
+   "ぎゅうにゅう"
+  ],
+  [
+   "玄関",
+   "げんかん"
+  ],
+  [
+   "東京",
+   "とうきょう"
+  ],
+  [
+   "描か",
+   "えがか"
+  ],
+  [
+   "百年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "100年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "真ん中",
+   "まんなか"
+  ],
+  [
+   "真中",
+   "まんなか"
+  ],
+  [
+   "線",
+   "せん"
+  ],
+  [
+   "餅つき",
+   "もちつき"
+  ],
+  [
+   "餅",
+   "もち"
+  ],
+  [
+   "結果発表",
+   "けっかはっぴょう"
+  ],
+  [
+   "お椀",
+   "おわん"
+  ],
+  [
+   "椀",
+   "わん"
+  ],
+  [
+   "土間",
+   "どま"
+  ],
+  [
+   "軒下",
+   "のきした"
+  ],
+  [
+   "道具だな",
+   "どうぐだな"
+  ],
+  [
+   "もち米",
+   "もちごめ"
+  ],
+  [
+   "ご存じ",
+   "ごぞんじ"
+  ],
+  [
+   "強い",
+   "つよい"
+  ],
+  [
+   "釜",
+   "かま"
+  ],
+  [
+   "土のつぼ",
+   "つちのつぼ"
+  ],
+  [
+   "大根おろし",
+   "だいこんおろし"
+  ],
+  [
+   "ひしゃく",
+   "ひしゃく"
+  ],
+  [
+   "本",
+   "ほん"
+  ],
+  [
+   "きな粉",
+   "きなこ"
+  ],
+  [
+   "紫",
+   "むらさき"
+  ],
+  [
+   "すずめ",
+   "すずめ"
+  ],
+  [
+   "凧",
+   "たこ"
+  ],
+  [
+   "河原",
+   "かわら"
+  ],
+  [
+   "杭",
+   "くい"
+  ],
+  [
+   "土手",
+   "どて"
+  ],
+  [
+   "枯れすすき",
+   "かれすすき"
+  ],
+  [
+   "作業台",
+   "さぎょうだい"
+  ],
+  [
+   "橋",
+   "はし"
+  ],
+  [
+   "糸巻き",
+   "いとまき"
+  ],
+  [
+   "左上",
+   "ひだりうえ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "2枚",
+   "にまい"
+  ],
+  [
+   "減りました",
+   "へりました"
+  ],
+  [
+   "呼ばれ",
+   "よばれ"
+  ],
+  [
+   "似ている",
+   "にている"
+  ],
+  [
+   "上がる",
+   "あがる"
+  ],
+  [
+   "見上げる",
+   "みあげる"
+  ],
+  [
+   "楽しい",
+   "たのしい"
+  ],
+  [
+   "全5問",
+   "ぜんごもん"
+  ],
+  [
+   "右向き",
+   "みぎむき"
+  ],
+  [
+   "かご",
+   "かご"
+  ],
+  [
+   "おけ",
+   "おけ"
+  ],
+  [
+   "スズメ",
+   "スズメ"
+  ],
+  [
+   "向きを変え",
+   "むきを、かえ"
+  ],
+  [
+   "左向き",
+   "ひだりむき"
+  ],
+  [
+   "マフラー",
+   "マフラー"
+  ],
+  [
+   "雪国",
+   "ゆきぐに"
+  ],
+  [
+   "古民家",
+   "こみんか"
+  ],
+  [
+   "囲炉裏",
+   "いろり"
+  ],
+  [
+   "自在鉤",
+   "じざいかぎ"
+  ],
+  [
+   "鉄瓶",
+   "てつびん"
+  ],
+  [
+   "火加減",
+   "ひかげん"
+  ],
+  [
+   "知恵",
+   "ちえ"
+  ],
+  [
+   "昔の",
+   "むかしの"
+  ]
+ ],
+ "voice_override": {
+  "op2": "だんだん、むずかしくなります。",
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "e1": "これで、じゅうもん、おしまいです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+  "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q2_go": "では、にもんめ。どうぞ。",
+  "q3_go": "では、さんもんめ。どうぞ。",
+  "q4_go": "では、よんもんめ。どうぞ。",
+  "q5_go": "では、ごもんめ。どうぞ。",
+  "q6_go": "では、ろくもんめ。どうぞ。",
+  "q7_go": "では、ななもんめ。どうぞ。",
+  "q8_go": "では、はちもんめ。どうぞ。",
+  "q9_go": "では、きゅうもんめ。どうぞ。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "questions": [
+  {
+   "q": 1,
+   "scene": "待合小屋でバスを待つ",
+   "level": "やさしい",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: a snowy winter day at a small rural Japanese bus stop. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, navy padded coat, gray wool hat) sits on a wooden bench inside a small open-fronted wooden waiting shelter with a snow-covered roof, holding a beige cloth bundle (furoshiki) on her lap with both hands and looking down the road for the bus. A snow shovel leans against the outside wall of the shelter at the left. A small snow-laden pine tree stands in the snow just right of the shelter. Beyond: a snowy country road with tire tracks, a wooden fence, bare trees, a snow-covered field and a distant farmhouse. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the beige cloth bundle on the woman's lap becomes bright blue (same shape, same place); (b) the snow shovel leaning against the outside wall of the shelter is removed completely, and the wall continues naturally where it was; (c) the small pine tree beside the shelter becomes about twice as tall and twice as wide (same tree, same place, standing in the snow).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "風呂敷が青",
+     "line": "まん中の、風呂敷包みが、青く、なりました。",
+     "box": [
+      599,
+      1131,
+      848,
+      1373
+     ],
+     "object_w": 230,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "シャベルがない",
+     "line": "左下の、雪かきのシャベルが、なくなりました。",
+     "box": [
+      6,
+      961,
+      253,
+      1934
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "松が大きい",
+     "line": "右の、小さな松が、大きく、なりました。",
+     "box": [
+      1359,
+      258,
+      1850,
+      1840
+     ],
+     "object_w": 400,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small snow-laden pine tree standing in the snow at the right of the shelter becomes about three times as tall and twice as wide, a big conspicuous pine tree (same kind of tree, same place, rooted in the snow at the same spot)."
+   }
+  },
+  {
+   "q": 2,
+   "scene": "雪かきをする朝",
+   "level": "初級",
+   "go": "では、2問目。どうぞ。",
+   "prompt": "Scene: a snowy morning in front of a wooden Japanese farmhouse gate. An elderly Japanese man (short gray hair, navy work jacket, dark brown hat with ear flaps, dark rubber boots) shovels snow with a wide snow shovel, a neat pile of cleared snow beside him. A natural-wood sled stands leaning against the left gatepost. A small plain wooden mailbox with a rounded top sits on a post at the right side of the gate. A stone lantern with a snow cap stands beside the gate at the far right. Behind: the house with deep eaves, a wooden fence and a bare persimmon tree. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the natural-wood sled leaning against the gatepost becomes bright yellow (same shape, same place); (b) the wooden mailbox with a rounded top becomes a box with a flat square top (same place, same color, same post); (c) the stone lantern beside the gate is removed completely, and the snowy ground continues naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "そりが黄色",
+     "line": "左下の、木のそりが、黄色く、なりました。",
+     "box": [
+      55,
+      1090,
+      509,
+      1902
+     ],
+     "object_w": 380,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "郵便受けが四角",
+     "line": "右の、郵便受けが、四角く、なりました。",
+     "box": [
+      1170,
+      790,
+      1420,
+      1085
+     ],
+     "object_w": 200,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "石灯籠がない",
+     "line": "右の、庭の石灯籠が、なくなりました。",
+     "box": [
+      1430,
+      857,
+      1837,
+      1580
+     ],
+     "object_w": 250,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 3,
+   "scene": "買い物から帰る田舎道",
+   "level": "初級",
+   "go": "では、3問目。どうぞ。",
+   "prompt": "Scene: a snowy country road. An elderly Japanese woman with a gentle smile (a gray cloth tied over her white hair, brown wool coat, dark boots) walks toward the viewer carrying a woven bamboo shopping basket on her arm, with three green leeks sticking out of it. At the left roadside stands a small stone road marker pillar (plain stone, snow on top). A wooden post-and-rail fence runs along the road, and beyond are snowy fields, a small thatched farmhouse and distant mountains. Footprints and tire tracks in the snow. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the gray cloth tied over the woman's hair becomes bright green (same shape, same place); (b) the small stone road marker pillar at the left roadside is removed completely, and the snowy ground continues naturally where it was; (c) two more green leeks are added in the shopping basket, so there are five leeks sticking out (same kind, same basket).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "頭巾が緑",
+     "line": "上の、おばあさんの頭巾が、緑に、なりました。",
+     "box": [
+      736,
+      305,
+      1077,
+      744
+     ],
+     "object_w": 300,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "道しるべがない",
+     "line": "左下の、道しるべが、なくなりました。",
+     "box": [
+      8,
+      1054,
+      515,
+      1631
+     ],
+     "object_w": 344,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "増える",
+     "label": "ねぎが増える",
+     "line": "右の、かごのねぎが、ふえました。",
+     "box": [
+      1261,
+      834,
+      1562,
+      1242
+     ],
+     "object_w": 216,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 4,
+   "scene": "お地蔵さんの雪をはらう",
+   "level": "中級",
+   "go": "では、4問目。どうぞ。",
+   "prompt": "Scene: a roadside in the snowy countryside. An elderly Japanese woman (white hair in a small bun, round glasses, dark green padded coat, brown scarf) stands brushing snow off a small stone Jizo statue with a small hand broom. The Jizo wears a blue bib and stands under a little snow-capped wooden shrine roof. On a stone step in front of it are a small dish holding three mandarin oranges, and beside the step a small stacked stone pile (cairn) of four stones. Behind: a snowy road, a wooden fence and bare trees. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the blue bib of the Jizo statue becomes bright purple (same shape, same place); (b) a fourth mandarin orange is added on the small dish, so the dish holds four (same kind, same dish); (c) the top stone of the small stacked stone pile is removed, so the pile has three stones.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "前かけが紫",
+     "line": "右の、前かけが、紫に、なりました。",
+     "box": [
+      1133,
+      1072,
+      1367,
+      1290
+     ],
+     "object_w": 170,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "みかんが増える",
+     "line": "下の、お皿のみかんが、ふえました。",
+     "box": [
+      926,
+      1550,
+      1179,
+      1702
+     ],
+     "object_w": 196,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "一部欠け",
+     "label": "積み石の上がない",
+     "line": "右下の、積み石の、上の石が、なくなりました。",
+     "box": [
+      1418,
+      1630,
+      1603,
+      1804
+     ],
+     "object_w": 150,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 5,
+   "scene": "軒先に干し大根をつるす",
+   "level": "中級",
+   "go": "では、5問目。どうぞ。",
+   "prompt": "Scene: under the deep eaves of a snowy thatched Japanese farmhouse. An elderly Japanese woman (white hair under a brown head cloth, blue-gray work clothes) stands on a small wooden stepladder hanging white daikon radishes by their leaves from a bamboo pole under the eaves. Next to the wall hang three strings of dried persimmons under the eaves. A flat round bamboo tray (zaru) with sliced daikon rests on a straw-mat bench at the right, and a plain wooden tub stands on the ground beside the ladder. Snowy yard and a bare tree behind. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the flat round bamboo tray on the bench becomes a square flat bamboo tray (same place, same contents); (b) one of the three strings of dried persimmons hanging under the eaves is removed completely, so two strings remain; (c) a wide bright blue band is painted around the middle of the plain wooden tub (same tub, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "ざるが四角",
+     "line": "右下の、ざるが、四角く、なりました。",
+     "box": [
+      1300,
+      1500,
+      1850,
+      1830
+     ],
+     "object_w": 500,
+     "src": "2"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "干し柿の連がない",
+     "line": "右の、干し柿の、ひとつなぎが、なくなりました。",
+     "box": [
+      1591,
+      338,
+      1722,
+      1290
+     ],
+     "object_w": 130,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "桶に青い帯",
+     "line": "下の、桶に、青い帯が、つきました。",
+     "box": [
+      920,
+      1330,
+      1290,
+      1830
+     ],
+     "object_w": 370,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the flat round bamboo tray at the right becomes a clearly SQUARE flat bamboo tray with four straight sides and sharp corners (same place, same sliced daikon on it); (b) the string of dried persimmons hanging at the far right under the eaves is removed completely, so only two strings remain, and the wall behind continues naturally."
+   }
+  },
+  {
+   "q": 6,
+   "scene": "バス停で一服のお茶",
+   "level": "中級",
+   "go": "では、6問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese couple at a snowy rural bus stop. The wife (white hair in a bun, round glasses, navy coat) stands pouring hot tea from a cream-colored thermos into its cup lid. The husband (gray hair, brown coat, plain gray knitted hat with no pompom) sits on a wooden bench inside a small wooden waiting shelter and waits, holding a wooden cane. Several icicles hang from the left end of the shelter's snow-covered eaves. Behind: a snowy country road, a fence, bare trees and a field. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the cream-colored thermos becomes dark navy (same shape, same place); (b) a round pompom ball is added on top of the husband's gray knitted hat (same hat, same place); (c) the group of icicles hanging at the left end of the shelter eaves is removed completely, and the eaves continue naturally.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "魔法びんが紺",
+     "line": "右の、魔法びんが、紺色に、なりました。",
+     "box": [
+      1045,
+      1126,
+      1354,
+      1349
+     ],
+     "object_w": 219,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "帽子に丸い玉",
+     "line": "左の、帽子に、丸い玉が、つきました。",
+     "box": [
+      533,
+      714,
+      736,
+      884
+     ],
+     "object_w": 120,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "つららがない",
+     "line": "左上の、つららが、なくなりました。",
+     "box": [
+      10,
+      47,
+      388,
+      494
+     ],
+     "object_w": 200,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 7,
+   "scene": "白菜を収穫して台車に積む",
+   "level": "中級",
+   "go": "では、7問目。どうぞ。",
+   "prompt": "Scene: a snowy vegetable field. An elderly Japanese man (gray hair, dark brown hat with ear flaps, gray work coat, a plain cream towel around his neck, dark rubber boots) harvests a Chinese cabbage with a knife and loads it onto a two-wheeled wooden handcart standing on the field path. Several snow-capped Chinese cabbages grow in the field rows. The handcart has two long wooden pulling handles. Behind: a wooden fence, bare trees and a farmhouse. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the man's dark rubber boots become light blue (same shape, same place); (b) the two long wooden pulling handles of the handcart become about half as long (same cart, same place); (c) blue stripes appear on the cream towel around the man's neck (same towel, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "キャベツが紫",
+     "line": "左下の、キャベツが、紫に、なりました。",
+     "box": [
+      6,
+      1195,
+      445,
+      1604
+     ],
+     "object_w": 330,
+     "src": "3"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "台車の持ち手がない",
+     "line": "左下の、台車の持ち手が、なくなりました。",
+     "box": [
+      110,
+      1620,
+      1030,
+      2088
+     ],
+     "object_w": 700,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "手ぬぐいに青い線",
+     "line": "上の、首の手ぬぐいに、青い線が、つきました。",
+     "box": [
+      620,
+      470,
+      930,
+      900
+     ],
+     "object_w": 250,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the two long wooden pulling handles of the handcart are shortened to very short stubs that end right at the front edge of the cart bed, about one third of their former length (same cart, same place); the snowy ground in front continues naturally where the handles were.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the snow-capped Chinese cabbage in the field at the lower left of the picture (the nearest one in the left row) becomes deep purple (a red cabbage; same shape, same place)."
+   }
+  },
+  {
+   "q": 8,
+   "scene": "自転車を押して帰る",
+   "level": "上級",
+   "go": "では、8問目。どうぞ。",
+   "prompt": "Scene: a snowy country road. An elderly Japanese man (gray hair, navy padded jacket, brown wool hat, dark boots) walks pushing an old black bicycle with a front basket holding a plain paper bag. The bicycle has a small silver round bell on the left handlebar, a black saddle and a small round rear reflector on the rear mudguard. Behind: a snowy road, a wooden fence, bare trees, snowy fields and a farmhouse. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small silver round bell on the handlebar is removed completely; (b) the small round reflector on the rear mudguard becomes square (same size, same place); (c) the black saddle becomes bright yellow (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "反射板が四角",
+     "line": "下の、反射板が、四角く、なりました。",
+     "box": [
+      926,
+      1347,
+      1068,
+      1609
+     ],
+     "object_w": 70,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "煙突がない",
+     "line": "右上の、遠くの家の煙突が、なくなりました。",
+     "box": [
+      1476,
+      421,
+      1850,
+      680
+     ],
+     "object_w": 60,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "自転車の鈴がない",
+     "line": "左の、自転車の、鈴が、なくなりました。",
+     "box": [
+      805,
+      915,
+      900,
+      985
+     ],
+     "object_w": 75,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the chimney on the roof of the distant farmhouse at the right is removed completely, and the roof continues naturally; (b) the plain brown paper bag in the front basket of the bicycle becomes bright blue (same shape, same place)."
+   }
+  },
+  {
+   "q": 9,
+   "scene": "バスに乗り込む",
+   "level": "上級",
+   "go": "では、9問目。どうぞ。",
+   "prompt": "Scene: a small local bus without any writing stops at a snowy rural bus stop with its door open. An elderly Japanese woman (white hair in a bun, round glasses, navy coat) steps up onto the bus step, holding the handrail with one hand, and a small brown cloth pouch hangs from her other wrist. The middle-aged driver in a uniform cap sits at the wheel. The bus has a round headlight and a side mirror. Behind: a snowy road, a fence, bare trees and fields. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the side mirror of the bus is removed completely; (b) the round headlight of the bus becomes square (same size, same place); (c) the small brown cloth pouch hanging from the woman's wrist becomes light blue (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "バスのミラーがない",
+     "line": "右上の、バスのミラーが、なくなりました。",
+     "box": [
+      1172,
+      437,
+      1347,
+      757
+     ],
+     "object_w": 90,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "ライトが四角",
+     "line": "右下の、バスのライトが、四角く、なりました。",
+     "box": [
+      1441,
+      1434,
+      1850,
+      1610
+     ],
+     "object_w": 140,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "巾着が水色",
+     "line": "まん中の、巾着が、水色に、なりました。",
+     "box": [
+      1016,
+      1140,
+      1123,
+      1382
+     ],
+     "object_w": 100,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 10,
+   "scene": "薪を運ぶ",
+   "level": "上級",
+   "go": "では、10問目。どうぞ。",
+   "prompt": "Scene: beside a small woodshed in the snow. An elderly Japanese man (gray hair, navy jacket, brown hat, white wool mittens) carries a bundle of split firewood on a wooden back carrier tied with straw rope, walking from the woodshed. The woodshed has a snow-covered roof with stacked firewood inside, and a short rope bundle hangs from a nail on its wall. An axe is stuck in a chopping stump with its blade facing left. Behind: a snowy yard, a fence, bare trees and a farmhouse. Winter snowy day, soft bright daylight under a pale sky: no Christmas or New Year decorations, no summer items, no flowers.  Fill the whole picture with the place: snowy ground with footprints and tracks, fences, bare trees, houses, hills, so there are no big plain white areas. Everything rests on the ground, snow, a bench, shelf, stool or hangs from a visible pole, hook or rail; nothing floats. No letters, labels, numbers or writing anywhere (signs, boxes, bags and cloths are plain; no clocks, no timetables). Do not use much red or orange: keep natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the axe stuck in the chopping stump is turned so that its blade faces right instead of left (same axe, same place); (b) the short rope bundle hanging from the nail on the woodshed wall is removed completely, and the wall continues naturally; (c) the white wool mittens on the man's hands become bright blue (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "縄の束がない",
+     "line": "左上の、小屋の縄の束が、なくなりました。",
+     "box": [
+      486,
+      522,
+      598,
+      975
+     ],
+     "object_w": 50,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "おのがない",
+     "line": "左下の、切り株のおのが、なくなりました。",
+     "box": [
+      213,
+      1331,
+      676,
+      1687
+     ],
+     "object_w": 140,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "手ぶくろが青",
+     "line": "まん中の、手ぶくろが、青く、なりました。",
+     "box": [
+      680,
+      1190,
+      1110,
+      1370
+     ],
+     "object_w": 120,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the axe stuck in the chopping stump is removed completely, and the top of the stump continues naturally with snow where it was."
+   }
+  }
+ ],
+ "thumbnail": {
+  "style": "band",
+  "type": 1,
+  "question": 1,
+  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
+ },
+ "unchiku_source": "一般的な語源解説（国語辞典・バス事業者の解説など。要確認）：「バス」は omnibus（ラテン語で「すべての人のために」の意）の略とされ、1820年代フランスの乗合馬車に始まる（諸説あり）。"
+}

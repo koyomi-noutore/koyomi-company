@@ -1270,35 +1270,35 @@
     {
      "id": 1,
      "type": "色",
-     "label": "手ぶくろが緑",
-     "line": "ベンチの、手ぶくろが、緑に、なりました。",
+     "label": "街灯のかさが緑",
+     "line": "街灯の、かさが、緑に、なりました。",
      "box_px": [
-      440,
-      1560,
-      620,
-      1690
+      1250,
+      340,
+      1435,
+      475
      ],
      "box_screen": [
-      228,
-      807,
-      321,
-      874
+      647,
+      176,
+      742,
+      246
      ],
      "circle_a_screen": [
-      228,
-      807,
-      321,
-      874
+      647,
+      176,
+      742,
+      246
      ],
      "circle_b_screen": [
-      228,
-      807,
-      321,
-      874
+      647,
+      176,
+      742,
+      246
      ],
-     "object_w_px": 136,
-     "object_picture_width_pct": 7.33,
-     "object_screen_width_pct": 3.66,
+     "object_w_px": 148,
+     "object_picture_width_pct": 7.97,
+     "object_screen_width_pct": 3.99,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
