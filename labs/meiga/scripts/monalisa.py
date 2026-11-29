@@ -92,15 +92,17 @@ SHOTS = {
         "workers in aprons. On the stack right in front of the viewer lies a freshly printed front page with a large "
         "headline in French reading 'LA JOCONDE A DISPARU' and a printed reproduction of the portrait of the woman "
         "(the Mona Lisa). ")),
-    "s4b": dict(refs=["s4a"], focus=(0.5, 0.5), img=(
-        "First-person view standing in the street in front of the Louvre palace in Paris, 1911: a very long queue of "
-        "Parisians in 1911 clothing (bowler hats, straw boaters, long dresses, wide-brimmed hats) stretching along the "
-        "facade toward the entrance, a policeman, a horse carriage. Everyone is heading into the museum. ")),
-    "s4c": dict(refs=["s2a"], focus=(0.5, 0.5), img=(
-        "The same Salon Carre gallery as the reference gallery image, but now crowded with 1911 Parisians in hats and long "
-        "dresses. The viewer stands behind them. Everyone gazes at one spot on the far wall: between the two large "
-        "paintings, where the small portrait used to hang, there is now only an empty patch of wall with four bare iron "
-        "hooks and a slightly lighter rectangle. Some people point at it. ")),
+    # v3（11/30）：白い作業着の人物を入れない。s4b→s4c は Veo の1本目と最後のコマ（押し寄せる→空っぽの壁で止まる）
+    "s4b": dict(refs=["s2a"], focus=(0.5, 0.45), img=(
+        "First-person view from inside a dense crowd of 1911 Parisians streaming through the tall doorway into the same "
+        "Salon Carre gallery as the reference gallery image. Men in dark suits with bowler hats and straw boaters, women "
+        "in long dark dresses and wide-brimmed hats, all seen from behind, pushing forward toward the far wall. "
+        "Nobody wears white or light-colored work clothes; no white smock anywhere. ")),
+    "s4c": dict(refs=["s2a"], focus=(0.5, 0.4), img=(
+        "Close first-person view of the far wall of the same gallery as the reference gallery image: between two large "
+        "paintings in gilded frames there is an empty patch of wall where a small portrait used to hang - four bare iron "
+        "hooks are clearly visible, and a slightly lighter rectangle on the wall shows where the picture was. At the bottom "
+        "edge, the backs of a few heads and dark hats of the crowd. Nobody wears white or light-colored clothes. ")),
     "s5": dict(refs=["s3b"], focus=(0.45, 0.62), img=(
         "First-person view inside a modest small hotel room in Florence, Italy, in December 1913, light through wooden "
         "shutters. On the bed in front of the viewer lies an old wooden trunk with its lid open and its false bottom lifted, "
@@ -110,13 +112,19 @@ SHOTS = {
 
 def stage_img():
     import vertex as V
+    # v3：群衆の2枚を作り直す（古い v2 は work/M1_monalisa/v2/ へ）
+    os.makedirs(os.path.join(W, "v2"), exist_ok=True)
+    for k in ("s4b", "s4c"):
+        old = os.path.join(W, k + ".png"); mark = os.path.join(W, "v2", k + ".png")
+        if os.path.exists(old) and not os.path.exists(mark):
+            os.rename(old, mark)
     V.PIECE = (TAG, CAP)
     for k, s in SHOTS.items():
         p = os.path.join(W, k + ".png")
         if os.path.exists(p):
             continue
         refs = STYLE_REFS + [os.path.join(W, r + ".png") for r in s["refs"]]
-        V.image(STYLE + s["img"] + (CONT if s["refs"] else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画v2（スフマート）")
+        V.image(STYLE + s["img"] + (CONT if s["refs"] else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画" + ("v3（群衆）" if k in ("s4b", "s4c") else "v2（スフマート）"))
         print("image", k)
 
 # ---------- 声と時間割 ----------
@@ -212,16 +220,91 @@ def shot_img(k):
     return _img[k]
 _img = {}
 
+# ---------- ぼかし処理（スフマート）：絵の中の世界の全コマ（静止画もVeoも）に同じようにかける ----------
+SFUMATO = False
+def sfumato(f):
+    soft = cv2.GaussianBlur(f, (0, 0), 2.5)                       # 輪郭を溶かす（1080幅で）
+    f = f * 0.35 + soft * 0.65
+    small = cv2.resize(f, (OW // 8, OH // 8), interpolation=cv2.INTER_AREA)
+    haze = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3), (OW, OH), interpolation=cv2.INTER_LINEAR)  # 煙のようなもや
+    f = 1 - (1 - f) * (1 - haze * 0.22)
+    g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)[..., None]
+    f = f * 0.8 + g * 0.2                                          # くすませる
+    return np.clip(f * np.array([0.88, 0.97, 1.04], np.float32), 0, 1)  # 黄土寄り（BGR）
+
+# ---------- Veo（ここぞの2場面だけ。README「制作の方針」） ----------
+# key：その場面の最初のコマ（静止画）。last：最後のコマ。cover：このクリップが受け持つ場面（台本の場面の区間を合わせる）
+Z2 = 1.12  # 場面2は前へ歩くので、最後のコマは s2b を少し寄せた絵にする。次の静止画（s2b）もこの寄りから始める
+VEO = {
+    "s2a": dict(sec=8, last="s2b_zoom", cover=["s2a"], prompt=(
+        "First-person POV: you slowly walk forward a few steps into the silent, empty museum gallery; faint dust floats "
+        "in the hazy light from the skylight. In the last two seconds the tall door on the far wall opens and a man in a "
+        "long white work smock steps in calmly. ")),
+    "s4b": dict(sec=8, last="s4c", cover=["s4b", "s4c"], prompt=(
+        "First-person POV carried forward inside a crowd of Parisians of 1911 pushing into the gallery; people murmur, "
+        "lean and point at the far wall. The crowd parts and the camera arrives close in front of the empty patch of "
+        "wall with four bare iron hooks, then holds still on it for the last two seconds. ")),
+}
+VEO_STYLE = ("Every frame keeps exactly the look of the first frame: a soft hazy Leonardo da Vinci style oil painting with "
+             "sfumato, no hard outlines, muted earthy umber, ochre and olive colors, aged varnish and craquelure. Never "
+             "become sharp, photographic, cartoon-like or a 3D render. Faces and hands stay soft, simple and natural, "
+             "with no distortion; people move slowly and naturally. Sound: quiet ambience only (footsteps and murmur "
+             "echoing in a large hall), no music, no clear speech, no text on screen.")
+
+def stage_vid():
+    import vertex as V
+    V.PIECE = (TAG, CAP)
+    z = os.path.join(W, "s2b_zoom.png")
+    if not os.path.exists(z):  # s2b を中心から Z2 倍に寄せた絵（Veoの最後のコマ）
+        im = cv2.imread(os.path.join(W, "s2b.png")); H, Wd = im.shape[:2]
+        h, w = int(H / Z2), int(Wd / Z2); y0, x0 = (H - h) // 2, (Wd - w) // 2
+        cv2.imwrite(z, cv2.resize(im[y0:y0 + h, x0:x0 + w], (Wd, H), interpolation=cv2.INTER_CUBIC))
+    for k, v in VEO.items():
+        out = os.path.join(W, k + "_veo.mp4")
+        if os.path.exists(out):
+            continue
+        V.video(v["prompt"] + VEO_STYLE, os.path.join(W, k + ".png"), out, sec=v["sec"],
+                last_frame=os.path.join(W, v["last"] + ".png"), what=f"{TAG} {k} 動画（Veo Fast）")
+        print("video", k)
+
+_clip = {}
+def clip_frames(k):
+    if k not in _clip:
+        cap = cv2.VideoCapture(os.path.join(W, k + "_veo.mp4")); fr = []
+        while True:
+            ok, f = cap.read()
+            if not ok: break
+            fr.append(f)
+        _clip[k] = (fr, cap.get(cv2.CAP_PROP_FPS) or 24)
+    return _clip[k]
+
+def clip_frame(k, p):
+    """Veoのクリップの p=0→1 の位置のコマを、縦1080×1920にして返す（場面の長さに合わせて少しだけ速さを変える）。"""
+    fr, _ = clip_frames(k); i = min(len(fr) - 1, int(round(p * (len(fr) - 1))))
+    return cv2.resize(fr[i], (OW, OH), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+
+def clip_audio(k):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(W, k + "_veo.mp4"), "-f", "f32le", "-ac", "1",
+                          "-ar", str(SR), "-"], capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
 def still_frame(k, p):
     """静止画の場面。p=0→1 でゆっくり前へ進む（一人称で歩み寄る感じ）。"""
     im = shot_img(k); H, Wd = im.shape[:2]
     base = max(OW / Wd, OH / H); fx, fy = SHOTS[k]["focus"]
-    z = 1.0 + 0.10 * p
+    z0 = Z2 if (USE_VEO and k == "s2b") else 1.0
+    z = z0 + 0.10 * p
     cx = Wd / 2 + (fx * Wd - Wd / 2) * 0.5 * p; cy = H / 2 + (fy * H - H / 2) * 0.5 * p
     return P.view(im, cx, cy, base * z)
 
-def stage_still():
+USE_VEO = False
+def stage_still(veo=False):
+    global USE_VEO, SFUMATO
+    USE_VEO, SFUMATO = veo, veo
     tl, T = timeline()
+    if veo:  # Veoのクリップが受け持つ場面は、ひとつの区間にまとめる
+        remap = {c: k for k, v in VEO.items() for c in v["cover"]}
+        tl = [(remap.get(k, k), text, v, st) for k, text, v, st in tl]
     # 場面ごとの区間
     starts = []
     for k, _, _, st in tl:
@@ -231,13 +314,20 @@ def stage_still():
     span = {k: (a, b) for k, a, b in spans}
     t_hook_end = span["hook"][1]; XF = 0.5
     nfr = int(T * FPS)
-    final = os.path.join(OUT, "M1_モナ・リザ_静止画版v2.mp4")
+    final = os.path.join(OUT, "M1_モナ・リザ_Veo2場面版.mp4" if veo else "M1_モナ・リザ_静止画版v2.mp4")
     wav = os.path.join(W, "still.wav")
     # 音
     audio = np.zeros(int((T + 0.2) * SR), np.float32)
     for k, text, v, st in tl:
         s = int(st * SR); audio[s:s + len(v)] += v
     wh = P.whoosh(1.2); s = int(max(0, t_hook_end - 1.1) * SR); audio[s:s + len(wh)] += wh
+    if veo:  # Veoの環境音を、その場面の区間に小さく敷く（前後0.3秒で出入り）
+        for k in VEO:
+            a0, b0 = span[k]; amb = clip_audio(k)
+            n = int((b0 - a0) * SR); idx = np.minimum((np.arange(n) * len(amb) / max(1, n)).astype(int), len(amb) - 1)
+            seg = amb[idx] * 0.35; e = int(0.3 * SR)
+            seg[:e] *= np.linspace(0, 1, e); seg[-e:] *= np.linspace(1, 0, e)
+            s0 = int(a0 * SR); audio[s0:s0 + n] += seg[:len(audio) - s0]
     with wave.open(wav, "wb") as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR)
         f.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -265,15 +355,20 @@ def stage_still():
                     ra, rb = span["real"]; zr = 1.28
                     e = P.ease((tt - a2) / 1.8)
                     return real_frame(zr + (1 - zr) * e, 1 - e)
-                return still_frame(k, (tt - a2) / (b2 - a2 + XF))
+                if veo and k in VEO:  # Veo：場面の頭で1コマ目、場面の終わりで最後のコマ
+                    f = clip_frame(k, np.clip((tt - a2) / (b2 - a2), 0, 1))
+                else:
+                    f = still_frame(k, (tt - a2) / (b2 - a2 + XF))
+                return sfumato(f) if SFUMATO else f
             fr = render(cur, t)
             j = order.index(cur)
-            if j + 1 < len(order) and t > b - XF / 2 and order[j + 1] != "loop":  # 次の場面へ溶かす
+            cut = veo and cur == "s2a"
+            if j + 1 < len(order) and t > b - XF / 2 and order[j + 1] != "loop" and not cut:  # 次の場面へ溶かす
                 nk = order[j + 1]; m = P.ease((t - (b - XF / 2)) / XF)
                 fr = fr * (1 - m) + render(nk, t) * m
                 if nk == "real":
                     fr = fr + 0.5 * np.sin(np.pi * m)
-            if j > 0 and t < a + XF / 2 and order[j - 1] not in ("hook", "real"):
+            if j > 0 and t < a + XF / 2 and order[j - 1] not in ("hook", "real") and not (veo and order[j - 1] == "s2a"):
                 pk = order[j - 1]; m = P.ease((t - (a - XF / 2)) / XF)
                 fr = render(pk, t) * (1 - m) + fr * m
                 if cur == "real":
@@ -292,4 +387,4 @@ def stage_still():
     return final
 
 if __name__ == "__main__":
-    {"img": stage_img, "still": stage_still}[sys.argv[1]]()
+    {"img": stage_img, "still": stage_still, "vid": stage_vid, "build": lambda: stage_still(True)}[sys.argv[1]]()
