@@ -1,0 +1,3002 @@
+{
+ "episode": "2026-11-30_044",
+ "season": "冬",
+ "topics": [
+  "編み物をする居間"
+ ],
+ "note": "第44回（冬：編み物をする居間・全10問・新規）。画風は案Y（水彩・主役大きく）＋自然な一つの場面（2026-11-29 試作 natural の形）。サムネ・タイトルは仮。ショートは作らない。",
+ "youtube": {
+  "title": "【間違い探し】高齢者の認知症予防｜冬の居間の編み物 全10問",
+  "description_file": "description.md",
+  "publish_plan": "未定（CEOが決める）"
+ },
+ "screens": {
+  "opening_title": "編み物の居間の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "編み物の「メリヤス」",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "知っていますか？",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "もとは 靴下のこと",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "スペイン語などから",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "江戸時代に 靴下と",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "言葉が伝わったとも",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "編み物の達人"
+   ],
+   [
+    "22〜29個",
+    "編み物の名人"
+   ],
+   [
+    "11〜21個",
+    "毛糸玉の見習い"
+   ],
+   [
+    "0〜10個",
+    "こたつでひと休み"
+   ]
+  ],
+  "ending_note": "見習いさんも、毎日ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "endscreen_at": 9.0,
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  }
+ },
+ "timeline": {
+  "total": 1176.0,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 589.0,
+   "7": 699.0,
+   "8": 809.0,
+   "9": 919.0,
+   "10": 1029.0
+  },
+  "unchiku": [
+   557.0,
+   589.0
+  ],
+  "ending": [
+   1139.0,
+   1176.0
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "編み物の間違い探し、10問。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [
+   {
+    "id": "u1",
+    "at": 0.0,
+    "text": "ここでひと休み。こよみ先生の季節のお話です。",
+    "face": "smile",
+    "until": 7.0
+   },
+   {
+    "id": "u2",
+    "at": 7.0,
+    "text": "編み物の、メリヤス、知っていますか？",
+    "face": "think",
+    "until": 15.0
+   },
+   {
+    "id": "u3",
+    "at": 15.0,
+    "text": "もとは、スペイン語などで、靴下のことでした。",
+    "face": "surprise",
+    "until": 25.0
+   },
+   {
+    "id": "u4",
+    "at": 25.0,
+    "text": "江戸時代に、編んだ靴下と一緒に、言葉も伝わったと、言われます。",
+    "face": "wink",
+    "until": 32.0
+   }
+  ],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 10.2,
+    "text": "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "face": "smile",
+    "until": 21.0
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
+    "face": "wink",
+    "until": 36.0
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ]
+ },
+ "readings": [
+  [
+   "水差し",
+   "みずさし"
+  ],
+  [
+   "窓の外",
+   "まどのそと"
+  ],
+  [
+   "家",
+   "いえ"
+  ],
+  [
+   "化粧水",
+   "けしょうすい"
+  ],
+  [
+   "青い線",
+   "あおいせん"
+  ],
+  [
+   "縁側の毛糸巻き",
+   "えんがわのけいとまき"
+  ],
+  [
+   "できたマフラー",
+   "できたマフラー"
+  ],
+  [
+   "鏡の前の帽子",
+   "かがみのまえのぼうし"
+  ],
+  [
+   "毛糸の棚",
+   "けいとのたな"
+  ],
+  [
+   "編んだ靴下の部屋干し",
+   "あんだくつしたのへやぼし"
+  ],
+  [
+   "夫のベスト",
+   "おっとのベスト"
+  ],
+  [
+   "夫婦",
+   "ふうふ"
+  ],
+  [
+   "知って",
+   "しって"
+  ],
+  [
+   "毛糸の巻き取り",
+   "けいとのまきとり"
+  ],
+  [
+   "毛糸玉を巻く",
+   "けいとだまをまく"
+  ],
+  [
+   "布団",
+   "ふとん"
+  ],
+  [
+   "箱のつまみ",
+   "はこのつまみ"
+  ],
+  [
+   "お菓子の器",
+   "おかしのうつわ"
+  ],
+  [
+   "お菓子",
+   "おかし"
+  ],
+  [
+   "こけし",
+   "こけし"
+  ],
+  [
+   "急須",
+   "きゅうす"
+  ],
+  [
+   "編みかけ",
+   "あみかけ"
+  ],
+  [
+   "石灯籠",
+   "いしどうろう"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "盆栽",
+   "ぼんさい"
+  ],
+  [
+   "毛糸玉",
+   "けいとだま"
+  ],
+  [
+   "水色",
+   "みずいろ"
+  ],
+  [
+   "器",
+   "うつわ"
+  ],
+  [
+   "四角く",
+   "しかくく"
+  ],
+  [
+   "丸い玉",
+   "まるいたま"
+  ],
+  [
+   "房",
+   "ふさ"
+  ],
+  [
+   "紺色",
+   "こんいろ"
+  ],
+  [
+   "引き出し",
+   "ひきだし"
+  ],
+  [
+   "開きました",
+   "ひらきました"
+  ],
+  [
+   "明かり",
+   "あかり"
+  ],
+  [
+   "小箱",
+   "こばこ"
+  ],
+  [
+   "布",
+   "ぬの"
+  ],
+  [
+   "模様",
+   "もよう"
+  ],
+  [
+   "魔法びん",
+   "まほうびん"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "穴",
+   "あな"
+  ],
+  [
+   "編み針",
+   "あみばり"
+  ],
+  [
+   "缶",
+   "かん"
+  ],
+  [
+   "丸い車",
+   "まるいくるま"
+  ],
+  [
+   "手ぶくろ",
+   "てぶくろ"
+  ],
+  [
+   "花びん",
+   "かびん"
+  ],
+  [
+   "湯のみ",
+   "ゆのみ"
+  ],
+  [
+   "机",
+   "つくえ"
+  ],
+  [
+   "右下",
+   "みぎした"
+  ],
+  [
+   "左下",
+   "ひだりした"
+  ],
+  [
+   "右上",
+   "みぎうえ"
+  ],
+  [
+   "左上",
+   "ひだりうえ"
+  ],
+  [
+   "緑",
+   "みどり"
+  ],
+  [
+   "青く",
+   "あおく"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "大きく",
+   "おおきく"
+  ],
+  [
+   "こたつで編み物",
+   "こたつであみもの"
+  ],
+  [
+   "縁側で毛糸玉を巻く",
+   "えんがわでけいとだまをまく"
+  ],
+  [
+   "夫婦で毛糸の巻き取り",
+   "ふうふでけいとのまきとり"
+  ],
+  [
+   "できたマフラーを広げる",
+   "できたマフラーをひろげる"
+  ],
+  [
+   "手芸箱の片づけ",
+   "しゅげいばこのかたづけ"
+  ],
+  [
+   "鏡の前で帽子をかぶる",
+   "かがみのまえでぼうしをかぶる"
+  ],
+  [
+   "お茶でひと休み",
+   "おちゃでひとやすみ"
+  ],
+  [
+   "毛糸を棚にしまう",
+   "けいとをたなにしまう"
+  ],
+  [
+   "編んだ靴下を干す",
+   "あんだくつしたをほす"
+  ],
+  [
+   "夫にベストを合わせる",
+   "おっとにベストをあわせる"
+  ],
+  [
+   "編み物の居間",
+   "あみもののいま"
+  ],
+  [
+   "編み物",
+   "あみもの"
+  ],
+  [
+   "編んだ",
+   "あんだ"
+  ],
+  [
+   "靴下",
+   "くつした"
+  ],
+  [
+   "江戸時代",
+   "えどじだい"
+  ],
+  [
+   "一緒",
+   "いっしょ"
+  ],
+  [
+   "言葉",
+   "ことば"
+  ],
+  [
+   "伝わった",
+   "つたわった"
+  ],
+  [
+   "言われます",
+   "いわれます"
+  ],
+  [
+   "スペイン語",
+   "スペインご"
+  ],
+  [
+   "雪の和菓子屋の店先",
+   "ゆきのわがしやのみせさき"
+  ],
+  [
+   "蒸しまんじゅうの店",
+   "むしまんじゅうのみせ"
+  ],
+  [
+   "羊羹の店",
+   "ようかんのみせ"
+  ],
+  [
+   "最中の店先",
+   "もなかのみせさき"
+  ],
+  [
+   "お茶席のひととき",
+   "おちゃせきのひととき"
+  ],
+  [
+   "大福づくりの作業場",
+   "だいふくづくりのさぎょうば"
+  ],
+  [
+   "和菓子屋の店の中",
+   "わがしやのみせのなか"
+  ],
+  [
+   "和菓子屋の勝手口",
+   "わがしやのかってぐち"
+  ],
+  [
+   "雪の庭の一服",
+   "ゆきのにわのいっぷく"
+  ],
+  [
+   "和菓子屋の帰り道",
+   "わがしやのかえりみち"
+  ],
+  [
+   "和菓子屋",
+   "わがしや"
+  ],
+  [
+   "和菓子",
+   "わがし"
+  ],
+  [
+   "羊羹",
+   "ようかん"
+  ],
+  [
+   "最中",
+   "もなか"
+  ],
+  [
+   "麻袋",
+   "あさぶくろ"
+  ],
+  [
+   "落雁",
+   "らくがん"
+  ],
+  [
+   "大福",
+   "だいふく"
+  ],
+  [
+   "小豆",
+   "あずき"
+  ],
+  [
+   "汁物",
+   "しるもの"
+  ],
+  [
+   "お坊さん",
+   "おぼうさん"
+  ],
+  [
+   "似せて",
+   "にせて"
+  ],
+  [
+   "肉",
+   "にく"
+  ],
+  [
+   "羊",
+   "ひつじ"
+  ],
+  [
+   "茶碗",
+   "ちゃわん"
+  ],
+  [
+   "風呂敷包み",
+   "ふろしきづつみ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "巾着",
+   "きんちゃく"
+  ],
+  [
+   "木べら",
+   "きべら"
+  ],
+  [
+   "湯たんぽ",
+   "ゆたんぽ"
+  ],
+  [
+   "切れ",
+   "きれ"
+  ],
+  [
+   "花瓶",
+   "かびん"
+  ],
+  [
+   "波",
+   "なみ"
+  ],
+  [
+   "めん棒",
+   "めんぼう"
+  ],
+  [
+   "縦向き",
+   "たてむき"
+  ],
+  [
+   "茶入れ",
+   "ちゃいれ"
+  ],
+  [
+   "茶筅",
+   "ちゃせん"
+  ],
+  [
+   "逆さ",
+   "さかさ"
+  ],
+  [
+   "石臼",
+   "いしうす"
+  ],
+  [
+   "棒",
+   "ぼう"
+  ],
+  [
+   "木の盆",
+   "きのぼん"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "竹の皮",
+   "たけのかわ"
+  ],
+  [
+   "灰色",
+   "はいいろ"
+  ],
+  [
+   "ひも巻き",
+   "ひもまき"
+  ],
+  [
+   "重ねた箱",
+   "かさねたはこ"
+  ],
+  [
+   "筆",
+   "ふで"
+  ],
+  [
+   "砂糖つぼ",
+   "さとうつぼ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "帯",
+   "おび"
+  ],
+  [
+   "練り切り",
+   "ねりきり"
+  ],
+  [
+   "手元",
+   "てもと"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "つながり",
+   "つながり"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "水がめ",
+   "みずがめ"
+  ],
+  [
+   "かじった跡",
+   "かじったあと"
+  ],
+  [
+   "つまみ",
+   "つまみ"
+  ],
+  [
+   "杵",
+   "きね"
+  ],
+  [
+   "鹿威し",
+   "ししおどし"
+  ],
+  [
+   "水がめ",
+   "みずがめ"
+  ],
+  [
+   "毛氈",
+   "もうせん"
+  ],
+  [
+   "手押し車",
+   "ておしぐるま"
+  ],
+  [
+   "車輪",
+   "しゃりん"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "ピンク",
+   "ピンク"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "同じ",
+   "おなじ"
+  ],
+  [
+   "縁側のみかんと猫",
+   "えんがわのみかんとねこ"
+  ],
+  [
+   "縁側のお茶の時間",
+   "えんがわのおちゃのじかん"
+  ],
+  [
+   "雪うさぎの耳の葉",
+   "ゆきうさぎのみみのは"
+  ],
+  [
+   "雪だるまと冬の朝",
+   "ゆきだるまとふゆのあさ"
+  ],
+  [
+   "こたつのみかん",
+   "こたつのみかん"
+  ],
+  [
+   "みかんの木の庭",
+   "みかんのきのにわ"
+  ],
+  [
+   "雪うさぎの縁側",
+   "ゆきうさぎのえんがわ"
+  ],
+  [
+   "縁側のひなた",
+   "えんがわのひなた"
+  ],
+  [
+   "みかん箱と猫",
+   "みかんばことねこ"
+  ],
+  [
+   "雪だるまの庭",
+   "ゆきだるまのにわ"
+  ],
+  [
+   "冬の朝の窓辺",
+   "ふゆのあさのまどべ"
+  ],
+  [
+   "時計の文字盤",
+   "とけいのもじばん"
+  ],
+  [
+   "雪だるまの鼻",
+   "ゆきだるまのはな"
+  ],
+  [
+   "間違い探し",
+   "まちがいさがし"
+  ],
+  [
+   "雪かきの道",
+   "ゆきかきのみち"
+  ],
+  [
+   "雪の玄関先",
+   "ゆきのげんかんさき"
+  ],
+  [
+   "麦わら帽子",
+   "むぎわらぼうし"
+  ],
+  [
+   "色えんぴつ",
+   "いろえんぴつ"
+  ],
+  [
+   "ひょうたん",
+   "ひょうたん"
+  ],
+  [
+   "手ぶくろ",
+   "てぶくろ"
+  ],
+  [
+   "七味入れ",
+   "しちみいれ"
+  ],
+  [
+   "はし置き",
+   "はしおき"
+  ],
+  [
+   "赤とんぼ",
+   "あかとんぼ"
+  ],
+  [
+   "お月さま",
+   "おつきさま"
+  ],
+  [
+   "火ばさみ",
+   "ひばさみ"
+  ],
+  [
+   "赤いふた",
+   "あかいふた"
+  ],
+  [
+   "大学いも",
+   "だいがくいも"
+  ],
+  [
+   "反対向き",
+   "はんたいむき"
+  ],
+  [
+   "昼ごはん",
+   "ひるごはん"
+  ],
+  [
+   "続いて",
+   "つづいて"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "休み場",
+   "やすみば"
+  ],
+  [
+   "飛ばし",
+   "とばし"
+  ],
+  [
+   "茶わん",
+   "ちゃわん"
+  ],
+  [
+   "鉢植え",
+   "はちうえ"
+  ],
+  [
+   "丸ごと",
+   "まるごと"
+  ],
+  [
+   "通り道",
+   "とおりみち"
+  ],
+  [
+   "大丈夫",
+   "だいじょうぶ"
+  ],
+  [
+   "難しい",
+   "むずかしい"
+  ],
+  [
+   "段の上",
+   "だんのうえ"
+  ],
+  [
+   "雪の上",
+   "ゆきのうえ"
+  ],
+  [
+   "植木鉢",
+   "うえきばち"
+  ],
+  [
+   "花びん",
+   "かびん"
+  ],
+  [
+   "湯のみ",
+   "ゆのみ"
+  ],
+  [
+   "赤い実",
+   "あかいみ"
+  ],
+  [
+   "長いす",
+   "ながいす"
+  ],
+  [
+   "新そば",
+   "しんそば"
+  ],
+  [
+   "干し柿",
+   "ほしがき"
+  ],
+  [
+   "鉄びん",
+   "てつびん"
+  ],
+  [
+   "酉の市",
+   "とりのいち"
+  ],
+  [
+   "飛び石",
+   "とびいし"
+  ],
+  [
+   "掛け軸",
+   "かけじく"
+  ],
+  [
+   "切り株",
+   "きりかぶ"
+  ],
+  [
+   "石灯籠",
+   "いしどうろう"
+  ],
+  [
+   "少なく",
+   "すくなく"
+  ],
+  [
+   "向いて",
+   "むいて"
+  ],
+  [
+   "まん中",
+   "まんなか"
+  ],
+  [
+   "ゆで卵",
+   "ゆでたまご"
+  ],
+  [
+   "右はし",
+   "みぎはし"
+  ],
+  [
+   "茶色い",
+   "ちゃいろい"
+  ],
+  [
+   "花びら",
+   "はなびら"
+  ],
+  [
+   "土なべ",
+   "どなべ"
+  ],
+  [
+   "玉ねぎ",
+   "たまねぎ"
+  ],
+  [
+   "変わり",
+   "かわり"
+  ],
+  [
+   "落ち葉",
+   "おちば"
+  ],
+  [
+   "黄色い",
+   "きいろい"
+  ],
+  [
+   "大きく",
+   "おおきく"
+  ],
+  [
+   "舞って",
+   "まって"
+  ],
+  [
+   "葉っぱ",
+   "はっぱ"
+  ],
+  [
+   "魔法瓶",
+   "まほうびん"
+  ],
+  [
+   "小さな",
+   "ちいさな"
+  ],
+  [
+   "第1問",
+   "だいいちもん"
+  ],
+  [
+   "第2問",
+   "だいにもん"
+  ],
+  [
+   "第3問",
+   "だいさんもん"
+  ],
+  [
+   "第4問",
+   "だいよんもん"
+  ],
+  [
+   "第5問",
+   "だいごもん"
+  ],
+  [
+   "60秒",
+   "ろくじゅうびょう"
+  ],
+  [
+   "30秒",
+   "さんじゅうびょう"
+  ],
+  [
+   "10秒",
+   "じゅうびょう"
+  ],
+  [
+   "小さく",
+   "ちいさく"
+  ],
+  [
+   "取っ手",
+   "とって"
+  ],
+  [
+   "木の札",
+   "きのふだ"
+  ],
+  [
+   "大きな",
+   "おおきな"
+  ],
+  [
+   "前かけ",
+   "まえかけ"
+  ],
+  [
+   "結び目",
+   "むすびめ"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "芋煮会",
+   "いもにかい"
+  ],
+  [
+   "秋景色",
+   "あきげしき"
+  ],
+  [
+   "地面",
+   "じめん"
+  ],
+  [
+   "里山",
+   "さとやま"
+  ],
+  [
+   "狩り",
+   "がり"
+  ],
+  [
+   "巣箱",
+   "すばこ"
+  ],
+  [
+   "長靴",
+   "ながぐつ"
+  ],
+  [
+   "毛糸",
+   "けいと"
+  ],
+  [
+   "山道",
+   "やまみち"
+  ],
+  [
+   "胞子",
+   "ほうし"
+  ],
+  [
+   "菌類",
+   "きんるい"
+  ],
+  [
+   "酵母",
+   "こうぼ"
+  ],
+  [
+   "仲間",
+   "なかま"
+  ],
+  [
+   "称号",
+   "しょうごう"
+  ],
+  [
+   "時計",
+   "とけい"
+  ],
+  [
+   "お盆",
+   "おぼん"
+  ],
+  [
+   "栄養",
+   "えいよう"
+  ],
+  [
+   "登録",
+   "とうろく"
+  ],
+  [
+   "毎朝",
+   "まいあさ"
+  ],
+  [
+   "動画",
+   "どうが"
+  ],
+  [
+   "画面",
+   "がめん"
+  ],
+  [
+   "挑戦",
+   "ちょうせん"
+  ],
+  [
+   "違い",
+   "ちがい"
+  ],
+  [
+   "1羽",
+   "いちわ"
+  ],
+  [
+   "小鳥",
+   "ことり"
+  ],
+  [
+   "左の",
+   "ひだりの"
+  ],
+  [
+   "急須",
+   "きゅうす"
+  ],
+  [
+   "屋根",
+   "やね"
+  ],
+  [
+   "小屋",
+   "こや"
+  ],
+  [
+   "縁側",
+   "えんがわ"
+  ],
+  [
+   "朝市",
+   "あさいち"
+  ],
+  [
+   "お皿",
+   "おさら"
+  ],
+  [
+   "1匹",
+   "いっぴき"
+  ],
+  [
+   "お茶",
+   "おちゃ"
+  ],
+  [
+   "金色",
+   "きんいろ"
+  ],
+  [
+   "熊手",
+   "くまで"
+  ],
+  [
+   "飾り",
+   "かざり"
+  ],
+  [
+   "白く",
+   "しろく"
+  ],
+  [
+   "掛け",
+   "かけ"
+  ],
+  [
+   "漬物",
+   "つけもの"
+  ],
+  [
+   "軍手",
+   "ぐんて"
+  ],
+  [
+   "茶色",
+   "ちゃいろ"
+  ],
+  [
+   "風鈴",
+   "ふうりん"
+  ],
+  [
+   "黒板",
+   "こくばん"
+  ],
+  [
+   "反対",
+   "はんたい"
+  ],
+  [
+   "片方",
+   "かたほう"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "赤く",
+   "あかく"
+  ],
+  [
+   "青く",
+   "あおく"
+  ],
+  [
+   "赤い",
+   "あかい"
+  ],
+  [
+   "筆箱",
+   "ふでばこ"
+  ],
+  [
+   "木箱",
+   "きばこ"
+  ],
+  [
+   "湯気",
+   "ゆげ"
+  ],
+  [
+   "紙袋",
+   "かみぶくろ"
+  ],
+  [
+   "消え",
+   "きえ"
+  ],
+  [
+   "付き",
+   "つき"
+  ],
+  [
+   "水筒",
+   "すいとう"
+  ],
+  [
+   "帽子",
+   "ぼうし"
+  ],
+  [
+   "上級",
+   "じょうきゅう"
+  ],
+  [
+   "中級",
+   "ちゅうきゅう"
+  ],
+  [
+   "初級",
+   "しょきゅう"
+  ],
+  [
+   "黒い",
+   "くろい"
+  ],
+  [
+   "一本",
+   "いっぽん"
+  ],
+  [
+   "高く",
+   "たかく"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "青い",
+   "あおい"
+  ],
+  [
+   "白い",
+   "しろい"
+  ],
+  [
+   "後半",
+   "こうはん"
+  ],
+  [
+   "最後",
+   "さいご"
+  ],
+  [
+   "難問",
+   "なんもん"
+  ],
+  [
+   "問題",
+   "もんだい"
+  ],
+  [
+   "答え",
+   "こたえ"
+  ],
+  [
+   "少し",
+   "すこし"
+  ],
+  [
+   "大根",
+   "だいこん"
+  ],
+  [
+   "小皿",
+   "こざら"
+  ],
+  [
+   "向き",
+   "むき"
+  ],
+  [
+   "一つ",
+   "ひとつ"
+  ],
+  [
+   "模様",
+   "もよう"
+  ],
+  [
+   "下駄",
+   "げた"
+  ],
+  [
+   "金属",
+   "きんぞく"
+  ],
+  [
+   "無く",
+   "なく"
+  ],
+  [
+   "増え",
+   "ふえ"
+  ],
+  [
+   "向い",
+   "むい"
+  ],
+  [
+   "金具",
+   "かなぐ"
+  ],
+  [
+   "一枚",
+   "いちまい"
+  ],
+  [
+   "真上",
+   "まうえ"
+  ],
+  [
+   "屋台",
+   "やたい"
+  ],
+  [
+   "銭湯",
+   "せんとう"
+  ],
+  [
+   "今日",
+   "きょう"
+  ],
+  [
+   "山門",
+   "さんもん"
+  ],
+  [
+   "川辺",
+   "かわべ"
+  ],
+  [
+   "お面",
+   "おめん"
+  ],
+  [
+   "銀色",
+   "ぎんいろ"
+  ],
+  [
+   "丸い",
+   "まるい"
+  ],
+  [
+   "手前",
+   "てまえ"
+  ],
+  [
+   "座る",
+   "すわる"
+  ],
+  [
+   "重ね",
+   "かさね"
+  ],
+  [
+   "減り",
+   "へり"
+  ],
+  [
+   "芋煮",
+   "いもに"
+  ],
+  [
+   "川原",
+   "かわら"
+  ],
+  [
+   "里芋",
+   "さといも"
+  ],
+  [
+   "夕方",
+   "ゆうがた"
+  ],
+  [
+   "山形",
+   "やまがた"
+  ],
+  [
+   "宮城",
+   "みやぎ"
+  ],
+  [
+   "牛肉",
+   "ぎゅうにく"
+  ],
+  [
+   "豚肉",
+   "ぶたにく"
+  ],
+  [
+   "土地",
+   "とち"
+  ],
+  [
+   "家庭",
+   "かてい"
+  ],
+  [
+   "岩",
+   "いわ"
+  ],
+  [
+   "栗",
+   "くり"
+  ],
+  [
+   "裏",
+   "うら"
+  ],
+  [
+   "皮",
+   "かわ"
+  ],
+  [
+   "石",
+   "いし"
+  ],
+  [
+   "木",
+   "き"
+  ],
+  [
+   "庭",
+   "にわ"
+  ],
+  [
+   "猫",
+   "ねこ"
+  ],
+  [
+   "実",
+   "み"
+  ],
+  [
+   "番",
+   "ばん"
+  ],
+  [
+   "柱",
+   "はしら"
+  ],
+  [
+   "棚",
+   "たな"
+  ],
+  [
+   "鈴",
+   "すず"
+  ],
+  [
+   "菊",
+   "きく"
+  ],
+  [
+   "器",
+   "うつわ"
+  ],
+  [
+   "花",
+   "はな"
+  ],
+  [
+   "前",
+   "まえ"
+  ],
+  [
+   "笠",
+   "かさ"
+  ],
+  [
+   "鉢",
+   "はち"
+  ],
+  [
+   "柿",
+   "かき"
+  ],
+  [
+   "台",
+   "だい"
+  ],
+  [
+   "軒",
+   "のき"
+  ],
+  [
+   "鐘",
+   "かね"
+  ],
+  [
+   "竹",
+   "たけ"
+  ],
+  [
+   "枝",
+   "えだ"
+  ],
+  [
+   "絵",
+   "え"
+  ],
+  [
+   "上",
+   "うえ"
+  ],
+  [
+   "緑",
+   "みどり"
+  ],
+  [
+   "机",
+   "つくえ"
+  ],
+  [
+   "数",
+   "かず"
+  ],
+  [
+   "形",
+   "かたち"
+  ],
+  [
+   "先",
+   "さき"
+  ],
+  [
+   "下",
+   "した"
+  ],
+  [
+   "輪",
+   "わ"
+  ],
+  [
+   "針",
+   "はり"
+  ],
+  [
+   "牛",
+   "うし"
+  ],
+  [
+   "左",
+   "ひだり"
+  ],
+  [
+   "右",
+   "みぎ"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "刃",
+   "は"
+  ],
+  [
+   "量",
+   "りょう"
+  ],
+  [
+   "苗",
+   "なえ"
+  ],
+  [
+   "丸",
+   "まる"
+  ],
+  [
+   "桶",
+   "おけ"
+  ],
+  [
+   "火",
+   "ひ"
+  ],
+  [
+   "葉",
+   "は"
+  ],
+  [
+   "色",
+   "いろ"
+  ],
+  [
+   "鍋",
+   "なべ"
+  ],
+  [
+   "畑",
+   "はたけ"
+  ],
+  [
+   "壁",
+   "かべ"
+  ],
+  [
+   "紋",
+   "もん"
+  ],
+  [
+   "星",
+   "ほし"
+  ],
+  [
+   "銀",
+   "ぎん"
+  ],
+  [
+   "味",
+   "あじ"
+  ],
+  [
+   "近い",
+   "ちかい"
+  ],
+  [
+   "細長",
+   "ほそなが"
+  ],
+  [
+   "松ぼっくり",
+   "まつぼっくり"
+  ],
+  [
+   "毛糸玉",
+   "けいとだま"
+  ],
+  [
+   "水玉",
+   "みずたま"
+  ],
+  [
+   "耳あて",
+   "みみあて"
+  ],
+  [
+   "細長い",
+   "ほそながい"
+  ],
+  [
+   "缶",
+   "かん"
+  ],
+  [
+   "紙ぶくろ",
+   "かみぶくろ"
+  ],
+  [
+   "雪玉",
+   "ゆきだま"
+  ],
+  [
+   "雪だるま",
+   "ゆきだるま"
+  ],
+  [
+   "雪の公園",
+   "ゆきのこうえん"
+  ],
+  [
+   "公園",
+   "こうえん"
+  ],
+  [
+   "丘",
+   "おか"
+  ],
+  [
+   "親子",
+   "おやこ"
+  ],
+  [
+   "由来",
+   "ゆらい"
+  ],
+  [
+   "東屋",
+   "あずまや"
+  ],
+  [
+   "玉が",
+   "たまが"
+  ],
+  [
+   "日本",
+   "にほん"
+  ],
+  [
+   "名前",
+   "なまえ"
+  ],
+  [
+   "似て",
+   "にて"
+  ],
+  [
+   "説",
+   "せつ"
+  ],
+  [
+   "多い",
+   "おおい"
+  ],
+  [
+   "腰かけ",
+   "こしかけ"
+  ],
+  [
+   "雪見障子",
+   "ゆきみしょうじ"
+  ],
+  [
+   "露天風呂",
+   "ろてんぶろ"
+  ],
+  [
+   "雪見",
+   "ゆきみ"
+  ],
+  [
+   "障子",
+   "しょうじ"
+  ],
+  [
+   "縁台",
+   "えんだい"
+  ],
+  [
+   "湯上がり",
+   "ゆあがり"
+  ],
+  [
+   "水差し",
+   "みずさし"
+  ],
+  [
+   "水色",
+   "みずいろ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "置物",
+   "おきもの"
+  ],
+  [
+   "雪景色",
+   "ゆきげしき"
+  ],
+  [
+   "景色",
+   "けしき"
+  ],
+  [
+   "部屋",
+   "へや"
+  ],
+  [
+   "座った",
+   "すわった"
+  ],
+  [
+   "上げる",
+   "あげる"
+  ],
+  [
+   "半分",
+   "はんぶん"
+  ],
+  [
+   "雪の庭",
+   "ゆきのにわ"
+  ],
+  [
+   "竹垣",
+   "たけがき"
+  ],
+  [
+   "2つ",
+   "ふたつ"
+  ],
+  [
+   "柄",
+   "え"
+  ],
+  [
+   "串",
+   "くし"
+  ],
+  [
+   "2本",
+   "にほん"
+  ],
+  [
+   "富士山",
+   "ふじさん"
+  ],
+  [
+   "湯船",
+   "ゆぶね"
+  ],
+  [
+   "脱衣所",
+   "だついじょ"
+  ],
+  [
+   "下駄箱",
+   "げたばこ"
+  ],
+  [
+   "洗い場",
+   "あらいば"
+  ],
+  [
+   "番台",
+   "ばんだい"
+  ],
+  [
+   "牛乳",
+   "ぎゅうにゅう"
+  ],
+  [
+   "玄関",
+   "げんかん"
+  ],
+  [
+   "東京",
+   "とうきょう"
+  ],
+  [
+   "描か",
+   "えがか"
+  ],
+  [
+   "百年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "100年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "真ん中",
+   "まんなか"
+  ],
+  [
+   "真中",
+   "まんなか"
+  ],
+  [
+   "線",
+   "せん"
+  ],
+  [
+   "餅つき",
+   "もちつき"
+  ],
+  [
+   "餅",
+   "もち"
+  ],
+  [
+   "結果発表",
+   "けっかはっぴょう"
+  ],
+  [
+   "お椀",
+   "おわん"
+  ],
+  [
+   "椀",
+   "わん"
+  ],
+  [
+   "土間",
+   "どま"
+  ],
+  [
+   "軒下",
+   "のきした"
+  ],
+  [
+   "道具だな",
+   "どうぐだな"
+  ],
+  [
+   "もち米",
+   "もちごめ"
+  ],
+  [
+   "ご存じ",
+   "ごぞんじ"
+  ],
+  [
+   "強い",
+   "つよい"
+  ],
+  [
+   "釜",
+   "かま"
+  ],
+  [
+   "土のつぼ",
+   "つちのつぼ"
+  ],
+  [
+   "大根おろし",
+   "だいこんおろし"
+  ],
+  [
+   "ひしゃく",
+   "ひしゃく"
+  ],
+  [
+   "本",
+   "ほん"
+  ],
+  [
+   "きな粉",
+   "きなこ"
+  ],
+  [
+   "紫",
+   "むらさき"
+  ],
+  [
+   "すずめ",
+   "すずめ"
+  ],
+  [
+   "凧",
+   "たこ"
+  ],
+  [
+   "河原",
+   "かわら"
+  ],
+  [
+   "杭",
+   "くい"
+  ],
+  [
+   "土手",
+   "どて"
+  ],
+  [
+   "枯れすすき",
+   "かれすすき"
+  ],
+  [
+   "作業台",
+   "さぎょうだい"
+  ],
+  [
+   "橋",
+   "はし"
+  ],
+  [
+   "糸巻き",
+   "いとまき"
+  ],
+  [
+   "左上",
+   "ひだりうえ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "2枚",
+   "にまい"
+  ],
+  [
+   "減りました",
+   "へりました"
+  ],
+  [
+   "呼ばれ",
+   "よばれ"
+  ],
+  [
+   "似ている",
+   "にている"
+  ],
+  [
+   "上がる",
+   "あがる"
+  ],
+  [
+   "見上げる",
+   "みあげる"
+  ],
+  [
+   "楽しい",
+   "たのしい"
+  ],
+  [
+   "全5問",
+   "ぜんごもん"
+  ],
+  [
+   "右向き",
+   "みぎむき"
+  ],
+  [
+   "かご",
+   "かご"
+  ],
+  [
+   "おけ",
+   "おけ"
+  ],
+  [
+   "スズメ",
+   "スズメ"
+  ],
+  [
+   "向きを変え",
+   "むきを、かえ"
+  ],
+  [
+   "左向き",
+   "ひだりむき"
+  ],
+  [
+   "マフラー",
+   "マフラー"
+  ],
+  [
+   "雪国",
+   "ゆきぐに"
+  ],
+  [
+   "古民家",
+   "こみんか"
+  ],
+  [
+   "囲炉裏",
+   "いろり"
+  ],
+  [
+   "自在鉤",
+   "じざいかぎ"
+  ],
+  [
+   "鉄瓶",
+   "てつびん"
+  ],
+  [
+   "火加減",
+   "ひかげん"
+  ],
+  [
+   "知恵",
+   "ちえ"
+  ],
+  [
+   "昔の",
+   "むかしの"
+  ]
+ ],
+ "voice_override": {
+  "op2": "だんだん、むずかしくなります。",
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "e1": "これで、じゅうもん、おしまいです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+  "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q2_go": "では、にもんめ。どうぞ。",
+  "q3_go": "では、さんもんめ。どうぞ。",
+  "q4_go": "では、よんもんめ。どうぞ。",
+  "q5_go": "では、ごもんめ。どうぞ。",
+  "q6_go": "では、ろくもんめ。どうぞ。",
+  "q7_go": "では、ななもんめ。どうぞ。",
+  "q8_go": "では、はちもんめ。どうぞ。",
+  "q9_go": "では、きゅうもんめ。どうぞ。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "questions": [
+  {
+   "q": 1,
+   "scene": "こたつで編み物",
+   "level": "やさしい",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: a winter afternoon in a cozy Japanese tatami living room. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) sits at a kotatsu table with a quilt and is knitting a long green scarf with two wooden knitting needles; the scarf hangs over the kotatsu quilt. On the kotatsu top near her are a round bamboo basket holding balls of yarn (cream, light blue and brown), a small plate of mandarin oranges, a ceramic teapot and a teacup. Behind her are a wooden tea cabinet with a few cups and a small kokeshi doll on top, a sliding paper door, and a glass window showing a snowy garden with a pine tree. A floor cushion and a pair of slippers are on the tatami nearby. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown ceramic teapot on the kotatsu top becomes bright blue (same shape, same place); (b) the kokeshi doll standing on top of the wooden tea cabinet at the upper right becomes twice as tall and twice as wide (same design, same place, standing on the cabinet); (c) the long green knitted scarf the woman is knitting becomes bright yellow (same shape, same needles, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "こけしが大きい",
+     "line": "右上の、こけしが、大きく、なりました。",
+     "box": [
+      1158,
+      77,
+      1404,
+      460
+     ],
+     "object_w": 243,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "急須が青",
+     "line": "左の、急須が、青く、なりました。",
+     "box": [
+      557,
+      1070,
+      856,
+      1272
+     ],
+     "object_w": 296,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "マフラーが黄色",
+     "line": "右下の、編みかけのマフラーが、黄色に、なりました。",
+     "box": [
+      1053,
+      1133,
+      1768,
+      1907
+     ],
+     "object_w": 300,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 2,
+   "scene": "縁側の毛糸巻き",
+   "level": "初級",
+   "go": "では、2問目。どうぞ。",
+   "prompt": "Scene: a sunny winter morning on a Japanese wooden engawa veranda behind closed glass doors, with a snowy garden and stone lantern outside. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) sits on a floor cushion on the veranda floor and is winding a skein of light blue yarn into a ball; the skein is looped over the back of a small wooden chair in front of her. Beside her on the floor are an open wooden sewing box, a round tray with a teapot and a teacup, and a folded checked knee blanket. A pair of wooden geta sandals rests on the flat stone step outside the glass door. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the stone lantern in the snowy garden outside the glass door at the upper right is removed completely, and the snowy garden continues naturally where it was; (b) the pair of wooden geta sandals on the flat stone step at the right becomes a pair of dark blue rubber boots standing in the same place; (c) the woven basket on the top shelf at the upper left becomes dark green (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "水差しが大きい",
+     "line": "左上の、水差しが、大きく、なりました。",
+     "box": [
+      290,
+      440,
+      460,
+      615
+     ],
+     "object_w": 140,
+     "src": "3"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "石灯籠がない",
+     "line": "右の、庭の石灯籠が、なくなりました。",
+     "box": [
+      1188,
+      530,
+      1575,
+      1037
+     ],
+     "object_w": 220,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "入れ替え",
+     "label": "げたが長ぐつに",
+     "line": "右下の、げたが、長ぐつに、なりました。",
+     "box": [
+      1194,
+      1266,
+      1583,
+      1719
+     ],
+     "object_w": 280,
+     "src": "1",
+     "context": "縁側の外の踏み石に、脱いだ長ぐつを置くのは冬の家で自然"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small wooden chair in the middle (with the blue yarn skein over its back) is now painted plain white: seat, back and legs are white; the blue yarn on it stays exactly the same.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown ceramic water pitcher with a handle inside the glass cabinet at the upper left becomes about twice as big (same design and color, standing on the same cabinet shelf, still inside the cabinet)."
+   }
+  },
+  {
+   "q": 3,
+   "scene": "夫婦で毛糸の巻き取り",
+   "level": "初級",
+   "go": "では、3問目。どうぞ。",
+   "prompt": "Scene: a winter afternoon in a Japanese living room. An elderly Japanese couple sit on floor cushions facing each other: the husband (gray hair, brown knitted vest, navy trousers) holds a skein of cream yarn stretched over his two raised hands, and the wife (white hair in a bun, round glasses, gray-blue cardigan) winds it into a ball, both smiling. Next to them a kerosene stove with a metal kettle on top gives warmth. A low wooden table holds a bowl of rice crackers and two teacups. Behind them are a wooden bookshelf with plain books and a small potted pine bonsai, and a sliding paper door. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small potted pine bonsai on top of the bookshelf at the upper left is removed completely, and the wall continues naturally where it was; (b) the round bowl of rice crackers on the low table at the right becomes a square bowl (same color, same crackers, same place); (c) the two balls of cream yarn on the floor at the lower left become light blue (the yarn thread too), same shape and place.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "盆栽がない",
+     "line": "左上の、盆栽が、なくなりました。",
+     "box": [
+      468,
+      6,
+      853,
+      395
+     ],
+     "object_w": 255,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "手の毛糸玉が水色",
+     "line": "まん中の、毛糸玉が、水色に、なりました。",
+     "box": [
+      607,
+      1117,
+      786,
+      1307
+     ],
+     "object_w": 153,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "お菓子の器が四角",
+     "line": "右下の、お菓子の器が、四角く、なりました。",
+     "box": [
+      1400,
+      1500,
+      1676,
+      1714
+     ],
+     "object_w": 276,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 4,
+   "scene": "できたマフラー",
+   "level": "中級",
+   "go": "では、4問目。どうぞ。",
+   "prompt": "Scene: a bright winter morning by the window of a Japanese living room. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) stands and holds up a finished knitted scarf with wide stripes (green and cream) in both hands, looking at it happily. Behind her is the window with lace curtains and a snowy street with houses outside. At her side is a wooden chest of drawers with a small round mirror on a stand, a ceramic pot of hand cream, a wooden comb and a kokeshi doll on top. A coat and a knitted hat hang from wall hooks, and a sewing basket with yarn sits on a chair. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the gray knitted hat hanging on the wall hook at the upper right gets a big round pompom on top (same color, same place); (b) the tassels (fringe) at the bottom of the scarf's left end become dark blue (same shape, same place); (c) the handle of the woven basket on the chair at the lower right is removed, leaving an open basket without a handle (same yarn inside).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "帽子に丸い玉",
+     "line": "右上の、帽子に、丸い玉が、つきました。",
+     "box": [
+      1486,
+      140,
+      1607,
+      263
+     ],
+     "object_w": 121,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "窓の外の家が青",
+     "line": "左上の、窓の外の家が、青く、なりました。",
+     "box": [
+      580,
+      400,
+      830,
+      800
+     ],
+     "object_w": 200,
+     "src": "3"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "引き出しが開いた",
+     "line": "右の、たんすの引き出しが、開きました。",
+     "box": [
+      1309,
+      1023,
+      1613,
+      1402
+     ],
+     "object_w": 300,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden chest of drawers at the right: the top drawer is now pulled half open toward the viewer, showing its inside (same chest, same objects on top, same place).",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the roof of the small house seen outside the window at the upper left becomes dark blue (same shape, same place, snow on it stays)."
+   }
+  },
+  {
+   "q": 5,
+   "scene": "手芸箱の片づけ",
+   "level": "中級",
+   "go": "では、5問目。どうぞ。",
+   "prompt": "Scene: a winter afternoon in a Japanese tatami room. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) kneels on the tatami and is putting knitting tools into an open wooden sewing box with a lift-out tray: bundles of wooden knitting needles, a crochet hook, a pincushion with pins, small scissors, a thimble and small balls of yarn. A low wooden table beside her holds a teacup, a pair of reading glasses and a small lidded wooden box. Behind her are a sliding paper door, a paper floor lamp and a hanging scroll with a plain painting of a mountain. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tall paper floor lamp in the middle becomes a round ball-shaped paper lamp on the same stand (same glow, same place); (b) the small lidded wooden box on the low table at the left is removed completely, and the table top continues naturally where it was; (c) the top folded cloth of the stack on the shelf at the upper right becomes bright green (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "明かりが丸い",
+     "line": "まん中の、明かりが、丸く、なりました。",
+     "box": [
+      595,
+      726,
+      858,
+      1155
+     ],
+     "object_w": 263,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "木の小箱がない",
+     "line": "左の、机の上の小箱が、なくなりました。",
+     "box": [
+      65,
+      1183,
+      360,
+      1411
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "たたんだ布が緑",
+     "line": "右上の、たたんだ布が、緑に、なりました。",
+     "box": [
+      1580,
+      677,
+      1849,
+      819
+     ],
+     "object_w": 269,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 6,
+   "scene": "鏡の前の帽子",
+   "level": "中級",
+   "go": "では、6問目。どうぞ。",
+   "prompt": "Scene: a winter morning in a Japanese bedroom. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) sits at a wooden dressing table with a tall mirror and is trying on a knitted beanie hat with a pompom that she made, smiling at the mirror. On the dressing table are a wooden hairbrush, a small ceramic jar, a round tin box, a glass bottle of lotion and a small lacquer jewelry box. A knitted cardigan hangs on a hanger from a wall hook, and a folded futon and a floor cushion are on the tatami. A window with a snowy view is at the side. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown knitted cardigan hanging on the hanger at the upper left becomes green (same shape, same place); (b) the clear glass bottle on the dressing table is removed completely, and the dressing table top continues naturally where it was; (c) the folded futon at the left gets wide dark blue stripes (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "カーディガンが緑",
+     "line": "左上の、カーディガンが、緑に、なりました。",
+     "box": [
+      650,
+      240,
+      920,
+      670
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "化粧水がない",
+     "line": "右の、化粧水が、なくなりました。",
+     "box": [
+      1528,
+      1195,
+      1659,
+      1367
+     ],
+     "object_w": 131,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "布団にしま模様",
+     "line": "左下の、布団に、しま模様が、つきました。",
+     "box": [
+      6,
+      1312,
+      343,
+      1698
+     ],
+     "object_w": 337,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 7,
+   "scene": "お茶でひと休み",
+   "level": "中級",
+   "go": "では、7問目。どうぞ。",
+   "prompt": "Scene: a winter afternoon at a kotatsu in a Japanese living room. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) pours green tea from a ceramic teapot into a teacup; her half-finished knitting (a brown sweater on needles) lies in a basket beside her. On the kotatsu top are a plate of rice crackers, a small bowl of candies, a thermos flask and a folded hand towel. Behind her is a wooden wall shelf with a small radio, a daruma doll and a potted green plant, and a kerosene stove stands on the tatami at the side with a kettle on it. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small red daruma doll on the wall shelf at the upper right is removed completely, and the shelf continues naturally where it was; (b) the patterned thermos flask on the kotatsu at the left becomes plain dark green (same shape, same cap, same place); (c) the folded hand towel on the kotatsu top gets clear blue stripes (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "だるまがない",
+     "line": "右上の、だるまが、なくなりました。",
+     "box": [
+      1352,
+      39,
+      1532,
+      169
+     ],
+     "object_w": 180,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ポットが緑",
+     "line": "左の、ポットが、緑に、なりました。",
+     "box": [
+      220,
+      741,
+      387,
+      1108
+     ],
+     "object_w": 167,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "手ぬぐいに青い線",
+     "line": "まん中の、手ぬぐいに、青い線が、つきました。",
+     "box": [
+      775,
+      1246,
+      952,
+      1353
+     ],
+     "object_w": 177,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 8,
+   "scene": "毛糸の棚",
+   "level": "上級",
+   "go": "では、8問目。どうぞ。",
+   "prompt": "Scene: a winter afternoon in a Japanese living room corner. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) stands on tiptoe and is putting balls of yarn into a woven basket on a tall wooden shelf. The shelf also holds several baskets of yarn, a stack of folded knitted sweaters, a small sewing machine, a tin can of knitting needles, a pair of small wooden dolls and a few plain books. A wooden stool and a cardboard box of yarn are on the floor beside her, and a window with a snowy view is at the side. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the handle of the woven basket on the top of the tall shelf at the upper right is removed (same basket, same yarn, no handle); (b) the tin can holding knitting needles on the shelf becomes bright blue (same shape, same needles, same place); (c) the woman's round glasses become square-framed glasses (same color, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "一部欠け",
+     "label": "かごの持ち手の穴がない",
+     "line": "右上の、かごの、持ち手の穴が、なくなりました。",
+     "box": [
+      1680,
+      60,
+      1830,
+      200
+     ],
+     "object_w": 110,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "針の缶が青",
+     "line": "右の、編み針の缶が、青く、なりました。",
+     "box": [
+      1344,
+      1291,
+      1455,
+      1487
+     ],
+     "object_w": 111,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "ミシンの車がない",
+     "line": "右の、ミシンの丸い車が、なくなりました。",
+     "box": [
+      1738,
+      864,
+      1850,
+      1035
+     ],
+     "object_w": 112,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the round metal handwheel on the right side of the black sewing machine on the shelf is removed completely; the sewing machine body and the shelf behind continue naturally where it was."
+   }
+  },
+  {
+   "q": 9,
+   "scene": "編んだ靴下の部屋干し",
+   "level": "上級",
+   "go": "では、9問目。どうぞ。",
+   "prompt": "Scene: a sunny winter morning by a big window inside a Japanese house. An elderly Japanese woman with a gentle smile (white hair in a small bun, round glasses, gray-blue cardigan, navy skirt) is hanging hand-knitted socks and mittens with clothespins on a round hanging clothes dryer that hangs from a curtain rail by the window. Below, on the wooden floor, are a laundry basket with more knitted things, a small wooden stool and a kerosene heater. A potted green plant stands on the window sill, and the snowy garden with bare trees is seen through the glass. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the leftmost knitted mitten hanging from the round clothes dryer becomes plain dark green with no pattern (same shape, same clothespin, same place); (b) the round flower pot of the green plant on the window sill at the left becomes a square pot (same color, same plant); (c) the small wooden box on the upper wall shelf at the upper right is removed completely, and the shelf continues naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "手ぶくろが緑",
+     "line": "左の、手ぶくろが、緑に、なりました。",
+     "box": [
+      395,
+      599,
+      595,
+      878
+     ],
+     "object_w": 110,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "めがねが四角",
+     "line": "右の、おばあさんの、めがねが、四角く、なりました。",
+     "box": [
+      1104,
+      646,
+      1386,
+      748
+     ],
+     "object_w": 145,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "箱のつまみが丸い",
+     "line": "右上の、つまみが、丸く、なりました。",
+     "box": [
+      1590,
+      150,
+      1690,
+      240
+     ],
+     "object_w": 60,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the woman's round glasses become clearly square-framed glasses (same color, same place); (b) a small dark brown round knob appears in the center of the front of the small wooden box on the upper wall shelf at the upper right (same box, same place)."
+   }
+  },
+  {
+   "q": 10,
+   "scene": "夫のベスト",
+   "level": "上級",
+   "go": "では、10問目。どうぞ。",
+   "prompt": "Scene: a winter afternoon in a Japanese living room. An elderly Japanese woman (white hair in a bun, round glasses, gray-blue cardigan) stands and holds a newly knitted green vest against the chest of her husband (gray hair, glasses, brown shirt), who sits in a wooden armchair with a book on his lap, both smiling. Next to the armchair is a small side table with a teacup, a pair of reading glasses and a lamp with a cloth shade. Behind them are a wooden sideboard with a ceramic vase without flowers, a framed plain landscape painting on the wall, and a window with a snowy garden. A knitting basket with yarn sits on the floor. Winter only, soft bright daylight from the window: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, tatami or cushion, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (books, boxes, jars and cloths are plain; no clocks). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the ceramic vase on the wooden sideboard at the left becomes a round-bellied vase with no neck (same color, same place); (b) the cloth lamp shade on the side table at the lower left becomes dark green (same shape, same place); (c) the small round bowl on the shelf at the right edge is removed completely, and the shelf continues naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "花びんが丸い",
+     "line": "左上の、花びんが、丸く、なりました。",
+     "box": [
+      305,
+      745,
+      485,
+      946
+     ],
+     "object_w": 125,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "湯のみが紺",
+     "line": "左下の、湯のみが、紺色に、なりました。",
+     "box": [
+      435,
+      1515,
+      577,
+      1639
+     ],
+     "object_w": 120,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "編み針がない",
+     "line": "右下の、かごの編み針が、なくなりました。",
+     "box": [
+      1440,
+      1584,
+      1675,
+      1792
+     ],
+     "object_w": 120,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white teacup and saucer on the small side table at the lower left become dark blue (same shape, same place); (b) the two knitting needles sticking up out of the yarn basket on the floor at the lower right are removed completely (the yarn balls stay)."
+   }
+  }
+ ],
+ "thumbnail": {
+  "style": "band",
+  "type": 1,
+  "question": 1,
+  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
+ },
+ "unchiku_source": "日本ニット工業組合連合会「ニットの歴史」ほか：「メリヤス」はスペイン語のmedias・ポルトガル語のmeias（靴下）に由来し、江戸時代に靴下などの編み物とともに伝わったとされる（諸説あり）。"
+}
