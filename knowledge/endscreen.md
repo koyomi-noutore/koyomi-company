@@ -25,6 +25,11 @@
 - 動画の長さが25秒以上であること（終了画面の条件）。最後の20秒にほかの文字・絵を重ねない。
 - 終了画面の要素は API で設定できない。アップロードの報告に「終了画面：CEOがStudioで設定（動画からインポート）」と書く。make_episode・text_long・combine_episodes・虫めがねなど、長尺を作るすべての仕組みに入れる。
 
+## 仕組み（2026-11-30 組み込み済み）
+- 背景と最後の20秒の画面：`scripts/endscreen_template.py`（`frame(theme=…, subtitle=…)`。季節は season_theme.json の bg）。使う仕組み：ep_video.py（make_episode・combine_episodes）、text_long.py（sil_long などの全種類）、mushi_long.py。
+- 確認：`scripts/endscreen_check.py <回>`。preflight の upload（長尺）で必ず通る（不合格なら送らない）。thumbnail・title・schedule では見ない。
+- アップロードの記録（upload.json・出力）に「終了画面：CEOがStudioで設定（動画からインポート）」が出る。
+
 ## CEO の作業（Studio）
 - **最初の1本だけ**：Studio のエディタ →「終了画面」→ 要素を追加（動画＝視聴者に最適／再生リスト／登録）し、`endscreen_guide.png` の位置に合わせて置き、大きさを黄色の枠の中に合わせる。
 - **2本目から**：「動画からインポート」で最初の1本を選ぶだけ（位置と種類がそのままコピーされる）。種類による変更はしない。

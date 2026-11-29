@@ -13,6 +13,9 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
   ④ 長尺はサムネ画像がある（サムネの無い長尺は、上げない・予約しない）
   ⑤ 絵を使う回（q*_a.png がある）は、アップロードのとき picture_natural_check.py の絵の確認も通す
      （⑤はアップロードのときだけ。在庫のサムネの差し替えやタイトルの変更では、もう出ている絵なので見ない）
+  ⑥ 長尺のアップロードのときは、最後の20秒が終了画面の標準（endscreen_check.py：枠と丸の中が空・字幕は subtitle_zone の中・25秒以上。
+     knowledge/endscreen.md、2026-11-30 CEO）。⑥もアップロードのときだけ（終了画面の標準より前に作った在庫の動画を、
+     サムネの差し替え・タイトルの変更・予約（thumbnail・title・schedule）では止めない）
 ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
 
 使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
@@ -106,7 +109,16 @@ def check(folder, action="upload", thumb=None, short=False):
         P += thumb_problems(thumb, folder)
     if action == "upload":
         P += picture_problems(folder)
+        if not short:
+            P += endscreen_problems(folder)
     return P
+
+
+def endscreen_problems(folder):
+    """⑥ 長尺の最後の20秒が終了画面の標準か（scripts/endscreen_check.py）。"""
+    import endscreen_check as EC
+    ok, probs, _ = EC.check(folder)
+    return [] if ok else ["⑥" + x for x in probs]
 
 
 def gate(folder, action="upload", thumb=None, short=False):
