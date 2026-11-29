@@ -299,6 +299,38 @@
  },
  "readings": [
   [
+   "棚の缶",
+   "たなのかん"
+  ],
+  [
+   "杖",
+   "つえ"
+  ],
+  [
+   "窓",
+   "まど"
+  ],
+  [
+   "戸",
+   "と"
+  ],
+  [
+   "柵",
+   "さく"
+  ],
+  [
+   "門柱",
+   "もんちゅう"
+  ],
+  [
+   "遠くの家",
+   "とおくのいえ"
+  ],
+  [
+   "エプロン",
+   "エプロン"
+  ],
+  [
    "道しるべ",
    "みちしるべ"
   ],
@@ -2491,7 +2523,8 @@
   "q6_go": "では、ろくもんめ。どうぞ。",
   "q7_go": "では、ななもんめ。どうぞ。",
   "q8_go": "では、はちもんめ。どうぞ。",
-  "q9_go": "では、きゅうもんめ。どうぞ。"
+  "q9_go": "いよいよ、きゅうもんめ。どうぞ。",
+  "q9_card": "つぎは、きゅうもんめ、じょうきゅう。バスにのりこむ、です。"
  },
  "voice": {
   "provider": "fish",
@@ -2613,17 +2646,17 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "石灯籠がない",
-     "line": "右の、庭の石灯籠が、なくなりました。",
+     "type": "一部欠け",
+     "label": "門柱のかぶり雪がない",
+     "line": "左上の、門柱の、雪が、なくなりました。",
      "box": [
-      1430,
-      857,
-      1837,
-      1580
+      140,
+      375,
+      335,
+      470
      ],
-     "object_w": 250,
-     "src": "1"
+     "object_w": 180,
+     "src": "2"
     }
    ],
    "answers_intro": "答えです。",
@@ -2634,7 +2667,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the snow cap on top of the left wooden gatepost is removed, so the top of the post shows bare brown wood (same post, same place)."
+   }
   },
   {
    "q": 3,
@@ -2674,17 +2710,17 @@
     },
     {
      "id": 3,
-     "type": "増える",
-     "label": "ねぎが増える",
-     "line": "右の、かごのねぎが、ふえました。",
+     "type": "色",
+     "label": "かごが紺",
+     "line": "まん中の、かごが、紺色に、なりました。",
      "box": [
-      1261,
-      834,
-      1562,
-      1242
+      930,
+      900,
+      1520,
+      1565
      ],
-     "object_w": 216,
-     "src": "1"
+     "object_w": 500,
+     "src": "4"
     }
    ],
    "answers_intro": "答えです。",
@@ -2695,7 +2731,12 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the woven bamboo shopping basket on the woman's arm becomes light blue (same shape and weave, same place; the leeks inside stay green).",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the woven bamboo shopping basket on the woman's arm becomes dark green (same shape and weave, same place; the leeks inside stay as they are).",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the woven bamboo shopping basket on the woman's arm becomes dark navy blue (same shape and weave, same place; the leeks inside stay as they are)."
+   }
   },
   {
    "q": 4,
@@ -2722,7 +2763,7 @@
     {
      "id": 2,
      "type": "数",
-     "label": "みかんが増える",
+     "label": "みかんの数が多い",
      "line": "下の、お皿のみかんが、ふえました。",
      "box": [
       926,
@@ -2736,7 +2777,7 @@
     {
      "id": 3,
      "type": "一部欠け",
-     "label": "積み石の上がない",
+     "label": "積み石の頂がない",
      "line": "右下の、積み石の、上の石が、なくなりました。",
      "box": [
       1418,
@@ -2796,17 +2837,17 @@
     },
     {
      "id": 3,
-     "type": "模様",
-     "label": "桶に青い帯",
-     "line": "下の、桶に、青い帯が、つきました。",
+     "type": "色",
+     "label": "エプロンが水色",
+     "line": "まん中の、エプロンが、水色に、なりました。",
      "box": [
-      920,
-      1330,
-      1290,
-      1830
+      595,
+      1035,
+      870,
+      1250
      ],
-     "object_w": 370,
-     "src": "1"
+     "object_w": 130,
+     "src": "3"
     }
    ],
    "answers_intro": "答えです。",
@@ -2819,7 +2860,8 @@
     2088
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the flat round bamboo tray at the right becomes a clearly SQUARE flat bamboo tray with four straight sides and sharp corners (same place, same sliced daikon on it); (b) the string of dried persimmons hanging at the far right under the eaves is removed completely, so only two strings remain, and the wall behind continues naturally."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the flat round bamboo tray at the right becomes a clearly SQUARE flat bamboo tray with four straight sides and sharp corners (same place, same sliced daikon on it); (b) the string of dried persimmons hanging at the far right under the eaves is removed completely, so only two strings remain, and the wall behind continues naturally.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the dark apron the woman on the stepladder wears becomes bright light blue (same shape, same place)."
    }
   },
   {
@@ -2846,31 +2888,31 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "帽子に丸い玉",
-     "line": "左の、帽子に、丸い玉が、つきました。",
+     "type": "色",
+     "label": "杖が青",
+     "line": "左の、杖が、青く、なりました。",
      "box": [
-      533,
-      714,
-      736,
-      884
+      660,
+      1180,
+      870,
+      1830
      ],
-     "object_w": 120,
-     "src": "1"
+     "object_w": 80,
+     "src": "2"
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "つららがない",
-     "line": "左上の、つららが、なくなりました。",
+     "type": "色",
+     "label": "棚の缶が紺",
+     "line": "左上の、棚の缶が、紺色に、なりました。",
      "box": [
-      10,
-      47,
-      388,
-      494
+      330,
+      480,
+      530,
+      600
      ],
-     "object_w": 200,
-     "src": "1"
+     "object_w": 150,
+     "src": "2"
     }
    ],
    "answers_intro": "答えです。",
@@ -2881,7 +2923,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden cane held by the seated man becomes bright blue (same shape, same place); (b) the small flat metal tin box on the shelf inside the shelter, next to the cups at the upper left, becomes dark navy (same shape, same place)."
+   }
   },
   {
    "q": 7,
@@ -2893,22 +2938,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "色",
-     "label": "キャベツが紫",
-     "line": "左下の、キャベツが、紫に、なりました。",
+     "type": "一部欠け",
+     "label": "キャベツの雪化粧がない",
+     "line": "右の、キャベツの雪が、なくなりました。",
      "box": [
-      6,
-      1195,
-      445,
-      1604
+      1640,
+      1020,
+      1850,
+      1250
      ],
-     "object_w": 330,
-     "src": "3"
+     "object_w": 200,
+     "src": "5"
     },
     {
      "id": 2,
      "type": "なくなる",
-     "label": "台車の持ち手がない",
+     "label": "台車の柄がない",
      "line": "左下の、台車の持ち手が、なくなりました。",
      "box": [
       110,
@@ -2922,7 +2967,7 @@
     {
      "id": 3,
      "type": "模様",
-     "label": "手ぬぐいに青い線",
+     "label": "タオルが青のしま",
      "line": "上の、首の手ぬぐいに、青い線が、つきました。",
      "box": [
       620,
@@ -2945,7 +2990,9 @@
    ],
    "edit_prompts": {
     "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the two long wooden pulling handles of the handcart are shortened to very short stubs that end right at the front edge of the cart bed, about one third of their former length (same cart, same place); the snowy ground in front continues naturally where the handles were.",
-    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the snow-capped Chinese cabbage in the field at the lower left of the picture (the nearest one in the left row) becomes deep purple (a red cabbage; same shape, same place)."
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the snow-capped Chinese cabbage in the field at the lower left of the picture (the nearest one in the left row) becomes deep purple (a red cabbage; same shape, same place).",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the center hub of the big wooden cart wheel becomes bright yellow (same size, same place; the spokes and rim stay the same).",
+    "5": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the snow-capped cabbage at the far right of the field (to the right of the cart wheel, near the right edge of the picture) loses its snow cap: its leaves are now fully green with no snow on top (same cabbage, same place)."
    }
   },
   {
@@ -2958,45 +3005,45 @@
    "diffs": [
     {
      "id": 1,
-     "type": "形",
-     "label": "反射板が四角",
-     "line": "下の、反射板が、四角く、なりました。",
+     "type": "色",
+     "label": "鈴が青",
+     "line": "まん中の、自転車の鈴が、青く、なりました。",
      "box": [
-      926,
-      1347,
-      1068,
-      1609
+      800,
+      905,
+      900,
+      985
      ],
      "object_w": 70,
-     "src": "1"
+     "src": "3"
     },
     {
      "id": 2,
      "type": "なくなる",
-     "label": "煙突がない",
-     "line": "右上の、遠くの家の煙突が、なくなりました。",
+     "label": "柵の柱がない",
+     "line": "左の、柵の柱が、なくなりました。",
      "box": [
-      1476,
-      421,
-      1850,
-      680
+      50,
+      700,
+      360,
+      1290
      ],
-     "object_w": 60,
-     "src": "2"
+     "object_w": 90,
+     "src": "5"
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "自転車の鈴がない",
-     "line": "左の、自転車の、鈴が、なくなりました。",
+     "type": "色",
+     "label": "家の戸が青",
+     "line": "右上の、遠くの家の戸が、青く、なりました。",
      "box": [
-      805,
-      915,
-      900,
-      985
+      1300,
+      580,
+      1400,
+      690
      ],
-     "object_w": 75,
-     "src": "1"
+     "object_w": 40,
+     "src": "3"
     }
    ],
    "answers_intro": "答えです。",
@@ -3009,7 +3056,10 @@
     2088
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the chimney on the roof of the distant farmhouse at the right is removed completely, and the roof continues naturally; (b) the plain brown paper bag in the front basket of the bicycle becomes bright blue (same shape, same place)."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the chimney on the roof of the distant farmhouse at the right is removed completely, and the roof continues naturally; (b) the plain brown paper bag in the front basket of the bicycle becomes bright blue (same shape, same place).",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small silver round bell on the left handlebar of the bicycle becomes bright blue (same shape, same place); (b) the thick snow-capped wooden fence post at the far left edge of the picture is removed completely, and the fence rails continue naturally; (c) the small door of the distant farmhouse at the right becomes bright blue (same size, same place).",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden fence post with a snow cap that stands at the far left edge of the picture, to the left of the bicycle's front wheel, is removed completely (post and its snow cap), and the fence rails and snowy ground continue naturally where it stood.",
+    "5": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden fence post with a snow cap that stands at the far left edge of the picture, to the left of the bicycle's front wheel, is removed completely. Fill its whole area with what is behind it: white snow, the pale bare dry-grass shrubs and the continuing fence rail, with absolutely no brown or dark smudge, shadow or outline left where the post stood."
    }
   },
   {
@@ -3084,7 +3134,7 @@
     {
      "id": 1,
      "type": "なくなる",
-     "label": "縄の束がない",
+     "label": "壁にかけた縄がない",
      "line": "左上の、小屋の縄の束が、なくなりました。",
      "box": [
       486,
@@ -3097,31 +3147,31 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "おのがない",
-     "line": "左下の、切り株のおのが、なくなりました。",
+     "type": "色",
+     "label": "家の窓が青",
+     "line": "右上の、遠くの家の窓が、青く、なりました。",
      "box": [
-      213,
-      1331,
-      676,
-      1687
+      1290,
+      700,
+      1480,
+      785
      ],
      "object_w": 140,
-     "src": "2"
+     "src": "3"
     },
     {
      "id": 3,
      "type": "色",
-     "label": "手ぶくろが青",
-     "line": "まん中の、手ぶくろが、青く、なりました。",
+     "label": "手ぶくろが紫",
+     "line": "まん中の、手ぶくろが、紫に、なりました。",
      "box": [
-      680,
-      1190,
-      1110,
-      1370
+      620,
+      1185,
+      1120,
+      1390
      ],
      "object_w": 120,
-     "src": "1"
+     "src": "5"
     }
    ],
    "answers_intro": "答えです。",
@@ -3134,7 +3184,10 @@
     2088
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the axe stuck in the chopping stump is removed completely, and the top of the stump continues naturally with snow where it was."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the axe stuck in the chopping stump is removed completely, and the top of the stump continues naturally with snow where it was.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small dark window on the wall of the distant farmhouse at the right becomes bright blue (same size, same place).",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white wool mittens on the man's hands become bright yellow (same shape, same place).",
+    "5": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white wool mittens on the man's hands become bright purple (same shape, same place)."
    }
   }
  ],
