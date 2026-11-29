@@ -1,0 +1,2470 @@
+{
+ "episode": "2026-11-29_039",
+ "season": "冬",
+ "topics": [
+  "冬の寒椿の庭"
+ ],
+ "note": "第39回（冬の寒椿の庭・冬・全10問・新規）。画風は案Y（水彩・主役大きく・人物あり）。タイトルは型B（title_plan：型の本数が少ない順）。サムネ・タイトルは仮。ショートは作らない。",
+ "youtube": {
+  "title": "【間違い探し】最後は難問！寒椿の咲く庭 全10問｜高齢者の認知症予防",
+  "description_file": "description.md",
+  "publish_plan": "未定（CEOが決める）"
+ },
+ "screens": {
+  "opening_title": "寒椿の咲く庭の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "椿と山茶花",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "見分けられますか？",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "椿の花は",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "花ごと ぽとりと落ちます",
+      960,
+      520,
+      80,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "山茶花は",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "花びらが 1枚ずつ散ります",
+      960,
+      520,
+      80,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "椿の庭の達人"
+   ],
+   [
+    "22〜29個",
+    "庭仕事の名人"
+   ],
+   [
+    "11〜21個",
+    "庭の見習い"
+   ],
+   [
+    "0〜10個",
+    "こたつでひと休み"
+   ]
+  ],
+  "ending_note": "見習いさんも、毎日ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "endscreen_at": 9.0,
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  }
+ },
+ "timeline": {
+  "total": 1176.0,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 589.0,
+   "7": 699.0,
+   "8": 809.0,
+   "9": 919.0,
+   "10": 1029.0
+  },
+  "unchiku": [
+   557.0,
+   589.0
+  ],
+  "ending": [
+   1139.0,
+   1176.0
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8,
+  "ans_shift": {}
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "椿の間違い探し、10問。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [
+   {
+    "id": "u1",
+    "at": 0.0,
+    "text": "ここでひと休み。こよみ先生の季節のお話です。",
+    "face": "smile",
+    "until": 7.0
+   },
+   {
+    "id": "u2",
+    "at": 7.0,
+    "text": "椿と山茶花、見分けられますか？",
+    "face": "think",
+    "until": 15.0
+   },
+   {
+    "id": "u3",
+    "at": 15.0,
+    "text": "椿の花は、花ごと、ぽとりと落ちます。",
+    "face": "surprise",
+    "until": 25.0
+   },
+   {
+    "id": "u4",
+    "at": 25.0,
+    "text": "山茶花は、花びらが、1枚ずつ散ります。",
+    "face": "wink",
+    "until": 32.0
+   }
+  ],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 10.2,
+    "text": "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "face": "smile",
+    "until": 21.0
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
+    "face": "wink",
+    "until": 36.0
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ]
+ },
+ "readings": [
+  [
+   "縁側のみかんと猫",
+   "えんがわのみかんとねこ"
+  ],
+  [
+   "縁側のお茶の時間",
+   "えんがわのおちゃのじかん"
+  ],
+  [
+   "雪うさぎの耳の葉",
+   "ゆきうさぎのみみのは"
+  ],
+  [
+   "雪だるまと冬の朝",
+   "ゆきだるまとふゆのあさ"
+  ],
+  [
+   "こたつのみかん",
+   "こたつのみかん"
+  ],
+  [
+   "みかんの木の庭",
+   "みかんのきのにわ"
+  ],
+  [
+   "雪うさぎの縁側",
+   "ゆきうさぎのえんがわ"
+  ],
+  [
+   "縁側のひなた",
+   "えんがわのひなた"
+  ],
+  [
+   "みかん箱と猫",
+   "みかんばことねこ"
+  ],
+  [
+   "雪だるまの庭",
+   "ゆきだるまのにわ"
+  ],
+  [
+   "冬の朝の窓辺",
+   "ふゆのあさのまどべ"
+  ],
+  [
+   "時計の文字盤",
+   "とけいのもじばん"
+  ],
+  [
+   "雪だるまの鼻",
+   "ゆきだるまのはな"
+  ],
+  [
+   "間違い探し",
+   "まちがいさがし"
+  ],
+  [
+   "雪かきの道",
+   "ゆきかきのみち"
+  ],
+  [
+   "雪の玄関先",
+   "ゆきのげんかんさき"
+  ],
+  [
+   "麦わら帽子",
+   "むぎわらぼうし"
+  ],
+  [
+   "色えんぴつ",
+   "いろえんぴつ"
+  ],
+  [
+   "ひょうたん",
+   "ひょうたん"
+  ],
+  [
+   "手ぶくろ",
+   "てぶくろ"
+  ],
+  [
+   "七味入れ",
+   "しちみいれ"
+  ],
+  [
+   "はし置き",
+   "はしおき"
+  ],
+  [
+   "赤とんぼ",
+   "あかとんぼ"
+  ],
+  [
+   "お月さま",
+   "おつきさま"
+  ],
+  [
+   "火ばさみ",
+   "ひばさみ"
+  ],
+  [
+   "赤いふた",
+   "あかいふた"
+  ],
+  [
+   "大学いも",
+   "だいがくいも"
+  ],
+  [
+   "反対向き",
+   "はんたいむき"
+  ],
+  [
+   "昼ごはん",
+   "ひるごはん"
+  ],
+  [
+   "続いて",
+   "つづいて"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "休み場",
+   "やすみば"
+  ],
+  [
+   "飛ばし",
+   "とばし"
+  ],
+  [
+   "茶わん",
+   "ちゃわん"
+  ],
+  [
+   "鉢植え",
+   "はちうえ"
+  ],
+  [
+   "丸ごと",
+   "まるごと"
+  ],
+  [
+   "通り道",
+   "とおりみち"
+  ],
+  [
+   "大丈夫",
+   "だいじょうぶ"
+  ],
+  [
+   "難しい",
+   "むずかしい"
+  ],
+  [
+   "段の上",
+   "だんのうえ"
+  ],
+  [
+   "雪の上",
+   "ゆきのうえ"
+  ],
+  [
+   "植木鉢",
+   "うえきばち"
+  ],
+  [
+   "花びん",
+   "かびん"
+  ],
+  [
+   "湯のみ",
+   "ゆのみ"
+  ],
+  [
+   "赤い実",
+   "あかいみ"
+  ],
+  [
+   "長いす",
+   "ながいす"
+  ],
+  [
+   "新そば",
+   "しんそば"
+  ],
+  [
+   "干し柿",
+   "ほしがき"
+  ],
+  [
+   "鉄びん",
+   "てつびん"
+  ],
+  [
+   "酉の市",
+   "とりのいち"
+  ],
+  [
+   "飛び石",
+   "とびいし"
+  ],
+  [
+   "掛け軸",
+   "かけじく"
+  ],
+  [
+   "切り株",
+   "きりかぶ"
+  ],
+  [
+   "石灯籠",
+   "いしどうろう"
+  ],
+  [
+   "少なく",
+   "すくなく"
+  ],
+  [
+   "向いて",
+   "むいて"
+  ],
+  [
+   "まん中",
+   "まんなか"
+  ],
+  [
+   "ゆで卵",
+   "ゆでたまご"
+  ],
+  [
+   "右はし",
+   "みぎはし"
+  ],
+  [
+   "茶色い",
+   "ちゃいろい"
+  ],
+  [
+   "花びら",
+   "はなびら"
+  ],
+  [
+   "土なべ",
+   "どなべ"
+  ],
+  [
+   "玉ねぎ",
+   "たまねぎ"
+  ],
+  [
+   "変わり",
+   "かわり"
+  ],
+  [
+   "落ち葉",
+   "おちば"
+  ],
+  [
+   "黄色い",
+   "きいろい"
+  ],
+  [
+   "大きく",
+   "おおきく"
+  ],
+  [
+   "舞って",
+   "まって"
+  ],
+  [
+   "葉っぱ",
+   "はっぱ"
+  ],
+  [
+   "魔法瓶",
+   "まほうびん"
+  ],
+  [
+   "小さな",
+   "ちいさな"
+  ],
+  [
+   "第1問",
+   "だいいちもん"
+  ],
+  [
+   "第2問",
+   "だいにもん"
+  ],
+  [
+   "第3問",
+   "だいさんもん"
+  ],
+  [
+   "第4問",
+   "だいよんもん"
+  ],
+  [
+   "第5問",
+   "だいごもん"
+  ],
+  [
+   "60秒",
+   "ろくじゅうびょう"
+  ],
+  [
+   "30秒",
+   "さんじゅうびょう"
+  ],
+  [
+   "10秒",
+   "じゅうびょう"
+  ],
+  [
+   "小さく",
+   "ちいさく"
+  ],
+  [
+   "取っ手",
+   "とって"
+  ],
+  [
+   "木の札",
+   "きのふだ"
+  ],
+  [
+   "大きな",
+   "おおきな"
+  ],
+  [
+   "前かけ",
+   "まえかけ"
+  ],
+  [
+   "結び目",
+   "むすびめ"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "芋煮会",
+   "いもにかい"
+  ],
+  [
+   "秋景色",
+   "あきげしき"
+  ],
+  [
+   "地面",
+   "じめん"
+  ],
+  [
+   "里山",
+   "さとやま"
+  ],
+  [
+   "狩り",
+   "がり"
+  ],
+  [
+   "巣箱",
+   "すばこ"
+  ],
+  [
+   "長靴",
+   "ながぐつ"
+  ],
+  [
+   "毛糸",
+   "けいと"
+  ],
+  [
+   "山道",
+   "やまみち"
+  ],
+  [
+   "胞子",
+   "ほうし"
+  ],
+  [
+   "菌類",
+   "きんるい"
+  ],
+  [
+   "酵母",
+   "こうぼ"
+  ],
+  [
+   "仲間",
+   "なかま"
+  ],
+  [
+   "称号",
+   "しょうごう"
+  ],
+  [
+   "時計",
+   "とけい"
+  ],
+  [
+   "お盆",
+   "おぼん"
+  ],
+  [
+   "栄養",
+   "えいよう"
+  ],
+  [
+   "登録",
+   "とうろく"
+  ],
+  [
+   "毎朝",
+   "まいあさ"
+  ],
+  [
+   "動画",
+   "どうが"
+  ],
+  [
+   "画面",
+   "がめん"
+  ],
+  [
+   "挑戦",
+   "ちょうせん"
+  ],
+  [
+   "違い",
+   "ちがい"
+  ],
+  [
+   "1羽",
+   "いちわ"
+  ],
+  [
+   "小鳥",
+   "ことり"
+  ],
+  [
+   "左の",
+   "ひだりの"
+  ],
+  [
+   "急須",
+   "きゅうす"
+  ],
+  [
+   "屋根",
+   "やね"
+  ],
+  [
+   "小屋",
+   "こや"
+  ],
+  [
+   "縁側",
+   "えんがわ"
+  ],
+  [
+   "朝市",
+   "あさいち"
+  ],
+  [
+   "お皿",
+   "おさら"
+  ],
+  [
+   "1匹",
+   "いっぴき"
+  ],
+  [
+   "お茶",
+   "おちゃ"
+  ],
+  [
+   "金色",
+   "きんいろ"
+  ],
+  [
+   "熊手",
+   "くまで"
+  ],
+  [
+   "飾り",
+   "かざり"
+  ],
+  [
+   "白く",
+   "しろく"
+  ],
+  [
+   "掛け",
+   "かけ"
+  ],
+  [
+   "漬物",
+   "つけもの"
+  ],
+  [
+   "軍手",
+   "ぐんて"
+  ],
+  [
+   "茶色",
+   "ちゃいろ"
+  ],
+  [
+   "風鈴",
+   "ふうりん"
+  ],
+  [
+   "黒板",
+   "こくばん"
+  ],
+  [
+   "反対",
+   "はんたい"
+  ],
+  [
+   "片方",
+   "かたほう"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "赤く",
+   "あかく"
+  ],
+  [
+   "青く",
+   "あおく"
+  ],
+  [
+   "赤い",
+   "あかい"
+  ],
+  [
+   "筆箱",
+   "ふでばこ"
+  ],
+  [
+   "木箱",
+   "きばこ"
+  ],
+  [
+   "湯気",
+   "ゆげ"
+  ],
+  [
+   "紙袋",
+   "かみぶくろ"
+  ],
+  [
+   "消え",
+   "きえ"
+  ],
+  [
+   "付き",
+   "つき"
+  ],
+  [
+   "水筒",
+   "すいとう"
+  ],
+  [
+   "帽子",
+   "ぼうし"
+  ],
+  [
+   "上級",
+   "じょうきゅう"
+  ],
+  [
+   "中級",
+   "ちゅうきゅう"
+  ],
+  [
+   "初級",
+   "しょきゅう"
+  ],
+  [
+   "黒い",
+   "くろい"
+  ],
+  [
+   "一本",
+   "いっぽん"
+  ],
+  [
+   "高く",
+   "たかく"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "青い",
+   "あおい"
+  ],
+  [
+   "白い",
+   "しろい"
+  ],
+  [
+   "後半",
+   "こうはん"
+  ],
+  [
+   "最後",
+   "さいご"
+  ],
+  [
+   "難問",
+   "なんもん"
+  ],
+  [
+   "問題",
+   "もんだい"
+  ],
+  [
+   "答え",
+   "こたえ"
+  ],
+  [
+   "少し",
+   "すこし"
+  ],
+  [
+   "大根",
+   "だいこん"
+  ],
+  [
+   "小皿",
+   "こざら"
+  ],
+  [
+   "向き",
+   "むき"
+  ],
+  [
+   "一つ",
+   "ひとつ"
+  ],
+  [
+   "模様",
+   "もよう"
+  ],
+  [
+   "下駄",
+   "げた"
+  ],
+  [
+   "金属",
+   "きんぞく"
+  ],
+  [
+   "無く",
+   "なく"
+  ],
+  [
+   "増え",
+   "ふえ"
+  ],
+  [
+   "向い",
+   "むい"
+  ],
+  [
+   "金具",
+   "かなぐ"
+  ],
+  [
+   "一枚",
+   "いちまい"
+  ],
+  [
+   "真上",
+   "まうえ"
+  ],
+  [
+   "屋台",
+   "やたい"
+  ],
+  [
+   "銭湯",
+   "せんとう"
+  ],
+  [
+   "今日",
+   "きょう"
+  ],
+  [
+   "一緒",
+   "いっしょ"
+  ],
+  [
+   "山門",
+   "さんもん"
+  ],
+  [
+   "川辺",
+   "かわべ"
+  ],
+  [
+   "お面",
+   "おめん"
+  ],
+  [
+   "銀色",
+   "ぎんいろ"
+  ],
+  [
+   "丸い",
+   "まるい"
+  ],
+  [
+   "手前",
+   "てまえ"
+  ],
+  [
+   "座る",
+   "すわる"
+  ],
+  [
+   "重ね",
+   "かさね"
+  ],
+  [
+   "減り",
+   "へり"
+  ],
+  [
+   "芋煮",
+   "いもに"
+  ],
+  [
+   "川原",
+   "かわら"
+  ],
+  [
+   "里芋",
+   "さといも"
+  ],
+  [
+   "夕方",
+   "ゆうがた"
+  ],
+  [
+   "山形",
+   "やまがた"
+  ],
+  [
+   "宮城",
+   "みやぎ"
+  ],
+  [
+   "牛肉",
+   "ぎゅうにく"
+  ],
+  [
+   "豚肉",
+   "ぶたにく"
+  ],
+  [
+   "土地",
+   "とち"
+  ],
+  [
+   "家庭",
+   "かてい"
+  ],
+  [
+   "岩",
+   "いわ"
+  ],
+  [
+   "栗",
+   "くり"
+  ],
+  [
+   "裏",
+   "うら"
+  ],
+  [
+   "皮",
+   "かわ"
+  ],
+  [
+   "石",
+   "いし"
+  ],
+  [
+   "木",
+   "き"
+  ],
+  [
+   "庭",
+   "にわ"
+  ],
+  [
+   "猫",
+   "ねこ"
+  ],
+  [
+   "実",
+   "み"
+  ],
+  [
+   "番",
+   "ばん"
+  ],
+  [
+   "柱",
+   "はしら"
+  ],
+  [
+   "棚",
+   "たな"
+  ],
+  [
+   "鈴",
+   "すず"
+  ],
+  [
+   "菊",
+   "きく"
+  ],
+  [
+   "器",
+   "うつわ"
+  ],
+  [
+   "花",
+   "はな"
+  ],
+  [
+   "前",
+   "まえ"
+  ],
+  [
+   "笠",
+   "かさ"
+  ],
+  [
+   "鉢",
+   "はち"
+  ],
+  [
+   "柿",
+   "かき"
+  ],
+  [
+   "台",
+   "だい"
+  ],
+  [
+   "軒",
+   "のき"
+  ],
+  [
+   "鐘",
+   "かね"
+  ],
+  [
+   "竹",
+   "たけ"
+  ],
+  [
+   "枝",
+   "えだ"
+  ],
+  [
+   "絵",
+   "え"
+  ],
+  [
+   "上",
+   "うえ"
+  ],
+  [
+   "緑",
+   "みどり"
+  ],
+  [
+   "机",
+   "つくえ"
+  ],
+  [
+   "数",
+   "かず"
+  ],
+  [
+   "形",
+   "かたち"
+  ],
+  [
+   "先",
+   "さき"
+  ],
+  [
+   "下",
+   "した"
+  ],
+  [
+   "輪",
+   "わ"
+  ],
+  [
+   "針",
+   "はり"
+  ],
+  [
+   "牛",
+   "うし"
+  ],
+  [
+   "左",
+   "ひだり"
+  ],
+  [
+   "右",
+   "みぎ"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "刃",
+   "は"
+  ],
+  [
+   "量",
+   "りょう"
+  ],
+  [
+   "苗",
+   "なえ"
+  ],
+  [
+   "丸",
+   "まる"
+  ],
+  [
+   "桶",
+   "おけ"
+  ],
+  [
+   "火",
+   "ひ"
+  ],
+  [
+   "葉",
+   "は"
+  ],
+  [
+   "色",
+   "いろ"
+  ],
+  [
+   "鍋",
+   "なべ"
+  ],
+  [
+   "畑",
+   "はたけ"
+  ],
+  [
+   "壁",
+   "かべ"
+  ],
+  [
+   "紋",
+   "もん"
+  ],
+  [
+   "星",
+   "ほし"
+  ],
+  [
+   "銀",
+   "ぎん"
+  ],
+  [
+   "味",
+   "あじ"
+  ],
+  [
+   "近い",
+   "ちかい"
+  ],
+  [
+   "細長",
+   "ほそなが"
+  ],
+  [
+   "松ぼっくり",
+   "まつぼっくり"
+  ],
+  [
+   "毛糸玉",
+   "けいとだま"
+  ],
+  [
+   "水玉",
+   "みずたま"
+  ],
+  [
+   "耳あて",
+   "みみあて"
+  ],
+  [
+   "細長い",
+   "ほそながい"
+  ],
+  [
+   "缶",
+   "かん"
+  ],
+  [
+   "紙ぶくろ",
+   "かみぶくろ"
+  ],
+  [
+   "雪玉",
+   "ゆきだま"
+  ],
+  [
+   "雪だるま",
+   "ゆきだるま"
+  ],
+  [
+   "雪の公園",
+   "ゆきのこうえん"
+  ],
+  [
+   "公園",
+   "こうえん"
+  ],
+  [
+   "丘",
+   "おか"
+  ],
+  [
+   "親子",
+   "おやこ"
+  ],
+  [
+   "由来",
+   "ゆらい"
+  ],
+  [
+   "東屋",
+   "あずまや"
+  ],
+  [
+   "玉が",
+   "たまが"
+  ],
+  [
+   "日本",
+   "にほん"
+  ],
+  [
+   "名前",
+   "なまえ"
+  ],
+  [
+   "似て",
+   "にて"
+  ],
+  [
+   "説",
+   "せつ"
+  ],
+  [
+   "多い",
+   "おおい"
+  ],
+  [
+   "腰かけ",
+   "こしかけ"
+  ],
+  [
+   "雪見障子",
+   "ゆきみしょうじ"
+  ],
+  [
+   "露天風呂",
+   "ろてんぶろ"
+  ],
+  [
+   "雪見",
+   "ゆきみ"
+  ],
+  [
+   "障子",
+   "しょうじ"
+  ],
+  [
+   "縁台",
+   "えんだい"
+  ],
+  [
+   "湯上がり",
+   "ゆあがり"
+  ],
+  [
+   "水差し",
+   "みずさし"
+  ],
+  [
+   "水色",
+   "みずいろ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "置物",
+   "おきもの"
+  ],
+  [
+   "雪景色",
+   "ゆきげしき"
+  ],
+  [
+   "景色",
+   "けしき"
+  ],
+  [
+   "部屋",
+   "へや"
+  ],
+  [
+   "座った",
+   "すわった"
+  ],
+  [
+   "上げる",
+   "あげる"
+  ],
+  [
+   "半分",
+   "はんぶん"
+  ],
+  [
+   "雪の庭",
+   "ゆきのにわ"
+  ],
+  [
+   "竹垣",
+   "たけがき"
+  ],
+  [
+   "2つ",
+   "ふたつ"
+  ],
+  [
+   "柄",
+   "え"
+  ],
+  [
+   "串",
+   "くし"
+  ],
+  [
+   "2本",
+   "にほん"
+  ],
+  [
+   "富士山",
+   "ふじさん"
+  ],
+  [
+   "湯船",
+   "ゆぶね"
+  ],
+  [
+   "脱衣所",
+   "だついじょ"
+  ],
+  [
+   "下駄箱",
+   "げたばこ"
+  ],
+  [
+   "洗い場",
+   "あらいば"
+  ],
+  [
+   "番台",
+   "ばんだい"
+  ],
+  [
+   "牛乳",
+   "ぎゅうにゅう"
+  ],
+  [
+   "玄関",
+   "げんかん"
+  ],
+  [
+   "東京",
+   "とうきょう"
+  ],
+  [
+   "描か",
+   "えがか"
+  ],
+  [
+   "百年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "100年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "真ん中",
+   "まんなか"
+  ],
+  [
+   "真中",
+   "まんなか"
+  ],
+  [
+   "線",
+   "せん"
+  ],
+  [
+   "餅つき",
+   "もちつき"
+  ],
+  [
+   "餅",
+   "もち"
+  ],
+  [
+   "結果発表",
+   "けっかはっぴょう"
+  ],
+  [
+   "お椀",
+   "おわん"
+  ],
+  [
+   "椀",
+   "わん"
+  ],
+  [
+   "土間",
+   "どま"
+  ],
+  [
+   "軒下",
+   "のきした"
+  ],
+  [
+   "道具だな",
+   "どうぐだな"
+  ],
+  [
+   "もち米",
+   "もちごめ"
+  ],
+  [
+   "ご存じ",
+   "ごぞんじ"
+  ],
+  [
+   "強い",
+   "つよい"
+  ],
+  [
+   "釜",
+   "かま"
+  ],
+  [
+   "土のつぼ",
+   "つちのつぼ"
+  ],
+  [
+   "大根おろし",
+   "だいこんおろし"
+  ],
+  [
+   "ひしゃく",
+   "ひしゃく"
+  ],
+  [
+   "本",
+   "ほん"
+  ],
+  [
+   "きな粉",
+   "きなこ"
+  ],
+  [
+   "紫",
+   "むらさき"
+  ],
+  [
+   "すずめ",
+   "すずめ"
+  ],
+  [
+   "凧",
+   "たこ"
+  ],
+  [
+   "河原",
+   "かわら"
+  ],
+  [
+   "杭",
+   "くい"
+  ],
+  [
+   "土手",
+   "どて"
+  ],
+  [
+   "枯れすすき",
+   "かれすすき"
+  ],
+  [
+   "作業台",
+   "さぎょうだい"
+  ],
+  [
+   "橋",
+   "はし"
+  ],
+  [
+   "糸巻き",
+   "いとまき"
+  ],
+  [
+   "左上",
+   "ひだりうえ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "2枚",
+   "にまい"
+  ],
+  [
+   "減りました",
+   "へりました"
+  ],
+  [
+   "呼ばれ",
+   "よばれ"
+  ],
+  [
+   "似ている",
+   "にている"
+  ],
+  [
+   "上がる",
+   "あがる"
+  ],
+  [
+   "見上げる",
+   "みあげる"
+  ],
+  [
+   "楽しい",
+   "たのしい"
+  ],
+  [
+   "全5問",
+   "ぜんごもん"
+  ],
+  [
+   "右向き",
+   "みぎむき"
+  ],
+  [
+   "かご",
+   "かご"
+  ],
+  [
+   "おけ",
+   "おけ"
+  ],
+  [
+   "スズメ",
+   "スズメ"
+  ],
+  [
+   "向きを変え",
+   "むきを、かえ"
+  ],
+  [
+   "左向き",
+   "ひだりむき"
+  ],
+  [
+   "マフラー",
+   "マフラー"
+  ],
+  [
+   "雪国",
+   "ゆきぐに"
+  ],
+  [
+   "古民家",
+   "こみんか"
+  ],
+  [
+   "囲炉裏",
+   "いろり"
+  ],
+  [
+   "自在鉤",
+   "じざいかぎ"
+  ],
+  [
+   "鉄瓶",
+   "てつびん"
+  ],
+  [
+   "火加減",
+   "ひかげん"
+  ],
+  [
+   "知恵",
+   "ちえ"
+  ],
+  [
+   "昔の",
+   "むかしの"
+  ]
+ ],
+ "voice_override": {
+  "op": "つばきの、まちがいさがし、じゅうもん。",
+  "op2": "だんだん、むずかしくなります。",
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "u2": "つばきと、さざんか、みわけられますか？",
+  "u3": "つばきの、はなは、はなごと、ぽとりと、おちます。",
+  "u4": "さざんかは、はなびらが、いちまいずつ、ちります。",
+  "e1": "これで、じゅうもん、おしまいです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+  "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "q1_card": "いちもんめ、やさしい、もんだい。いりぐちです。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q1_ans1": "ひだりうえの、きゃたつが、あおく、なりました。",
+  "q1_ans2": "みぎの、はさみが、みどりに、なりました。",
+  "q1_ans3": "ひだりしたの、まきが、いっぽん、ふえました。",
+  "q2_card": "にもんめ、しょきゅう。つばきの、せんていです。",
+  "q2_go": "では、にもんめ。どうぞ。",
+  "q2_ans1": "みぎうえの、のこぎりの、むきが、はんたいに、なりました。",
+  "q2_ans2": "ひだりの、かめの、ふたが、きいろく、なりました。",
+  "q2_ans3": "みぎしたの、とびいしが、ひとつ、ふえました。",
+  "q3_card": "さんもんめ、しょきゅう。いけの、ほとりです。",
+  "q3_go": "つづいて、さんもんめ。どうぞ。",
+  "q3_ans1": "ひだりうえの、ちょうずばちが、しかくく、なりました。",
+  "q3_ans2": "みぎの、ベンチが、あかく、なりました。",
+  "q3_ans3": "ひだりしたの、つばきが、しろく、なりました。",
+  "q4_card": "よんもんめ、ちゅうきゅう。にわの、どうぐごやです。",
+  "q4_go": "よんもんめです。じっくりどうぞ。",
+  "q4_ans1": "ひだりうえの、かなづちの、えが、みじかくなりました。",
+  "q4_ans2": "ひだりの、おのが、なくなりました。",
+  "q4_ans3": "みぎしたの、かわらが、いちまい、へりました。",
+  "q5_card": "ごもんめ、ちゅうきゅう。いどばたの、つばきです。",
+  "q5_go": "ごもんめ、どうぞ。",
+  "q5_ans1": "ひだりの、ポンプの、うでが、なくなりました。",
+  "q5_ans2": "みぎの、たらいが、みずいろに、なりました。",
+  "q5_ans3": "ひだりしたの、わらのたばの、ひもが、あおく、なりました。",
+  "q6_card": "ろくもんめ、ちゅうきゅう。ゆきがこいの、にわです。",
+  "q6_go": "ゆっくり、ろくもんめ。どうぞ。",
+  "q6_ans1": "ひだりうえの、なわのたばが、あかく、なりました。",
+  "q6_ans2": "みぎの、たけざおが、いっぽん、ふえました。",
+  "q6_ans3": "ひだりしたの、きづちが、なくなりました。",
+  "q7_card": "ななもんめ、ちゅうきゅう。にわの、ベンチで、いっぷくです。",
+  "q7_go": "もうすこしです。ななもんめ、どうぞ。",
+  "q7_ans1": "ひだりうえの、すばこが、ピンクに、なりました。",
+  "q7_ans2": "ひだりの、ゆうびんうけの、やねが、まるく、なりました。",
+  "q7_ans3": "みぎしたの、にわげたが、かたほう、なくなりました。",
+  "q8_card": "はちもんめ、じょうきゅう。おちつばきを、ひろう、にわです。",
+  "q8_go": "では、はちもんめ。どうぞ。",
+  "q8_ans1": "ひだりうえの、ししおどしが、ぎゃくむきに、なりました。",
+  "q8_ans2": "みぎの、こけだまが、ひとつ、へりました。",
+  "q8_ans3": "ひだりしたの、くいが、なくなりました。",
+  "q9_card": "きゅうもんめ、じょうきゅう。ゆきつりの、まつです。",
+  "q9_go": "つぎは、きゅうもんめです。どうぞ。",
+  "q9_ans1": "ひだりうえの、たけづつが、あおく、なりました。",
+  "q9_ans2": "ひだりしたの、いしの、うえに、まつぼっくりが、ふえました。",
+  "q9_ans3": "みぎしたの、なんてんの、みが、きいろく、なりました。",
+  "q10_card": "じゅうもんめ、じょうきゅう。もんの、まえの、かえりみちです。",
+  "q10_go": "さいごの、じゅうもんめ。どうぞ。",
+  "q10_ans1": "ちゅうおうの、うえの、もんの、とに、とってが、つきました。",
+  "q10_ans2": "みぎの、もんちゅうの、かざりが、あかく、なりました。",
+  "q10_ans3": "ひだりしたの、おちつばきが、ふえました。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Bright, clean background. Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person with the main thing described) is drawn BIG and takes more than half of the picture. Around it, only a few other objects, each clearly separated with space around it, fully visible. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "questions": [
+  {
+   "q": 1,
+   "scene": "椿の生垣の入り口",
+   "level": "やさしい",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (navy padded coat, gray knitted hat) standing in the CENTER holding a big branch full of red camellia flowers with glossy dark green leaves in her arms, in front of a tall snow-dusted camellia hedge and a plain wooden garden gate; the woman and the hedge together fill more than half of the picture; her feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one fifteenth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small wooden stepladder standing open; (upper right, on the snow) a small stone mortar; (middle left, on the snow) a small bamboo cane leaning on a short bamboo fence; (middle right, on the snow) a small tree stump with a pair of pruning shears lying on top; (lower left, on the snow) a small neat stack of two firewood logs; (lower right, on the snow) a small wooden crate; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden stepladder at the upper left becomes bright blue (same shape, same place); (b) the handles of the pruning shears on the stump at the middle right become bright green (stump unchanged); (c) one more firewood log is added to the small stack of firewood at the lower left (the stack now has three logs);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "脚立が青",
+     "line": "左上の、脚立が、青くなりました。",
+     "box": [
+      100,
+      340,
+      440,
+      720
+     ],
+     "object_w": 254,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "はさみが緑",
+     "line": "右の、はさみが、緑になりました。",
+     "box": [
+      1530,
+      1190,
+      1700,
+      1305
+     ],
+     "object_w": 137,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "薪が1本増える",
+     "line": "左下の、薪が、1本増えました。",
+     "box": [
+      150,
+      1680,
+      500,
+      1960
+     ],
+     "object_w": 316,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 2,
+   "scene": "椿の剪定",
+   "level": "初級",
+   "go": "では、2問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese man with a kind face (brown work jacket, gray cap) standing in the CENTER holding open pruning shears up to a big snow-dusted camellia shrub with red flowers, trimming it; the man and the shrub together fill more than half of the picture; his feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one eighteenth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small bundle of cut camellia branches tied with straw rope lying on the snow; (upper right, on the snow) a small wooden handsaw lying on a flat stump with the handle on the left and the blade pointing right; (middle left, on the snow) a small ceramic water jar with a lid; (middle right, on the snow) a small coil of straw rope; (lower left, on the snow) a small wooden wheelbarrow; (lower right, on the snow) three small round stepping stones in a row on the snow; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the handsaw on the stump at the upper right now points the opposite way (handle on the right, blade on the left); the stump is unchanged; (b) the lid of the small ceramic water jar at the middle left becomes bright yellow (jar unchanged); (c) one more round stepping stone is added in the row at the lower right (the row now has four stones);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "のこぎりの向きが反対",
+     "line": "右上の、のこぎりの、向きが、反対になりました。",
+     "box": [
+      1340,
+      960,
+      1770,
+      1150
+     ],
+     "object_w": 189,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "甕のふたが黄色",
+     "line": "左の、かめの、ふたが、黄色くなりました。",
+     "box": [
+      220,
+      1310,
+      410,
+      1430
+     ],
+     "object_w": 138,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "飛び石が1つ増える",
+     "line": "右下の、飛び石が、1つ増えました。",
+     "box": [
+      800,
+      1920,
+      1050,
+      2050
+     ],
+     "object_w": 195,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 3,
+   "scene": "池のほとりの椿",
+   "level": "初級",
+   "go": "つづいて、3問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (green coat, brown scarf) standing in the CENTER on stone steps beside a small frozen garden pond, holding a shallow white ceramic dish with one red camellia flower floating in water in both hands; a snow-dusted camellia tree with red flowers behind her; the woman and the pond together fill more than half of the picture; her feet firmly on the stone steps. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one eighteenth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small stone water basin (tsukubai) with a small bamboo spout; (upper right, on the snow) a small snow-covered pine tree; (middle left, on the snow) a small section of bamboo fence; (middle right, on the snow) a small wooden garden bench; (lower left, on the snow) a small bamboo flower holder with one red camellia flower; (lower right, on the snow) three small round rocks on the snow; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the round stone water basin at the upper left becomes square (square basin, same size and place); (b) the wooden garden bench at the middle right becomes bright red (same shape, same place); (c) the red camellia flower in the bamboo flower holder at the lower left becomes white (holder unchanged);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "手水鉢が四角い",
+     "line": "左上の、手水鉢が、四角くなりました。",
+     "box": [
+      110,
+      170,
+      460,
+      400
+     ],
+     "object_w": 212,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ベンチが赤",
+     "line": "右の、ベンチが、赤くなりました。",
+     "box": [
+      1440,
+      970,
+      1790,
+      1170
+     ],
+     "object_w": 202,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "椿の花が白",
+     "line": "左下の、椿が、白くなりました。",
+     "box": [
+      200,
+      1650,
+      350,
+      1780
+     ],
+     "object_w": 95,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 4,
+   "scene": "庭の道具小屋",
+   "level": "中級",
+   "go": "4問目です。じっくりどうぞ。",
+   "prompt": "Scene: an elderly Japanese man (gray work coat, white towel around his neck) standing in the CENTER holding a bamboo rake, in front of a small wooden tool shed with its door open and a snow-dusted camellia shrub with red flowers beside it; the man and the shed together fill more than half of the picture; his feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small wooden workbench holding a hammer, standing on the snow; (upper right, on the snow) a small coil of garden hose; (middle left, on the snow) a small axe stuck in a chopping block; (middle right, on the snow) a small round whetstone; (lower left, on the snow) a small wooden sled standing against the shed wall; (lower right, on the snow) a small stack of three flat roof tiles; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden handle of the hammer on the workbench at the upper left becomes much shorter (hammer head unchanged); (b) the small axe at the middle left is removed from the chopping block (the block is plain; nothing remains); (c) the wooden sled at the lower right becomes light blue (same shape, same place);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "金づちの柄が短い",
+     "line": "左上の、金づちの、柄が、短くなりました。",
+     "box": [
+      235,
+      110,
+      440,
+      225
+     ],
+     "object_w": 165,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "斧がない",
+     "line": "左の、おのが、なくなりました。",
+     "box": [
+      130,
+      880,
+      330,
+      1060
+     ],
+     "object_w": 164,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "かわらが1枚減る",
+     "line": "右下の、かわらが、1枚減りました。",
+     "box": [
+      1520,
+      1580,
+      1780,
+      1780
+     ],
+     "object_w": 190,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the top roof tile is removed from the small stack of three flat gray roof tiles at the lower right, so only two tiles remain (plain snow where it was; nothing remains);"
+   }
+  },
+  {
+   "q": 5,
+   "scene": "井戸端の椿",
+   "level": "中級",
+   "go": "5問目、どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman (brown coat, blue headscarf) standing in the CENTER holding a round metal basin, beside an old hand-pump well with a small roof, with a snow-dusted camellia bush with red flowers behind; the woman and the well together fill more than half of the picture; her feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small row of four icicles hanging from the edge of the well roof; (upper right, on the snow) a small snow-covered stone; (middle left, on the snow) a small colorful pinwheel on a stick stuck in the snow; (middle right, on the snow) a small round metal washing tub standing on a flat stone; (lower left, on the snow) a small bundle of straw; (lower right, on the snow) a small wooden board leaning on the well; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) one icicle is removed from the row of icicles at the upper left (three icicles remain, neat); (b) the round metal washing tub at the middle right becomes light blue (same shape, same place); (c) the blades of the pinwheel at the lower left get a polka-dot pattern of white dots (same shape);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "ポンプの腕がない",
+     "line": "左の、ポンプの、腕が、なくなりました。",
+     "box": [
+      365,
+      770,
+      650,
+      1165
+     ],
+     "object_w": 140,
+     "src": "3"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "たらいが水色",
+     "line": "右の、たらいが、水色になりました。",
+     "box": [
+      1480,
+      1230,
+      1800,
+      1420
+     ],
+     "object_w": 270,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "わらの束のひもが青",
+     "line": "左下の、わらの束の、ひもが、青くなりました。",
+     "box": [
+      110,
+      1690,
+      300,
+      1940
+     ],
+     "object_w": 120,
+     "src": "2"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the string tied around the small bundle of straw at the lower left becomes bright blue (straw unchanged, same place);",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the curved iron lever handle on top of the old hand pump inside the well house is removed (the pump top is plain iron; nothing remains of the handle);"
+   }
+  },
+  {
+   "q": 6,
+   "scene": "雪囲いの庭",
+   "level": "中級",
+   "go": "ゆっくり、6問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese man (green jacket, brown cap) standing in the CENTER wrapping a straw mat around a small pine tree and tying it with rope, in a snowy garden with a camellia hedge with red flowers behind; the man and the tree together fill more than half of the picture; his feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small coil of straw rope hanging from a hook on a fence post; (upper right, on the snow) a small bundle of three bamboo poles leaning on the fence; (middle left, on the snow) a small wooden mallet lying on a stump; (middle right, on the snow) a small round straw mat lying on the snow; (lower left, on the snow) a small snow-covered wooden bench; (lower right, on the snow) a small stone water basin; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the coil of rope hanging on the post at the upper left becomes bright red (same shape); (b) one more bamboo pole is added to the bundle of bamboo poles at the middle right (four poles now); (c) the small wooden mallet on the stump at the lower left is removed (plain stump; nothing remains);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "縄の束が赤",
+     "line": "左上の、縄の束が、赤くなりました。",
+     "box": [
+      100,
+      220,
+      370,
+      670
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "竹竿が1本増える",
+     "line": "右の、竹ざおが、1本増えました。",
+     "box": [
+      1480,
+      270,
+      1770,
+      1060
+     ],
+     "object_w": 260,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "木づちがない",
+     "line": "左下の、木づちが、なくなりました。",
+     "box": [
+      80,
+      1050,
+      470,
+      1300
+     ],
+     "object_w": 210,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 7,
+   "scene": "庭のベンチで一服",
+   "level": "中級",
+   "go": "もうすこしです。7問目、どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (cream coat, brown knitted scarf) sitting in the CENTER on a long wooden garden bench holding a steaming mug, with a snow-dusted camellia tree with red flowers behind her; the woman and the bench together fill more than half of the picture; the bench legs firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small wooden bird house on a post (no birds); (upper right, on the snow) a small snow-covered round stone; (middle left, on the snow) a small wooden mailbox with a flat roof on a post; (middle right, on the snow) a small stack of two flat stones; (lower left, on the snow) a small snow-covered tree stump; (lower right, on the snow) a small pair of wooden garden clogs standing side by side on the snow; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the roof of the small bird house at the upper left becomes bright pink (house unchanged); (b) the flat roof of the small wooden mailbox at the middle left becomes a round arched roof (mailbox otherwise unchanged); (c) one of the two wooden garden clogs at the lower right is removed (only one clog remains, the other is gone without a trace);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "巣箱がピンク",
+     "line": "左上の、巣箱が、ピンクになりました。",
+     "box": [
+      150,
+      0,
+      410,
+      135
+     ],
+     "object_w": 150,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "郵便受けの屋根が丸い",
+     "line": "左の、郵便受けの、屋根が、丸くなりました。",
+     "box": [
+      70,
+      750,
+      410,
+      950
+     ],
+     "object_w": 278,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "庭下駄が片方ない",
+     "line": "右下の、庭下駄が、片方なくなりました。",
+     "box": [
+      1290,
+      1700,
+      1480,
+      1920
+     ],
+     "object_w": 135,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 8,
+   "scene": "落ち椿を拾う庭",
+   "level": "上級",
+   "go": "では、8問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (sage green coat, brown scarf) standing in the CENTER holding a small wooden tray with a few fallen red camellia flowers, under a snow-dusted camellia tree with red flowers; the woman and the tree together fill more than half of the picture; her feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: VERY SMALL, about one thirty-fifth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small bamboo shishi-odoshi water spout with the bamboo tube tilted to the left; (upper right, on the snow) a small snow-covered bamboo fence; (middle left, on the snow) a small round stone; (middle right, on the snow) three small round green moss balls on a flat stone; (lower left, on the snow) a small wooden stake in the snow; (lower right, on the snow) a small snow-covered tree stump; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the bamboo tube of the shishi-odoshi at the upper left now tilts the opposite way (to the right); the base is unchanged; (b) one of the three moss balls on the flat stone at the middle right is removed (two remain; the stone is plain where it was); (c) the small wooden stake at the lower left is removed (plain snow where it was; nothing remains);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "ししおどしの向きが反対",
+     "line": "左上の、ししおどしが、逆向きになりました。",
+     "box": [
+      100,
+      0,
+      450,
+      350
+     ],
+     "object_w": 88,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "苔玉が1つ減る",
+     "line": "右の、苔玉が、1つ減りました。",
+     "box": [
+      1350,
+      1380,
+      1750,
+      1560
+     ],
+     "object_w": 128,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "杭がない",
+     "line": "左下の、杭が、なくなりました。",
+     "box": [
+      90,
+      1770,
+      350,
+      2070
+     ],
+     "object_w": 112,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the front-right round green moss ball on the flat stone at the middle right is removed, so only TWO moss balls remain on the stone (the stone is plain where it was; nothing remains);"
+   }
+  },
+  {
+   "q": 9,
+   "scene": "雪吊りの松",
+   "level": "上級",
+   "go": "つぎは、9問目です。どうぞ。",
+   "prompt": "Scene: an elderly Japanese man (indigo coat, gray cap) standing in the CENTER holding a long bamboo pole beside a big pine tree whose branches are held up by ropes tied to a tall central pole (yukitsuri), with a camellia bush with red flowers beside it; the man and the pine together fill more than half of the picture; his feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: VERY SMALL, about one thirty-fifth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small bamboo water bottle (a section of bamboo) standing on the snow; (upper right, on the snow) a small round wooden table with a plain top; (middle left, on the snow) a small snow-covered round stone; (middle right, on the snow) a small snow-covered stump; (lower left, on the snow) a small snow-covered flat stone; (lower right, on the snow) a small nandina bush with red berries; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the bamboo water bottle at the upper left becomes bright blue (same shape); (b) the plain top of the small round wooden table at the upper right gets a stripe pattern (same table); (c) the red berries on the small nandina bush at the lower right become bright yellow (leaves unchanged);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "竹筒が青",
+     "line": "左上の、竹筒が、青くなりました。",
+     "box": [
+      170,
+      10,
+      360,
+      350
+     ],
+     "object_w": 131,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "松ぼっくりが増える",
+     "line": "左下の、石の上に、松ぼっくりが、増えました。",
+     "box": [
+      110,
+      1850,
+      440,
+      2040
+     ],
+     "object_w": 70,
+     "src": "2"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "南天の実が黄色",
+     "line": "右下の、南天の実が、黄色くなりました。",
+     "box": [
+      1330,
+      1640,
+      1790,
+      2040
+     ],
+     "object_w": 66,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) one small brown pinecone is added on top of the snow-covered flat stone at the lower left (the stone otherwise unchanged);"
+   }
+  },
+  {
+   "q": 10,
+   "scene": "門の前の帰り道",
+   "level": "上級",
+   "go": "最後の、10問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (navy coat, white scarf) standing in the CENTER holding a branch of red camellia flowers, in front of an old wooden gate with a tiled roof and a camellia hedge behind; the woman and the gate together fill more than half of the picture; her feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items; the only flowers are the red camellia flowers mentioned in the scene. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows (upper, middle and lower part of the picture), far apart, never clustered, never touching the main subject, never overlapping the person. Each listed object is SMALL: VERY SMALL, about one thirty-fifth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small wooden latch bar lying horizontally on the gate door; (upper right, on the snow) a small snow-covered stump; (middle left, on the snow) a small snow-covered round stone; (middle right, on the snow) a short stone gatepost with a small round ball-shaped cap; (lower left, on the snow) a small stack of two flat stones; (lower right, on the snow) a small stack of three flat stones; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower two thirds edge to edge and a snowy winter Japanese garden with camellia plants fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground with a small blue shadow under it (or on a small wooden box or table), including the upper ones, which sit on the snow further back, in front of the far garden background, never in the sky. IMPORTANT: the painting must reach all four edges of the canvas with NO white margin on the left or right side: continue the snowy garden ground, hedges, fences and walls all the way to the left and right edges, and place every object on that painted ground, never on blank white paper.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden latch bar on the gate door at the upper left now stands vertical instead of horizontal (the door is otherwise unchanged); (b) the round ball-shaped cap on the short gatepost at the middle right becomes bright red (post unchanged); (c) one more flat stone is added on the stack at the lower right (four stones now);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "数",
+     "label": "門の取っ手が増える",
+     "line": "中央上の、門の戸に、取っ手が、つきました。",
+     "box": [
+      530,
+      520,
+      640,
+      650
+     ],
+     "object_w": 100,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "門柱のかざりが赤",
+     "line": "右の、門柱の、かざりが、赤くなりました。",
+     "box": [
+      1440,
+      1180,
+      1620,
+      1340
+     ],
+     "object_w": 123,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "落ちた椿が増える",
+     "line": "左下の、落ち椿が、増えました。",
+     "box": [
+      500,
+      1900,
+      700,
+      2040
+     ],
+     "object_w": 100,
+     "src": "3"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) one small red camellia flower is added lying on the snow at the lower left of the picture (a single fallen camellia flower with a few green leaves; nothing else changes);"
+   }
+  }
+ ],
+ "thumbnail": {
+  "style": "band",
+  "type": 1,
+  "question": 1,
+  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
+ },
+ "unchiku_source": "ウェザーニュース「散り方が大きく違う!? ツバキとサザンカの見分け方」（https://weathernews.jp/news/202411/190165/）：ツバキは花が丸ごと（花の頭ごと）ポトッと落ち、サザンカは花びらが一枚一枚散る。"
+}

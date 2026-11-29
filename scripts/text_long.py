@@ -112,7 +112,7 @@ def header(d, i, n, Q, remain, think):
     d.rounded_rectangle((60, 40, 400, 190), 40, fill=TH["accent"])
     tc(d, (230, 117), f"{i}問目", 100, (255, 255, 255))
     d.rounded_rectangle((430, 68, 700, 162), 36, fill=lc)
-    tc(d, (565, 115), Q["level"], 56, (255, 255, 255))
+    tc(d, (565, 115), Q["level"], fit(d, Q["level"], 56, 240), (255, 255, 255))
     if remain is None:
         tc(d, (1860, 115), f"全{n}問", 52, TH["muted"], anchor="rm")
     else:
@@ -253,6 +253,120 @@ def chigau_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=Fals
     return speaker(im, face, sub, one_line=True)
 
 
+# ---------- ひらがな十字（2026-11-28 行40：新しい種類の長尺）。たて・よこ の3文字の言葉の真ん中に入る1字 ----------
+def cross_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
+    """十字の5マス（よこ＝Q["across"]、たて＝Q["down"]、真ん中が□）。state＝1で答えの字を赤く入れ、右に2つの言葉を出す。"""
+    im = Image.new("RGB", (W, H), TH["bg"])
+    d = ImageDraw.Draw(im)
+    header(d, i, n, Q, remain, think)
+    tc(d, (1230 if rule else 1130, 118), "たて・よこ どちらも言葉になるよ" if rule else "□にあてはまる ひらがなは？", 56 if rule else 62, TH["ink"])
+    cs, cx, cy = 186, 760, 538
+    a = Q["answer"]
+    cells = [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]
+    for dx, dy, ch in cells:
+        x, y = cx + dx * cs, cy + dy * cs
+        mid = ch == "□"
+        d.rounded_rectangle((x - cs // 2 + 7, y - cs // 2 + 7, x + cs // 2 - 7, y + cs // 2 - 7), 26,
+                            fill=TH["hit"] if (mid and state) else TH["panel"], outline=TH["edge"], width=5)
+        if mid:
+            if state:
+                tc(d, (x, y), a, 140, TH["alert"])
+            else:
+                d.rounded_rectangle((x - 62, y - 62, x + 62, y + 62), 14, outline=TH["alert"], width=10)
+        else:
+            tc(d, (x, y), ch, 140, TH["ink"])
+    tc(d, (cx - cs * 1.5 - 50, cy), "よこ→", 44, TH["muted"], anchor="rm")
+    tc(d, (cx, cy - cs * 1.5 - 2), "たて↓", 44, TH["muted"], anchor="mb")
+    if state:
+        wa, wd = Q["across"].replace("□", a), Q["down"].replace("□", a)
+        tc(d, (1480, 410), "よこ　" + wa, 96, TH["ink"])
+        tc(d, (1480, 600), "たて　" + wd, 96, TH["ink"])
+    return speaker(im, face, sub, one_line=True)
+
+
+def used_cross(folder):
+    """ショートで出したひらがな十字の言葉（outputs/*_text_*/problem.json の cross）。"""
+    out = {}
+    for p in sorted(Path(folder).resolve().parent.glob("*_text_*/problem.json")):
+        try:
+            J = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if J.get("kind") == "cross":
+            for w in (J["across"], J["down"]):
+                out[w.replace("□", J["answer"])] = p.parent.name[-8:]
+    return out
+
+
+def check_cross(folder, P):
+    """答えが1つに決まるか：各問の problem.json に、よこ・たての形（○□○）に当てはまる言葉を、answer 以外も含めて全部書く
+    （across_words・down_words。企画が辞書を引いて書き出し、監査が見直す）。真ん中の字が両方にある＝答えになる字が、answer の1つだけかを数える。"""
+    Qs, n = P["questions"], len(P["questions"])
+    used = used_cross(folder)
+    L = lines_of(P)
+    bad, rows = [], []
+    levels = [Q["level"] for Q in Qs]
+    if n != P["count"]:
+        bad.append(f"問題数 {n} ≠ {P['count']}")
+    if levels != sorted(levels, key=lambda x: ["やさしい", "ふつう", "むずかしい"].index(x)):
+        bad.append("難しさの順（やさしい→ふつう→むずかしい）になっていない")
+    hira = re.compile(r"^[ぁ-ゖー]+$")
+    words = []
+    for i, Q in enumerate(Qs, 1):
+        a = Q["answer"]
+        ok_shape = True
+        for key in ("across", "down"):
+            w = Q[key]
+            if len(w) != 3 or w[1] != "□" or not hira.match(w[0] + w[2]):
+                bad.append(f"{i}問目：{key} の形が「ひ□ら」でない：{w}"); ok_shape = False
+        if not ok_shape:
+            continue
+        if len(a) != 1 or not hira.match(a):
+            bad.append(f"{i}問目：答えがひらがな1字でない：{a}")
+        wa, wd = Q["across"].replace("□", a), Q["down"].replace("□", a)
+        mids = {}
+        for key, w0 in (("across_words", Q["across"]), ("down_words", Q["down"])):
+            ws = Q.get(key, [])
+            full = Q[key[:-6]].replace("□", a)
+            if full not in ws:
+                bad.append(f"{i}問目：{key} に答えの言葉 {full} がない")
+            for w in ws:
+                if len(w) != 3 or w[0] != w0[0] or w[2] != w0[2]:
+                    bad.append(f"{i}問目：{key} の {w} が形 {w0} に合わない")
+            mids[key] = {w[1] for w in ws}
+        both = mids.get("across_words", set()) & mids.get("down_words", set())
+        if both != {a}:
+            bad.append(f"{i}問目：たて・よこ両方で言葉になる字が {sorted(both)}（{a} の1つだけにする）")
+        for w in (wa, wd):
+            if w in used:
+                bad.append(f"{i}問目：{w} はショート {used[w]} で使った言葉")
+            words.append(w)
+        for key in (f"q{i:02d}_intro", f"q{i:02d}_ans"):
+            vt = L[key][1]
+            if re.search(r"[一-鿿]", vt):
+                bad.append(f"{key}：声の文に漢字が残っている：{vt}")
+            if "はいる" in vt or "にいる" in vt:
+                bad.append(f"{key}：「入る」系の読みがある：{vt}")
+        oa = [w for w in Q.get("across_words", []) if w != wa]
+        od = [w for w in Q.get("down_words", []) if w != wd]
+        rows.append(f"| {i} | {Q['level']} | {Q['across']}／{Q['down']} | {a}（{wa}・{wd}） | {'・'.join(oa) or 'なし'} | {'・'.join(od) or 'なし'} | {'・'.join(sorted(both))} |")
+    if len(set(words)) != len(words):
+        bad.append("同じ言葉が2回出ている")
+    shapes = [Q[k] for Q in Qs for k in ("across", "down")]
+    if len(set(shapes)) != len(shapes):     # 2026-11-29 監査 X6-2：□の入った形（ひ□き など）も1回の動画で1度まで
+        bad.append("同じ形（○□○）が2回出ている：" + "・".join(sorted({x for x in shapes if shapes.count(x) > 1})))
+    if len({Q["answer"] for Q in Qs}) != n:
+        bad.append("同じ答えの字が2問ある")
+    md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
+          "各問の、よこ・たての形（○□○）に当てはまる3文字の言葉を、答え以外も書き出し（problem.json の across_words・down_words）、",
+          "両方で言葉になる真ん中の字が答えの1つだけかを、プログラム（scripts/text_long.py check）が数えた結果。ショートで使った言葉は使っていない。", "",
+          "| 問 | 難しさ | 問題（よこ／たて） | 答え | よこの他の言葉 | たての他の言葉 | 両方で言葉になる字 |", "|---|---|---|---|---|---|---|"] + rows
+    md += ["", "結果：" + ("不合格 " + str(len(bad)) + " 件" if bad else "合格（答えは全問で1つに決まる）")]
+    (Path(folder) / "answer_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(bad) if bad else f"OK：{n}問")
+    return not bad
+
+
 def card_frame(lines, face, sub, t=0.0, with_snow=True, owl_big=True):
     """オープニング・ひと言のカード・エンディング。lines＝[(文字, 大きさ, 色)]（中央に縦に並べる）。"""
     im = Image.new("RGB", (W, H), TH["bg"])
@@ -332,6 +446,14 @@ def lines_of(P):
         if P["kind"] == "chigau_long":
             L[f"q{i:02d}_intro"] = (f"{i}問目です。違う漢字が、1つだけあります。どれでしょう？", f"{Q.get('num_voice', NUM[i] + 'もんめです。')}ちがうかんじが、ひとつだけあります。どれでしょう？")
             L[f"q{i:02d}_ans"] = (f"{Q['main_text']}の中に、{Q['odd_text']}が、混ざっていました。", f"{Q['main_voice']}、のなかに、{Q['odd_voice']}、が、まざっていました。")
+            continue
+        if P["kind"] == "cross_long":
+            wa, wd = Q["across"].replace("□", Q["answer"]), Q["down"].replace("□", Q["answer"])
+            if i == 1:
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。たてとよこ、どちらも言葉になる、ひらがなは？", f"{NUM[i]}もんめです。たてと、よこ、どちらも、ことばになる、ひらがなは？")
+            else:
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。真ん中に、あてはまるひらがなは？", f"{NUM[i]}もんめです。まんなかに、あてはまる、ひらがなは？")
+            L[f"q{i:02d}_ans"] = (f"答えは「{Q['answer']}」です。{wa}と、{wd}です。", Q.get("ans_voice_full") or f"こたえは、{Q['ans_voice']}です。{wa}と、{wd}です。")
             continue
         if kanji:
             L[f"q{i:02d}_intro"] = (f"{Q.get('num_sub', str(i) + '問目です。')}違う漢字が、2つあります。", f"{Q.get('num_voice', NUM[i] + 'もんめ、です。')}ちがうかんじが、ふたつあります。")
@@ -544,6 +666,8 @@ def check(folder):
         return check_kanji(folder, P)
     if P["kind"] == "chigau_long":
         return check_chigau(folder, P)
+    if P["kind"] == "cross_long":
+        return check_cross(folder, P)
     Qs, n = P["questions"], len(P["questions"])
     used = used_answers(folder)
     bad, rows, reuse, new = [], [], 0, 0
@@ -638,9 +762,9 @@ def build(folder):
             br = P["breaks"][str(i)]
             seq.append((card_frame([(br["title"], 150, TH["accent"]), (br["sub"], 72, TH["accent2"])], "wink", V[key][2][0], 0, with_snow=False), ln)); t += ln
         t0 = t
-        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame}.get(P["kind"], question_frame)
+        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame}.get(P["kind"], question_frame)
         think = Q.get("think", P.get("think", 15))
-        chapters.append((t0, f"{i}問目（{Q.get('clue') or Q.get('word') or Q['main'] + 'の中の1字'}）"))
+        chapters.append((t0, f"{i}問目（{Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else Q['main'] + 'の中の1字')}）"))
         ev["start"].append(t0)
         d = say(f"q{i:02d}_intro", t)
         ln = d + 0.3 + 0.5
@@ -725,7 +849,7 @@ def write_description(P, folder, chapters, total):
     desc = f"""# {P['id']} YouTube 投稿用メタデータ（文字の脳トレ 長尺）
 
 - 作り方：python3 scripts/text_long.py build {Path(folder).name}（定義は problem.json）。長さ {mmss(total)}（{total:.0f}秒）。
-- タイトル {len(D['title'])}文字（32字以内）。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN で自動）。
+- タイトル {len(D['title'])}文字（42字以内）。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN で自動）。
 - サムネ：thumbnail.jpg（ab/thumb_A.jpg と同じ）。左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。
 - 終了画面の動画の枠は、YouTube のおすすめ（視聴者に適したコンテンツ＋最新のアップロード）に任せる（エンディングの声の案内は汎用）。
 
@@ -779,6 +903,19 @@ def make_thumbnail(P, folder):
         for ch, cx, cy, sz, ang in lay:
             g = glyph(ch, sz, ang, Q["weight"])
             im.paste(g, (int(cx - g.width / 2), int(cy - g.height / 2)), g)
+        pic = im.resize((pw, ph), Image.LANCZOS)
+        TB_make(pic, P, folder)
+        return
+    if P["kind"] == "cross_long":      # 十字の5マス（答えは入れない・左右とも同じ絵）
+        d.rounded_rectangle((40, 30, pw * sc - 40, 660), 60, fill=TH["panel"], outline=TH["edge"], width=8)
+        cs, cx, cy = 200, pw * sc // 2, 345
+        for dx, dy, ch in [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]:
+            x, y = cx + dx * cs, cy + dy * cs
+            d.rounded_rectangle((x - cs // 2 + 8, y - cs // 2 + 8, x + cs // 2 - 8, y + cs // 2 - 8), 26, fill=(255, 255, 255), outline=TH["edge"], width=6)
+            if ch == "□":
+                d.rounded_rectangle((x - 62, y - 62, x + 62, y + 62), 14, outline=TH["alert"], width=12)
+            else:
+                tc(d, (x, y), ch, 150, TH["ink"])
         pic = im.resize((pw, ph), Image.LANCZOS)
         TB_make(pic, P, folder)
         return
