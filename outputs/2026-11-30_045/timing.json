@@ -335,10 +335,22 @@
    "detail": "pictures compose 1",
    "sec": 37.5,
    "at": "2026-11-29T23:46:49+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 2",
+   "sec": 37.2,
+   "at": "2026-11-29T23:47:26+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 3",
+   "sec": 37.6,
+   "at": "2026-11-29T23:48:04+00:00"
   }
  ],
  "total_sec_by_step": {
-  "絵": 669.5
+  "絵": 744.3
  },
- "total_sec_all": 669.5
+ "total_sec_all": 744.3
 }
