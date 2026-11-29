@@ -945,7 +945,9 @@ def TB_make(pic, P, folder):
     TB.pics = lambda ep, qn, sat=1.15: (pic, pic, top)        # 左右とも同じ絵（違いゼロ）
     out = Path(folder) / "ab"
     out.mkdir(exist_ok=True)
-    TB.make(out / "thumb_A.jpg", Path(folder), 1, TB.K, (Th["emph"], Th["rest"]), tuple(Th["bottom"]))
+    # 2026-11-29：下の段は中央ぞろえ・幅は画面の半分以下（型1と同じ置き方。右下の角＝動画の長さの表示に文字を置かない）
+    TB.make(out / "thumb_A.jpg", Path(folder), 1, TB.K, (Th["emph"], Th["rest"]), tuple(Th["bottom"]),
+            bottom_center=TB.bottom_size("".join(Th["bottom"]))[0])
     import shutil
     shutil.copy(out / "thumb_A.jpg", Path(folder) / "thumbnail.jpg")
     import thumb_same_check as Tc, thumb_badge_check as Tb   # 2026-11-24 左右が同じ絵・2026-11-28 右下の角に文字なし（CEO決定）

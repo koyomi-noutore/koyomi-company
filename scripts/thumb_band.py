@@ -71,7 +71,7 @@ def make(out, ep, q, band, top_txt, bottom=("間違いさがし",), bottom_cente
         txt = "".join(bottom)
         d.text((640, T1_CY), txt, font=f2, fill=WT, anchor="mm", stroke_width=T1_STROKE, stroke_fill=K)
         boxes = [[int(v) for v in d.textbbox((640, T1_CY), txt, font=f2, anchor="mm", stroke_width=T1_STROKE)]]
-        T.save(out, quality=92)
+        T.save(out, quality=97, subsampling=0)   # 2026-11-29：細かい絵でJPEGの圧縮差が左右で4を超えないように
         Path(str(out) + ".text.json").write_text(json.dumps({"size": [1280, 720], "boxes": boxes, "bottom_centered": True}, ensure_ascii=False))
         return
     BL, BR = 30, int(1280 * (1 - BADGE_W)) - 30
@@ -86,7 +86,7 @@ def make(out, ep, q, band, top_txt, bottom=("間違いさがし",), bottom_cente
         d.text((x, 618), s, font=f2, fill=c, anchor="lm", stroke_width=14, stroke_fill=K)
         bb = d.textbbox((x, 618), s, font=f2, anchor="lm", stroke_width=14); boxes.append([int(v) for v in bb])
         x += d.textlength(s, font=f2)
-    T.save(out, quality=92)
+    T.save(out, quality=97, subsampling=0)   # 2026-11-29：細かい絵でJPEGの圧縮差が左右で4を超えないように
     Path(str(out) + ".text.json").write_text(json.dumps({"size": [1280, 720], "boxes": boxes}, ensure_ascii=False))   # 文字の位置の記録（thumb_badge_check.py が読む）
 
 
@@ -128,19 +128,24 @@ def crop_for_subject(W, H, sb, text_top, pw=636, ph=720 - TOP_H):
     return (int(cx - w / 2), int(y0), int(cx + w / 2), int(y0 + h))
 
 
+def bottom_size(txt):
+    """下の段の文字を中央ぞろえで、縁取りを含めて x 320〜960（画面の半分以下）に収める大きさと、その箱（2026-11-28 CEO）。"""
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    size = T1_SIZE
+    while True:
+        f2 = ImageFont.truetype(F, size)
+        bb = probe.textbbox((640, T1_CY), txt, font=f2, anchor="mm", stroke_width=T1_STROKE)
+        if (bb[0] >= T1_MAXW[0] and bb[2] <= T1_MAXW[1]) or size <= 30:
+            return size, bb
+        size -= 2
+
+
 def make_type1(out, ep, q, pic_path=None, sat=1.15):
     """型1のサムネを1枚作る（左右とも元の絵）。2026-11-28 CEO：下の段「間違いさがし」は中央ぞろえ・幅は画面の半分以下（x 320〜960）、
     主役（顔・持っている物）は上の帯と下の段のあいだに収める。主役の位置は <絵>.subject.json（絵を作るときの記録）から。
     pic_path を省くと <回>/q{q}_a.png。作ったあと thumb_same_check と thumb_badge_check で確かめるのは呼んだ側。"""
     ep = Path(ep); pic_path = Path(pic_path) if pic_path else ep / f"q{q}_a.png"
-    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    size = T1_SIZE
-    while True:
-        f2 = ImageFont.truetype(F, size)
-        bb = probe.textbbox((640, T1_CY), TYPE1_BOTTOM[0], font=f2, anchor="mm", stroke_width=T1_STROKE)
-        if bb[0] >= T1_MAXW[0] and bb[2] <= T1_MAXW[1]:
-            break
-        size -= 2
+    size, bb = bottom_size(TYPE1_BOTTOM[0])
     sb = subject_box(pic_path)
     if sb is not None:
         a = Image.open(pic_path).convert("RGB")

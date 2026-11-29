@@ -58,3 +58,16 @@
 | 2026-11-29 12:24 | tMeVjTi4sYw | 非公開（予約 2026-12-27T04:00:00Z） | 動画の削除（ショート 第30回 short2） | シニアの間違い探し｜枯れすすきの原の1問 #脳トレ #頭の体操 → 削除 | 不自然な絵（departments/audit/2026-11-29_unnatural.md）。CEO許可 11/29：公開済みを除き不自然な形式の動画は削除してよい | — | 事業部長 |
 | 2026-11-29 12:24 | de8TsTd0smQ | 非公開（予約 2027-01-14T04:00:00Z） | 動画の削除（ショート 第34回 short） | シニアの間違い探し｜ベンチと雪だるまの1問 #脳トレ #頭の体操 → 削除 | 不自然な絵（departments/audit/2026-11-29_unnatural.md）。CEO許可 11/29：公開済みを除き不自然な形式の動画は削除してよい | — | 事業部長 |
 | 2026-11-29 12:24 | rbDPKlTaoms | 非公開（予約 2027-01-16T04:00:00Z） | 動画の削除（ショート 第34回 short2） | シニアの間違い探し｜雪だるまの親子の1問 #脳トレ #頭の体操 → 削除 | 不自然な絵（departments/audit/2026-11-29_unnatural.md）。CEO許可 11/29：公開済みを除き不自然な形式の動画は削除してよい | — | 事業部長 |
+| 2026-11-29 22:39 | DuY5GEDSBPY | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-25_tlong_001/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | _pFLwm5AA-o | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-26_w10_006/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | nrOaUuy77fg | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-25_tlong_002/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | 8zwqeXEDklQ | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-23_024/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | _KOTszSvcP0 | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-26_w10_008/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | k0ysgoR32kc | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-25_tlong_003/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | FbB5B-hGk6A | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（旧型） → 型1／中央ぞろえの新サムネ（2026-11-26_w10_005/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:39 | MHjCj1QBeDk | 非公開（予約） | サムネ | 右下に文字・左右の確認に通らない旧サムネ（サムネなし） → 型1／中央ぞろえの新サムネ（2026-11-28_tlong_004/thumbnail.jpg、preflight 合格） | CEO 11/29：在庫の点検（departments/production/2026-11-29_preflight_stock.md） | — | 事業部長 |
+| 2026-11-29 22:43 | FbB5B-hGk6A | 非公開（予約） | サムネ | 下の段が主役（白菜）にかかる型1 → 白菜を帯と文字のあいだに収めた型1（主役の位置の記録 q1_a.png.subject.json、preflight 合格） | 監査 S1（departments/audit/2026-11-29_stock_fix_audit.md） | — | 事業部長 |
+| 2026-11-29 22:46 | y7HkpdDWrkE | 非公開（予約なし） | 上げ直し（第16回） | 声の「だい○もん」9行を「○もんめ」に直し、型1サムネで上げ直し。タイトルは旧版の今のタイトルに合わせた | CEO 11/29（在庫の点検）。予約はマーケティング部が組み直す | — | 事業部長 |
+| 2026-11-29 22:46 | MUyaGhzMiCs | 非公開（予約 2026-11-30 07:30） | 動画の削除（第16回の旧版） | 【間違い探し】最後は難問！こたつで冬支度 全5問｜高齢者の認知症予防 → 削除 | 声に「だい○もん」。新版 y7HkpdDWrkE に差し替え。CEO許可 11/29 | — | 事業部長 |
+| 2026-11-29 22:47 | gsioWPEKrk0 | 非公開（予約） | 説明欄 | 長尺へのリンク MUyaGhzMiCs → y7HkpdDWrkE | 第16回の長尺を上げ直したため（旧版は削除） | — | 事業部長 |
+| 2026-11-29 22:47 | An6OKmPwdBM | 非公開（予約） | 説明欄 | 長尺へのリンク MUyaGhzMiCs → y7HkpdDWrkE | 第16回の長尺を上げ直したため（旧版は削除） | — | 事業部長 |

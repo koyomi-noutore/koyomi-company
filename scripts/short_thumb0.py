@@ -214,7 +214,7 @@ def best(folder):
 def set_thumb(folder):
     from youtube_upload import access_token, set_thumbnail
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
-    r = set_thumbnail(vid, folder / "thumb0.jpg", access_token())
+    r = set_thumbnail(vid, folder / "thumb0.jpg", access_token(), short=True, folder=folder)   # 2026-11-29：出口の確認（preflight）を通す
     return vid, bool(r.get("items"))
 
 
@@ -261,11 +261,14 @@ def main():
             vid = json.loads((f / "upload.json").read_text(encoding="utf-8"))["video_id"]
             if vid in done:
                 continue
-            req = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media",
-                                         data=(f / "thumb0.jpg").read_bytes(), method="POST",
-                                         headers={"Authorization": "Bearer " + access_token(), "Content-Type": "image/jpeg"})
-            try:
-                urllib.request.urlopen(req, timeout=120).read()
+            try:   # 2026-11-29：直接送らず、出口の確認（preflight）を通る set_thumbnail で送る
+                from youtube_upload import set_thumbnail
+                set_thumbnail(vid, f / "thumb0.jpg", access_token(), short=True, folder=f)
+            except SystemExit as e:
+                if "HTTP 429" in str(e):
+                    print(f"回数制限で止まった。済み {len(done)}／{len(lst)}。時間をおいて同じコマンドで続きから")
+                    sys.exit(3)
+                raise
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     print(f"回数制限で止まった。済み {len(done)}／{len(lst)}。時間をおいて同じコマンドで続きから")

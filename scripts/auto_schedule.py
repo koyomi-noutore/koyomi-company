@@ -105,6 +105,8 @@ def book(vid, short, folder, dry=False):
     t = choose(vid, short, Path(folder), videos)
     if dry:
         return t.isoformat()
+    import preflight   # 2026-11-29 CEO：出口の確認を通らないものは予約しない（サムネの無い長尺は予約・公開の対象にしない）
+    preflight.gate(folder, "schedule", short=short)
     tok = access_token()
     st = videos[vid]["status"]
     if st["privacyStatus"] != "private":
