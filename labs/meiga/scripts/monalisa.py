@@ -233,7 +233,7 @@ def stage_still():
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR)
         f.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
-                           "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                           "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "6M", "-bufsize", "12M",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", final], stdin=subprocess.PIPE)
     order = [k for k, _, _ in spans]
     for i in range(nfr):
