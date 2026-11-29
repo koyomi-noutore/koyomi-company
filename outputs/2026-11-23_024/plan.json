@@ -1686,7 +1686,13 @@
    ]
   ],
   "circle_hint": false,
-  "note": "ab/ の3案を使う（thumb_band.py）"
+  "note": "ab/ の3案を使う（thumb_band.py）",
+  "band": "black",
+  "hook": [
+   "満点",
+   "とれる？"
+  ],
+  "std": "2026-11-30"
  },
  "shorts": [
   {
