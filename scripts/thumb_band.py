@@ -128,19 +128,24 @@ def crop_for_subject(W, H, sb, text_top, pw=636, ph=720 - TOP_H):
     return (int(cx - w / 2), int(y0), int(cx + w / 2), int(y0 + h))
 
 
+def bottom_size(txt):
+    """下の段の文字を中央ぞろえで、縁取りを含めて x 320〜960（画面の半分以下）に収める大きさと、その箱（2026-11-28 CEO）。"""
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    size = T1_SIZE
+    while True:
+        f2 = ImageFont.truetype(F, size)
+        bb = probe.textbbox((640, T1_CY), txt, font=f2, anchor="mm", stroke_width=T1_STROKE)
+        if (bb[0] >= T1_MAXW[0] and bb[2] <= T1_MAXW[1]) or size <= 30:
+            return size, bb
+        size -= 2
+
+
 def make_type1(out, ep, q, pic_path=None, sat=1.15):
     """型1のサムネを1枚作る（左右とも元の絵）。2026-11-28 CEO：下の段「間違いさがし」は中央ぞろえ・幅は画面の半分以下（x 320〜960）、
     主役（顔・持っている物）は上の帯と下の段のあいだに収める。主役の位置は <絵>.subject.json（絵を作るときの記録）から。
     pic_path を省くと <回>/q{q}_a.png。作ったあと thumb_same_check と thumb_badge_check で確かめるのは呼んだ側。"""
     ep = Path(ep); pic_path = Path(pic_path) if pic_path else ep / f"q{q}_a.png"
-    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    size = T1_SIZE
-    while True:
-        f2 = ImageFont.truetype(F, size)
-        bb = probe.textbbox((640, T1_CY), TYPE1_BOTTOM[0], font=f2, anchor="mm", stroke_width=T1_STROKE)
-        if bb[0] >= T1_MAXW[0] and bb[2] <= T1_MAXW[1]:
-            break
-        size -= 2
+    size, bb = bottom_size(TYPE1_BOTTOM[0])
     sb = subject_box(pic_path)
     if sb is not None:
         a = Image.open(pic_path).convert("RGB")
