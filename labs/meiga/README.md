@@ -17,4 +17,5 @@
 - 返答はすべて日本語で行うこと（Ichiroの希望）。
 - `knowledge/shorts_theory.md`：ショートの一般則（日英の資料から）。台本と編集の土台。
 - `knowledge/yomi.tsv` と `scripts/yomi.py`：ナレーションの読み制御。音声に渡す前に必ず通し、新しい誤読は yomi.tsv に足す。
-- `docs/scripts_v3.md`：最新の台本（ゴッホ・北斎・ムンク）とレビューの記録。
+- `docs/scripts_v3.md`：ゴッホ・北斎・ムンクの台本。`docs/scripts_v6.md`：新しい5本の最新版。
+- `knowledge/narration_style.md`：ナレーションの書き方（読点・文のつながり・年と金額・固有名詞・フック）。台本を書く前に必ず読む。
