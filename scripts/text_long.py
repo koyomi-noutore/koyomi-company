@@ -1028,31 +1028,20 @@ def card_pref(d, im, P, Q):
     return {"answer_hidden": True}
 
 
-def qmark_box(d, cx, cy, w, h, size):
-    """答えをかくす赤い枠と「？」（2026-11-30 CEO：サムネに答え＝違う方を載せない）。"""
-    d.rounded_rectangle((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), radius=16, outline=BOXRED, width=10)
-    d.text((cx, cy), "？", font=fB(size), fill=BOXRED, anchor="mm")
-
-
 def card_kanji(d, im, P, Q):
-    """漢字の間違い探しの1問：正しい言葉を3つ並べ、残り1つは赤い枠の「？」。
-    違う字（答え）はサムネに出さない（2026-11-30 CEO：サムネで答えが分かると見てもらえない）。"""
+    """漢字の間違い探しのサムネ：正しい言葉を4つ並べた、間違いの一切ない絵（サムネ専用）。
+    2026-11-30 CEO：どれが違う系のサムネは、すべて一致したものを作る。？の枠でかくしたり、動画の問題をそのまま載せたりしない。"""
     x0, y0, x1, y1 = CARD
-    w = Q["word"]; r, c = Q["diffs"][0][:2]
-    d.text(((x0 + x1) / 2, y0 + 44), "ちがう字は どこ？", font=fB(40), fill=MUTED, anchor="mm")
+    w = Q["word"]
     size = 118
-    cols = [(x0 + x1) / 2 - 235, (x0 + x1) / 2 + 235]; rows = [y0 + 150, y0 + 285]
-    hide = (r + c) % 4
+    cols = [(x0 + x1) / 2 - 235, (x0 + x1) / 2 + 235]; rows = [y0 + 105, y0 + 250]
     for k in range(4):
-        if k == hide:
-            qmark_box(d, cols[k % 2], rows[k // 2], d.textlength(w, font=fB(size)) + 20, size + 14, 100)
-        else:
-            d.text((cols[k % 2], rows[k // 2]), w, font=fB(size), fill=INK, anchor="mm")
-    return {"word": w, "answer_hidden": True}
+        d.text((cols[k % 2], rows[k // 2]), w, font=fB(size), fill=INK, anchor="mm")
+    return {"word": w, "all_same": True, "answer_hidden": True}
 
 
 def card_chigau(d, im, P, Q):
-    """ちがうのどーれだの1問：同じ字が散らばる中に違う字が1つ（問題と同じ字・置き方は散らし）。答えの印は付けない。"""
+    """ちがうのどーれだのサムネ：同じ字だけを散らした、間違いの一切ない絵（サムネ専用。置き方も動画の問題と変える。2026-11-30 CEO）。"""
     x0, y0, x1, y1 = CARD
     sc = 1.6                       # 動画の画面（2倍）より字を大きく見せる
     cw, chh = int((x1 - x0) * sc), int((y1 - y0) * sc)
@@ -1060,24 +1049,17 @@ def card_chigau(d, im, P, Q):
     Qt = dict(Q, n=min(Q["n"], 6), size=[int(v * 1.0) for v in Q["size"]], tilt=Q.get("tilt", 12))
     for k in range(200):
         try:
-            lay = scatter(dict(Qt, seed=Qt["seed"] + 100 * k), area=(50, 30, cw - 50, chh - 30), canvas=(cw, chh)); break
+            lay = scatter(dict(Qt, seed=Qt["seed"] + 7919 + 100 * k), area=(50, 30, cw - 50, chh - 30), canvas=(cw, chh)); break   # 動画の問題と別の置き方
         except SystemExit:
             continue
     else:
         raise SystemExit("サムネの字が置ききれない")
-    sd = ImageDraw.Draw(sub)
-    hidden = 0
     for ch, cx, cy, sz, ang in lay:
-        if ch != Q["main"]:          # 違う字（答え）は出さず、赤い枠の「？」にする（2026-11-30 CEO）
-            qmark_box(sd, cx, cy, sz * 1.05, sz * 1.05, int(sz * 0.8)); hidden += 1
-            continue
-        g = glyph(ch, sz, ang, Q["weight"])
+        g = glyph(Q["main"], sz, ang, Q["weight"])   # 違う字も同じ字で描く（間違いの一切ない絵）
         sub.paste(g, (int(cx - g.width / 2), int(cy - g.height / 2)), g)
-    if hidden != 1:
-        raise SystemExit(f"サムネの違う字が {hidden} 個（1個のはず）")
     sub = sub.resize(((x1 - x0) - 20, (y1 - y0) - 20), Image.LANCZOS)
     im.paste(sub, (x0 + 10, y0 + 10))
-    return {"main": Q["main"], "answer_hidden": True}
+    return {"main": Q["main"], "all_same": True, "answer_hidden": True}
 
 
 def card_cross(d, im, P, Q):
