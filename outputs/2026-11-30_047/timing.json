@@ -1,0 +1,51 @@
+{
+ "runs": [
+  {
+   "step": "setup",
+   "detail": "setup",
+   "sec": 3.2,
+   "at": "2026-11-30T01:01:39+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base",
+   "sec": 32.3,
+   "at": "2026-11-30T01:02:14+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base",
+   "sec": 13.4,
+   "at": "2026-11-30T01:02:34+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 2",
+   "sec": 32.6,
+   "at": "2026-11-30T01:03:10+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 4",
+   "sec": 7.0,
+   "at": "2026-11-30T01:03:17+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 5",
+   "sec": 6.5,
+   "at": "2026-11-30T01:03:23+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 4",
+   "sec": 6.9,
+   "at": "2026-11-30T01:03:40+00:00"
+  }
+ ],
+ "total_sec_by_step": {
+  "setup": 3.2,
+  "絵": 98.7
+ },
+ "total_sec_all": 101.9
+}
