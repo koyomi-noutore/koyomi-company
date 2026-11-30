@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 241,
+   "outside_box_pixels_diff_gt15": 275,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -130,36 +130,36 @@
     },
     {
      "id": 3,
-     "type": "数",
-     "label": "えんぴつが2本",
-     "line": "えんぴつ立ての、えんぴつが、2本に、なりました。",
+     "type": "なくなる",
+     "label": "棚の本がない",
+     "line": "上の、棚の、茶色い本が、なくなりました。",
      "box_px": [
-      60,
-      1180,
-      230,
-      1420
+      590,
+      215,
+      780,
+      345
      ],
      "box_screen": [
-      31,
-      610,
-      119,
-      734
+      305,
+      111,
+      403,
+      178
      ],
      "circle_a_screen": [
-      31,
-      610,
-      119,
-      734
+      305,
+      111,
+      403,
+      178
      ],
      "circle_b_screen": [
-      31,
-      610,
-      119,
-      734
+      305,
+      111,
+      403,
+      178
      ],
-     "object_w_px": 170,
-     "object_picture_width_pct": 9.16,
-     "object_screen_width_pct": 4.58,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1314,
+   "outside_box_pixels_diff_gt15": 653,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -227,38 +227,38 @@
     },
     {
      "id": 2,
-     "type": "向き",
-     "label": "はさみが横向き",
-     "line": "下の、はさみが、反対向きに、なりました。",
+     "type": "なくなる",
+     "label": "麻袋がない",
+     "line": "左の、麻袋が、なくなりました。",
      "box_px": [
-      235,
-      1830,
-      520,
-      2010
+      0,
+      950,
+      200,
+      1210
      ],
      "box_screen": [
-      122,
-      947,
-      269,
-      1040
+      0,
+      491,
+      103,
+      626
      ],
      "circle_a_screen": [
-      122,
-      947,
-      269,
-      1040
+      0,
+      491,
+      103,
+      626
      ],
      "circle_b_screen": [
-      122,
-      947,
-      269,
-      1040
+      0,
+      491,
+      103,
+      626
      ],
-     "object_w_px": 250,
-     "object_picture_width_pct": 13.47,
-     "object_screen_width_pct": 6.73,
-     "in_level_range": false,
-     "in_safe_y": false,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 590,
+   "outside_box_pixels_diff_gt15": 1917,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -401,35 +401,35 @@
     {
      "id": 3,
      "type": "大きさ",
-     "label": "かばんが大きい",
-     "line": "かべの、かばんが、大きく、なりました。",
+     "label": "ヒーターが大きい",
+     "line": "右の、ヒーターが、大きく、なりました。",
      "box_px": [
-      760,
-      180,
-      1110,
-      620
+      1560,
+      1140,
+      1856,
+      1660
      ],
      "box_screen": [
-      393,
-      93,
-      574,
-      321
+      807,
+      590,
+      960,
+      859
      ],
      "circle_a_screen": [
-      393,
-      93,
-      574,
-      321
+      807,
+      590,
+      960,
+      859
      ],
      "circle_b_screen": [
-      393,
-      93,
-      574,
-      321
+      807,
+      590,
+      960,
+      859
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
+     "object_w_px": 220,
+     "object_picture_width_pct": 11.85,
+     "object_screen_width_pct": 5.93,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -859,7 +859,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 902,
+   "outside_box_pixels_diff_gt15": 681,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -906,28 +906,28 @@
      "label": "棚の箱が大きい",
      "line": "上の、棚の、小さな箱が、大きく、なりました。",
      "box_px": [
-      1440,
-      90,
-      1660,
-      240
+      1400,
+      30,
+      1700,
+      260
      ],
      "box_screen": [
-      745,
-      47,
-      859,
-      124
+      724,
+      16,
+      879,
+      134
      ],
      "circle_a_screen": [
-      745,
-      47,
-      859,
-      124
+      724,
+      16,
+      879,
+      134
      ],
      "circle_b_screen": [
-      745,
-      47,
-      859,
-      124
+      724,
+      16,
+      879,
+      134
      ],
      "object_w_px": 190,
      "object_picture_width_pct": 10.24,
