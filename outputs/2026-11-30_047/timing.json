@@ -449,11 +449,30 @@
    "detail": "pictures edit 6",
    "sec": 35.0,
    "at": "2026-11-30T01:49:11+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose",
+   "sec": 41.4,
+   "at": "2026-11-30T01:50:48+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 9.6,
+   "at": "2026-11-30T01:50:58+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 13.3,
+   "at": "2026-11-30T01:51:16+00:00"
   }
  ],
  "total_sec_by_step": {
   "setup": 3.2,
-  "絵": 1199.2
+  "絵": 1250.2,
+  "監査（数値チェック）": 13.3
  },
- "total_sec_all": 1202.4
+ "total_sec_all": 1266.7
 }

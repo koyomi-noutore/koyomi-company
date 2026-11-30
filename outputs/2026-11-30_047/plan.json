@@ -342,42 +342,42 @@
      "id": 1,
      "type": "色",
      "label": "砂糖つぼが緑",
-     "line": "左の、砂糖つぼが、緑に、なりました。",
+     "line": "",
      "box": [
-      494,
-      1339,
-      724,
-      1591
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 180,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "大きさ",
      "label": "ミルク入れが大きい",
-     "line": "下の、ミルク入れが、大きくなりました。",
+     "line": "",
      "box": [
-      1035,
-      1478,
-      1393,
-      1913
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 240,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "なくなる",
      "label": "豆の容器がない",
-     "line": "右上の、豆の容器が、一つ、なくなりました。",
+     "line": "",
      "box": [
-      1497,
-      108,
-      1856,
-      497
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 200,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -403,42 +403,42 @@
      "id": 1,
      "type": "色",
      "label": "カーテンが緑",
-     "line": "右上の、カーテンが、緑に、なりました。",
+     "line": "",
      "box": [
-      885,
-      80,
-      1177,
-      1136
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 240,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "形",
      "label": "クッションが丸い",
-     "line": "右の、クッションが、丸くなりました。",
+     "line": "",
      "box": [
-      1380,
-      1134,
-      1790,
-      1723
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 240,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "向き",
      "label": "砂時計が横向き",
-     "line": "左下の、砂時計が、横に、たおれました。",
+     "line": "",
      "box": [
-      426,
-      1189,
-      745,
-      1592
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 190,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -464,42 +464,42 @@
      "id": 1,
      "type": "色",
      "label": "小箱が緑",
-     "line": "右下の、小箱が、緑に、なりました。",
+     "line": "",
      "box": [
-      1278,
-      1539,
-      1762,
-      1948
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 250,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "形",
      "label": "ガラスのふたが四角い",
-     "line": "上の、ガラスのふたが、四角くなりました。",
+     "line": "",
      "box": [
-      916,
-      484,
-      1399,
-      908
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 230,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "なくなる",
      "label": "プリンがない",
-     "line": "まん中の、プリンが、なくなりました。",
+     "line": "",
      "box": [
-      1090,
-      1194,
-      1267,
-      1448
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 150,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -519,48 +519,48 @@
    "level": "中級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "prompt": "Scene: the cash register corner of a small Japanese coffee shop in winter. An elderly Japanese woman (gray hair, navy cardigan) stands behind the wooden counter operating an old-fashioned cash register with a smile. In front of her an elderly man in a long gray wool coat holds out his wallet to pay. On the counter are a small round coin tray, a plain beige rubber counter mat under the tray, a pen stand with a pen and a jar of wrapped candies. Behind them is the glass door with snow outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round coin tray on the counter becomes bright green (same shape, same place); (b) the clear glass jar of wrapped candies at the lower left of the counter becomes about 1.6 times larger (same design, same place, standing on the counter); (c) the left one of the three kraft paper coffee bags standing on the middle shelf of the wooden shelf unit at the upper right becomes bright blue (same shape, same place).",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round coin tray on the counter becomes bright green (same shape, same place); (b) the clear glass jar of wrapped candies at the lower left of the counter becomes about 1.6 times larger (same design, same place, standing on the counter); (c) the old cash register on the counter becomes bright blue (same shape, same place; the hands stay the same).",
    "diffs": [
     {
      "id": 1,
      "type": "色",
      "label": "小銭トレーが緑",
-     "line": "上の、豆の袋が、青くなりました。",
+     "line": "",
      "box": [
-      1082,
-      385,
-      1238,
-      582
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 130,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "大きさ",
      "label": "あめ入れが大きい",
-     "line": "左下の、あめ入れが、大きくなりました。",
+     "line": "",
      "box": [
       0,
-      1373,
-      340,
-      2009
+      0,
+      10,
+      10
      ],
-     "object_w": 240,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "色",
-     "label": "豆の袋が青",
-     "line": "まん中の、小銭トレーが、緑に、なりました。",
+     "label": "レジが青",
+     "line": "",
      "box": [
-      426,
-      1453,
-      715,
-      1616
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 160,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -586,42 +586,42 @@
      "id": 1,
      "type": "色",
      "label": "なべが青",
-     "line": "左上の、鏡が、四角くなりました。",
+     "line": "",
      "box": [
-      548,
-      311,
-      925,
-      817
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 230,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "大きさ",
      "label": "立て看板が大きい",
-     "line": "右の、なべが、青くなりました。",
+     "line": "",
      "box": [
-      1610,
-      829,
-      1817,
-      971
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 170,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "形",
      "label": "鏡が四角い",
-     "line": "右下の、立て看板が、大きくなりました。",
+     "line": "",
      "box": [
-      1240,
-      1169,
-      1845,
-      2053
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 330,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -647,42 +647,42 @@
      "id": 1,
      "type": "色",
      "label": "ボウルが青",
-     "line": "左の、ボウルが、青くなりました。",
+     "line": "",
      "box": [
-      388,
-      1020,
-      698,
-      1245
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 200,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "形",
      "label": "まな板が丸い",
-     "line": "上の、まな板が、丸くなりました。",
+     "line": "",
      "box": [
-      651,
-      975,
-      959,
-      1286
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 230,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "数",
      "label": "トーストが3枚",
-     "line": "まん中の、トーストが、3枚になりました。",
+     "line": "",
      "box": [
-      926,
-      917,
-      1177,
-      1143
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 170,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -702,48 +702,48 @@
    "level": "中級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "prompt": "Scene: a corner table of a small Japanese coffee shop in winter. Two elderly Japanese regulars (a man in a gray sweater and a woman in a green cardigan) sit facing each other and play the board game Go with black and white round stones on a wooden board, concentrating. On the table beside the board are a small white dish holding a few spare stones and two coffee cups. A round wooden stool with a round seat stands by the table, and a framed plain blue watercolor of mountains with a brown wooden frame hangs on the wall behind them. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown wooden frame of the picture on the wall becomes bright green (same shape, same place); (b) the small white dish with spare discs on the table is removed completely, and the table top continues naturally where it was; (c) the small dark brown teapot on the shelf at the upper right becomes bright blue (same shape, same place).",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown wooden frame of the picture on the wall becomes bright green (same shape, same place); (b) the small white dish with spare discs on the table is removed completely, and the table top continues naturally where it was; (c) the stack of black bowls on the top shelf of the tall cupboard at the upper right becomes bright blue (same shape, same place).",
    "diffs": [
     {
      "id": 1,
      "type": "色",
      "label": "額縁が緑",
-     "line": "左上の、額縁が、緑に、なりました。",
+     "line": "",
      "box": [
-      98,
-      130,
-      604,
-      700
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 400,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "なくなる",
      "label": "小皿がない",
-     "line": "右上の、急須が、青くなりました。",
+     "line": "",
      "box": [
-      1177,
-      541,
-      1401,
-      717
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 170,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "色",
-     "label": "急須が青",
-     "line": "左下の、小皿が、なくなりました。",
+     "label": "黒い器が青",
+     "line": "",
      "box": [
-      441,
-      1450,
-      782,
-      1629
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 150,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -763,48 +763,48 @@
    "level": "上級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "prompt": "Scene: behind the counter of a Japanese coffee shop in winter. An elderly Japanese man (white hair, black vest, white shirt) carefully watches a glass siphon coffee maker in a wooden holder on the counter with a small alcohol burner under it, stirring the coffee with a bamboo paddle. A round white kitchen timer stands on the counter at the right. A white cloth towel hangs from a wall hook at the left. Behind are shelves with plain cups and a window with snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the dark wooden grip (handle) of the glass siphon becomes bright blue (same shape, same place); (b) the round white kitchen timer on the counter becomes a square timer (same size, same place); (c) the white cloth towel hanging on the wall hook at the left is removed completely, and the wall continues naturally where it was.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the dark wooden grip (handle) of the glass siphon becomes bright yellow (same shape, same place); (b) the round white kitchen timer on the counter becomes a square timer (same size, same place); (c) the white cloth towel hanging on the wall hook at the left is removed completely, and the wall continues naturally where it was.",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "木の持ち手が青",
-     "line": "下の、木の持ち手が、青くなりました。",
+     "label": "木の持ち手が黄色",
+     "line": "",
      "box": [
-      920,
-      1521,
-      1040,
-      1796
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 110,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "形",
      "label": "タイマーが四角い",
-     "line": "右下の、タイマーが、四角くなりました。",
+     "line": "",
      "box": [
-      1398,
-      1466,
-      1679,
-      1712
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 170,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "なくなる",
      "label": "ふきんがない",
-     "line": "左の、ふきんが、なくなりました。",
+     "line": "",
      "box": [
-      61,
-      364,
-      358,
-      1385
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 150,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -830,42 +830,42 @@
      "id": 1,
      "type": "色",
      "label": "ナプキン立てが緑",
-     "line": "まん中の、さじ入れが、青くなりました。",
+     "line": "",
      "box": [
-      863,
-      868,
-      1013,
-      1059
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 110,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "増える",
      "label": "グラスが1つ増える",
-     "line": "左下の、ナプキン立てが、緑に、なりました。",
+     "line": "",
      "box": [
-      244,
-      1573,
-      396,
-      1807
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 110,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "色",
      "label": "さじ入れが青",
-     "line": "まん中の、グラスが、一つ、ふえました。",
+     "line": "",
      "box": [
-      773,
-      1298,
-      930,
-      1484
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 110,
+     "object_w": 0,
      "src": "1"
     }
    ],
@@ -891,42 +891,42 @@
      "id": 1,
      "type": "色",
      "label": "ごみ箱が青",
-     "line": "左下の、ごみ箱が、青くなりました。",
+     "line": "",
      "box": [
-      468,
-      1457,
-      740,
-      1815
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 150,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 2,
      "type": "大きさ",
      "label": "ちりとりが大きい",
-     "line": "下の、ちりとりが、大きくなりました。",
+     "line": "",
      "box": [
-      250,
-      1640,
-      620,
-      1900
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 120,
+     "object_w": 0,
      "src": "1"
     },
     {
      "id": 3,
      "type": "なくなる",
      "label": "ティッシュ箱がない",
-     "line": "右の、ティッシュ箱が、なくなりました。",
+     "line": "",
      "box": [
-      1401,
-      967,
-      1702,
-      1144
+      0,
+      0,
+      10,
+      10
      ],
-     "object_w": 120,
+     "object_w": 0,
      "src": "1"
     }
    ],

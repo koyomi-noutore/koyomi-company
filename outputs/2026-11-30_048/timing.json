@@ -329,11 +329,17 @@
    "detail": "pictures edit 7",
    "sec": 30.6,
    "at": "2026-11-30T01:50:27+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures edit 9",
+   "sec": 29.4,
+   "at": "2026-11-30T01:51:16+00:00"
   }
  ],
  "total_sec_by_step": {
   "setup": 2.3,
-  "絵": 774.8
+  "絵": 804.2
  },
- "total_sec_all": 777.1
+ "total_sec_all": 806.5
 }
