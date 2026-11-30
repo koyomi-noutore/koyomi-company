@@ -131,11 +131,29 @@
    "detail": "pictures base 10",
    "sec": 35.2,
    "at": "2026-11-30T01:29:15+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 5",
+   "sec": 7.6,
+   "at": "2026-11-30T01:30:28+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 6",
+   "sec": 7.5,
+   "at": "2026-11-30T01:31:01+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures base 8",
+   "sec": 7.2,
+   "at": "2026-11-30T01:31:33+00:00"
   }
  ],
  "total_sec_by_step": {
   "setup": 2.3,
-  "絵": 293.6
+  "絵": 315.9
  },
- "total_sec_all": 295.9
+ "total_sec_all": 318.2
 }
