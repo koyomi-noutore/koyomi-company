@@ -980,16 +980,17 @@ def fB(size):
     return ImageFont.truetype(TB.F, size)
 
 
-def std_base():
-    """背景（うすい水色に雪）と白いカード。見本 v6_pref と同じ。"""
+def std_base(card=True):
+    """背景（うすい水色に雪）と白いカード。見本 v6_pref と同じ。card=False でカードなし。"""
     im = Image.new("RGB", (1280, 720), (236, 242, 248)); d = ImageDraw.Draw(im)
     rnd = random.Random(3)
     for _ in range(120):
         x, y = rnd.randint(0, 1280), rnd.randint(172, 720); r = rnd.randint(2, 5)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255))
-    x0, y0, x1, y1 = CARD
-    d.rounded_rectangle((x0 + 8, y0 + 10, x1 + 8, y1 + 10), radius=36, fill=(190, 200, 215))
-    d.rounded_rectangle(CARD, radius=36, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
+    if card:
+        x0, y0, x1, y1 = CARD
+        d.rounded_rectangle((x0 + 8, y0 + 10, x1 + 8, y1 + 10), radius=36, fill=(190, 200, 215))
+        d.rounded_rectangle(CARD, radius=36, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
     return im, d
 
 
@@ -1063,19 +1064,28 @@ def card_chigau(d, im, P, Q):
 
 
 def card_cross(d, im, P, Q):
-    """ひらがな十字の1問（真ん中は□。答えは入れない）。"""
+    """ひらがな十字の1問（真ん中は□。答えは入れない）。2026-11-30 CEO：「よこ」「たて」の文字はなくし、十字を画面の中央に大きく。
+    thumbnail.cross_style："card"＝白いカードの中でいっぱいに／"big"＝カードなしで帯と下の段のあいだいっぱいに（既定 "big"＝2026-11-30 CEO 決定）。"""
+    style = P["thumbnail"].get("cross_style", "big")   # 2026-11-30 CEO：案2（カードなし・最大）を標準に
     x0, y0, x1, y1 = CARD
-    cs = 108; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    if style == "big":
+        bg, _ = std_base(card=False)
+        im.paste(bg.crop((0, 172, 1280, 720)), (0, 172))
+        top, bot = 182, 566            # 上の帯（172）と下の段（574〜）のあいだ
+    else:
+        top, bot = y0 + 10, y1 - 10
+    cs = (bot - top) // 3
+    cx, cy = 640, (top + bot) / 2
+    fs = int(cs * 0.8)
     for dx, dy, ch in [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]:
         x, y = cx + dx * cs, cy + dy * cs
-        d.rounded_rectangle((x - cs / 2 + 4, y - cs / 2 + 4, x + cs / 2 - 4, y + cs / 2 - 4), 16, fill=(255, 255, 255), outline=(120, 140, 170), width=4)
+        d.rounded_rectangle((x - cs / 2 + 4, y - cs / 2 + 4, x + cs / 2 - 4, y + cs / 2 - 4), 18, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
         if ch == "□":
-            d.rounded_rectangle((x - 38, y - 38, x + 38, y + 38), 10, outline=BOXRED, width=9)
+            r = cs * 0.36
+            d.rounded_rectangle((x - r, y - r, x + r, y + r), 12, outline=BOXRED, width=10)
         else:
-            d.text((x, y), ch, font=fB(86), fill=INK, anchor="mm")
-    d.text((cx - cs * 1.5 - 30, cy), "よこ→", font=fB(40), fill=MUTED, anchor="rm")
-    d.text((cx + cs * 0.5 + 30, cy - cs), "↓たて", font=fB(40), fill=MUTED, anchor="lm")
-    return {"answer_hidden": True}
+            d.text((x, y), ch, font=fB(fs), fill=INK, anchor="mm")
+    return {"answer_hidden": True, "cross_style": style}
 
 
 def card_sil(d, im, P, Q):
