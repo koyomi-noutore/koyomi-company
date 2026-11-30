@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 251,
+   "outside_box_pixels_diff_gt15": 241,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 537,
+   "outside_box_pixels_diff_gt15": 1314,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 564,
+   "outside_box_pixels_diff_gt15": 1131,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -454,7 +454,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 639,
+   "outside_box_pixels_diff_gt15": 797,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 535,
+   "outside_box_pixels_diff_gt15": 583,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -724,14 +724,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 140,
+   "outside_box_pixels_diff_gt15": 150,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "傘の持ち手が反対",
-     "line": "右の、傘の、持ち手が、反対向きに、なりました。",
+     "type": "形",
+     "label": "傘の持ち手がまっすぐ",
+     "line": "右の、傘の、持ち手が、まっすぐに、なりました。",
      "box_px": [
       1660,
       880,
@@ -859,7 +859,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 680,
+   "outside_box_pixels_diff_gt15": 902,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -994,7 +994,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 288,
+   "outside_box_pixels_diff_gt15": 324,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 583,
+   "outside_box_pixels_diff_gt15": 756,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1214,28 +1214,28 @@
      "label": "手紙のひもがない",
      "line": "左の、手紙の、ひもが、なくなりました。",
      "box_px": [
-      650,
-      980,
-      810,
-      1110
+      640,
+      970,
+      900,
+      1140
      ],
      "box_screen": [
-      336,
-      507,
-      419,
-      574
+      331,
+      502,
+      466,
+      590
      ],
      "circle_a_screen": [
-      336,
-      507,
-      419,
-      574
+      331,
+      502,
+      466,
+      590
      ],
      "circle_b_screen": [
-      336,
-      507,
-      419,
-      574
+      331,
+      502,
+      466,
+      590
      ],
      "object_w_px": 110,
      "object_picture_width_pct": 5.93,
