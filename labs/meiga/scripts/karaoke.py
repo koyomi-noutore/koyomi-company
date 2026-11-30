@@ -164,3 +164,25 @@ def group_units(ph, maxc=12, short=5):
         split(u[:best[1]]); split(u[best[1]:])
     for c in clauses: split(c)
     return out
+
+def unit_list(sents, keys, maxc=12):
+    """文ごとの句（時刻付き）から、字幕1回分の塊 [(文字の並び[(字, 赤か)], 始, 終)] を作る（案4）。"""
+    out = []
+    for sp in sents:
+        for u in group_units(mark_sentence(sp, keys), maxc):
+            chars = [(" " if c == "、" else c, m) for s, _, _, mk in u for c, m in zip(s, mk) if c != "。"]
+            while chars and chars[-1][0] == " ": chars.pop()   # 文中の読点は空白にして残し、末尾の読点は消す
+            out.append((chars, u[0][1], u[-1][2]))
+    return out
+
+def draw_unit(im, units, t, y=1540, size=84, base=(255, 255, 255), emph=RED, hold=0.15):
+    """今の塊を1行で出す。大きさはすべて同じ。強調は色だけ。"""
+    k = next((i for i, (c, a, b) in enumerate(units) if a <= t < b + hold), None)
+    if k is None: return im
+    chars = units[k][0]; f = ImageFont.truetype(SANS, size)
+    im = im.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    x = (im.width - sum(d.textlength(c, font=f) for c, _ in chars)) / 2
+    for c, m in chars:
+        d.text((x, y), c, font=f, fill=(emph if m else base) + (255,), anchor="lm", stroke_width=11, stroke_fill=(0, 0, 0, 255))
+        x += d.textlength(c, font=f)
+    im.alpha_composite(lay); return im.convert("RGB")
