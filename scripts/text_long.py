@@ -1065,8 +1065,8 @@ def card_chigau(d, im, P, Q):
 
 def card_cross(d, im, P, Q):
     """ひらがな十字の1問（真ん中は□。答えは入れない）。2026-11-30 CEO：「よこ」「たて」の文字はなくし、十字を画面の中央に大きく。
-    thumbnail.cross_style："card"＝白いカードの中でいっぱいに／"big"＝カードなしで帯と下の段のあいだいっぱいに（既定 "card"）。"""
-    style = P["thumbnail"].get("cross_style", "card")
+    thumbnail.cross_style："card"＝白いカードの中でいっぱいに／"big"＝カードなしで帯と下の段のあいだいっぱいに（既定 "big"＝2026-11-30 CEO 決定）。"""
+    style = P["thumbnail"].get("cross_style", "big")   # 2026-11-30 CEO：案2（カードなし・最大）を標準に
     x0, y0, x1, y1 = CARD
     if style == "big":
         bg, _ = std_base(card=False)
