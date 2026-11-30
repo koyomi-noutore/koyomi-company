@@ -547,7 +547,8 @@ def render_ending(t):
         return render_endscreen(t, dt)
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    if dt < (0 if es is not None else 4.5):
+    new_style = plan()["screens"].get("ending_style") == "2026-12-01"   # 2026-12-01 CEO：「おつかれさまでした」の画面はなくす（頭から称号）
+    if not new_style and dt < (0 if es is not None else 4.5):
         leaves(d, t, n=40, seed=7, ending=True)
         cx = 1060 if owl_bottom() else 700
         text_center(d, (cx, 380), "おつかれさまでした", 130, stroke=6, stroke_fill=PANEL)
@@ -562,7 +563,7 @@ def render_ending(t):
             text_center(d, (520 + ox, y + 50), name, 68, fill=ACCENT if i == 0 else INK, anchor="lm")
             y += 118
         text_center(d, (610 + ox, y + 30), T.TITLE_NOTE, 50, fill=MUTED)
-        if dt >= 11.5:
+        if dt >= 11.5 and not new_style:
             text_center(d, (610 + ox, y + 110), plan()["screens"]["ending_next"], 60, fill=ACCENT2)
     draw_owl_and_sub(im, t, (W - OWL_SIZE - 40, H - OWL_SIZE - 60), (20, 1400, H - 24))
     return im

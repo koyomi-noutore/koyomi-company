@@ -29,6 +29,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 # 「だい○もん」（だい、よんもん／だいよんもん／だい じゅうもん 等）。「○もんめ」は通す。ep_timeline.py もこれを使う（定義は1か所）
 BAD_VOICE = re.compile(r"だい[、 ]?(いち|に|さん|よん|ご|ろく|なな|はち|きゅう|じゅう)[ぁ-ん]*?もん(?!め)")
+# 2026-12-01 CEO：声の台詞に公開の時刻（○時）を入れない（「毎朝8時半に問題が届きます」→「毎朝、問題が届きます」）
+BAD_TIME = re.compile(r"[0-9０-９一二三四五六七八九十]+\s*時\s*(半|ちょうど)?\s*に|[0-9０-９一二三四五六七八九十]+時半|(はち|しち|ろく|く|じゅう)じ\s*はん")
+NOT_VOICE = ("description.md", "upload.json", "audit.md", "check.json", "image_usage.jsonl")
 CACHE = Path.home() / ".cache" / "koyomi"
 
 
@@ -59,6 +62,10 @@ def voice_problems(folder):
         m = BAD_VOICE.search(t)
         if m:
             out.append(f"①声：{p}：「{m.group(0)}」（だい○もん。声は「○もんめ」にする）")
+        if p.name not in NOT_VOICE:
+            m = BAD_TIME.search(t)
+            if m:
+                out.append(f"①声：{p}：時刻「{m.group(0)}」（台詞に公開の時刻を入れない。2026-12-01 CEO）")
     return out
 
 
@@ -67,6 +74,9 @@ def check_text(text, where="声に渡す文"):
     m = BAD_VOICE.search(text or "")
     if m:
         raise SystemExit(f"{where}に「{m.group(0)}」があります（だい○もん＝ダイヤモンドと聞こえる。「○もんめ」にする。2026-11-29 CEO）：{text}")
+    m = BAD_TIME.search(text or "")
+    if m:
+        raise SystemExit(f"{where}に時刻「{m.group(0)}」があります（台詞に公開の時刻を入れない。「毎朝、問題が届きます」にする。2026-12-01 CEO）：{text}")
 
 
 def thumb_problems(thumb, folder=None):

@@ -293,6 +293,11 @@ def run_step(ep, work, step, args):
     elif step == "pictures":
         pictures(ep, work, args)
     elif step == "voice":
+        import fix_ending   # 2026-12-01 CEO：エンディングの形（称号のあとすぐ終了画面・台詞に時刻なし）。まだなら plan.json を直してから声を作る
+        _pl = json.loads((Path(ep) / "plan.json").read_text(encoding="utf-8"))
+        if _pl.get("screens", {}).get("ending_style") != "2026-12-01" and {"e1", "e2"} <= {x["id"] for x in _pl.get("lines", {}).get("ending", [])}:
+            fix_ending.fix(ep)
+            raise SystemExit("plan.json のエンディングを 2026-12-01 の形に直しました。もう一度 voice を実行してください（timeline を読み直すため）")
         voice(work, args)
     elif step == "audio":
         audio(work)
