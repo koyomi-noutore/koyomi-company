@@ -1,0 +1,1015 @@
+{
+ "episode": "2026-11-30_047",
+ "season": "冬",
+ "topics": [
+  "冬の喫茶店"
+ ],
+ "note": "第47回（冬：冬の喫茶店・全10問・新規）。画風は案Y（水彩）＋自然な一つの場面。サムネは黒帯・フック「難問あり！」。ショートは作らない。",
+ "youtube": {
+  "title": "【間違い探し】高齢者の認知症予防｜冬の喫茶店 全10問",
+  "description_file": "description.md",
+  "publish_plan": "未定（CEOが決める）"
+ },
+ "screens": {
+  "opening_title": "冬の喫茶店の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "日本で最初の喫茶店は",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "いつごろでしょう？",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "明治21年",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "東京・上野の「可否茶館」",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "のんびり過ごす場所として",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "つくられました",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "喫茶店のマスター"
+   ],
+   [
+    "22〜29個",
+    "コーヒーの名人"
+   ],
+   [
+    "11〜21個",
+    "常連さん"
+   ],
+   [
+    "0〜10個",
+    "まずはお冷やを どうぞ"
+   ]
+  ],
+  "ending_note": "お冷やの方も、毎日ためせば マスターです",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "endscreen_at": 9.0,
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  }
+ },
+ "timeline": {
+  "total": 1176.0,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 589.0,
+   "7": 699.0,
+   "8": 809.0,
+   "9": 919.0,
+   "10": 1029.0
+  },
+  "unchiku": [
+   557.0,
+   589.0
+  ],
+  "ending": [
+   1139.0,
+   1176.0
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "冬の喫茶店の間違い探し。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [
+   {
+    "id": "u1",
+    "at": 0.0,
+    "text": "ここでひと休み。こよみ先生の季節のお話です。",
+    "face": "smile",
+    "until": 7.0
+   },
+   {
+    "id": "u2",
+    "at": 7.0,
+    "text": "日本で最初の喫茶店は、いつごろか、ご存じですか？",
+    "face": "think",
+    "until": 15.0
+   },
+   {
+    "id": "u3",
+    "at": 15.0,
+    "text": "明治21年に、東京の上野にできた、可否茶館と言われています。",
+    "face": "surprise",
+    "until": 25.0
+   },
+   {
+    "id": "u4",
+    "at": 25.0,
+    "text": "コーヒーを飲みながら、のんびり過ごす場所として、つくられました。",
+    "face": "wink",
+    "until": 32.0
+   }
+  ],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 10.2,
+    "text": "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "face": "smile",
+    "until": 21.0
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
+    "face": "wink",
+    "until": 36.0
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ]
+ },
+ "readings": [],
+ "voice_override": {
+  "op2": "だんだん、むずかしくなります。",
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "e1": "これで、じゅうもん、おしまいです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+  "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "op": "ふゆの、きっさてんの、まちがいさがし。",
+  "u2": "にほんで、さいしょの、きっさてんは、いつごろか、ごぞんじですか？",
+  "u3": "めいじ、にじゅういちねんに、とうきょうの、うえのにできた、かひさかんと、いわれています。",
+  "u4": "コーヒーを、のみながら、のんびり、すごすばしょとして、つくられました。",
+  "q1_card": "1問目、やさしい。カウンターの、コーヒーです。",
+  "q1_ans0": "こたえです。",
+  "q1_ans1": "ひだりの、さとうつぼが、みどりに、なりました。",
+  "q1_ans2": "したの、ミルクいれが、おおきく、なりました。",
+  "q1_ans3": "うえの、ほそぐちポットが、くろく、なりました。",
+  "q2_card": "2問目、しょきゅう。まどべの、せきです。",
+  "q2_go": "では、にもんめ。どうぞ。",
+  "q2_ans0": "こたえです。",
+  "q2_ans1": "うえの、カーテンが、みどりに、なりました。",
+  "q2_ans2": "みぎの、クッションが、まるく、なりました。",
+  "q2_ans3": "ひだりの、すなどけいが、よこむきに、なりました。",
+  "q3_card": "3問目、しょきゅう。ケーキの、たなです。",
+  "q3_go": "では、さんもんめ。どうぞ。",
+  "q3_ans0": "こたえです。",
+  "q3_ans1": "したの、こばこが、みどりに、なりました。",
+  "q3_ans2": "うえの、ガラスのふたが、しかくく、なりました。",
+  "q3_ans3": "まんなかの、ぷりんが、なくなりました。",
+  "q4_card": "4問目、ちゅうきゅう。レジの、かいけいです。",
+  "q4_go": "では、よんもんめ。どうぞ。",
+  "q4_ans0": "こたえです。",
+  "q4_ans1": "まんなかの、こぜにトレーが、みどりに、なりました。",
+  "q4_ans2": "ひだりの、あめいれが、おおきく、なりました。",
+  "q4_ans3": "うえの、レジが、あおく、なりました。",
+  "q5_card": "5問目、ちゅうきゅう。いりぐちの、ゆきはらいです。",
+  "q5_go": "では、ごもんめ。どうぞ。",
+  "q5_ans0": "こたえです。",
+  "q5_ans1": "ひだりの、ブラシが、きいろく、なりました。",
+  "q5_ans2": "みぎの、なべが、あおく、なりました。",
+  "q5_ans3": "したの、たてかんばんが、おおきく、なりました。",
+  "q6_card": "6問目、ちゅうきゅう。ちゅうぼうの、トーストです。",
+  "q6_go": "では、ろくもんめ。どうぞ。",
+  "q6_ans0": "こたえです。",
+  "q6_ans1": "うえの、しろいいれものが、きいろく、なりました。",
+  "q6_ans2": "うえの、まないたが、まるく、なりました。",
+  "q6_ans3": "みぎの、まどわくが、ピンクに、なりました。",
+  "q7_card": "7問目、ちゅうきゅう。じょうれんさんの、ごです。",
+  "q7_go": "では、ななもんめ。どうぞ。",
+  "q7_ans0": "こたえです。",
+  "q7_ans1": "ひだりの、がくぶちが、みどりに、なりました。",
+  "q7_ans2": "みぎの、きゅうすが、きいろく、なりました。",
+  "q7_ans3": "したの、こざらが、なくなりました。",
+  "q8_card": "はちもんめ、じょうきゅう。さいほんの、ゆげです。",
+  "q8_go": "では、はちもんめ。どうぞ。",
+  "q8_ans0": "こたえです。",
+  "q8_ans1": "ひだりの、とだなのとが、むらさきに、なりました。",
+  "q8_ans2": "みぎの、タイマーが、しかくく、なりました。",
+  "q8_ans3": "まんなかの、たけべらが、くろく、なりました。",
+  "q9_card": "きゅうもんめ、じょうきゅう。かうんたーの、あさごはんです。",
+  "q9_go": "では、きゅうもんめ。どうぞ。",
+  "q9_ans0": "こたえです。",
+  "q9_ans1": "まんなかの、さじいれが、あおく、なりました。",
+  "q9_ans2": "したの、ナプキンたてが、みどりに、なりました。",
+  "q9_ans3": "まんなかの、グラスが、ひとつ、ふえました。",
+  "q10_card": "10問目、じょうきゅう。へいてんまえの、そうじです。",
+  "q10_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q10_ans0": "こたえです。",
+  "q10_ans1": "うえの、まどのあかりが、ピンクに、なりました。",
+  "q10_ans2": "したの、ちりとりが、みどりに、なりました。",
+  "q10_ans3": "みぎの、ティッシュばこが、まるく、なりました。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "questions": [
+  {
+   "q": 1,
+   "scene": "カウンターのコーヒー",
+   "level": "やさしい",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: a snowy winter morning behind the wooden counter of a small old-style Japanese coffee shop (kissaten). An elderly Japanese man with a gentle smile (white hair, white shirt, black vest, dark green apron) stands behind the counter and slowly pours hot water from a slim-spouted drip kettle over a paper filter in a ceramic dripper set on a glass server. On the counter stand a small ceramic sugar pot with a lid, a white milk pitcher and a hand-crank wooden coffee mill. On a wall shelf behind him stand four glass jars filled with coffee beans. A window beside the counter shows falling snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small ceramic sugar pot with a lid on the counter becomes bright green (same shape, same place); (b) the white milk pitcher on the counter becomes about 1.6 times larger (same design, same place, standing on the counter); (c) the second glass jar of coffee beans from the left on the wall shelf is removed completely, and the shelf board and the wall behind it continue naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "砂糖つぼが緑",
+     "line": "左の、砂糖つぼが、緑に、なりました。",
+     "box": [
+      494,
+      1339,
+      724,
+      1591
+     ],
+     "object_w": 190,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "ミルク入れが大きい",
+     "line": "下の、ミルク入れが、大きく、なりました。",
+     "box": [
+      1035,
+      1478,
+      1393,
+      1913
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "細口ポットが黒",
+     "line": "上の、細口ポットが、黒く、なりました。",
+     "box": [
+      950,
+      930,
+      1400,
+      1330
+     ],
+     "object_w": 300,
+     "src": "swap"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 2,
+   "scene": "窓辺の席",
+   "level": "初級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: a window seat of a small Japanese coffee shop on a snowy day. An elderly Japanese woman (gray hair in a bun, brown cardigan) sits on a wooden bench seat by the big window and reads a plain-cover book with a happy face. Beside her on the bench is one square beige cushion. A small round wooden table in front of her holds a glass sand timer standing upright and a small coffee cup on a saucer. Cream-colored curtains hang from a rod on both sides of the window, which shows falling snow and a bare tree. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the cream-colored curtain on the right side of the window becomes bright green (same shape, same place); (b) the square beige cushion on the bench becomes a round cushion (same color, same place); (c) the glass sand timer standing upright on the small round table is lying on its side (same size, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "カーテンが緑",
+     "line": "上の、カーテンが、緑に、なりました。",
+     "box": [
+      885,
+      80,
+      1177,
+      1136
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "クッションが丸い",
+     "line": "右の、クッションが、丸く、なりました。",
+     "box": [
+      1380,
+      1134,
+      1790,
+      1723
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "砂時計が横向き",
+     "line": "左の、砂時計が、横向きに、なりました。",
+     "box": [
+      426,
+      1189,
+      745,
+      1592
+     ],
+     "object_w": 190,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 3,
+   "scene": "ケーキの棚",
+   "level": "初級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: the cake display counter of a small Japanese coffee shop in winter. A young female clerk (white shirt, brown apron, hair tied back) smiles and lifts a slice of plain sponge cake with tongs onto a white plate. In front of her is a glass display case with two shelves: cakes with cream and strawberries on the top shelf, and three puddings in small glass jars on the lower shelf. On top of the case stands a round glass dome covering a whole round cake on a stand. A small white paper gift box stands on the counter at the right. A window with snow is behind her. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small white paper box on the counter at the right becomes bright green (same shape, same place); (b) the round glass dome on top of the display case becomes a square box-shaped glass cover (same size, same place, cake inside the same); (c) the middle pudding of the three puddings on the lower shelf is removed completely, and the shelf continues naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "小箱が緑",
+     "line": "下の、小箱が、緑に、なりました。",
+     "box": [
+      1278,
+      1539,
+      1762,
+      1948
+     ],
+     "object_w": 250,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "ガラスのふたが四角い",
+     "line": "上の、ガラスのふたが、四角く、なりました。",
+     "box": [
+      916,
+      484,
+      1399,
+      908
+     ],
+     "object_w": 230,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "プリンがない",
+     "line": "真ん中の、プリンが、なくなりました。",
+     "box": [
+      1090,
+      1194,
+      1267,
+      1448
+     ],
+     "object_w": 150,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 4,
+   "scene": "レジの会計",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: the cash register corner of a small Japanese coffee shop in winter. An elderly Japanese woman (gray hair, navy cardigan) stands behind the wooden counter operating an old-fashioned cash register with a smile. In front of her an elderly man in a long gray wool coat holds out his wallet to pay. On the counter are a small round coin tray, a plain beige rubber counter mat under the tray, a pen stand with a pen and a jar of wrapped candies. Behind them is the glass door with snow outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round coin tray on the counter becomes bright green (same shape, same place); (b) the clear glass jar of wrapped candies at the lower left of the counter becomes about 1.6 times larger (same design, same place, standing on the counter); (c) the old cash register on the counter becomes bright blue (same shape, same place; the hands stay the same).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "小銭トレーが緑",
+     "line": "真ん中の、小銭トレーが、緑に、なりました。",
+     "box": [
+      426,
+      1453,
+      715,
+      1616
+     ],
+     "object_w": 160,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "あめ入れが大きい",
+     "line": "左の、あめ入れが、大きく、なりました。",
+     "box": [
+      0,
+      1373,
+      340,
+      2009
+     ],
+     "object_w": 240,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "レジが青",
+     "line": "上の、レジが、青く、なりました。",
+     "box": [
+      686,
+      888,
+      1212,
+      1338
+     ],
+     "object_w": 190,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 5,
+   "scene": "入口の雪はらい",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: the entrance of a small Japanese coffee shop on a snowy day. An elderly Japanese man in a dark gray overcoat stands just inside the glass door and brushes snow off his shoulder with his hand, smiling, while a young waitress (white shirt, dark apron) holds the door open for him. A wooden chair stands by the wall, a plain blank black blackboard sign stands on the floor next to the door, and a round mirror with a wooden frame hangs on the wall above the bench. A floor mat lies at the entrance. Snow falls outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) ONLY the red enameled cooking pot standing on the lower shelf at the right, next to the waitress, becomes bright blue (same shape, same place); the other red pot at the very top of the shelf unit stays red; (b) the plain black standing blackboard sign next to the door becomes clearly larger, about 1.5 times wider and taller (same design, same place, still standing on the floor); (c) the round mirror on the wall becomes a square mirror (same size, same wooden frame style, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ブラシが黄色",
+     "line": "左の、ブラシが、黄色く、なりました。",
+     "box": [
+      240,
+      660,
+      420,
+      880
+     ],
+     "object_w": 150,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "なべが青",
+     "line": "右の、なべが、青く、なりました。",
+     "box": [
+      1610,
+      829,
+      1817,
+      971
+     ],
+     "object_w": 170,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "立て看板が大きい",
+     "line": "下の、立て看板が、大きく、なりました。",
+     "box": [
+      1240,
+      1169,
+      1845,
+      2053
+     ],
+     "object_w": 330,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 6,
+   "scene": "厨房のトースト",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: the small kitchen of a Japanese coffee shop in winter. An elderly Japanese man (white hair, white shirt, dark green apron) stands at a gas stove and flips an egg in a frying pan with a spatula, smiling. On the stove stand a small saucepan. On the counter beside him are a white ceramic mixing bowl, a plate holding exactly two slices of toast, and a wooden cutting board. A shelf with plain jars hangs on the wall and a small window shows snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white ceramic mixing bowl on the counter becomes bright blue (same shape, same place); (b) the rectangular wooden cutting board on the counter becomes a round wooden cutting board (same size, same place) (same size, same place); (c) the plate on the counter holds three slices of toast instead of two (same toast, same plate).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "白い入れ物が黄色",
+     "line": "上の、白い入れ物が、黄色く、なりました。",
+     "box": [
+      560,
+      0,
+      740,
+      190
+     ],
+     "object_w": 170,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "まな板が丸い",
+     "line": "上の、まな板が、丸く、なりました。",
+     "box": [
+      651,
+      975,
+      959,
+      1286
+     ],
+     "object_w": 230,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "窓わくがピンク",
+     "line": "右の、窓わくが、ピンクに、なりました。",
+     "box": [
+      1690,
+      200,
+      1856,
+      900
+     ],
+     "object_w": 170,
+     "src": "swap"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 7,
+   "scene": "常連さんの碁",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: a corner table of a small Japanese coffee shop in winter. Two elderly Japanese regulars (a man in a gray sweater and a woman in a green cardigan) sit facing each other and play the board game Go with black and white round stones on a wooden board, concentrating. On the table beside the board are a small white dish holding a few spare stones and two coffee cups. A round wooden stool with a round seat stands by the table, and a framed plain blue watercolor of mountains with a brown wooden frame hangs on the wall behind them. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown wooden frame of the picture on the wall becomes bright green (same shape, same place); (b) the small white dish with spare discs on the table is removed completely, and the table top continues naturally where it was; (c) the stack of black bowls on the top shelf of the tall cupboard at the upper right becomes bright blue (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "額縁が緑",
+     "line": "左の、額縁が、緑に、なりました。",
+     "box": [
+      90,
+      110,
+      635,
+      730
+     ],
+     "object_w": 185,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "急須が黄色",
+     "line": "右の、急須が、黄色く、なりました。",
+     "box": [
+      1190,
+      550,
+      1380,
+      700
+     ],
+     "object_w": 150,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "小皿がない",
+     "line": "下の、小皿が、なくなりました。",
+     "box": [
+      441,
+      1450,
+      782,
+      1629
+     ],
+     "object_w": 150,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 8,
+   "scene": "サイフォンの湯気",
+   "level": "上級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: behind the counter of a Japanese coffee shop in winter. An elderly Japanese man (white hair, black vest, white shirt) carefully watches a glass siphon coffee maker in a wooden holder on the counter with a small alcohol burner under it, stirring the coffee with a bamboo paddle. A round white kitchen timer stands on the counter at the right. A white cloth towel hangs from a wall hook at the left. Behind are shelves with plain cups and a window with snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the stack of white plates on the top shelf at the upper left becomes bright green (same shape, same place); (b) the round white kitchen timer on the counter becomes a square timer (same size, same place); (c) the white cloth towel hanging on the wall hook at the left is removed completely, and the wall continues naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "戸棚の戸が紫",
+     "line": "左の、戸棚の戸が、紫に、なりました。",
+     "box": [
+      290,
+      1420,
+      460,
+      1890
+     ],
+     "object_w": 135,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "タイマーが四角い",
+     "line": "右の、タイマーが、四角く、なりました。",
+     "box": [
+      1398,
+      1459,
+      1679,
+      1716
+     ],
+     "object_w": 145,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "竹べらが黒",
+     "line": "真ん中の、竹べらが、黒く、なりました。",
+     "box": [
+      920,
+      900,
+      1180,
+      1230
+     ],
+     "object_w": 110,
+     "src": "swap"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 9,
+   "scene": "カウンターの朝ごはん",
+   "level": "上級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: the counter seats of a Japanese coffee shop on a snowy morning, seen from the customer side. An elderly Japanese woman (gray hair, brown cardigan) sits on a counter stool in the foreground and lifts a piece of toast to her mouth with her hand, smiling. On the wooden counter in front of her are a napkin holder, a white plate with a fork lying on it with its tines pointing to the lower left, and a glass of water. Across the counter the owner (one man, white shirt, green apron) faces her and dries a glass with a cloth. Behind the owner is a wooden bookshelf with five plain books standing side by side, and a window with snow. Only one owner, no mirrors, no reflections. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the napkin holder on the counter becomes bright green (same shape, same place); (b) a second identical glass of water appears on the counter right next to the existing glass of water (same glass, standing on the counter); (c) the ceramic crock holding wooden spoons on the counter behind the owner, at the center, becomes bright blue (same shape, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "さじ入れが青",
+     "line": "真ん中の、さじ入れが、青く、なりました。",
+     "box": [
+      863,
+      868,
+      1013,
+      1059
+     ],
+     "object_w": 110,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ナプキン立てが緑",
+     "line": "下の、ナプキン立てが、緑に、なりました。",
+     "box": [
+      244,
+      1573,
+      396,
+      1807
+     ],
+     "object_w": 110,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "増える",
+     "label": "グラスが1つ増える",
+     "line": "真ん中の、グラスが、1つ、ふえました。",
+     "box": [
+      773,
+      1298,
+      930,
+      1484
+     ],
+     "object_w": 110,
+     "src": "1",
+     "context": "カウンターの上で、もう一つのグラスのとなりに置かれる"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 10,
+   "scene": "閉店前のそうじ",
+   "level": "上級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: the dining room of a Japanese coffee shop just before closing on a winter evening. A young waitress (white shirt, dark apron) smiles and wipes a table with a cloth, and chairs stand upside down on two other tables. On the floor stand a small gray trash bin, and a dustpan with a short handle. On the counter in the background are a plain white tissue box. The window shows snow and dark blue dusk. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small gray trash bin on the floor becomes bright blue (same shape, same place); (b) the dustpan on the floor becomes bright green (same shape, same place); (c) the tissue box on the counter in the background is removed completely, and the counter top continues naturally where it was.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "窓の明かりがピンク",
+     "line": "上の、窓の明かりが、ピンクに、なりました。",
+     "box": [
+      835,
+      160,
+      960,
+      455
+     ],
+     "object_w": 110,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ちりとりが緑",
+     "line": "下の、ちりとりが、緑に、なりました。",
+     "box": [
+      250,
+      1640,
+      620,
+      1900
+     ],
+     "object_w": 120,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "ティッシュ箱が丸い",
+     "line": "右の、ティッシュ箱が、丸く、なりました。",
+     "box": [
+      1415,
+      940,
+      1750,
+      1115
+     ],
+     "object_w": 125,
+     "src": "swap"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  }
+ ],
+ "thumbnail": {
+  "style": "band",
+  "question": 1,
+  "band": "black",
+  "hook": [
+   "難問",
+   "あり！"
+  ],
+  "std": "2026-11-30"
+ },
+ "unchiku_source": "日本の喫茶店の歴史の通説：明治21年（1888）東京・上野の「可否茶館」が日本初の本格的な喫茶店とされる（諸説あり）。"
+}
