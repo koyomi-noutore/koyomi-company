@@ -17,3 +17,5 @@
 {"time": "2026-11-30T23:22:41+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 666, "output_tokens": 1120, "total_tokens": 2047}
 {"time": "2026-11-30T23:24:45+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 665, "output_tokens": 1120, "total_tokens": 2018}
 {"time": "2026-11-30T23:25:46+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 660, "output_tokens": 1120, "total_tokens": 2068}
+{"time": "2026-11-30T23:26:44+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 660, "output_tokens": 1120, "total_tokens": 2005}
+{"time": "2026-11-30T23:27:42+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 669, "output_tokens": 1120, "total_tokens": 2027}
