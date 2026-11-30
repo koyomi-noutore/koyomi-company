@@ -90,7 +90,7 @@ def duck(bgm, voice, depth=0.55):
 # 本物のピアノの音源（FluidR3_GM、フリーの音色集）で MIDI を鳴らす。fluidsynth と mido が必要。
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 
-def piano(sec, start=0.0, seed=0):
+def piano(sec, start=0.0, seed=0, style="P1"):
     """事件ものの静かなピアノ。ニ短調、1拍0.5秒。左手は低い刻み、右手はまばらな高い音。
     start：曲の途中（秒）から始める。"""
     import mido, subprocess, tempfile, os, wave as _w
@@ -99,18 +99,38 @@ def piano(sec, start=0.0, seed=0):
     tr.append(mido.Message("program_change", program=0, channel=0))
     ev = []  # (拍, ノート, 強さ, 長さ拍)
     prog = [(38, 50, 53, 57), (34, 50, 53, 58), (31, 50, 55, 58), (33, 49, 52, 57)]  # Dm, B♭, Gm, A
-    mel = [74, None, 77, 76, None, 74, 73, None, 74, None, 70, 69, None, 73, 76, None]
     beats = int((sec + start) / BEAT) + 8
+    sh = {"P1": 0, "P2": 12, "P3": 24, "P4": 12, "P5": 12}[style]  # 音の高さ（オクターブ）
     for b in range(0, beats):
-        bar = b // 4; ch = prog[(bar // 2) % 4]
-        if b % 4 == 0: ev.append((b, ch[0] - 12, 62, 4)); ev.append((b, ch[0], 50, 4))  # 低いオクターブ
-        ev.append((b, ch[1] if b % 2 == 0 else ch[3], 34 + 6 * (b % 2 == 0), 0.9))   # 刻み
-        if b % 8 == 2 and bar >= 2:
-            n = mel[(b // 8) % len(mel)]
-            if n: ev.append((b, n, 46, 3))
+        bar = b // 4; ch = [n + sh for n in prog[(bar // 2) % 4]]; root = prog[(bar // 2) % 4][0]
+        if style == "P1":  # 現行：低いオクターブ＋4分の刻み＋まばらな旋律
+            mel = [74, None, 77, 76, None, 74, 73, None]
+            if b % 4 == 0: ev += [(b, root - 12, 62, 4), (b, root, 50, 4)]
+            ev.append((b, ch[1] if b % 2 == 0 else ch[3], 34 + 6 * (b % 2 == 0), 0.9))
+            if b % 8 == 2 and bar >= 2:
+                n = mel[(b // 8) % len(mel)]
+                if n: ev.append((b, n, 46, 3))
+        elif style == "P2":  # 中音域：同じ形を1オクターブ上、低音は軽く
+            if b % 4 == 0: ev.append((b, root, 48, 4))
+            ev.append((b, ch[1] if b % 2 == 0 else ch[3], 40, 0.9))
+            if b % 8 == 2: ev.append((b, [86, 89, 88, 85][(b // 8) % 4], 44, 3))
+        elif style == "P3":  # 高音域：オルゴールのような分散和音、低音なし
+            arp = [ch[1], ch[2], ch[3], ch[2]]
+            ev.append((b, arp[b % 4], 42, 1.5)); ev.append((b + 0.5, arp[(b + 2) % 4] + 12, 30, 1.0))
+        elif style == "P4":  # 速いリズム：16分の刻み（スリラー調）、低音のアクセント
+            for k in range(4):
+                ev.append((b + k / 4, ch[1] if k % 2 == 0 else ch[2], 46 if k == 0 else 30, 0.22))
+            if b % 4 == 0: ev.append((b, root - 12, 60, 2))
+            if b % 4 == 2: ev.append((b, root, 44, 1))
+        elif style == "P5":  # トーン違い：ゆったりした3拍子風の旋律（サティ風）、物憂げ
+            if b % 3 == 0: ev.append((b, root, 46, 3))
+            if b % 3 != 0: ev.append((b, ch[1] if b % 3 == 1 else ch[3], 32, 0.9))
+            mel = [81, None, 79, 77, None, None, 76, 77, 74, None, None, None]
+            n = mel[b % 12]
+            if n and bar >= 1: ev.append((b, n, 50, 1.8))
     msgs = []
     for b, n, v, l in ev:
-        msgs.append((b * tpb, mido.Message("note_on", note=n, velocity=v)))
+        msgs.append((int(b * tpb), mido.Message("note_on", note=n, velocity=v)))
         msgs.append((int((b + l) * tpb), mido.Message("note_off", note=n, velocity=0)))
     msgs.sort(key=lambda x: (x[0], x[1].type == "note_on")); now = 0
     for t, m in msgs:
