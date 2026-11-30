@@ -121,7 +121,18 @@ def check(folder, action="upload", thumb=None, short=False):
         P += picture_problems(folder)
         if not short:
             P += endscreen_problems(folder)
+            P += diff_type_problems(folder)
     return P
+
+
+def diff_type_problems(folder):
+    """⑦ 間違い探しの長尺：違いの種類のかたより（scripts/diff_types.py。2026-12-01 CEO【厳守】）。type の無い違いも止める。"""
+    pj = Path(folder) / "plan.json"
+    if not pj.exists() or "short" in Path(folder).name:
+        return []
+    import diff_types as DT
+    probs, _ = DT.problems(DT.load(pj), strict=True)
+    return ["⑦違いの種類：" + x for x in probs]
 
 
 def endscreen_problems(folder):

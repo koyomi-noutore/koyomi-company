@@ -258,6 +258,13 @@ def numeric(out_dir, work):
     blocking += repeat_problems()
     blocking += index_problems(out)
     blocking += subtitle_problems(out)
+    try:   # 2026-12-01 CEO【厳守・違いの種類のかたより】（scripts/diff_types.py）
+        import diff_types as _DT
+        _pj = Path(out) / "plan.json"
+        if _pj.exists():
+            blocking += ["違いの種類：" + x for x in _DT.problems(_DT.load(_pj), strict=True)[0]]
+    except ImportError:
+        pass
     import picture_natural_check as _NC   # 2026-11-29 CEO緊急：白い面に物が並ぶ・左右対称の絵は止める（数値の一次チェック。最後は目で見る）
     for qa in sorted(out.glob("q*_a.png")):
         blocking += _NC.image_problems(qa)

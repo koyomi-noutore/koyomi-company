@@ -291,6 +291,10 @@ def run_step(ep, work, step, args):
     if step == "setup":
         log(f"フォント：{setup(work)}")
     elif step == "pictures":
+        import diff_types as DT   # 2026-12-01 CEO【厳守・違いの種類のかたより】：作る前に止める
+        _pr, _c = DT.problems(DT.load(ep), strict=True)
+        if _pr:
+            raise SystemExit("違いの種類の決まりを外れています（scripts/diff_types.py）。plan.json を直してから絵を作る：\n  " + "\n  ".join(_pr))
         pictures(ep, work, args)
     elif step == "voice":
         import fix_ending   # 2026-12-01 CEO：エンディングの形（称号のあとすぐ終了画面・台詞に時刻なし）。まだなら plan.json を直してから声を作る
