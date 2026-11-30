@@ -63,8 +63,13 @@ def _objects_of(label):
     m = re.search(r"が(.+?)(?:に|へ)(?:なる|なった|変わる|かわる)?$", lab)
     if m:
         objs.add(_object_of(m.group(1)))
+    PAT = re.compile(r"(模様|もよう|柄|水玉|しま|チェック|格子)$")
     if "が" not in lab and "に" in lab:            # 「手すりに雪だるま」「窓辺に湯のみ」（増えた物）
-        objs.add(_object_of(lab.rsplit("に", 1)[1]))
+        head, tail = lab.rsplit("に", 1)
+        if PAT.search(tail):                       # 「座布団に波模様」：物は座布団（模様は物ではない。2026-12-01 監査の誤検知）
+            objs = {_object_of(head)}
+        else:
+            objs.add(_object_of(tail))
     objs |= {k for k, v in _ALIAS.items() for o in list(objs) if v == o}   # 表記ゆれの別の書き方も持つ（ティーカップ／カップ＝コップ。2026-11-26 監査 W10-2-3）
     return {o for o in objs if o}
 
@@ -121,6 +126,11 @@ def _change_of(label):
     """違いの変化の種類（言い方が違っても同じ変化なら同じ値。組Fの「ゆずが2つ浮かぶ」と第5回「ゆずが3つ」、組Hの「小さな雪だるまが増える」と「手すりに雪だるま」）。"""
     lab = str(label)
     tail = lab.split("が", 1)[1] if "が" in lab else lab
+    m = re.search(r"([^にがの]*?)(模様|もよう|柄|水玉|しま|チェック|格子)(に|が)?$", tail)
+    if m:   # 「座布団に波模様」「上着がしま模様」＝模様の変化。色と同じく、模様の種類がちがえば別の変化（2026-12-01）
+        k = (m.group(1) + m.group(2)).replace("模様", "").replace("もよう", "").replace("柄", "")
+        k = {"縞": "しま", "しましま": "しま", "水玉": "水玉", "": "?"}.get(k, k)
+        return "模様:" + k
     if re.search(r"ない|いない|なくな|減|へる|へっ|消え|片方", tail):
         return "なくなる"
     if re.search(r"増え|ふえ|浮か|[0-9０-９一二三四五]+(つ|個|本|枚|匹|羽|輪)", tail) or ("が" not in lab and "に" in lab):
