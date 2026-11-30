@@ -254,14 +254,14 @@ def tail_text(folder, P, kind):
             ln[1] = ln[1].replace("おつかれさまでした。", "").replace("、。", "。")
     vdir = Path.home() / ".cache/koyomi/replace_ending_voice" / folder.name
     vdir.mkdir(parents=True, exist_ok=True)
-    voices, texts, at = [], [], 0.5
+    voices, texts, at = [], [], 0.3
     for j, (sub, vt) in enumerate(lines):
         x = voice_wav(vt, vdir / f"end{j + 1}_{abs(hash(vt)) % 10 ** 8}.wav")
         import ep_audio as A
         d = len(x) / A.SR
         voices.append((x, at)); texts.append((at - 0.1, at + d + 0.3, sub))
-        at += d + 0.7
-    if at > ES.DURATION:
+        at += d + 0.45
+    if at - 0.15 > ES.DURATION:
         sys.exit(f"エンディングの声が {at:.1f} 秒（20秒に収まらない）：{[l[0] for l in lines]}")
     total_new = e0 + ES.DURATION
     th = P.get("theme") or None
