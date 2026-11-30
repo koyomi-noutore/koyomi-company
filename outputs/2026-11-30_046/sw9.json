@@ -1,0 +1,10 @@
+[
+{"q":1,"id":3,"label":"窓の木がない","type":"なくなる","line":"右上の、窓の外の、木が、なくなりました。","voice":"みぎうえの、まどのそとの、きが、なくなりました。","box":[1250,160,1540,400],"object_w":270,
+ "prompt":"In this crop, a window shows a bare winter tree outside against snow. Remove the bare tree completely so the window pane shows only the plain snowy white-grey background behind it. Keep the window frame, glass and everything else unchanged. No leftover traces."},
+{"q":2,"id":2,"label":"麻袋がない","type":"なくなる","line":"左の、麻袋が、なくなりました。","voice":"ひだりの、あさぶくろが、なくなりました。","box":[0,950,200,1210],"object_w":190,
+ "prompt":"In this crop, a burlap sack stands against the wall at the left. Remove the sack completely, leaving the plain floor and wall behind it. Keep the barrel and everything else unchanged. No leftover traces."},
+{"q":3,"id":3,"label":"ヒーターが大きい","type":"大きさ","line":"右の、ヒーターが、大きく、なりました。","voice":"みぎの、ひーたーが、おおきく、なりました。","box":[1560,1140,1856,1660],"object_w":220,
+ "prompt":"In this crop, an electric heater with a glowing orange element stands on the floor at the right edge. Redraw the same heater clearly larger (about 1.4 times wider and taller), still standing on the floor, same colors, extending beyond the right edge of the picture. Keep everything else unchanged."},
+{"q":7,"id":2,"label":"棚の箱が大きい","type":"大きさ","line":"上の、棚の、小さな箱が、大きく、なりました。","voice":"うえの、たなの、ちいさなはこが、おおきく、なりました。","box":[1400,30,1700,260],"object_w":190,
+ "prompt":"In this crop, a small wooden crate with a label sits on a wall shelf. Redraw the same crate much larger: about 1.5 times wider and 1.5 times taller, still sitting naturally on the shelf, same colors and style, no stray faint lines or haze above it. Keep everything else unchanged."}
+]
