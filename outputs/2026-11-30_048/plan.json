@@ -469,12 +469,12 @@
    "level": "初級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "prompt": "Scene: a winter afternoon at a patchwork quilting class in a Japanese community hall. Two elderly Japanese women (one with short gray hair and a navy sweater, one with a white bun and a green vest) sit at a big wooden work table; one cuts cloth and the other joins small cloth squares by hand. On the table are a tidy pile of plain white fabric scraps, a large pair of tailor's scissors lying with its blades pointing to the right, and a stack of colorful patchwork squares. Beside the table an iron stands on a small ironing board. Behind them is a large window with snow outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (notice boards, posters, boxes, books and papers are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tidy pile of plain white fabric scraps on the table becomes light blue (same shape, same place); (b) the iron standing on the small ironing board is removed completely, and the ironing board and floor continue naturally where it was; (c) the large pair of tailor's scissors lying on the table is mirrored so its blades point to the left instead of the right (same size, same place).",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the plain wooden cork notice board on the wall at the top becomes bright green (same size, same place, its blank papers stay); (b) the iron standing on the small ironing board is removed completely, and the ironing board and floor continue naturally where it was; (c) the large pair of tailor's scissors lying on the table is mirrored so its blades point to the left instead of the right (same size, same place).",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "端切れの山が水色",
+     "label": "掲示板が緑",
      "line": "",
      "box": [
       0,
@@ -836,12 +836,12 @@
    "level": "上級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "prompt": "Scene: a sunny winter window corner of the handicraft room in a Japanese community hall. An elderly Japanese woman (white hair in a bun, gray cardigan) sits by the window and crochets with a small crochet hook. On a small table next to her are a flat board with three crocheted square motifs laid on it, a brown cloth roll case for crochet hooks, and a small tray of yarn. On the windowsill stands a small wooden photo frame with a plain pastel mountain painting. Snow covers the garden outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (notice boards, posters, boxes, books and papers are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the board has four crocheted square motifs instead of three (the added motif matches the others and lies on the same board); (b) the brown cloth roll case for crochet hooks becomes purple (same shape, same place); (c) the small wooden photo frame on the windowsill is removed completely, and the windowsill and window continue naturally where it was.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the bottom-right crocheted square motif on the board is removed completely, leaving three motifs, and the plain wooden board continues naturally where it was; (b) the brown cloth roll case for crochet hooks becomes purple (same shape, same place); (c) the small wooden photo frame on the windowsill is removed completely, and the windowsill and window continue naturally where it was.",
    "diffs": [
     {
      "id": 1,
      "type": "数",
-     "label": "モチーフが4枚",
+     "label": "モチーフが3枚",
      "line": "",
      "box": [
       0,
@@ -896,7 +896,7 @@
    "scene": "材料の棚",
    "level": "上級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "prompt": "Scene: the craft supply shelves in the handicraft room of a Japanese community hall, in winter. An elderly Japanese woman with a gentle smile (gray hair, navy cardigan) stands in front of the wooden shelves and chooses a ribbon from a reel. On the shelves are a few reels of ribbon including one plain white ribbon reel, a tall slim glass jar full of colorful buttons, a stack of three felt sheets in different colors, and sewing thread spools. A snowy window is at the side. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (notice boards, posters, boxes, books and papers are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "prompt": "Scene: the craft supply shelves in the handicraft room of a Japanese community hall, in winter. An elderly Japanese woman with a gentle smile (gray hair, navy cardigan) stands in front of the wooden shelves and chooses a ribbon from a reel. On the shelves are a few reels of ribbon including one plain white ribbon reel, a tall slim glass jar full of colorful buttons, a neat stack of exactly three folded felt sheets (green, brown, gray) on a lower shelf, and sewing thread spools. A snowy window is at the side. The walls are plain: no calendar, no picture, no paper, no poster on the wall. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (notice boards, posters, boxes, books and papers are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the plain white ribbon reel becomes bright yellow (same shape, same place); (b) the tall slim glass jar of buttons becomes a short wide round glass jar of the same buttons (same place, standing on the same shelf); (c) the stack of three felt sheets has four sheets instead of three (the added sheet is a different color, the stack stays neat).",
    "diffs": [
     {

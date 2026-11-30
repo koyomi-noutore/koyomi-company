@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 955,
+   "outside_box_pixels_diff_gt15": 974,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -401,38 +401,38 @@
     {
      "id": 3,
      "type": "色",
-     "label": "いすが緑",
-     "line": "右下の、いすが、緑に、なりました。",
+     "label": "トレーが黄色",
+     "line": "左の、トレーが、黄色に、なりました。",
      "box_px": [
-      766,
-      1300,
-      1276,
-      2040
+      88,
+      1185,
+      662,
+      1473
      ],
      "box_screen": [
-      396,
-      672,
-      660,
-      1055
+      46,
+      613,
+      342,
+      762
      ],
      "circle_a_screen": [
-      396,
-      672,
-      660,
-      1055
+      46,
+      613,
+      342,
+      762
      ],
      "circle_b_screen": [
-      396,
-      672,
-      660,
-      1055
+      46,
+      613,
+      342,
+      762
      ],
      "object_w_px": 450,
      "object_picture_width_pct": 24.25,
      "object_screen_width_pct": 12.12,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "2",
+     "in_safe_y": true,
+     "edit_version": "3",
      "made_by": "gemini",
      "note": ""
     }
@@ -724,7 +724,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 148,
+   "outside_box_pixels_diff_gt15": 153,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {

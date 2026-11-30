@@ -2700,16 +2700,16 @@
     {
      "id": 3,
      "type": "色",
-     "label": "いすが緑",
-     "line": "右下の、いすが、緑に、なりました。",
+     "label": "トレーが黄色",
+     "line": "左の、トレーが、黄色に、なりました。",
      "box": [
-      766,
-      1300,
-      1276,
-      2040
+      88,
+      1185,
+      662,
+      1473
      ],
      "object_w": 450,
-     "src": "2"
+     "src": "3"
     }
    ],
    "answers_intro": "答えです。",
@@ -2722,7 +2722,7 @@
     2088
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the whole wooden chair (seat, legs and backrest) becomes bright green painted wood (same shape, same place, crisp outlines)."
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the gray plastic mail tray holding envelopes on the table at the left becomes bright yellow plastic (same shape, same envelopes inside, same place, crisp outlines)."
    }
   },
   {
