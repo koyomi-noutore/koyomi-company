@@ -140,3 +140,27 @@ def draw_one(im, all_ph, t, y=1540, size=84, base=(255, 255, 255), emph=RED):
         d.text((x, y), ch, font=f, fill=(emph if mk else base) + (255,), anchor="lm", stroke_width=11, stroke_fill=(0, 0, 0, 255))
         x += d.textlength(ch, font=f)
     im.alpha_composite(lay); return im.convert("RGB")
+
+def group_units(ph, maxc=12, short=5):
+    """字幕の1回分の塊を作る（2026-11-30 案4）。
+    1) 文（。）で区切る。読点（、）でも区切るが、short字以下の短い塊は次とつなぐ。
+    2) maxc字を超える塊は、助詞で終わる文節の後ろで、なるべく均等になる所で割る（「ルーヴル｜美術館」のような名詞の途中では割らない）。"""
+    n = lambda u: sum(len(p[0].rstrip("、。")) for p in u)
+    clauses, cur = [], []
+    for p in ph:
+        cur.append(p)
+        if p[0].endswith("。") or (p[0].endswith("、") and n(cur) > short):
+            clauses.append(cur); cur = []
+    if cur: clauses.append(cur)
+    out = []
+    def split(u):
+        if n(u) <= maxc or len(u) == 1: out.append(u); return
+        best = None
+        for i in range(1, len(u)):
+            prev = u[i - 1][0].rstrip("、。")
+            ok = (prev[-1:] in "のはがにをでへともてく" and prev not in ("この", "その", "あの", "どの")) or u[i - 1][0].endswith("、")
+            score = max(n(u[:i]), n(u[i:])) + (0 if ok else 100)
+            if best is None or score < best[0]: best = (score, i)
+        split(u[:best[1]]); split(u[best[1]:])
+    for c in clauses: split(c)
+    return out
