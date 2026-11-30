@@ -74,7 +74,10 @@ units = K.unit_list(sents, KEYS)
 def clean(fr):
     Hh, Ww = fr.shape[:2]
     y0, y1 = int(Hh * .70), int(Hh * .93); band = fr[y0:y1].copy()
-    mm = cv2.dilate((band.min(axis=2) > 185).astype(np.uint8) * 255, np.ones((15, 15), np.uint8))
+    # 焼き込み字幕＝「白い文字」＋「黒い縁」。白い所だけで探すと、白く飛ぶ切り替えの場面で広い範囲を消してしまう（2026-12-01 修正）
+    white = band.min(axis=2) > 200
+    dark = cv2.dilate((band.max(axis=2) < 70).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    mm = cv2.dilate(((white & dark) * 255).astype(np.uint8), np.ones((17, 17), np.uint8))
     fr[y0:y1] = cv2.inpaint(band, mm, 7, cv2.INPAINT_TELEA)
     cut = int(Hh * .155); nw = int(Ww * Hh / (Hh - cut))
     big = cv2.resize(fr[cut:], (nw, Hh), interpolation=cv2.INTER_CUBIC); x0 = (nw - Ww) // 2
