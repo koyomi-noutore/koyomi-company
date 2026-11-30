@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1010,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 714,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -767,39 +767,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "つなぎが緑",
-     "line": "男の人の、つなぎが、緑に、なりました。",
+     "type": "なくなる",
+     "label": "ココナッツがない",
+     "line": "ヤシの、ココナッツが、なくなりました。",
      "box_px": [
-      912,
-      1221,
-      1169,
-      1737
+      1470,
+      450,
+      1710,
+      645
      ],
      "box_screen": [
-      472,
-      632,
-      605,
-      898
+      760,
+      233,
+      884,
+      334
      ],
      "circle_a_screen": [
-      472,
-      632,
-      605,
-      898
+      760,
+      233,
+      884,
+      334
      ],
      "circle_b_screen": [
-      472,
-      632,
-      605,
-      898
+      760,
+      233,
+      884,
+      334
      ],
-     "object_w_px": 257,
-     "object_picture_width_pct": 13.85,
-     "object_screen_width_pct": 6.92,
+     "object_w_px": 225,
+     "object_picture_width_pct": 12.12,
+     "object_screen_width_pct": 6.06,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,44 +994,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 839,
+   "outside_box_pixels_diff_gt15": 787,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "シクラメンがピンク",
-     "line": "テーブルの、シクラメンが、ピンクに、なりました。",
+     "type": "模様",
+     "label": "ナプキンが水玉",
+     "line": "ナプキンが、水玉模様に、なりました。",
      "box_px": [
-      848,
-      1150,
-      1025,
-      1358
+      1085,
+      1490,
+      1270,
+      1640
      ],
      "box_screen": [
-      439,
-      595,
-      530,
-      702
+      561,
+      771,
+      657,
+      848
      ],
      "circle_a_screen": [
-      439,
-      595,
-      530,
-      702
+      561,
+      771,
+      657,
+      848
      ],
      "circle_b_screen": [
-      439,
-      595,
-      530,
-      702
+      561,
+      771,
+      657,
+      848
      ],
-     "object_w_px": 177,
-     "object_picture_width_pct": 9.54,
-     "object_screen_width_pct": 4.77,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1412,
+   "outside_box_pixels_diff_gt15": 1371,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1345,39 +1345,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "作業の手袋が紫",
-     "line": "台車の、手袋が、紫に、なりました。",
+     "type": "数",
+     "label": "噴水のしぶきが少ない",
+     "line": "噴水の、水が、少なくなりました。",
      "box_px": [
-      303,
-      1583,
-      489,
-      1769
+      1580,
+      1760,
+      1760,
+      1940
      ],
      "box_screen": [
-      157,
-      819,
-      253,
-      915
+      817,
+      910,
+      910,
+      1003
      ],
      "circle_a_screen": [
-      157,
-      819,
-      253,
-      915
+      817,
+      910,
+      910,
+      1003
      ],
      "circle_b_screen": [
-      157,
-      819,
-      253,
-      915
+      817,
+      910,
+      910,
+      1003
      ],
-     "object_w_px": 95,
-     "object_picture_width_pct": 5.12,
-     "object_screen_width_pct": 2.56,
-     "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "object_w_px": 120,
+     "object_picture_width_pct": 6.47,
+     "object_screen_width_pct": 3.23,
+     "in_level_range": true,
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
