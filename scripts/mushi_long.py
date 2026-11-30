@@ -384,7 +384,7 @@ def std_card(d, im, P, Q):
     k = f"この{Q['kind']}"
     d.text((tx, (y0 + y1) / 2 - 62), k, font=TL.fB(96 if len(k) <= 4 else 80), fill=TL.INK, anchor="mm")
     d.text((tx, (y0 + y1) / 2 + 62), "なーんだ？", font=TL.fB(84), fill=TL.BOXRED, anchor="mm")
-    return {"pic": pic_path(folder_of(P), i).name}
+    return {"pic": pic_path(folder_of(P), i).name, "answer_hidden": True}
 
 
 def folder_of(P):

@@ -94,7 +94,17 @@ def check_std(r, sw, sh):
             why.append(f"上の帯の字 {g} が帯（高さ{STD_BAND}）からはみ出す")
     if r.get("band") not in ("yellow", "black"):
         why.append(f"帯の色が yellow／black でない（{r.get('band')}）")
+    # 2026-11-30 CEO：間違い探し（絵）以外のクイズは、サムネに答え（違う方）を載せない
+    if r.get("kind") == "quiz":
+        if r.get("puzzle_kind") in HIDE_KINDS and not r.get("answer_hidden"):
+            why.append(f"答え（違う方）がサムネに出ている（{r.get('puzzle_kind')}。違う方は赤い枠の「？」にする）")
+        for k in ("odd", "odd_word", "answer", "a"):
+            if r.get(k):
+                why.append(f"サムネの記録に答え（{k}={r.get(k)}）がある。答えはサムネに載せない")
     return not why, -1, why
+
+
+HIDE_KINDS = ("kanji_long", "chigau_long", "pref_long", "sil_long", "cross_long", "mushi_long")
 
 
 if __name__ == "__main__":
