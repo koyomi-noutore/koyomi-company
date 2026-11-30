@@ -110,3 +110,33 @@ def draw_pop(im, all_ph, t, y=1520, size=92):
     d.text((im.width / 2, y + size * 0.15), s.rstrip("、。"), font=f, fill=YEL + (255,), anchor="mm",
            stroke_width=11, stroke_fill=(0, 0, 0, 255))
     im.alpha_composite(lay); return im.convert("RGB")
+
+RED = (255, 55, 45)
+
+def mark_sentence(ph, keys):
+    """文全体で強調語の位置を探し、句ごとの「赤くする文字」の印に分ける（句をまたぐ強調語にも対応）。"""
+    text = "".join(p[0] for p in ph); m = [False] * len(text)
+    for kw in keys:
+        st = text.find(kw)
+        while st >= 0:
+            for j in range(st, st + len(kw)): m[j] = True
+            st = text.find(kw, st + 1)
+    out, i = [], 0
+    for p in ph:
+        out.append(tuple(p[:3]) + (m[i:i + len(p[0])],)); i += len(p[0])
+    return out
+
+def draw_one(im, all_ph, t, y=1540, size=84, base=(255, 255, 255), emph=RED):
+    """決定版（2026-11-30 Ichiro：B）：今読んでいる文節だけを出す。大きさはすべて同じ。強調は色だけ（基本は白、強調は赤）。
+    all_ph：[(句, 始, 終, 赤くする文字の印)]（mark_sentence で作る）"""
+    k = next((i for i, p in enumerate(all_ph) if p[1] <= t < p[2] + 0.15), None)
+    if k is None: return im
+    s, _, _, marks = all_ph[k]
+    while s and s[-1] in "、。": s = s[:-1]; marks = marks[:-1]
+    f = ImageFont.truetype(SANS, size)
+    im = im.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    x = (im.width - d.textlength(s, font=f)) / 2
+    for ch, mk in zip(s, marks):
+        d.text((x, y), ch, font=f, fill=(emph if mk else base) + (255,), anchor="lm", stroke_width=11, stroke_fill=(0, 0, 0, 255))
+        x += d.textlength(ch, font=f)
+    im.alpha_composite(lay); return im.convert("RGB")
