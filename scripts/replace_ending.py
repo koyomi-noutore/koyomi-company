@@ -248,6 +248,7 @@ def voice_wav(text_voice, path):
     import ep_voice as V
     if not Path(path).exists():
         V.tts_line(text_voice, path)
+    Path(path).with_suffix(".json").write_text(json.dumps({"voice_text": text_voice}, ensure_ascii=False), encoding="utf-8")
     import ep_audio as A
     return A.read_wav(path)
 
@@ -347,7 +348,7 @@ def tail_text(folder, P, kind):
     vdir.mkdir(parents=True, exist_ok=True)
     voices, texts, at = [], [], 0.3
     for j, (sub, vt) in enumerate(lines):
-        x = voice_wav(vt, vdir / f"end{j + 1}_{abs(hash(vt)) % 10 ** 8}.wav")
+        x = voice_wav(vt, vdir / f"end{j + 1}_{__import__("hashlib").sha1(vt.encode()).hexdigest()[:10]}.wav")
         import ep_audio as A
         d = len(x) / A.SR
         voices.append((x, at)); texts.append((at - 0.1, at + d + 0.3, sub))
@@ -400,7 +401,7 @@ def tail_spot(folder):
     voices, subs = [], []
     for ln in P["lines"]["ending"]:
         vt = vo.get(ln["id"], ln["text"])
-        x = voice_wav(vt, vdir / f"{ln['id']}_{abs(hash(vt)) % 10 ** 8}.wav")
+        x = voice_wav(vt, vdir / f"{ln['id']}_{__import__("hashlib").sha1(vt.encode()).hexdigest()[:10]}.wav")
         d = len(x) / A.SR
         if ln["at"] + d > ln["until"] + 0.05:
             sys.exit(f"{ln['id']} の声が枠に収まらない（{d:.1f} 秒）")
@@ -464,6 +465,33 @@ def _title(folder, js, out):
         V.render_ending(t).save(Path(out) / f"{i:04d}.png")
 
 
+def records(folder):
+    """終わりの声の記録：新しい声を文字起こしで確かめ（transcript_ending.md）、古い transcript_check.md・readings_check.md の
+    エンディングの行（もう使っていない台詞）は「差し替え済み」に書きかえる（時刻の文が記録に残って preflight が止まらないように）。"""
+    import re
+    folder = Path(folder)
+    vdir = Path.home() / ".cache/koyomi/replace_ending_voice" / folder.name
+    wavs = sorted(vdir.glob("*.wav"))
+    for w in wavs:
+        j = w.with_suffix(".json")
+        if not j.exists():
+            sys.exit(f"{j} が無い")
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/transcribe_check.py"), str(folder / "transcript_ending.md")] + [str(w) for w in wavs],
+                       capture_output=True, text=True)
+    print(r.stdout[-600:], r.stderr[-300:])
+    for name in ("transcript_check.md", "readings_check.md"):
+        p = folder / name
+        if not p.exists():
+            continue
+        out = []
+        for ln in p.read_text(encoding="utf-8").split("\n"):
+            if re.search(r"(_end\d|^\| end\d|^\| e[1-4][ （|])", ln) and ln.startswith("|"):
+                cells = ln.split("|")
+                ln = "|" + cells[1] + "| （2026-12-01 終わり方の直しで差し替え。新しい声は transcript_ending.md） |" + " - |" * max(0, len(cells) - 4)
+            out.append(ln)
+        p.write_text("\n".join(out), encoding="utf-8")
+
+
 def tail(folder):
     folder = Path(folder).resolve()
     v, old = folder / "video.mp4", folder / "video_old.mp4"
@@ -487,6 +515,7 @@ def tail(folder):
         T["total_sec"] = round(total_new, 1)
         T["ending_style"] = "2026-12-01"
         tl.write_text(json.dumps(T, ensure_ascii=False, indent=1), encoding="utf-8")
+    records(folder)
     print(json.dumps({"folder": folder.name, "kind": kind, "ending_start": e0, "total": round(total_new, 2)}, ensure_ascii=False))
 
 
@@ -504,6 +533,8 @@ if __name__ == "__main__":
     elif a[0] == "nextfree":
         import youtube_upload as U
         print(next_free_long_slot(U.access_token()))
+    elif a[0] == "records":
+        records(a[1])
     elif a[0] == "_title":
         _title(a[1], a[2], a[3])
     else:
