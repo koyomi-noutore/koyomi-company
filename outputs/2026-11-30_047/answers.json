@@ -535,38 +535,38 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "段ボール箱がない",
-     "line": "上の、段ボール箱が、1つ、なくなりました。",
+     "type": "模様",
+     "label": "財布がチェック模様",
+     "line": "真ん中の、財布が、チェック模様に、なりました。",
      "box_px": [
-      1090,
-      40,
-      1310,
-      190
+      860,
+      1210,
+      1120,
+      1370
      ],
      "box_screen": [
-      564,
-      21,
-      678,
-      98
+      445,
+      626,
+      579,
+      709
      ],
      "circle_a_screen": [
-      564,
-      21,
-      678,
-      98
+      445,
+      626,
+      579,
+      709
      ],
      "circle_b_screen": [
-      564,
-      21,
-      678,
-      98
+      445,
+      626,
+      579,
+      709
      ],
-     "object_w_px": 150,
-     "object_picture_width_pct": 8.08,
-     "object_screen_width_pct": 4.04,
+     "object_w_px": 160,
+     "object_picture_width_pct": 8.62,
+     "object_screen_width_pct": 4.31,
      "in_level_range": true,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -636,28 +636,28 @@
      "label": "なべが水玉",
      "line": "右の、なべが、水玉模様に、なりました。",
      "box_px": [
-      1610,
-      829,
-      1817,
-      971
+      1628,
+      830,
+      1788,
+      945
      ],
      "box_screen": [
-      833,
+      842,
       429,
-      940,
-      502
+      925,
+      489
      ],
      "circle_a_screen": [
-      833,
+      842,
       429,
-      940,
-      502
+      925,
+      489
      ],
      "circle_b_screen": [
-      833,
+      842,
       429,
-      940,
-      502
+      925,
+      489
      ],
      "object_w_px": 170,
      "object_picture_width_pct": 9.16,
