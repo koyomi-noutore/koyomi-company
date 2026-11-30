@@ -97,13 +97,16 @@ def check_std(r, sw, sh):
     # 2026-11-30 CEO：間違い探し（絵）以外のクイズは、サムネに答え（違う方）を載せない
     if r.get("kind") == "quiz":
         if r.get("puzzle_kind") in HIDE_KINDS and not r.get("answer_hidden"):
-            why.append(f"答え（違う方）がサムネに出ている（{r.get('puzzle_kind')}。違う方は赤い枠の「？」にする）")
+            why.append(f"答えがサムネに出ている（{r.get('puzzle_kind')}）")
+        if r.get("puzzle_kind") in SAME_KINDS and not r.get("all_same"):
+            why.append(f"どれが違う系（{r.get('puzzle_kind')}）のサムネが、すべて一致した絵でない（？の枠や動画の問題をそのまま使わない）")
         for k in ("odd", "odd_word", "answer", "a"):
             if r.get(k):
                 why.append(f"サムネの記録に答え（{k}={r.get(k)}）がある。答えはサムネに載せない")
     return not why, -1, why
 
 
+SAME_KINDS = ("kanji_long", "chigau_long")   # どれが違う系：サムネはすべて一致した絵（2026-11-30 CEO）
 HIDE_KINDS = ("kanji_long", "chigau_long", "pref_long", "sil_long", "cross_long", "mushi_long")
 
 

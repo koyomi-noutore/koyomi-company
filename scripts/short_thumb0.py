@@ -6,6 +6,7 @@ thumbnails.set でサムネに設定する。動画ファイル（git管理外�
 使い方：
   python3 scripts/short_thumb0.py render <ショートのフォルダ>      # <フォルダ>/thumb0.jpg を作り、確認画像との差を出す
   python3 scripts/short_thumb0.py set <ショートのフォルダ>         # render ＋ 差が小さければ YouTube に設定
+  python3 scripts/short_thumb0.py same <フォルダ> / setsame <フォルダ>   # どれが違う系：違う方を一切含まない絵 thumb_same.jpg（2026-11-30 CEO）
   python3 scripts/short_thumb0.py all [--dry-run]                   # upload.json のあるショートを全部（1本ずつ別プロセス）
 
 ショートのフォルダ：
@@ -138,8 +139,50 @@ def render_text(folder, season):
         g = vars(mod)
         if "T" in g:   # chigau_shorts の build は T.〜 で text_shorts の部品を呼ぶ
             pass
+    if SAME:
+        make_same(T, kind)
     im = old_intro(mod, kind, cfg, frame)
     return im, tile0(folder)
+
+
+SAME = False
+SAME_PROBLEM_KINDS = ("kanji", "scatter", "pic")          # どれが違う系（文字・熟語・物）
+SAME_BUILTIN = ("text_003", "text_010", "text_011", "text_012", "text_013", "text_014")
+
+
+def is_same_kind(folder):
+    """どれが違う系のショートか（2026-11-30 CEO：サムネはすべて一致した、間違いの一切ない絵にする）。"""
+    if kind_of(folder) != "text":
+        return False
+    P = folder / "problem.json"
+    if P.exists():
+        return json.loads(P.read_text(encoding="utf-8"))["kind"] in SAME_PROBLEM_KINDS
+    m = re.search(r"(text_\d+)", folder.name)
+    return bool(m) and m.group(1) in SAME_BUILTIN
+
+
+def make_same(T, kind):
+    """0秒目の画面を、違う方を一切含まない絵にする（違う字・違う物を、ほかと同じものに置きかえる。散らしは置き方も変える）。"""
+    cfg = T.KINDS[kind][0]
+    if "diffs" in cfg:
+        cfg["diffs"] = {}
+    K = getattr(T, "KANJI", None)
+    if isinstance(K, dict) and "diffs" in K:
+        K["diffs"] = {}
+    C = sys.modules.get("chigau_shorts")
+    if C is not None:
+        for nm in ("EASY", "MIKAN", "MITTEN"):
+            X = getattr(C, nm, None)
+            if isinstance(X, dict):
+                if "odd" in X:
+                    X["odd"] = X["main"]
+                if "odd_at" in X:
+                    X["odd_at"] = (-1, -1)
+        for X in getattr(C, "CFGS", {}).values():
+            X["odd"] = X["main"]
+            X["seed"] = X["seed"] + 7919
+        for v in getattr(C, "PIC_FRAMES", {}).values():
+            v[0]["odd_at"] = [-1, -1]
 
 
 def render_mushi(folder, season):
@@ -214,7 +257,10 @@ def best(folder):
 def set_thumb(folder):
     from youtube_upload import access_token, set_thumbnail
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
-    r = set_thumbnail(vid, folder / "thumb0.jpg", access_token(), short=True, folder=folder)   # 2026-11-29：出口の確認（preflight）を通す
+    img = folder / ("thumb_same.jpg" if is_same_kind(folder) else "thumb0.jpg")   # どれが違う系は間違いの一切ない絵（2026-11-30 CEO）
+    if not img.exists():
+        sys.exit(f"{img.name} が無い（どれが違う系は short_thumb0.py setsame で作って設定する）")
+    r = set_thumbnail(vid, img, access_token(), short=True, folder=folder)   # 2026-11-29：出口の確認（preflight）を通す
     return vid, bool(r.get("items"))
 
 
@@ -236,10 +282,24 @@ def main():
             sys.path.insert(0, str(old_scripts(folder)))
             for m in [m for m in list(sys.modules) if m in ("text_shorts", "chigau_shorts", "chigau_pic_shorts", "short_outro", "season_pick")]:
                 del sys.modules[m]
+        global SAME
+        SAME = "--same" in a
         im, d = render_one(folder, season)
         if "--save" in a:
-            im.convert("RGB").save(folder / "thumb0.jpg", quality=90)
+            im.convert("RGB").save(folder / ("thumb_same.jpg" if SAME else "thumb0.jpg"), quality=90)
         print("DIFF", d)
+        return
+    if a[0] in ("same", "setsame"):   # どれが違う系：0秒目と同じ作り・同じ季節の色で、違う方を一切含まない絵（thumb_same.jpg）
+        folder = Path(a[1]).resolve()
+        if not is_same_kind(folder):
+            sys.exit("どれが違う系ではない")
+        d, s_, res = best(folder)
+        r = subprocess.run([sys.executable, __file__, "_one", str(folder), s_ or "-", "--save", "--same"], capture_output=True, text=True)
+        if not (folder / "thumb_same.jpg").exists() or r.returncode:
+            sys.exit("作れなかった：" + r.stderr.strip()[-400:])
+        print(folder.name, "季節", s_ or "問題の季節", "0秒目との差", d)
+        if a[0] == "setsame":
+            print(set_thumb(folder))
         return
     if a[0] in ("render", "set"):
         folder = Path(a[1]).resolve()
@@ -263,7 +323,7 @@ def main():
                 continue
             try:   # 2026-11-29：直接送らず、出口の確認（preflight）を通る set_thumbnail で送る
                 from youtube_upload import set_thumbnail
-                set_thumbnail(vid, f / "thumb0.jpg", access_token(), short=True, folder=f)
+                set_thumbnail(vid, f / ("thumb_same.jpg" if is_same_kind(f) else "thumb0.jpg"), access_token(), short=True, folder=f)
             except SystemExit as e:
                 if "HTTP 429" in str(e):
                     print(f"回数制限で止まった。済み {len(done)}／{len(lst)}。時間をおいて同じコマンドで続きから")
