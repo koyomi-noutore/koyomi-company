@@ -161,7 +161,7 @@ def piano(sec, start=0.0, seed=0, style="P1"):
     return x[s:s + int(sec * SR)].astype(np.float32)
 
 
-def _render(ev, program=0, gain="0.8"):
+def _render(ev, program=0, gain="0.8", room="0.8", level="0.7"):
     """(拍, ノート, 強さ, 長さ拍) の並びを、GMの音色で鳴らす。"""
     import mido, subprocess, tempfile, os, wave as _w
     tpb = 480; mid = mido.MidiFile(ticks_per_beat=tpb); tr = mido.MidiTrack(); mid.tracks.append(tr)
@@ -176,8 +176,8 @@ def _render(ev, program=0, gain="0.8"):
     msgs.sort(key=lambda x: (x[0], x[1].type == "note_on")); now = 0
     for t, m in msgs: m.time = t - now; now = t; tr.append(m)
     d = tempfile.mkdtemp(); mp = os.path.join(d, "s.mid"); wp = os.path.join(d, "s.wav"); mid.save(mp)
-    subprocess.run(["fluidsynth", "-ni", "-q", "-g", gain, "-r", str(SR), "-R", "1", "-o", "synth.reverb.room-size=0.8",
-                    "-o", "synth.reverb.level=0.7", "-F", wp, SF2, mp], check=True, capture_output=True)
+    subprocess.run(["fluidsynth", "-ni", "-q", "-g", gain, "-r", str(SR), "-R", "1", "-o", f"synth.reverb.room-size={room}",
+                    "-o", f"synth.reverb.level={level}", "-F", wp, SF2, mp], check=True, capture_output=True)
     with _w.open(wp) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768
     return x.astype(np.float32)
@@ -197,4 +197,28 @@ def stinger(kind, g=0.8):
     n = int(0.25 * SR); t = np.arange(n) / SR
     thud = np.sin(2 * np.pi * (110 + 80 * np.exp(-t * 30)) * t) * np.exp(-t * 18) * 0.25
     x = x / (np.abs(x).max() + 1e-9); x[:n] += thud
+    return (x / np.abs(x).max() * g).astype(np.float32)
+
+
+LOW = (50, 57, 62, 65, 69, 74)  # E1より少し低い和音（D3〜D5）
+
+def stinger2(kind, g=0.7):
+    """締めの「ジャン」：E1を少し低くし、出し方・伸ばし方・余韻を変える。"""
+    rv = ("0.6", "0.5")
+    if kind == "F1":    # 短く切る：叩いてすぐ止める→静けさ
+        ev = [(0, n, 120, 0.35) for n in LOW]; rv = ("0.3", "0.3")
+    elif kind == "F2":  # 長く伸ばす：ペダルを踏んだまま、自然に消えるまで
+        ev = [(0, n, 118, 8) for n in LOW]
+    elif kind == "F3":  # 分散して叩く：下から上へ素早く転がす
+        ev = [(i * 0.04, n, 112, 6) for i, n in enumerate(LOW)]
+    elif kind == "F4":  # 大きな残響：大聖堂のような長い余韻
+        ev = [(0, n, 120, 3) for n in LOW]; rv = ("1.0", "1.0")
+    elif kind == "F5":  # 2回叩く：ジャン、……ジャン（2回目は弱く）
+        ev = [(0, n, 120, 0.9) for n in LOW] + [(1.2, n, 80, 5) for n in LOW]
+    x = _render(ev, room=rv[0], level=rv[1])
+    n = int(0.2 * SR); t = np.arange(n) / SR
+    x = x / (np.abs(x).max() + 1e-9)
+    x[:n] += np.sin(2 * np.pi * (90 + 60 * np.exp(-t * 30)) * t) * np.exp(-t * 20) * 0.2
+    if kind == "F1":
+        cut = int(0.6 * SR); x = x[:cut + int(0.3 * SR)]; x[cut:] *= np.linspace(1, 0, len(x) - cut)
     return (x / np.abs(x).max() * g).astype(np.float32)
