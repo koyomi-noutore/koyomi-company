@@ -1,0 +1,112 @@
+"""声に合わせて言葉が色づく字幕（カラオケ字幕）。2026-11-30。
+- 区切り：pyopenjtalk の解析で「アクセント句」（だいたい文節）ごとに分ける。
+- 時刻：文ごとの声の長さを、句のモーラ数で割り振る。読点（、）の無音は声の中から見つけて合わせる。
+- 見た目：
+    karaoke  … 文を最大2行で出し、今読んでいる句を黄色に。読み終えた句は白、まだの句は白の半透明。
+    pop      … 今読んでいる句とその前後だけを大きく出す（英語圏のショートでよくある1〜3語ずつの形）。今の句は黄色で少し大きく。
+"""
+import numpy as np, pyopenjtalk
+from PIL import Image, ImageDraw, ImageFont
+
+SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
+YEL = (255, 212, 0)
+
+def phrases(text):
+    """文をアクセント句に分ける。[(表記, モーラ数)]"""
+    import re
+    digits = iter(re.findall(r"[0-9０-９,，]+", text))
+    nj = pyopenjtalk.run_frontend(text)
+    out = []; prev = None
+    for n in nj:
+        s, m = n["string"], max(0, n["mora_size"])
+        g1 = n["pos_group1"]
+        if g1 == "数":  # 数字は元の表記（1911）に戻す
+            s = "" if (prev is not None and prev["pos_group1"] == "数") else next(digits, s)
+        attach = (n["pos"] in ("助詞", "助動詞", "記号") or g1 in ("接尾", "非自立") or m == 0
+                  or (prev is not None and prev["pos_group1"] == "数" and g1 == "数"))
+        if out and attach:
+            out[-1][0] += s; out[-1][1] += m
+        else:
+            out.append([s, m])
+        prev = n
+    return [(s, m) for s, m in out if s.strip()]
+
+def speech_runs(v, sr, thr=0.02, min_gap=0.12):
+    """声の中の、無音で区切られた区間 [(始, 終)]（秒）。"""
+    w = int(0.01 * sr); e = np.sqrt(np.convolve(v ** 2, np.ones(w) / w, "same"))
+    on = e > thr; runs = []; i = 0; n = len(on)
+    while i < n:
+        if on[i]:
+            j = i
+            while j < n and on[j]: j += 1
+            runs.append([i / sr, j / sr]); i = j
+        else: i += 1
+    merged = []
+    for a, b in runs:
+        if merged and a - merged[-1][1] < min_gap: merged[-1][1] = b
+        else: merged.append([a, b])
+    return merged
+
+def timed_phrases(text, v, sr, t0):
+    """文の各句に、話し始めと終わりの時刻を付ける。"""
+    ph = phrases(text)
+    runs = speech_runs(v, sr)
+    clauses, cur = [], []
+    for p in ph:
+        cur.append(p)
+        if p[0].endswith(("、", "。")): clauses.append(cur); cur = []
+    if cur: clauses.append(cur)
+    if len(runs) != len(clauses):  # 合わなければ、文全体をモーラ数で割り振る
+        runs = [[runs[0][0], runs[-1][1]]] if runs else [[0, len(v) / sr]]; clauses = [ph]
+    out = []
+    for (a, b), cl in zip(runs, clauses):
+        tot = sum(m for _, m in cl) or 1; t = a
+        for s, m in cl:
+            d = (b - a) * m / tot; out.append((s, t0 + t, t0 + t + d)); t += d
+    return out
+
+def wrap_phrases(ph, maxc=15):
+    lines, cur, n = [], [], 0
+    for i, (s, a, b) in enumerate(ph):
+        if cur and n + len(s) > maxc: lines.append(cur); cur, n = [], 0
+        cur.append(i); n += len(s)
+    if cur: lines.append(cur)
+    return lines
+
+def draw_karaoke(im, sent_ph, t, y=1480, size=62):
+    """今の文を最大2行で。今の句＝黄色、読み終えた句＝白、まだの句＝白の半透明。"""
+    if not sent_ph: return im
+    f = ImageFont.truetype(SANS, size)
+    im = im.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    lines = wrap_phrases(sent_ph)
+    if len(lines) > 2:  # 3行以上になる長い文は、今の句を含む2行だけ
+        cur = max(k for k, ln in enumerate(lines) if sent_ph[ln[0]][1] <= t) if t >= sent_ph[0][1] else 0
+        s0 = min(cur - (cur % 2), len(lines) - 2); lines = lines[s0:s0 + 2]
+    for li, ln in enumerate(lines):
+        texts = [sent_ph[i][0] for i in ln]
+        wtot = sum(d.textlength(s, font=f) for s in texts); x = (im.width - wtot) / 2
+        yy = y + li * int(size * 1.35)
+        for i in ln:
+            s, a, b = sent_ph[i]
+            if a <= t < b: col = YEL + (255,)
+            elif t >= b: col = (255, 255, 255, 255)
+            else: col = (255, 255, 255, 150)
+            d.text((x, yy), s, font=f, fill=col, stroke_width=8, stroke_fill=(0, 0, 0, 255 if col[3] == 255 else 150))
+            x += d.textlength(s, font=f)
+    im.alpha_composite(lay); return im.convert("RGB")
+
+def draw_pop(im, all_ph, t, y=1520, size=92):
+    """今の句と、その直前の句だけを大きく。今の句は黄色で、出た瞬間に少し大きく。"""
+    k = next((i for i, (s, a, b) in enumerate(all_ph) if a <= t < b + 0.15), None)
+    if k is None: return im
+    s, a, b = all_ph[k]
+    pop = 1.0 + 0.18 * max(0, 1 - (t - a) / 0.12)
+    f = ImageFont.truetype(SANS, int(size * pop)); fp = ImageFont.truetype(SANS, int(size * 0.62))
+    im = im.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    prev = all_ph[k - 1] if k > 0 and all_ph[k - 1][2] > a - 0.05 and not all_ph[k - 1][0].endswith("。") else None
+    if prev:
+        d.text((im.width / 2, y - size * 0.85), prev[0], font=fp, fill=(255, 255, 255, 255), anchor="mm",
+               stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((im.width / 2, y + size * 0.15), s.rstrip("、。"), font=f, fill=YEL + (255,), anchor="mm",
+           stroke_width=11, stroke_fill=(0, 0, 0, 255))
+    im.alpha_composite(lay); return im.convert("RGB")
