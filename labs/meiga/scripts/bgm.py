@@ -100,7 +100,7 @@ def piano(sec, start=0.0, seed=0, style="P1"):
     ev = []  # (拍, ノート, 強さ, 長さ拍)
     prog = [(38, 50, 53, 57), (34, 50, 53, 58), (31, 50, 55, 58), (33, 49, 52, 57)]  # Dm, B♭, Gm, A
     beats = int((sec + start) / BEAT) + 8
-    sh = {"P1": 0, "P2": 12, "P3": 24, "P4": 12, "P5": 12}[style]  # 音の高さ（オクターブ）
+    sh = {"P1": 0, "P2": 12, "P4": 12, "P5": 12}.get(style, 24)  # 音の高さ（オクターブ）
     for b in range(0, beats):
         bar = b // 4; ch = [n + sh for n in prog[(bar // 2) % 4]]; root = prog[(bar // 2) % 4][0]
         if style == "P1":  # 現行：低いオクターブ＋4分の刻み＋まばらな旋律
@@ -117,6 +117,22 @@ def piano(sec, start=0.0, seed=0, style="P1"):
         elif style == "P3":  # 高音域：オルゴールのような分散和音、低音なし
             arp = [ch[1], ch[2], ch[3], ch[2]]
             ev.append((b, arp[b % 4], 42, 1.5)); ev.append((b + 0.5, arp[(b + 2) % 4] + 12, 30, 1.0))
+        elif style == "R1":  # 8分の分散和音が途切れず続く（オルゴールのぜんまい）
+            arp = [ch[1], ch[2], ch[3], ch[2] + 12]
+            for k in range(2): ev.append((b + k / 2, arp[(2 * b + k) % 4], 40 if k == 0 else 30, 0.8))
+        elif style == "R2":  # 3拍子のオルゴール（ワルツ）：1拍目に低め、2・3拍目に和音
+            if b % 3 == 0: ev.append((b, ch[0] + 12, 44, 2.5))
+            else: ev += [(b, ch[2], 30, 0.8), (b, ch[3], 30, 0.8)]
+            if b % 6 == 0: ev.append((b + 0.5, ch[3] + 12, 34, 2))
+        elif style == "R3":  # 付点のリズム（タッ・タ）：落ち着かない感じ
+            arp = [ch[1], ch[2], ch[3], ch[2]]
+            ev += [(b, arp[b % 4], 42, 0.7), (b + 0.75, arp[(b + 1) % 4] + 12, 32, 0.25)]
+        elif style == "R4":  # ゆっくり：2拍に1音、間を大きく
+            if b % 2 == 0: ev.append((b, [ch[1], ch[3], ch[2], ch[3] + 12][(b // 2) % 4], 44, 2))
+        elif style == "R5":  # だんだん速く：4分→8分→16分（速くなるカットと一緒に緊張を上げる）
+            k = 1 if b < 2 else (2 if b < 4 else 4)
+            arp = [ch[1], ch[2], ch[3], ch[2] + 12]
+            for j in range(k): ev.append((b + j / k, arp[(b * k + j) % 4], 36 + 4 * (j == 0), 0.9 / k))
         elif style == "P4":  # 速いリズム：16分の刻み（スリラー調）、低音のアクセント
             for k in range(4):
                 ev.append((b + k / 4, ch[1] if k % 2 == 0 else ch[2], 46 if k == 0 else 30, 0.22))
@@ -143,3 +159,42 @@ def piano(sec, start=0.0, seed=0, style="P1"):
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768
     s = int(start * SR)
     return x[s:s + int(sec * SR)].astype(np.float32)
+
+
+def _render(ev, program=0, gain="0.8"):
+    """(拍, ノート, 強さ, 長さ拍) の並びを、GMの音色で鳴らす。"""
+    import mido, subprocess, tempfile, os, wave as _w
+    tpb = 480; mid = mido.MidiFile(ticks_per_beat=tpb); tr = mido.MidiTrack(); mid.tracks.append(tr)
+    tr.append(mido.MetaMessage("set_tempo", tempo=500000))
+    progs = sorted({e[4] if len(e) > 4 else program for e in ev})
+    for c, pg in enumerate(progs): tr.append(mido.Message("program_change", program=pg, channel=c))
+    msgs = []
+    for e in ev:
+        b, n, v, l = e[:4]; c = progs.index(e[4] if len(e) > 4 else program)
+        msgs.append((int(b * tpb), mido.Message("note_on", note=n, velocity=v, channel=c)))
+        msgs.append((int((b + l) * tpb), mido.Message("note_off", note=n, velocity=0, channel=c)))
+    msgs.sort(key=lambda x: (x[0], x[1].type == "note_on")); now = 0
+    for t, m in msgs: m.time = t - now; now = t; tr.append(m)
+    d = tempfile.mkdtemp(); mp = os.path.join(d, "s.mid"); wp = os.path.join(d, "s.wav"); mid.save(mp)
+    subprocess.run(["fluidsynth", "-ni", "-q", "-g", gain, "-r", str(SR), "-R", "1", "-o", "synth.reverb.room-size=0.8",
+                    "-o", "synth.reverb.level=0.7", "-F", wp, SF2, mp], check=True, capture_output=True)
+    with _w.open(wp) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768
+    return x.astype(np.float32)
+
+def stinger(kind, g=0.8):
+    """最後の締めの一撃（高いピアノの曲に合うもの）。旧braamの代わり。"""
+    if kind == "E1":  # ピアノの強打：高い短調の和音を両手で
+        ev = [(0, n, 120, 4) for n in (62, 65, 69, 74, 77, 81, 86)]
+    elif kind == "E2":  # ピアノの不協和な一撃（半音でぶつかる和音）
+        ev = [(0, n, 120, 4) for n in (61, 62, 68, 74, 75, 80, 86)]
+    elif kind == "E3":  # 鐘（チューブラーベル）＋ピアノの和音
+        ev = [(0, n, 120, 5, 14) for n in (74, 81)] + [(0, n, 100, 4, 0) for n in (62, 69, 74, 77)]
+    elif kind == "E4":  # 弦の一撃（オーケストラ・ヒット）＋ピアノ
+        ev = [(0, n, 120, 1, 55) for n in (62, 74)] + [(0, n, 105, 4, 0) for n in (74, 77, 81)]
+    x = _render(ev)
+    # 中低音の短い打撃を少しだけ重ねて芯を出す（以前の重低音より高く短い）
+    n = int(0.25 * SR); t = np.arange(n) / SR
+    thud = np.sin(2 * np.pi * (110 + 80 * np.exp(-t * 30)) * t) * np.exp(-t * 18) * 0.25
+    x = x / (np.abs(x).max() + 1e-9); x[:n] += thud
+    return (x / np.abs(x).max() * g).astype(np.float32)
