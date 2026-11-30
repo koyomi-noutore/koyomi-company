@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 570,
+   "outside_box_pixels_diff_gt15": 561,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -130,9 +130,9 @@
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "スプーンが逆向き",
-     "line": "左の、スプーンが、逆向きに、なりました。",
+     "type": "模様",
+     "label": "砂糖つぼが波模様",
+     "line": "左の、砂糖つぼが、波模様に、なりました。",
      "box_px": [
       494,
       1339,
@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1068,
+   "outside_box_pixels_diff_gt15": 1067,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -326,7 +326,7 @@
      "id": 1,
      "type": "模様",
      "label": "小箱が水玉",
-     "line": "下の、小箱が、水玉に、なりました。",
+     "line": "下の、小箱が、水玉模様に、なりました。",
      "box_px": [
       1278,
       1539,
@@ -454,7 +454,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 385,
+   "outside_box_pixels_diff_gt15": 55,
    "outside_box_max_distance_px": 6.0,
    "answers": [
     {
@@ -536,37 +536,37 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "豆の袋がない",
-     "line": "上の、豆の袋が、1つ、なくなりました。",
+     "label": "段ボール箱がない",
+     "line": "上の、段ボール箱が、1つ、なくなりました。",
      "box_px": [
-      60,
-      480,
-      215,
-      640
+      1090,
+      40,
+      1310,
+      190
      ],
      "box_screen": [
-      31,
-      248,
-      111,
-      331
+      564,
+      21,
+      678,
+      98
      ],
      "circle_a_screen": [
-      31,
-      248,
-      111,
-      331
+      564,
+      21,
+      678,
+      98
      ],
      "circle_b_screen": [
-      31,
-      248,
-      111,
-      331
+      564,
+      21,
+      678,
+      98
      ],
      "object_w_px": 150,
      "object_picture_width_pct": 8.08,
      "object_screen_width_pct": 4.04,
      "in_level_range": true,
-     "in_safe_y": true,
+     "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 431,
+   "outside_box_pixels_diff_gt15": 424,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -632,36 +632,36 @@
     },
     {
      "id": 2,
-     "type": "向き",
-     "label": "ティーポットが逆向き",
-     "line": "右の、ティーポットが、逆向きに、なりました。",
+     "type": "模様",
+     "label": "なべが水玉",
+     "line": "右の、なべが、水玉模様に、なりました。",
      "box_px": [
-      1430,
-      985,
-      1590,
-      1145
+      1610,
+      829,
+      1817,
+      971
      ],
      "box_screen": [
-      740,
-      509,
-      822,
-      592
+      833,
+      429,
+      940,
+      502
      ],
      "circle_a_screen": [
-      740,
-      509,
-      822,
-      592
+      833,
+      429,
+      940,
+      502
      ],
      "circle_b_screen": [
-      740,
-      509,
-      822,
-      592
+      833,
+      429,
+      940,
+      502
      ],
-     "object_w_px": 150,
-     "object_picture_width_pct": 8.08,
-     "object_screen_width_pct": 4.04,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -806,31 +806,31 @@
     {
      "id": 3,
      "type": "数",
-     "label": "小鉢が4つ",
-     "line": "左の、小鉢が、4つに、なりました。",
+     "label": "へらが4本",
+     "line": "上の、へらが、4本に、なりました。",
      "box_px": [
-      160,
-      330,
-      370,
-      660
+      900,
+      640,
+      1090,
+      880
      ],
      "box_screen": [
-      83,
-      171,
-      191,
-      341
+      466,
+      331,
+      564,
+      455
      ],
      "circle_a_screen": [
-      83,
-      171,
-      191,
-      341
+      466,
+      331,
+      564,
+      455
      ],
      "circle_b_screen": [
-      83,
-      171,
-      191,
-      341
+      466,
+      331,
+      564,
+      455
      ],
      "object_w_px": 170,
      "object_picture_width_pct": 9.16,
@@ -994,7 +994,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 443,
+   "outside_box_pixels_diff_gt15": 548,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -1135,8 +1135,8 @@
     {
      "id": 1,
      "type": "形",
-     "label": "さじ入れが四角い",
-     "line": "真ん中の、さじ入れが、四角く、なりました。",
+     "label": "スプーン入れが四角い",
+     "line": "スプーン入れが、四角に、なりました。",
      "box_px": [
       860,
       780,
