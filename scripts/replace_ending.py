@@ -346,15 +346,16 @@ def tail_text(folder, P, kind):
             ln[1] = ln[1].replace("おつかれさまでした。", "").replace("、。", "。")
     vdir = Path.home() / ".cache/koyomi/replace_ending_voice" / folder.name
     vdir.mkdir(parents=True, exist_ok=True)
+    import ep_audio as A
+    xs = [(sub, voice_wav(vt, vdir / f"end{j + 1}_{__import__('hashlib').sha1(vt.encode()).hexdigest()[:10]}.wav")) for j, (sub, vt) in enumerate(lines)]
+    ds = [len(x) / A.SR for _, x in xs]
+    gap = min(0.45, (ES.DURATION - 0.6 - sum(ds)) / max(1, len(ds)))   # 声と声のあいだ（20秒に収まるように詰める。最小 0.25 秒）
+    if gap < 0.25:
+        sys.exit(f"エンディングの声が {sum(ds):.1f} 秒（20秒の終了画面に収まらない）：{[l[0] for l in lines]}")
     voices, texts, at = [], [], 0.3
-    for j, (sub, vt) in enumerate(lines):
-        x = voice_wav(vt, vdir / f"end{j + 1}_{__import__("hashlib").sha1(vt.encode()).hexdigest()[:10]}.wav")
-        import ep_audio as A
-        d = len(x) / A.SR
-        voices.append((x, at)); texts.append((at - 0.1, at + d + 0.3, sub))
-        at += d + 0.45
-    if at - 0.15 > ES.DURATION:
-        sys.exit(f"エンディングの声が {at:.1f} 秒（20秒に収まらない）：{[l[0] for l in lines]}")
+    for (sub, x), d in zip(xs, ds):
+        voices.append((x, at)); texts.append((at - 0.1, at + d + min(0.3, gap), sub))
+        at += d + gap
     total_new = e0 + ES.DURATION
     th = P.get("theme") or None
     season = P.get("season")
