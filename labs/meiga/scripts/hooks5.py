@@ -90,7 +90,7 @@ def frame(t, i):
         return Image.new("RGB", (W, H), "black")
     if k == "mona": fr = grade(painting(p), False, i)
     elif k == "mona2": fr = grade(painting(p, 1.06, 1.08), False, i)
-    elif k == "room": fr = grade(push(S["room"], p, 1.0, 1.04, 0.6), True, i)
+    elif k == "room": fr = push(S["room"], p, 1.0, 1.04, 0.6)  # 本編は絵の世界の色のまま（色をのせない）
     else:
         fr = grade(push(S[k], p), True, i)
         if t - a < 1 / FPS: return Image.new("RGB", (W, H), "black")  # 境目の黒い1コマ
@@ -111,11 +111,14 @@ def put(a, x, at):
     s = int(at * SR)
     if s < len(a): a[s:s + len(x)] += x[:len(a) - s]
 
-def hook_audio(total):
+def pno(sec, start=0.0):
+    x = bgm.piano(sec, start); return x / (np.abs(x).max() + 1e-9) * 0.32
+
+def hook_audio(total, narrate=True):
     """フックの音：時計とドローンで始め、カットごとに打撃、吸い込み→braam→無音→BGMが戻る。"""
     a = np.zeros(int(total * SR), np.float32)
     voice = np.zeros_like(a); put(voice, tts(LINE), 0.05)
-    m = bgm.suspense(HIT, 0.8)
+    m = pno(HIT)
     m = bgm.duck(m, voice[:len(m)], 0.5)
     put(a, m, 0)
     for s0, _, k in CUTS:
@@ -123,9 +126,10 @@ def hook_audio(total):
     put(a, bgm.suckback(5 * B - 4 * B + 0.25), HIT - 0.75)
     put(a, bgm.braam(2.4, 0.75), HIT)
     after = HIT + 0.9  # 打撃の余韻のあと、BGMが静かに戻る
-    rest = bgm.suspense(total - after, 0.6, start_beat=int(after / B))
+    rest = pno(total - after, 16 * B)
     rest *= np.minimum(1, np.arange(len(rest)) / (1.2 * SR))
     put(a, rest * 0.8, after)
+    if narrate: a += voice
     return a, voice
 
 def write_wav(path, a):
@@ -146,10 +150,11 @@ def mux(v, a, out, extra=()):
 def main():
     # 1) フックだけ
     raw = os.path.join(WORK, "C.mp4"); render_video(raw, END)
-    a, voice = hook_audio(END + 0.5)
-    put(a, tts("1911年、パリ。"), CUTS[-1][0] + 0.3)
-    wav = os.path.join(WORK, "C.wav"); write_wav(wav, a)
-    mux(raw, wav, os.path.join(OUT, "C_絵から予告編_サスペンス.mp4"))
+    wav = os.path.join(WORK, "C.wav")
+    for narrate, name in [(True, "C2_ナレーションあり_ピアノ"), (False, "C2_文字だけ_ピアノ")]:
+        a, voice = hook_audio(END + 0.5, narrate)
+        put(a, tts("1911年、パリ。"), CUTS[-1][0] + 0.3)
+        write_wav(wav, a); mux(raw, wav, os.path.join(OUT, name + ".mp4"))
     # 2) 本編とつなぐ：フック（部屋の手前まで）＋部屋の静止画0.7秒＋v3の4.0秒以降。v3の声は3.3秒から使う。
     HOOK = CUTS[-1][0]; SHIFT = HOOK - 3.3
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", V3],
@@ -170,7 +175,7 @@ def main():
     pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", "3.3", "-i", V3, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True).stdout
     v3 = np.frombuffer(pcm, np.float32)
-    a, _ = hook_audio(total + 0.5)
+    a, _ = hook_audio(total + 0.5, True)
     vt = np.zeros_like(a); put(vt, v3, HOOK)
     # 本編のBGMは声の下に：hook_audio の「戻ってくるBGM」を声で下げる
     after = int((HIT + 0.9) * SR)
@@ -180,7 +185,7 @@ def main():
     a[end - fade:end] *= np.linspace(1, 0.4, fade)
     a = a + vt
     wav2 = os.path.join(WORK, "full.wav"); write_wav(wav2, a[:end])
-    mux(vid, wav2, os.path.join(OUT, "M1_モナ・リザ_フックC_BGM入り.mp4"))
+    mux(vid, wav2, os.path.join(OUT, "M1_モナ・リザ_フックC2_ピアノBGM.mp4"))
     for f in [raw, wav, hv, hv2, body, lst, vid, wav2]: os.remove(f)
     print("done")
 

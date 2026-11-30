@@ -85,3 +85,41 @@ def duck(bgm, voice, depth=0.55):
     g = 1 - depth * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
     g = np.convolve(g, np.ones(w) / w, "same")
     return bgm * g
+
+# ---- ピアノ調のBGM（2026-11-30 Ichiro「ピアノ調の方がいい」）----
+# 本物のピアノの音源（FluidR3_GM、フリーの音色集）で MIDI を鳴らす。fluidsynth と mido が必要。
+SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
+
+def piano(sec, start=0.0, seed=0):
+    """事件ものの静かなピアノ。ニ短調、1拍0.5秒。左手は低い刻み、右手はまばらな高い音。
+    start：曲の途中（秒）から始める。"""
+    import mido, subprocess, tempfile, os, wave as _w
+    tpb = 480; mid = mido.MidiFile(ticks_per_beat=tpb); tr = mido.MidiTrack(); mid.tracks.append(tr)
+    tr.append(mido.MetaMessage("set_tempo", tempo=500000))
+    tr.append(mido.Message("program_change", program=0, channel=0))
+    ev = []  # (拍, ノート, 強さ, 長さ拍)
+    prog = [(38, 50, 53, 57), (34, 50, 53, 58), (31, 50, 55, 58), (33, 49, 52, 57)]  # Dm, B♭, Gm, A
+    mel = [74, None, 77, 76, None, 74, 73, None, 74, None, 70, 69, None, 73, 76, None]
+    beats = int((sec + start) / BEAT) + 8
+    for b in range(0, beats):
+        bar = b // 4; ch = prog[(bar // 2) % 4]
+        if b % 4 == 0: ev.append((b, ch[0] - 12, 62, 4)); ev.append((b, ch[0], 50, 4))  # 低いオクターブ
+        ev.append((b, ch[1] if b % 2 == 0 else ch[3], 34 + 6 * (b % 2 == 0), 0.9))   # 刻み
+        if b % 8 == 2 and bar >= 2:
+            n = mel[(b // 8) % len(mel)]
+            if n: ev.append((b, n, 46, 3))
+    msgs = []
+    for b, n, v, l in ev:
+        msgs.append((b * tpb, mido.Message("note_on", note=n, velocity=v)))
+        msgs.append((int((b + l) * tpb), mido.Message("note_off", note=n, velocity=0)))
+    msgs.sort(key=lambda x: (x[0], x[1].type == "note_on")); now = 0
+    for t, m in msgs:
+        m.time = t - now; now = t; tr.append(m)
+    d = tempfile.mkdtemp(); mp = os.path.join(d, "p.mid"); wp = os.path.join(d, "p.wav")
+    mid.save(mp)
+    subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.8", "-r", str(SR), "-R", "1", "-o", "synth.reverb.room-size=0.7",
+                    "-o", "synth.reverb.level=0.6", "-F", wp, SF2, mp], check=True, capture_output=True)
+    with _w.open(wp) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768
+    s = int(start * SR)
+    return x[s:s + int(sec * SR)].astype(np.float32)
