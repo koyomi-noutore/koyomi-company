@@ -518,8 +518,8 @@
    "scene": "レジの会計",
    "level": "中級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "prompt": "Scene: the cash register corner of a small Japanese coffee shop in winter. An elderly Japanese woman (gray hair, navy cardigan) stands behind the wooden counter operating an old-fashioned cash register with a smile. In front of her an elderly man in a long gray wool coat with exactly two large round buttons holds out his wallet to pay. On the counter are a small round coin tray, a plain beige rubber counter mat under the tray, a pen stand with a pen and a jar of wrapped candies. Behind them is the glass door with snow outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round coin tray on the counter becomes bright green (same shape, same place); (b) the gray coat of the man gets exactly three large round buttons instead of two (same size and color of buttons); (c) the plain beige counter mat gets a clear dark polka-dot pattern (same shape, same place).",
+   "prompt": "Scene: the cash register corner of a small Japanese coffee shop in winter. An elderly Japanese woman (gray hair, navy cardigan) stands behind the wooden counter operating an old-fashioned cash register with a smile. In front of her an elderly man in a long gray wool coat holds out his wallet to pay. On the counter are a small round coin tray, a plain beige rubber counter mat under the tray, a pen stand with a pen and a jar of wrapped candies. Behind them is the glass door with snow outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round coin tray on the counter becomes bright green (same shape, same place); (b) the clear glass jar of wrapped candies at the lower left of the counter becomes about 1.6 times larger (same design, same place, standing on the counter); (c) the plain beige counter mat gets a clear dark polka-dot pattern (same shape, same place).",
    "diffs": [
     {
      "id": 1,
@@ -537,8 +537,8 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "コートのボタンが3つ",
+     "type": "大きさ",
+     "label": "あめ入れが大きい",
      "line": "",
      "box": [
       0,
@@ -579,13 +579,13 @@
    "scene": "入口の雪はらい",
    "level": "中級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "prompt": "Scene: the entrance of a small Japanese coffee shop on a snowy day. An elderly Japanese man in a dark gray overcoat stands just inside the glass door and brushes snow off his shoulder with his hand, smiling, while a young waitress (white shirt, dark apron) holds the door open for him. A wooden waiting bench stands along the wall, a plain blank black blackboard sign stands on the floor next to the door, and a round mirror with a wooden frame hangs on the wall above the bench. A floor mat lies at the entrance. Snow falls outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden waiting bench along the wall becomes bright green (same shape, same place); (b) the plain black standing blackboard sign next to the door becomes about 1.5 times larger (same design, same place, standing on the floor); (c) the round mirror on the wall becomes a square mirror (same size, same wooden frame style, same place).",
+   "prompt": "Scene: the entrance of a small Japanese coffee shop on a snowy day. An elderly Japanese man in a dark gray overcoat stands just inside the glass door and brushes snow off his shoulder with his hand, smiling, while a young waitress (white shirt, dark apron) holds the door open for him. A wooden chair stands by the wall, a plain blank black blackboard sign stands on the floor next to the door, and a round mirror with a wooden frame hangs on the wall above the bench. A floor mat lies at the entrance. Snow falls outside. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden chair standing beside the glass door becomes bright green (same shape, same place); (b) the plain black standing blackboard sign next to the door becomes about 1.5 times larger (same design, same place, standing on the floor); (c) the round mirror on the wall becomes a square mirror (same size, same wooden frame style, same place).",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "待合ベンチが緑",
+     "label": "木のいすが緑",
      "line": "",
      "box": [
       0,
@@ -640,8 +640,8 @@
    "scene": "厨房のトースト",
    "level": "中級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "prompt": "Scene: the small kitchen of a Japanese coffee shop in winter. An elderly Japanese man (white hair, white shirt, dark green apron) stands at a gas stove and flips an egg in a frying pan with a spatula, smiling. On the stove stand a small saucepan with its handle pointing to the left. On the counter beside him are a white ceramic mixing bowl, a plate holding exactly two slices of toast, and a wooden cutting board. A shelf with plain jars hangs on the wall and a small window shows snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white ceramic mixing bowl on the counter becomes bright blue (same shape, same place); (b) the small saucepan on the stove is turned so its handle points to the right instead of the left (same size, same place); (c) the plate on the counter holds three slices of toast instead of two (same toast, same plate).",
+   "prompt": "Scene: the small kitchen of a Japanese coffee shop in winter. An elderly Japanese man (white hair, white shirt, dark green apron) stands at a gas stove and flips an egg in a frying pan with a spatula, smiling. On the stove stand a small saucepan. On the counter beside him are a white ceramic mixing bowl, a plate holding exactly two slices of toast, and a wooden cutting board. A shelf with plain jars hangs on the wall and a small window shows snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white ceramic mixing bowl on the counter becomes bright blue (same shape, same place); (b) the small saucepan on the stove is turned so its wooden handle points to the left instead of the right (same size, same place); (c) the plate on the counter holds three slices of toast instead of two (same toast, same plate).",
    "diffs": [
     {
      "id": 1,
@@ -698,10 +698,10 @@
   },
   {
    "q": 7,
-   "scene": "常連さんのオセロ",
+   "scene": "常連さんの碁",
    "level": "中級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "prompt": "Scene: a corner table of a small Japanese coffee shop in winter. Two elderly Japanese regulars (a man in a gray sweater and a woman in a green cardigan) sit facing each other and play a board game with black and white round discs on a green board, concentrating. On the table beside the board are a small white dish holding a few spare discs and two coffee cups. A round wooden stool with a round seat stands by the table, and a framed plain blue watercolor of mountains with a brown wooden frame hangs on the wall behind them. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "prompt": "Scene: a corner table of a small Japanese coffee shop in winter. Two elderly Japanese regulars (a man in a gray sweater and a woman in a green cardigan) sit facing each other and play the board game Go with black and white round stones on a wooden board, concentrating. On the table beside the board are a small white dish holding a few spare stones and two coffee cups. A round wooden stool with a round seat stands by the table, and a framed plain blue watercolor of mountains with a brown wooden frame hangs on the wall behind them. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown wooden frame of the picture on the wall becomes bright green (same shape, same place); (b) the small white dish with spare discs on the table is removed completely, and the table top continues naturally where it was; (c) the round seat of the wooden stool becomes a square seat (same color, same place).",
    "diffs": [
     {
@@ -763,12 +763,12 @@
    "level": "上級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
    "prompt": "Scene: behind the counter of a Japanese coffee shop in winter. An elderly Japanese man (white hair, black vest, white shirt) carefully watches a glass siphon coffee maker in a wooden holder on the counter with a small alcohol burner under it, stirring the coffee with a bamboo paddle. A round white kitchen timer stands on the counter at the right. A white cloth towel hangs from a wall hook at the left. Behind are shelves with plain cups and a window with snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden holder of the glass siphon becomes bright blue (same shape, same place); (b) the round white kitchen timer on the counter becomes a square timer (same size, same place); (c) the white cloth towel hanging on the wall hook at the left is removed completely, and the wall continues naturally where it was.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the dark wooden grip (handle) of the glass siphon becomes bright blue (same shape, same place); (b) the round white kitchen timer on the counter becomes a square timer (same size, same place); (c) the white cloth towel hanging on the wall hook at the left is removed completely, and the wall continues naturally where it was.",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "木のホルダーが青",
+     "label": "木の持ち手が青",
      "line": "",
      "box": [
       0,
@@ -823,8 +823,8 @@
    "scene": "カウンターの朝ごはん",
    "level": "上級",
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "prompt": "Scene: the counter seats of a Japanese coffee shop on a snowy morning. An elderly Japanese woman (gray hair, brown cardigan) sits on a counter stool and eats toast with a fork from a white plate, smiling at the owner who dries a glass behind the counter. On the counter are a napkin holder, the plate with the fork lying across it pointing to the upper left, and a glass of water. Behind the counter is a wooden bookshelf with five plain books standing side by side, and a window with snow. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the napkin holder on the counter becomes bright green (same shape, same place); (b) one more plain book is added at the right end of the books on the bookshelf so there are six books (same style as the others); (c) the fork lying across the plate now points to the upper right instead of the upper left (same fork, same place).",
+   "prompt": "Scene: the counter seats of a Japanese coffee shop on a snowy morning, seen from the customer side. An elderly Japanese woman (gray hair, brown cardigan) sits on a counter stool in the foreground and lifts a piece of toast to her mouth with her hand, smiling. On the wooden counter in front of her are a napkin holder, a white plate with a fork lying on it with its tines pointing to the lower left, and a glass of water. Across the counter the owner (one man, white shirt, green apron) faces her and dries a glass with a cloth. Behind the owner is a wooden bookshelf with five plain books standing side by side, and a window with snow. Only one owner, no mirrors, no reflections. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (menus, signs, books, boxes and the blackboard are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the napkin holder on the counter becomes bright green (same shape, same place); (b) a second identical glass of water appears on the counter right next to the existing glass of water (same glass, standing on the counter); (c) the fork lying on the plate is mirrored left to right, so its tines point to the lower right instead of the lower left (same fork, same place).",
    "diffs": [
     {
      "id": 1,
@@ -843,7 +843,7 @@
     {
      "id": 2,
      "type": "増える",
-     "label": "本が1冊増える",
+     "label": "グラスが1つ増える",
      "line": "",
      "box": [
       0,
