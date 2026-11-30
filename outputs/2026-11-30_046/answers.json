@@ -132,7 +132,7 @@
      "id": 3,
      "type": "数",
      "label": "えんぴつが2本",
-     "line": "左の、えんぴつ立ての、えんぴつが、2本に、なりました。",
+     "line": "えんぴつ立ての、えんぴつが、2本に、なりました。",
      "box_px": [
       60,
       1180,
@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1131,
+   "outside_box_pixels_diff_gt15": 590,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -401,36 +401,36 @@
     {
      "id": 3,
      "type": "大きさ",
-     "label": "マグカップが大きい",
-     "line": "机の、マグカップが、大きく、なりました。",
+     "label": "かばんが大きい",
+     "line": "かべの、かばんが、大きく、なりました。",
      "box_px": [
-      860,
-      1150,
-      1050,
-      1345
+      760,
+      180,
+      1110,
+      620
      ],
      "box_screen": [
-      445,
-      595,
-      543,
-      696
+      393,
+      93,
+      574,
+      321
      ],
      "circle_a_screen": [
-      445,
-      595,
-      543,
-      696
+      393,
+      93,
+      574,
+      321
      ],
      "circle_b_screen": [
-      445,
-      595,
-      543,
-      696
+      393,
+      93,
+      574,
+      321
      ],
-     "object_w_px": 185,
-     "object_picture_width_pct": 9.97,
-     "object_screen_width_pct": 4.98,
-     "in_level_range": false,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -459,7 +459,7 @@
    "answers": [
     {
      "id": 1,
-     "type": "消える",
+     "type": "なくなる",
      "label": "ヘルメットがない",
      "line": "バイクの、ヘルメットが、なくなりました。",
      "box_px": [
@@ -632,9 +632,9 @@
     },
     {
      "id": 2,
-     "type": "消える",
-     "label": "かごの荷物がない",
-     "line": "右下の、かごの、荷物が、なくなりました。",
+     "type": "なくなる",
+     "label": "かごの中身がない",
+     "line": "右下の、かごの、中身が、なくなりました。",
      "box_px": [
       1327,
       1640,
@@ -724,41 +724,41 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 150,
+   "outside_box_pixels_diff_gt15": 244,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "形",
-     "label": "傘の持ち手がまっすぐ",
-     "line": "右の、傘の、持ち手が、まっすぐに、なりました。",
+     "type": "大きさ",
+     "label": "トレーが大きい",
+     "line": "机の、トレーが、大きく、なりました。",
      "box_px": [
-      1660,
-      880,
-      1856,
-      1180
+      1330,
+      930,
+      1700,
+      1130
      ],
      "box_screen": [
-      859,
-      455,
-      960,
-      610
+      688,
+      481,
+      879,
+      584
      ],
      "circle_a_screen": [
-      859,
-      455,
-      960,
-      610
+      688,
+      481,
+      879,
+      584
      ],
      "circle_b_screen": [
-      859,
-      455,
-      960,
-      610
+      688,
+      481,
+      879,
+      584
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -994,7 +994,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 324,
+   "outside_box_pixels_diff_gt15": 246,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1076,35 +1076,35 @@
     {
      "id": 3,
      "type": "数",
-     "label": "クリップが1つ",
-     "line": "お皿の、クリップが、1つに、なりました。",
+     "label": "巻き紙が2本",
+     "line": "かごの、巻き紙が、2本に、なりました。",
      "box_px": [
-      200,
-      1600,
-      330,
-      1710
+      1085,
+      790,
+      1330,
+      1090
      ],
      "box_screen": [
-      103,
-      828,
-      171,
-      884
+      561,
+      409,
+      688,
+      564
      ],
      "circle_a_screen": [
-      103,
-      828,
-      171,
-      884
+      561,
+      409,
+      688,
+      564
      ],
      "circle_b_screen": [
-      103,
-      828,
-      171,
-      884
+      561,
+      409,
+      688,
+      564
      ],
-     "object_w_px": 130,
-     "object_picture_width_pct": 7.0,
-     "object_screen_width_pct": 3.5,
+     "object_w_px": 115,
+     "object_picture_width_pct": 6.2,
+     "object_screen_width_pct": 3.1,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -1210,7 +1210,7 @@
     },
     {
      "id": 3,
-     "type": "消える",
+     "type": "なくなる",
      "label": "手紙のひもがない",
      "line": "左の、手紙の、ひもが、なくなりました。",
      "box_px": [
@@ -1346,8 +1346,8 @@
     {
      "id": 3,
      "type": "模様",
-     "label": "小箱にしま模様",
-     "line": "上の、小箱に、しまもようが、つきました。",
+     "label": "小箱に花もよう",
+     "line": "上の、小箱に、花もようが、つきました。",
      "box_px": [
       1005,
       70,
