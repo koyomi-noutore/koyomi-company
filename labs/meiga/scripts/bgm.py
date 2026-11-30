@@ -90,16 +90,16 @@ def duck(bgm, voice, depth=0.55):
 # 本物のピアノの音源（FluidR3_GM、フリーの音色集）で MIDI を鳴らす。fluidsynth と mido が必要。
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 
-def piano(sec, start=0.0, seed=0, style="P1"):
+def piano(sec, start=0.0, seed=0, style="P1", bpm=120):
     """事件ものの静かなピアノ。ニ短調、1拍0.5秒。左手は低い刻み、右手はまばらな高い音。
     start：曲の途中（秒）から始める。"""
     import mido, subprocess, tempfile, os, wave as _w
     tpb = 480; mid = mido.MidiFile(ticks_per_beat=tpb); tr = mido.MidiTrack(); mid.tracks.append(tr)
-    tr.append(mido.MetaMessage("set_tempo", tempo=500000))
+    tr.append(mido.MetaMessage("set_tempo", tempo=int(60e6 / bpm)))
     tr.append(mido.Message("program_change", program=0, channel=0))
     ev = []  # (拍, ノート, 強さ, 長さ拍)
     prog = [(38, 50, 53, 57), (34, 50, 53, 58), (31, 50, 55, 58), (33, 49, 52, 57)]  # Dm, B♭, Gm, A
-    beats = int((sec + start) / BEAT) + 8
+    beats = int((sec + start) / (60 / bpm)) + 8
     sh = {"P1": 0, "P2": 12, "P4": 12, "P5": 12}.get(style, 24)  # 音の高さ（オクターブ）
     for b in range(0, beats):
         bar = b // 4; ch = [n + sh for n in prog[(bar // 2) % 4]]; root = prog[(bar // 2) % 4][0]
@@ -120,6 +120,18 @@ def piano(sec, start=0.0, seed=0, style="P1"):
         elif style == "R1":  # 8分の分散和音が途切れず続く（オルゴールのぜんまい）
             arp = [ch[1], ch[2], ch[3], ch[2] + 12]
             for k in range(2): ev.append((b + k / 2, arp[(2 * b + k) % 4], 40 if k == 0 else 30, 0.8))
+        elif style == "R1E1":  # R1＋不気味さ：低いレの持続音、上の音が半音ずれる（レ→ミ♭）
+            arp = [ch[1], ch[2], ch[3], ch[2] + 12]
+            if (bar // 2) % 2 == 1: arp[3] = ch[2] + 13
+            for k in range(2): ev.append((b + k / 2, arp[(2 * b + k) % 4], 38 if k == 0 else 27, 0.8))
+            if b % 8 == 0: ev.append((b, 38, 40, 8))
+        elif style == "R1E2":  # R1＋不気味さ：4つに1つ休む（間）、内声が半音ずつ下がる、時々高い一音
+            arp = [ch[1], ch[2], ch[3], ch[2] + 12]
+            for k in range(2):
+                if (2 * b + k) % 4 == 3: continue
+                ev.append((b + k / 2, arp[(2 * b + k) % 4], 36 if k == 0 else 26, 0.8))
+            if b % 4 == 0: ev.append((b, [62, 61, 60, 59][(b // 4) % 4] + 12, 30, 4))
+            if b % 16 == 6: ev.append((b, 98, 26, 4))
         elif style == "R2":  # 3拍子のオルゴール（ワルツ）：1拍目に低め、2・3拍目に和音
             if b % 3 == 0: ev.append((b, ch[0] + 12, 44, 2.5))
             else: ev += [(b, ch[2], 30, 0.8), (b, ch[3], 30, 0.8)]
