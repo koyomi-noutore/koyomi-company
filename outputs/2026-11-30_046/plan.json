@@ -415,6 +415,14 @@
    "じむしつ"
   ],
   [
+   "上着",
+   "うわぎ"
+  ],
+  [
+   "木箱",
+   "きばこ"
+  ],
+  [
    "書く",
    "かく"
   ],
@@ -2549,30 +2557,30 @@
     {
      "id": 2,
      "type": "色",
-     "label": "ひざかけが青",
-     "line": "右下の、ひざかけが、青く、なりました。",
+     "label": "マットが紫",
+     "line": "右の、マットが、紫に、なりました。",
      "box": [
-      1560,
-      1420,
+      1510,
+      1125,
       1830,
-      1700
+      1325
      ],
-     "object_w": 230,
-     "src": "1"
+     "object_w": 290,
+     "src": "2"
     },
     {
      "id": 3,
      "type": "色",
-     "label": "ドアが緑",
-     "line": "右上の、ドアが、緑に、なりました。",
+     "label": "ベンチが水色",
+     "line": "右下の、ベンチが、水色に、なりました。",
      "box": [
+      1570,
       1590,
-      20,
-      1830,
-      1120
+      1840,
+      2010
      ],
      "object_w": 240,
-     "src": "1"
+     "src": "2"
     }
    ],
    "answers_intro": "答えです。",
@@ -2583,7 +2591,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brown door mat on the floor at the right becomes bright purple (same shape, same place); (b) the wooden bench against the right wall becomes light sky blue painted wood (same shape, same place; the folded green blanket on it stays green)."
+   }
   },
   {
    "q": 2,
@@ -2684,17 +2695,17 @@
     },
     {
      "id": 3,
-     "type": "形",
-     "label": "背もたれが丸い",
-     "line": "右下の、いすの背もたれが、丸く、なりました。",
+     "type": "色",
+     "label": "いすが緑",
+     "line": "右下の、いすが、緑に、なりました。",
      "box": [
-      1055,
-      1311,
-      1265,
-      1520
+      766,
+      1300,
+      1276,
+      2040
      ],
-     "object_w": 210,
-     "src": "1"
+     "object_w": 450,
+     "src": "2"
     }
    ],
    "answers_intro": "答えです。",
@@ -2705,7 +2716,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the whole wooden chair (seat, legs and backrest) becomes bright green painted wood (same shape, same place, crisp outlines)."
+   }
   },
   {
    "q": 4,
@@ -2731,17 +2745,17 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "雨どいがない",
-     "line": "上の、雨どいが、なくなりました。",
+     "type": "模様",
+     "label": "上着にチェック模様",
+     "line": "まん中の、上着に、チェックもようが、つきました。",
      "box": [
-      660,
-      150,
-      900,
-      480
+      360,
+      626,
+      963,
+      1392
      ],
-     "object_w": 130,
-     "src": "1"
+     "object_w": 600,
+     "src": "2"
     },
     {
      "id": 3,
@@ -2766,7 +2780,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the man's navy padded jacket gets a clear white checked pattern (same shape, same place, crisp lines)."
+   }
   },
   {
    "q": 5,
@@ -2792,17 +2809,17 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "かごの荷物がない",
-     "line": "右下の、かごの荷物が、なくなりました。",
+     "type": "色",
+     "label": "かごが青",
+     "line": "右下の、かごが、青く、なりました。",
      "box": [
-      1380,
+      1327,
       1640,
-      1670,
-      1885
+      1735,
+      1880
      ],
-     "object_w": 250,
-     "src": "1"
+     "object_w": 400,
+     "src": "2"
     },
     {
      "id": 3,
@@ -2827,7 +2844,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wire basket of the walker-cart becomes bright blue (same shape, same place; the parcel inside stays exactly as it is)."
+   }
   },
   {
    "q": 6,
@@ -2871,10 +2891,10 @@
      "label": "加湿器がない",
      "line": "上の、加湿器が、なくなりました。",
      "box": [
-      1200,
-      240,
-      1440,
-      580
+      1150,
+      0,
+      1580,
+      710
      ],
      "object_w": 200,
      "src": "1"
@@ -2914,17 +2934,17 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "包みがない",
-     "line": "右上の、棚の包みが、なくなりました。",
+     "type": "色",
+     "label": "木箱が水色",
+     "line": "右の、木箱が、水色に、なりました。",
      "box": [
-      1690,
-      310,
+      1600,
+      1190,
       1856,
-      480
+      1640
      ],
-     "object_w": 165,
-     "src": "1"
+     "object_w": 240,
+     "src": "2"
     },
     {
      "id": 3,
@@ -2949,7 +2969,10 @@
     0,
     1856,
     2088
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden crate on the floor at the right edge, next to the broom and shovel, becomes light sky blue painted wood (same shape, same place)."
+   }
   },
   {
    "q": 8,
@@ -3115,10 +3138,10 @@
      "label": "小箱が青",
      "line": "上の、小箱が、青く、なりました。",
      "box": [
-      1020,
-      205,
-      1150,
-      315
+      1005,
+      70,
+      1108,
+      300
      ],
      "object_w": 110,
      "src": "1"
