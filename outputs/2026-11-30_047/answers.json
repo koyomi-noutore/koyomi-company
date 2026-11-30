@@ -49,44 +49,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 290,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 570,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "砂糖つぼが緑",
-     "line": "左の、砂糖つぼが、緑に、なりました。",
+     "type": "数",
+     "label": "もみの木が2本",
+     "line": "上の、もみの木が、2本に、なりました。",
      "box_px": [
-      494,
-      1339,
-      724,
-      1591
+      330,
+      290,
+      600,
+      990
      ],
      "box_screen": [
-      256,
-      693,
-      374,
-      823
+      171,
+      150,
+      310,
+      512
      ],
      "circle_a_screen": [
-      256,
-      693,
-      374,
-      823
+      171,
+      150,
+      310,
+      512
      ],
      "circle_b_screen": [
-      256,
-      693,
-      374,
-      823
+      171,
+      150,
+      310,
+      512
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
-     "in_level_range": false,
+     "object_w_px": 270,
+     "object_picture_width_pct": 14.55,
+     "object_screen_width_pct": 7.27,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -130,36 +130,36 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "細口ポットが黒",
-     "line": "上の、細口ポットが、黒く、なりました。",
+     "type": "向き",
+     "label": "スプーンが逆向き",
+     "line": "左の、スプーンが、逆向きに、なりました。",
      "box_px": [
-      950,
-      930,
-      1400,
-      1330
+      494,
+      1339,
+      724,
+      1591
      ],
      "box_screen": [
-      491,
-      481,
-      724,
-      688
+      256,
+      693,
+      374,
+      823
      ],
      "circle_a_screen": [
-      491,
-      481,
-      724,
-      688
+      256,
+      693,
+      374,
+      823
      ],
      "circle_b_screen": [
-      491,
-      481,
-      724,
-      688
+      256,
+      693,
+      374,
+      823
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -184,14 +184,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1399,
+   "outside_box_pixels_diff_gt15": 1068,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "カーテンが緑",
-     "line": "上の、カーテンが、緑に、なりました。",
+     "type": "模様",
+     "label": "カーテンがしま模様",
+     "line": "上の、カーテンが、しま模様に、なりました。",
      "box_px": [
       885,
       80,
@@ -221,7 +221,7 @@
      "object_screen_width_pct": 6.47,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -319,14 +319,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 775,
+   "outside_box_pixels_diff_gt15": 742,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "小箱が緑",
-     "line": "下の、小箱が、緑に、なりました。",
+     "type": "模様",
+     "label": "小箱が水玉",
+     "line": "下の、小箱が、水玉に、なりました。",
      "box_px": [
       1278,
       1539,
@@ -356,7 +356,7 @@
      "object_screen_width_pct": 6.73,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -454,8 +454,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 303,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 385,
+   "outside_box_max_distance_px": 6.0,
    "answers": [
     {
      "id": 1,
@@ -535,39 +535,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "レジが青",
-     "line": "上の、レジが、青く、なりました。",
+     "type": "なくなる",
+     "label": "豆の袋がない",
+     "line": "上の、豆の袋が、1つ、なくなりました。",
      "box_px": [
-      686,
-      888,
-      1212,
-      1338
+      60,
+      480,
+      215,
+      640
      ],
      "box_screen": [
-      355,
-      459,
-      627,
-      692
+      31,
+      248,
+      111,
+      331
      ],
      "circle_a_screen": [
-      355,
-      459,
-      627,
-      692
+      31,
+      248,
+      111,
+      331
      ],
      "circle_b_screen": [
-      355,
-      459,
-      627,
-      692
+      31,
+      248,
+      111,
+      331
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
-     "in_level_range": false,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -589,8 +589,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 638,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 431,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -632,39 +632,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "なべが青",
-     "line": "右の、なべが、青く、なりました。",
+     "type": "向き",
+     "label": "ティーポットが逆向き",
+     "line": "右の、ティーポットが、逆向きに、なりました。",
      "box_px": [
-      1610,
-      829,
-      1817,
-      971
+      1430,
+      985,
+      1590,
+      1145
      ],
      "box_screen": [
-      833,
-      429,
-      940,
-      502
+      740,
+      509,
+      822,
+      592
      ],
      "circle_a_screen": [
-      833,
-      429,
-      940,
-      502
+      740,
+      509,
+      822,
+      592
      ],
      "circle_b_screen": [
-      833,
-      429,
-      940,
-      502
+      740,
+      509,
+      822,
+      592
      ],
-     "object_w_px": 170,
-     "object_picture_width_pct": 9.16,
-     "object_screen_width_pct": 4.58,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -724,7 +724,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1485,
+   "outside_box_pixels_diff_gt15": 160,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -805,32 +805,32 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "窓わくがピンク",
-     "line": "右の、窓わくが、ピンクに、なりました。",
+     "type": "数",
+     "label": "小鉢が4つ",
+     "line": "左の、小鉢が、4つに、なりました。",
      "box_px": [
-      1690,
-      200,
-      1856,
-      900
+      160,
+      330,
+      370,
+      660
      ],
      "box_screen": [
-      874,
-      103,
-      960,
-      466
+      83,
+      171,
+      191,
+      341
      ],
      "circle_a_screen": [
-      874,
-      103,
-      960,
-      466
+      83,
+      171,
+      191,
+      341
      ],
      "circle_b_screen": [
-      874,
-      103,
-      960,
-      466
+      83,
+      171,
+      191,
+      341
      ],
      "object_w_px": 170,
      "object_picture_width_pct": 9.16,
@@ -864,9 +864,9 @@
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "額縁が緑",
-     "line": "左の、額縁が、緑に、なりました。",
+     "type": "模様",
+     "label": "額縁がしま模様",
+     "line": "左の、額縁が、しま模様に、なりました。",
      "box_px": [
       90,
       110,
@@ -896,7 +896,7 @@
      "object_screen_width_pct": 4.98,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,7 +994,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 737,
+   "outside_box_pixels_diff_gt15": 443,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -1075,9 +1075,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "竹べらが黒",
-     "line": "真ん中の、竹べらが、黒く、なりました。",
+     "type": "大きさ",
+     "label": "竹べらが大きい",
+     "line": "真ん中の、竹べらが、大きく、なりました。",
      "box_px": [
       920,
       900,
@@ -1129,44 +1129,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 502,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 395,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "さじ入れが青",
-     "line": "真ん中の、さじ入れが、青く、なりました。",
+     "type": "形",
+     "label": "さじ入れが四角い",
+     "line": "真ん中の、さじ入れが、四角く、なりました。",
      "box_px": [
-      863,
-      868,
-      1013,
-      1059
+      860,
+      780,
+      1020,
+      1060
      ],
      "box_screen": [
-      446,
-      449,
-      524,
+      445,
+      403,
+      528,
       548
      ],
      "circle_a_screen": [
-      446,
-      449,
-      524,
+      445,
+      403,
+      528,
       548
      ],
      "circle_b_screen": [
-      446,
-      449,
-      524,
+      445,
+      403,
+      528,
       548
      ],
-     "object_w_px": 110,
-     "object_picture_width_pct": 5.93,
-     "object_screen_width_pct": 2.96,
-     "in_level_range": false,
+     "object_w_px": 120,
+     "object_picture_width_pct": 6.47,
+     "object_screen_width_pct": 3.23,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1264,37 +1264,37 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 434,
+   "outside_box_pixels_diff_gt15": 2113,
    "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "窓の明かりがピンク",
-     "line": "上の、窓の明かりが、ピンクに、なりました。",
+     "type": "位置",
+     "label": "窓の明かりが下に動く",
+     "line": "上の、窓の明かりが、下に、動きました。",
      "box_px": [
-      835,
+      830,
       160,
-      960,
-      455
+      980,
+      700
      ],
      "box_screen": [
-      432,
+      429,
       83,
-      497,
-      235
+      507,
+      362
      ],
      "circle_a_screen": [
-      432,
+      429,
       83,
-      497,
-      235
+      507,
+      362
      ],
      "circle_b_screen": [
-      432,
+      429,
       83,
-      497,
-      235
+      507,
+      362
      ],
      "object_w_px": 110,
      "object_picture_width_pct": 5.93,
