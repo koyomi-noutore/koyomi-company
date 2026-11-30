@@ -1,0 +1,1103 @@
+{
+ "total_sec": 1176.0,
+ "fps": 30,
+ "opening": [
+  0.0,
+  7.0
+ ],
+ "rule": [
+  7.0,
+  7.0
+ ],
+ "unchiku": [
+  557.0,
+  589.0
+ ],
+ "ending": [
+  1139.0,
+  1176.0
+ ],
+ "cta": null,
+ "questions": {
+  "1": {
+   "start": 7.0,
+   "card": [
+    7.0,
+    10.0
+   ],
+   "solve": [
+    10.0,
+    100.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 90.0,
+   "answer": [
+    100.0,
+    117.0
+   ],
+   "scene": "窓口の切手",
+   "level": "やさしい",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "左下の、ベルが、大きく、なりました。",
+    "右の、マットが、紫に、なりました。",
+    "右下の、ベンチが、水色に、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "2": {
+   "start": 117.0,
+   "card": [
+    117.0,
+    120.0
+   ],
+   "solve": [
+    120.0,
+    210.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 200.0,
+   "answer": [
+    210.0,
+    227.0
+   ],
+   "scene": "小包のはかり",
+   "level": "初級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "左下の、ガムテープが、緑に、なりました。",
+    "まん中の、ストーブが、青く、なりました。",
+    "右の、輪ゴム入れが、丸く、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "3": {
+   "start": 227.0,
+   "card": [
+    227.0,
+    230.0
+   ],
+   "solve": [
+    230.0,
+    320.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 310.0,
+   "answer": [
+    320.0,
+    337.0
+   ],
+   "scene": "手紙の仕分け",
+   "level": "初級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "左下の、封筒の束が、なくなりました。",
+    "上の、コートが、青く、なりました。",
+    "左の、トレーが、黄色に、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "4": {
+   "start": 337.0,
+   "card": [
+    337.0,
+    340.0
+   ],
+   "solve": [
+    340.0,
+    430.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 420.0,
+   "answer": [
+    430.0,
+    447.0
+   ],
+   "scene": "バイクと小包",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "右の、ヘルメットが、紫に、なりました。",
+    "まん中の、上着に、チェックもようが、つきました。",
+    "左下の、小包が、1つに、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "5": {
+   "start": 447.0,
+   "card": [
+    447.0,
+    450.0
+   ],
+   "solve": [
+    450.0,
+    540.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 530.0,
+   "answer": [
+    540.0,
+    557.0
+   ],
+   "scene": "雪のポスト",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "左の、傘が、ピンクに、なりました。",
+    "右下の、かごが、青く、なりました。",
+    "上の、帽子に、ほしもようが、つきました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "6": {
+   "start": 589.0,
+   "card": [
+    589.0,
+    592.0
+   ],
+   "solve": [
+    592.0,
+    682.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 672.0,
+   "answer": [
+    682.0,
+    699.0
+   ],
+   "scene": "記入台の手紙",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "右下の、傘立てが、水色に、なりました。",
+    "左下の、座布団に、なみもようが、つきました。",
+    "上の、加湿器が、なくなりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "7": {
+   "start": 699.0,
+   "card": [
+    699.0,
+    702.0
+   ],
+   "solve": [
+    702.0,
+    792.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 782.0,
+   "answer": [
+    792.0,
+    809.0
+   ],
+   "scene": "裏口の台車",
+   "level": "中級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "左上の、かべのライトが、緑に、なりました。",
+    "右の、木箱が、水色に、なりました。",
+    "郵便袋に、ひしがたもようが、つきました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "8": {
+   "start": 809.0,
+   "card": [
+    809.0,
+    812.0
+   ],
+   "solve": [
+    812.0,
+    902.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 892.0,
+   "answer": [
+    902.0,
+    919.0
+   ],
+   "scene": "事務室のはんこ",
+   "level": "上級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "右上の、毛糸玉が、青く、なりました。",
+    "左の、はんこの頭が、四角く、なりました。",
+    "右の、プラグが、青く、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "9": {
+   "start": 919.0,
+   "card": [
+    919.0,
+    922.0
+   ],
+   "solve": [
+    922.0,
+    1012.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 1002.0,
+   "answer": [
+    1012.0,
+    1029.0
+   ],
+   "scene": "玄関先の配達",
+   "level": "上級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "右の、ドアの取っ手が、丸く、なりました。",
+    "右上の、つぼが、黄色に、なりました。",
+    "左の、手紙の、ひもが、ピンクに、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  },
+  "10": {
+   "start": 1029.0,
+   "card": [
+    1029.0,
+    1032.0
+   ],
+   "solve": [
+    1032.0,
+    1122.0
+   ],
+   "hint_at": null,
+   "ten_sec_at": 1112.0,
+   "answer": [
+    1122.0,
+    1139.0
+   ],
+   "scene": "休けい室の身じたく",
+   "level": "上級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "hint": null,
+   "answers": [
+    "左上の、タオルが、黄色に、なりました。",
+    "左下の、マグカップが、なくなりました。",
+    "上の、小箱が、青く、なりました。"
+   ],
+   "answers_intro": "答えです。"
+  }
+ },
+ "lines": [
+  {
+   "id": "op",
+   "start": 0.0,
+   "slot_end": 3.9,
+   "subtitle": "雪の郵便局の間違い探し。",
+   "voice_text": "ゆきのゆうびんきょくのまちがいさがし。",
+   "face": "smile"
+  },
+  {
+   "id": "op2",
+   "start": 3.9,
+   "slot_end": 7.0,
+   "subtitle": "だんだん、難しくなります。",
+   "voice_text": "だんだん、むずかしくなります。",
+   "face": "wink"
+  },
+  {
+   "id": "q1_card",
+   "start": 7.0,
+   "slot_end": 12.8,
+   "subtitle": "1問目、やさしい問題。窓口の切手です。",
+   "voice_text": "いちもんめ、やさしいもんだい。まどぐちのきってです。",
+   "face": "normal"
+  },
+  {
+   "id": "q1_go",
+   "start": 12.8,
+   "slot_end": 18.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q1_call0",
+   "start": 40.0,
+   "slot_end": 44.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q1_call1",
+   "start": 70.0,
+   "slot_end": 74.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q1_ten",
+   "start": 90.0,
+   "slot_end": 93.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q1_ans0",
+   "start": 100.0,
+   "slot_end": 101.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q1_ans1",
+   "start": 101.6,
+   "slot_end": 106.39999999999999,
+   "subtitle": "左下の、ベルが、大きく、なりました。",
+   "voice_text": "ひだりしたの、ベルが、おおきく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q1_ans2",
+   "start": 106.39999999999999,
+   "slot_end": 111.19999999999999,
+   "subtitle": "右の、マットが、紫に、なりました。",
+   "voice_text": "みぎの、マットが、むらさきに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q1_ans3",
+   "start": 111.19999999999999,
+   "slot_end": 116.0,
+   "subtitle": "右下の、ベンチが、水色に、なりました。",
+   "voice_text": "みぎしたの、ベンチが、みずいろに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q2_card",
+   "start": 117.0,
+   "slot_end": 122.8,
+   "subtitle": "2問目、初級。小包のはかりです。",
+   "voice_text": "にもんめ、しょきゅう。こづつみのはかりです。",
+   "face": "normal"
+  },
+  {
+   "id": "q2_go",
+   "start": 122.8,
+   "slot_end": 128.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、にもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q2_call0",
+   "start": 150.0,
+   "slot_end": 154.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q2_call1",
+   "start": 180.0,
+   "slot_end": 184.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q2_ten",
+   "start": 200.0,
+   "slot_end": 203.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q2_ans0",
+   "start": 210.0,
+   "slot_end": 211.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q2_ans1",
+   "start": 211.6,
+   "slot_end": 216.4,
+   "subtitle": "左下の、ガムテープが、緑に、なりました。",
+   "voice_text": "ひだりしたの、ガムテープが、みどりに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q2_ans2",
+   "start": 216.4,
+   "slot_end": 221.2,
+   "subtitle": "まん中の、ストーブが、青く、なりました。",
+   "voice_text": "まんなかの、ストーブが、あおく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q2_ans3",
+   "start": 221.2,
+   "slot_end": 226.0,
+   "subtitle": "右の、輪ゴム入れが、丸く、なりました。",
+   "voice_text": "みぎの、わゴムいれが、まるく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q3_card",
+   "start": 227.0,
+   "slot_end": 232.8,
+   "subtitle": "3問目、初級。手紙の仕分けです。",
+   "voice_text": "さんもんめ、しょきゅう。てがみのしわけです。",
+   "face": "normal"
+  },
+  {
+   "id": "q3_go",
+   "start": 232.8,
+   "slot_end": 238.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、さんもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q3_call0",
+   "start": 260.0,
+   "slot_end": 264.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q3_call1",
+   "start": 290.0,
+   "slot_end": 294.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q3_ten",
+   "start": 310.0,
+   "slot_end": 313.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q3_ans0",
+   "start": 320.0,
+   "slot_end": 321.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q3_ans1",
+   "start": 321.6,
+   "slot_end": 326.40000000000003,
+   "subtitle": "左下の、封筒の束が、なくなりました。",
+   "voice_text": "ひだりしたの、ふうとうのたばが、なくなりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q3_ans2",
+   "start": 326.40000000000003,
+   "slot_end": 331.20000000000005,
+   "subtitle": "上の、コートが、青く、なりました。",
+   "voice_text": "うえの、コートが、あおく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q3_ans3",
+   "start": 331.20000000000005,
+   "slot_end": 336.0,
+   "subtitle": "左の、トレーが、黄色に、なりました。",
+   "voice_text": "ひだりの、トレーが、きいろに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q4_card",
+   "start": 337.0,
+   "slot_end": 342.8,
+   "subtitle": "4問目、中級。バイクと小包です。",
+   "voice_text": "よんもんめ、ちゅうきゅう。バイクとこづつみです。",
+   "face": "normal"
+  },
+  {
+   "id": "q4_go",
+   "start": 342.8,
+   "slot_end": 348.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、よんもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q4_call0",
+   "start": 370.0,
+   "slot_end": 374.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q4_call1",
+   "start": 400.0,
+   "slot_end": 404.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q4_ten",
+   "start": 420.0,
+   "slot_end": 423.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q4_ans0",
+   "start": 430.0,
+   "slot_end": 431.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q4_ans1",
+   "start": 431.6,
+   "slot_end": 436.40000000000003,
+   "subtitle": "右の、ヘルメットが、紫に、なりました。",
+   "voice_text": "みぎの、ヘルメットが、むらさきに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q4_ans2",
+   "start": 436.40000000000003,
+   "slot_end": 441.20000000000005,
+   "subtitle": "まん中の、上着に、チェックもようが、つきました。",
+   "voice_text": "まんなかの、うわぎに、チェックもようが、つきました。",
+   "face": "smile"
+  },
+  {
+   "id": "q4_ans3",
+   "start": 441.20000000000005,
+   "slot_end": 446.0,
+   "subtitle": "左下の、小包が、1つに、なりました。",
+   "voice_text": "ひだりしたの、こづつみが、ひとつに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q5_card",
+   "start": 447.0,
+   "slot_end": 452.8,
+   "subtitle": "5問目、中級。雪のポストです。",
+   "voice_text": "ごもんめ、ちゅうきゅう。ゆきのポストです。",
+   "face": "normal"
+  },
+  {
+   "id": "q5_go",
+   "start": 452.8,
+   "slot_end": 458.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、ごもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "c_comment",
+   "start": 464.0,
+   "slot_end": 473.0,
+   "subtitle": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。",
+   "voice_text": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+   "face": "smile"
+  },
+  {
+   "id": "q5_call0",
+   "start": 480.0,
+   "slot_end": 484.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q5_call1",
+   "start": 510.0,
+   "slot_end": 514.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q5_ten",
+   "start": 530.0,
+   "slot_end": 533.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q5_ans0",
+   "start": 540.0,
+   "slot_end": 541.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q5_ans1",
+   "start": 541.6,
+   "slot_end": 546.4,
+   "subtitle": "左の、傘が、ピンクに、なりました。",
+   "voice_text": "ひだりの、かさが、ピンクに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q5_ans2",
+   "start": 546.4,
+   "slot_end": 551.2,
+   "subtitle": "右下の、かごが、青く、なりました。",
+   "voice_text": "みぎしたの、かごが、あおく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q5_ans3",
+   "start": 551.2,
+   "slot_end": 556.0,
+   "subtitle": "上の、帽子に、ほしもようが、つきました。",
+   "voice_text": "うえの、ぼうしに、ほしもようが、つきました。",
+   "face": "smile"
+  },
+  {
+   "id": "u1",
+   "start": 557.0,
+   "slot_end": 564.0,
+   "subtitle": "ここでひと休み。こよみ先生の季節のお話です。",
+   "voice_text": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+   "face": "smile"
+  },
+  {
+   "id": "u2",
+   "start": 564.0,
+   "slot_end": 572.0,
+   "subtitle": "むかしのポストは、黒かったと、ご存じですか？",
+   "voice_text": "むかしのポストは、くろかったと、ごぞんじですか？",
+   "face": "think"
+  },
+  {
+   "id": "u3",
+   "start": 572.0,
+   "slot_end": 582.0,
+   "subtitle": "明治の初めのポストは、黒く塗った、木の箱でした。",
+   "voice_text": "めいじのはじめのポストは、くろくぬった、きのはこでした。",
+   "face": "surprise"
+  },
+  {
+   "id": "u4",
+   "start": 582.0,
+   "slot_end": 589.0,
+   "subtitle": "赤い丸いポストは、明治の後半に、試しに置かれました。",
+   "voice_text": "あかいまるいポストは、めいじのこうはんに、ためしにおかれました。",
+   "face": "wink"
+  },
+  {
+   "id": "q6_card",
+   "start": 589.0,
+   "slot_end": 594.8,
+   "subtitle": "6問目、中級。記入台の手紙です。",
+   "voice_text": "ろくもんめ、ちゅうきゅう。きにゅうだいのてがみです。",
+   "face": "normal"
+  },
+  {
+   "id": "q6_go",
+   "start": 594.8,
+   "slot_end": 600.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、ろくもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q6_call0",
+   "start": 622.0,
+   "slot_end": 626.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q6_call1",
+   "start": 652.0,
+   "slot_end": 656.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q6_ten",
+   "start": 672.0,
+   "slot_end": 675.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q6_ans0",
+   "start": 682.0,
+   "slot_end": 683.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q6_ans1",
+   "start": 683.6,
+   "slot_end": 688.4,
+   "subtitle": "右下の、傘立てが、水色に、なりました。",
+   "voice_text": "みぎしたの、かさたてが、みずいろに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q6_ans2",
+   "start": 688.4,
+   "slot_end": 693.2,
+   "subtitle": "左下の、座布団に、なみもようが、つきました。",
+   "voice_text": "ひだりしたの、ざぶとんに、なみもようが、つきました。",
+   "face": "smile"
+  },
+  {
+   "id": "q6_ans3",
+   "start": 693.2,
+   "slot_end": 698.0,
+   "subtitle": "上の、加湿器が、なくなりました。",
+   "voice_text": "うえの、かしつきが、なくなりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q7_card",
+   "start": 699.0,
+   "slot_end": 704.8,
+   "subtitle": "7問目、中級。裏口の台車です。",
+   "voice_text": "ななもんめ、ちゅうきゅう。うらぐちのだいしゃです。",
+   "face": "normal"
+  },
+  {
+   "id": "q7_go",
+   "start": 704.8,
+   "slot_end": 710.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、ななもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q7_call0",
+   "start": 732.0,
+   "slot_end": 736.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q7_call1",
+   "start": 762.0,
+   "slot_end": 766.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q7_ten",
+   "start": 782.0,
+   "slot_end": 785.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q7_ans0",
+   "start": 792.0,
+   "slot_end": 793.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q7_ans1",
+   "start": 793.6,
+   "slot_end": 798.4,
+   "subtitle": "左上の、かべのライトが、緑に、なりました。",
+   "voice_text": "ひだりうえの、かべのライトが、みどりに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q7_ans2",
+   "start": 798.4,
+   "slot_end": 803.2,
+   "subtitle": "右の、木箱が、水色に、なりました。",
+   "voice_text": "みぎの、きばこが、みずいろに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q7_ans3",
+   "start": 803.2,
+   "slot_end": 808.0,
+   "subtitle": "郵便袋に、ひしがたもようが、つきました。",
+   "voice_text": "ゆうびんぶくろに、ひしがたもようが、つきました。",
+   "face": "smile"
+  },
+  {
+   "id": "q8_card",
+   "start": 809.0,
+   "slot_end": 814.8,
+   "subtitle": "8問目、上級。事務室のはんこです。",
+   "voice_text": "はちもんめ、じょうきゅう。じむしつのはんこです。",
+   "face": "normal"
+  },
+  {
+   "id": "q8_go",
+   "start": 814.8,
+   "slot_end": 820.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、はちもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q8_call0",
+   "start": 842.0,
+   "slot_end": 846.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q8_call1",
+   "start": 872.0,
+   "slot_end": 876.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q8_ten",
+   "start": 892.0,
+   "slot_end": 895.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q8_ans0",
+   "start": 902.0,
+   "slot_end": 903.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q8_ans1",
+   "start": 903.6,
+   "slot_end": 908.4,
+   "subtitle": "右上の、毛糸玉が、青く、なりました。",
+   "voice_text": "みぎうえの、けいとだまが、あおく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q8_ans2",
+   "start": 908.4,
+   "slot_end": 913.2,
+   "subtitle": "左の、はんこの頭が、四角く、なりました。",
+   "voice_text": "ひだりの、はんこのあたまが、しかくく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q8_ans3",
+   "start": 913.2,
+   "slot_end": 918.0,
+   "subtitle": "右の、プラグが、青く、なりました。",
+   "voice_text": "みぎの、プラグが、あおく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q9_card",
+   "start": 919.0,
+   "slot_end": 924.8,
+   "subtitle": "9問目、上級。玄関先の配達です。",
+   "voice_text": "きゅうもんめ、じょうきゅう。げんかんさきのはいたつです。",
+   "face": "normal"
+  },
+  {
+   "id": "q9_go",
+   "start": 924.8,
+   "slot_end": 930.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "では、きゅうもんめ。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q9_call0",
+   "start": 952.0,
+   "slot_end": 956.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q9_call1",
+   "start": 982.0,
+   "slot_end": 986.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q9_ten",
+   "start": 1002.0,
+   "slot_end": 1005.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q9_ans0",
+   "start": 1012.0,
+   "slot_end": 1013.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q9_ans1",
+   "start": 1013.6,
+   "slot_end": 1018.4,
+   "subtitle": "右の、ドアの取っ手が、丸く、なりました。",
+   "voice_text": "みぎの、ドアのとってが、まるく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q9_ans2",
+   "start": 1018.4,
+   "slot_end": 1023.2,
+   "subtitle": "右上の、つぼが、黄色に、なりました。",
+   "voice_text": "みぎうえの、つぼが、きいろに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q9_ans3",
+   "start": 1023.2,
+   "slot_end": 1028.0,
+   "subtitle": "左の、手紙の、ひもが、ピンクに、なりました。",
+   "voice_text": "ひだりの、てがみの、ひもが、ピンクに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q10_card",
+   "start": 1029.0,
+   "slot_end": 1034.8,
+   "subtitle": "10問目、上級。休けい室の身じたくです。",
+   "voice_text": "じゅうもんめ、じょうきゅう。きゅうけいしつのみじたくです。",
+   "face": "normal"
+  },
+  {
+   "id": "q10_go",
+   "start": 1034.8,
+   "slot_end": 1040.0,
+   "subtitle": "右の絵の違いを、3つ探してください。どうぞ。",
+   "voice_text": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+   "face": "normal"
+  },
+  {
+   "id": "q10_call0",
+   "start": 1062.0,
+   "slot_end": 1066.0,
+   "subtitle": "あと60秒です。",
+   "voice_text": "あとろくじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q10_call1",
+   "start": 1092.0,
+   "slot_end": 1096.0,
+   "subtitle": "あと30秒です。",
+   "voice_text": "あとさんじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q10_ten",
+   "start": 1112.0,
+   "slot_end": 1115.0,
+   "subtitle": "あと10秒です。",
+   "voice_text": "あとじゅうびょうです。",
+   "face": "normal"
+  },
+  {
+   "id": "q10_ans0",
+   "start": 1122.0,
+   "slot_end": 1123.6,
+   "subtitle": "答えです。",
+   "voice_text": "こたえです。",
+   "face": "smile"
+  },
+  {
+   "id": "q10_ans1",
+   "start": 1123.6,
+   "slot_end": 1128.3999999999999,
+   "subtitle": "左上の、タオルが、黄色に、なりました。",
+   "voice_text": "ひだりうえの、タオルが、きいろに、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q10_ans2",
+   "start": 1128.3999999999999,
+   "slot_end": 1133.1999999999998,
+   "subtitle": "左下の、マグカップが、なくなりました。",
+   "voice_text": "ひだりしたの、マグカップが、なくなりました。",
+   "face": "smile"
+  },
+  {
+   "id": "q10_ans3",
+   "start": 1133.1999999999998,
+   "slot_end": 1138.0,
+   "subtitle": "上の、小箱が、青く、なりました。",
+   "voice_text": "うえの、こばこが、あおく、なりました。",
+   "face": "smile"
+  },
+  {
+   "id": "e1",
+   "start": 1139.0,
+   "slot_end": 1142.6,
+   "subtitle": "これで10問、おしまいです。",
+   "voice_text": "これで、じゅうもん、おしまいです。",
+   "face": "yay"
+  },
+  {
+   "id": "e2",
+   "start": 1142.6,
+   "slot_end": 1149.2,
+   "subtitle": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+   "voice_text": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+   "face": "smile"
+  },
+  {
+   "id": "e3",
+   "start": 1149.2,
+   "slot_end": 1160.0,
+   "subtitle": "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+   "voice_text": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+   "face": "smile"
+  },
+  {
+   "id": "e4",
+   "start": 1160.0,
+   "slot_end": 1175.0,
+   "subtitle": "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
+   "voice_text": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+   "face": "wink"
+  }
+ ]
+}
