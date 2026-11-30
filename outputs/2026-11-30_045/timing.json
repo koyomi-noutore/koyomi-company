@@ -347,10 +347,139 @@
    "detail": "pictures compose 3",
    "sec": 37.6,
    "at": "2026-11-29T23:48:04+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 4",
+   "sec": 37.7,
+   "at": "2026-11-29T23:48:42+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 5",
+   "sec": 36.6,
+   "at": "2026-11-29T23:49:19+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 6",
+   "sec": 36.8,
+   "at": "2026-11-29T23:49:55+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 7",
+   "sec": 37.2,
+   "at": "2026-11-29T23:50:33+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 8",
+   "sec": 36.8,
+   "at": "2026-11-29T23:51:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 9",
+   "sec": 37.4,
+   "at": "2026-11-29T23:51:47+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures compose 10",
+   "sec": 37.8,
+   "at": "2026-11-29T23:52:25+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 9.0,
+   "at": "2026-11-29T23:52:34+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 9.2,
+   "at": "2026-11-29T23:52:44+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice",
+   "sec": 0.0,
+   "at": "2026-11-29T23:53:24+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice",
+   "sec": 127.2,
+   "at": "2026-11-29T23:55:40+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice",
+   "sec": 2.4,
+   "at": "2026-11-29T23:55:47+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "audio",
+   "sec": 10.4,
+   "at": "2026-11-29T23:55:59+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 12.7,
+   "at": "2026-11-29T23:56:12+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 12.6,
+   "at": "2026-11-29T23:56:30+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice q2_card q7_ans2 q7_ans0 q7_call0 q8_ans0 q8_card",
+   "sec": 9.1,
+   "at": "2026-11-30T00:03:36+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "voice q2_card q8_ans0",
+   "sec": 5.2,
+   "at": "2026-11-30T00:09:19+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "audio",
+   "sec": 11.0,
+   "at": "2026-11-30T00:19:49+00:00"
+  },
+  {
+   "step": "書き出し",
+   "detail": "video",
+   "sec": 552.2,
+   "at": "2026-11-30T00:29:04+00:00"
+  },
+  {
+   "step": "書き出し",
+   "detail": "thumbnail",
+   "sec": 0.6,
+   "at": "2026-11-30T00:29:09+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 16.7,
+   "at": "2026-11-30T00:29:34+00:00"
   }
  ],
  "total_sec_by_step": {
-  "絵": 744.3
+  "絵": 1022.8,
+  "音声": 165.3,
+  "監査（数値チェック）": 42.0,
+  "書き出し": 552.8
  },
- "total_sec_all": 744.3
+ "total_sec_all": 1782.9
 }

@@ -21,7 +21,7 @@
   "credit": "音声：Fish Audio（AIで合成した音声です）"
  },
  "screens": {
-  "opening_title": "冬の動物園の間違い探し　全10問",
+  "opening_title": "冬の植物園の温室の間違い探し　全10問",
   "opening_sub": "やさしい問題から 順番に",
   "unchiku_header": "こよみ先生の 冬の小話",
   "unchiku_slides": [
@@ -58,7 +58,7 @@
     "until": 15,
     "texts": [
      [
-      "日本でいちばん 古い動物園は？",
+      "温室は なぜ冬でも暖かい？",
       960,
       330,
       100,
@@ -70,7 +70,7 @@
       6
      ],
      [
-      "どこでしょう",
+      "お日さまの光が ガラスを通って",
       960,
       520,
       100,
@@ -87,7 +87,7 @@
     "until": 25,
     "texts": [
      [
-      "東京の 上野動物園",
+      "中の空気を 温めます",
       960,
       330,
       100,
@@ -99,7 +99,7 @@
       6
      ],
      [
-      "明治15年に 開園しました",
+      "温まった空気は",
       960,
       520,
       100,
@@ -116,7 +116,7 @@
     "until": 40,
     "texts": [
      [
-      "140年以上 愛されています",
+      "外へ 逃げにくいのです",
       960,
       330,
       100,
@@ -128,7 +128,7 @@
       6
      ],
      [
-      "冬の動物園も 楽しいですね",
+      "冬の温室は ほっとします",
       960,
       520,
       100,
@@ -145,22 +145,22 @@
   "ending_titles": [
    [
     "30個",
-    "動物園の園長"
+    "温室の園長"
    ],
    [
     "22〜29個",
-    "ベテラン飼育員"
+    "ベテラン庭師"
    ],
    [
     "11〜21個",
-    "新人飼育員"
+    "見習い庭師"
    ],
    [
     "0〜10個",
-    "見習い飼育員"
+    "つぼみの庭師"
    ]
   ],
-  "ending_note": "見習い飼育員も、毎日ためせば 園長です",
+  "ending_note": "つぼみの庭師も、毎日ためせば 満開です",
   "ending_next": "ほかの間違い探しも どうぞ",
   "owl_layout": "bottom",
   "endscreen_at": 9.0,
@@ -227,7 +227,7 @@
    {
     "id": "op",
     "at": 0.0,
-    "text": "冬の動物園で、間違い探し。",
+    "text": "冬の温室で、間違い探し。",
     "face": "smile",
     "until": 3.9
    },
@@ -251,21 +251,21 @@
    {
     "id": "u2",
     "at": 7.0,
-    "text": "日本でいちばん古い動物園は、どこでしょう？",
+    "text": "温室の中は、冬でも、どうして暖かいのでしょう？",
     "face": "think",
     "until": 15.0
    },
    {
     "id": "u3",
     "at": 15.0,
-    "text": "東京の上野動物園で、明治15年に開園しました。",
+    "text": "お日さまの光がガラスを通って、中の空気を温め、温まった空気が外へ逃げにくいからです。",
     "face": "surprise",
     "until": 25.0
    },
    {
     "id": "u4",
     "at": 25.0,
-    "text": "140年以上、愛されています。",
+    "text": "冬の温室は、ほっとする暖かさですね。",
     "face": "wink",
     "until": 32.0
    }
@@ -1505,7 +1505,7 @@
   },
   {
    "q": 2,
-   "scene": "蘭の通路",
+   "scene": "胡蝶蘭の通路",
    "level": "やさしい",
    "prompt": "Scene: inside a warm greenhouse, a path lined with orchids. An elderly Japanese woman visitor (purple cardigan, gray scarf, gentle smile) stands on the gravel path and takes a photo with a small camera of pink moth orchids blooming on a tiered wooden stand. On the stand are more orchids in white ceramic pots, a watering mist bottle and a small pair of pruning shears. Next to the stand is a tall potted palm, and a wooden bench stands against the pillar with a folded cardigan on it. Ferns grow in hanging baskets from the iron frame, a round thermometer is fixed on the pillar, and the glass roof above is covered with a little snow, with the snowy garden seen through the glass. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on the ground, floor, shelf, table, counter, rock or ledge, or hangs from a visible hook, beam or roof edge. No letters, labels, numbers or writing anywhere (signs, tags and boards are plain and blank). Do not use much red or orange; clothes are blue, navy, gray, green, brown or purple. No birds and no insects.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the pink flowers of the large orchid plant in the middle of the tiered stand (the one right in front of the woman's camera) become bright yellow (same shapes, same places); (b) the folded blue jacket lying on the wooden bench at the lower left is removed completely, and the bench seat continues naturally; (c) the woman's purple cardigan becomes bright green (same shape, same place).",
@@ -1514,7 +1514,7 @@
      "id": 1,
      "type": "色",
      "label": "蘭が黄色",
-     "line": "まん中の、蘭の花が、黄色に、なりました。",
+     "line": "蘭の花が、黄色に、なりました。",
      "box": [
       606,
       852,
@@ -1541,8 +1541,8 @@
     {
      "id": 3,
      "type": "色",
-     "label": "カーディガンが緑",
-     "line": "女の人の、カーディガンが、緑に、なりました。",
+     "label": "羽織りが緑",
+     "line": "女の人の、服が、緑に、なりました。",
      "box": [
       1153,
       724,
@@ -1554,7 +1554,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "では、2問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1589,7 +1589,7 @@
      "id": 2,
      "type": "向き",
      "label": "ごての向きが反対",
-     "line": "作業台の、ごてが、反対向きに、なりました。",
+     "line": "ごてが、反対向きに、なりました。",
      "box": [
       1346,
       1305,
@@ -1603,7 +1603,7 @@
      "id": 3,
      "type": "色",
      "label": "つり下げの草が緑",
-     "line": "上の、つり下げの草が、緑に、なりました。",
+     "line": "つり下げの草が、緑に、なりました。",
      "box": [
       763,
       383,
@@ -1615,7 +1615,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "つぎは、3問目です。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1676,7 +1676,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "4問目も、3つ、探してください。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1725,7 +1725,7 @@
      "id": 3,
      "type": "色",
      "label": "作業着が紫",
-     "line": "しゃがんだ人の、作業着が、紫に、なりました。",
+     "line": "人の、作業着が、紫に、なりました。",
      "box": [
       1003,
       1003,
@@ -1737,7 +1737,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "さあ、5問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1798,7 +1798,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "ゆっくり、6問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1833,7 +1833,7 @@
      "id": 2,
      "type": "数",
      "label": "苗の数が減る",
-     "line": "右の箱の、苗が、減りました。",
+     "line": "右の箱の、苗が、少なくなりました。",
      "box": [
       861,
       1142,
@@ -1859,7 +1859,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "もうすこしです。7問目、どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1908,7 +1908,7 @@
      "id": 3,
      "type": "色",
      "label": "ドライフラワーが紫",
-     "line": "右上の、ドライフラワーが、紫に、なりました。",
+     "line": "ドライフラワーが、紫に、なりました。",
      "box": [
       1420,
       528,
@@ -1920,7 +1920,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "では、8問目。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -1981,7 +1981,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "つぎは、9問目です。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -2016,7 +2016,7 @@
      "id": 2,
      "type": "色",
      "label": "つり下げの入れ物が黒",
-     "line": "右上の、つり下げの入れ物が、黒く、なりました。",
+     "line": "つり下げの入れ物が、黒く、なりました。",
      "box": [
       1613,
       493,
@@ -2042,7 +2042,7 @@
     }
    ],
    "answers_intro": "答えです。",
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "go": "いよいよ、最後の、10問目です。どうぞ。",
    "hint_diff": null,
    "content_box": [
     0,
@@ -2052,5 +2052,79 @@
    ],
    "retries": {}
   }
- ]
+ ],
+ "voice_override": {
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうのしょーごーです。",
+  "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+  "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "op": "ふゆの、おんしつで、まちがいさがし。",
+  "op2": "だんだん、むずかしくなります。",
+  "u2": "おんしつのなかは、ふゆでも、どうして、あたたかいのでしょう？",
+  "u3": "おひさまの、ひかりが、がらすを、とおって、なかのくうきを、あたため、あたたまった、くうきが、そとへ、にげにくいからです。",
+  "u4": "ふゆの、おんしつは、ほっとする、あたたかさですね。",
+  "q1_card": "1問目、やさしい。おんしつの、いりぐちです。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q1_ans1": "ひだりしたの、ホースが、きいろに、なりました。",
+  "q1_ans2": "ひだりうえの、つりさげた、ツタが、なくなりました。",
+  "q1_ans3": "おくの、クッションが、みどりに、なりました。",
+  "q2_card": "2問目、やさしい。こちょうらんの、つうろです。",
+  "q2_go": "では、2問目。どうぞ。",
+  "q2_ans1": "らんの、はなが、きいろに、なりました。",
+  "q2_ans2": "ベンチの、うわぎが、なくなりました。",
+  "q2_ans3": "おんなのひとの、ふくが、みどりに、なりました。",
+  "q3_card": "3問目、しょきゅう。きりふきの、しだしつです。",
+  "q3_go": "つぎは、3問目です。どうぞ。",
+  "q3_ans1": "みぎの、せんぷうきが、あおく、なりました。",
+  "q3_ans2": "こてが、はんたいむきに、なりました。",
+  "q3_ans3": "つりさげの、くさが、みどりに、なりました。",
+  "q4_card": "4問目、しょきゅう。さぼてんの、すけっちです。",
+  "q4_go": "4問目も、みっつ、さがしてください。どうぞ。",
+  "q4_ans1": "おとこのこの、ふくが、みどりに、なりました。",
+  "q4_ans2": "てまえの、サボテンが、なくなりました。",
+  "q4_ans3": "うえの、ランタンが、まるくなりました。",
+  "q5_card": "5問目、しょきゅう。ねったいの、いけです。",
+  "q5_go": "さあ、5問目。どうぞ。",
+  "q5_ans1": "いわのうえの、かめが、いなくなりました。",
+  "q5_ans2": "てまえの、すいれんが、きいろに、なりました。",
+  "q5_ans3": "ひとの、さぎょうぎが、むらさきに、なりました。",
+  "q6_card": "6問目、しょきゅう。ばななの、しゅうかくです。",
+  "q6_go": "ゆっくり、6問目。どうぞ。",
+  "q6_ans1": "バナナが、きいろに、なりました。",
+  "q6_ans2": "おとこのひとの、つなぎが、みどりに、なりました。",
+  "q6_ans3": "ハイビスカスが、ピンクに、なりました。",
+  "q7_card": "7問目、ちゅうきゅう。うえかえの、さぎょうだいです。",
+  "q7_go": "もうすこしです。7問目、どうぞ。",
+  "q7_ans1": "かべの、エプロンが、みどりに、なりました。",
+  "q7_ans2": "みぎの、はこの、なえが、すくなく、なりました。",
+  "q7_ans3": "ふるいが、しかくく、なりました。",
+  "q8_card": "8問目、ちゅうきゅう。おんしつの、かふぇです。",
+  "q8_go": "では、8問目。どうぞ。",
+  "q8_ans1": "テーブルの、しくらめんが、ぴんくに、なりました。",
+  "q8_ans2": "ひだりの、レモンが、みどりに、なりました。",
+  "q8_ans3": "ドライフラワーが、むらさきに、なりました。",
+  "q9_card": "9問目、じょうきゅう。ゆきの、おんしつの、こみちです。",
+  "q9_go": "つぎは、9問目です。どうぞ。",
+  "q9_ans1": "おんしつの、とびらが、みどりに、なりました。",
+  "q9_ans2": "こやの、まどが、まるくなりました。",
+  "q9_ans3": "がいとうの、かさが、みどりに、なりました。",
+  "q10_card": "10問目、じょうきゅう。てんまどのしたの、やしばやしです。",
+  "q10_go": "いよいよ、さいごの、10問目です。どうぞ。",
+  "q10_ans1": "はしらの、おんどけいが、しかくく、なりました。",
+  "q10_ans2": "つりさげの、いれものが、くろく、なりました。",
+  "q10_ans3": "だいしゃの、てぶくろが、むらさきに、なりました。"
+ },
+ "unchiku_source": "施設園芸の一般的な解説（温室は日射で温まった空気が外へ逃げにくい）",
+ "thumbnail": {
+  "style": "band",
+  "type": "std",
+  "question": 1,
+  "band": "black",
+  "hook": [
+   "全部",
+   "見つかる？"
+  ],
+  "note": "新しい標準（2026-11-30・thumb_band.make_std）：黒帯・全部見つかる？・左右とも元の絵（違いゼロ）・主役は q1_a.png.subject.json"
+ }
 }
