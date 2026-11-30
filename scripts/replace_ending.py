@@ -52,6 +52,88 @@ def playlists_of(tok, vid):
     return out
 
 
+def channel_videos(tok):
+    up = api(tok, "GET", "channels?part=contentDetails&mine=true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, page = [], ""
+    while True:
+        r = api(tok, "GET", f"playlistItems?part=contentDetails&maxResults=50&playlistId={up}" + (f"&pageToken={page}" if page else ""))
+        ids += [x["contentDetails"]["videoId"] for x in r["items"]]
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    out = []
+    for k in range(0, len(ids), 50):
+        out += api(tok, "GET", "videos?part=snippet,status,contentDetails&id=" + ",".join(ids[k:k + 50]))["items"]
+    return out
+
+
+def next_free_long_slot(tok):
+    """今すでに予約されている長尺の後ろで、7:30（JST）の枠が空いているいちばん早い日（今日には入れない）。2026-12-01 CEO。"""
+    vids = channel_videos(tok)
+    taken = set()
+    last = dt.datetime.now(JST).date()
+    for v in vids:
+        pa = v["status"].get("publishAt")
+        if not pa:
+            continue
+        t = dt.datetime.fromisoformat(pa.replace("Z", "+00:00")).astimezone(JST)
+        taken.add(t.strftime("%Y-%m-%d %H:%M"))
+        dur = v["contentDetails"].get("duration", "")
+        if ("H" in dur or re_min(dur) >= 3) and t.date() > last:
+            last = t.date()
+    d = last + dt.timedelta(days=1)
+    while f"{d} 07:30" in taken:
+        d += dt.timedelta(days=1)
+    return dt.datetime(d.year, d.month, d.day, 7, 30, tzinfo=JST).isoformat()
+
+
+def re_min(iso):
+    import re
+    m = re.search(r"(\d+)M", iso or "")
+    return int(m.group(1)) if m else 0
+
+
+RESCHED = ROOT / "departments/production/2026-12-01_reschedule.md"
+
+
+def note(section, line):
+    """CEO が Studio で直すものの記録（予約できなかった動画・ショートの関連動画の付け替え）。"""
+    if not RESCHED.exists():
+        RESCHED.write_text("# 入れ替えた長尺の予約と、ショートの関連動画（2026-12-01 CEO）\n\n"
+                           "## 予約できなかった動画（CEO が Studio で予約する）\n\n## ショートの関連動画（左下のリンク）の付け替え（CEO が Studio で）\n"
+                           "説明欄のリンクはプログラムで新しいIDに直した。関連動画（左下のリンク）は API で読めない・直せないので、削除した古いIDを指していたら Studio で付け替える。\n\n", encoding="utf-8")
+    s = RESCHED.read_text(encoding="utf-8")
+    head = "## 予約できなかった動画" if section == "sched" else "## ショートの関連動画"
+    i = s.index(head)
+    j = s.find("\n## ", i + 3)
+    j = len(s) if j < 0 else j
+    s = s[:j].rstrip("\n") + "\n" + line + "\n\n" + s[j:].lstrip("\n")
+    RESCHED.write_text(s, encoding="utf-8")
+
+
+def relink_shorts(tok, old_id, new_id, title):
+    """説明欄に古い長尺のIDがある動画（主にショート）を、新しいIDに直す（公開済みの編集は許可なしでよい・記録は義務）。"""
+    done = []
+    for v in channel_videos(tok):
+        sn = v["snippet"]
+        if old_id in sn.get("description", "") and v["id"] not in (old_id, new_id):
+            body = {k: sn[k] for k in ("title", "description", "categoryId") if k in sn}
+            body["tags"] = sn.get("tags", [])
+            for k in ("defaultLanguage", "defaultAudioLanguage"):
+                if k in sn:
+                    body[k] = sn[k]
+            body["description"] = sn["description"].replace(old_id, new_id)
+            api(tok, "PUT", "videos?part=snippet", {"id": v["id"], "snippet": body})
+            done.append((v["id"], sn["title"]))
+    now = dt.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
+    with open(ROOT / "logs/video_changes.md", "a", encoding="utf-8") as f:
+        for vid, t in done:
+            f.write(f"| {now} | {vid} | ショート | 説明欄 | 長尺のリンク {old_id} → {new_id}（{title}） | 長尺の入れ替え（2026-12-01） | - |\n")
+    for vid, t in done:
+        note("shorts", f"- ショート {vid}（{t}）：関連動画が {old_id}（削除）なら → {new_id}（{title}）に付け替える")
+    return done
+
+
 def swap(folder, at=None):
     import youtube_upload as U
     folder = Path(folder)
@@ -81,7 +163,12 @@ def swap(folder, at=None):
     st = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}
     if publish:
         st["publishAt"] = dt.datetime.fromisoformat(publish.replace("Z", "+00:00")).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    api(tok, "PUT", "videos?part=snippet,status", {"id": new_id, "snippet": sn, "status": st})
+    try:
+        api(tok, "PUT", "videos?part=snippet,status", {"id": new_id, "snippet": sn, "status": st})
+    except Exception as e:
+        api(tok, "PUT", "videos?part=snippet", {"id": new_id, "snippet": sn})
+        if publish:
+            note("sched", f"- {new_id}（{sn['title']}）：{publish} に予約したい（API で設定できなかった：{str(e)[:80]}）")
     have = {p for p in new.get("playlists", []) if isinstance(p, str)}
     for pid, name in old_pls:
         r = api(tok, "GET", f"playlistItems?part=id&playlistId={pid}&videoId={new_id}")
@@ -91,6 +178,7 @@ def swap(folder, at=None):
     chk = api(tok, "GET", f"videos?part=snippet,status&id={new_id}")["items"][0]
     assert chk["status"]["privacyStatus"] == "private"
     api(tok, "DELETE", f"videos?id={old_id}")              # CEO許可（2026-12-01・この作業に限る）
+    relinked = relink_shorts(tok, old_id, new_id, sn["title"])
     new.update({"publishAt": chk["status"].get("publishAt"), "title": chk["snippet"]["title"], "replaced": old_id,
                 "playlists": [n for _, n in old_pls], "ending_style": "2026-12-01"})
     up.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -108,7 +196,10 @@ def swap(folder, at=None):
             f"| 2026-12-01 CEO緊急（削除はCEO許可） | 公開後7日 |")
     with open(ROOT / "logs/video_changes.md", "a", encoding="utf-8") as f:
         f.write(line + "\n")
-    print(json.dumps({"old": old_id, "new": new_id, "publishAt": pa, "publish_jst": pa_j, "playlists": [n for _, n in old_pls], "sheet": sheet},
+    if pa is None and publish:
+        note("sched", f"- {new_id}（{sn['title']}）：{publish} に予約したい（予約が入っていない）")
+    print(json.dumps({"old": old_id, "new": new_id, "publishAt": pa, "publish_jst": pa_j, "playlists": [n for _, n in old_pls], "sheet": sheet,
+                      "shorts_relinked": relinked},
                      ensure_ascii=False))
     old_video = folder / "video_old.mp4"
     if old_video.exists():
@@ -194,9 +285,9 @@ def tail_audio(old_wav, e0, total_new, voices, chime=False):
 
 
 def read_audio(video, t0, t1, out):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-i", str(video),
-                    "-vn", "-ac", "1", "-ar", "44100", "-f", "wav", str(out)], check=True)
     import ep_audio as A
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-i", str(video),
+                    "-vn", "-ac", "1", "-ar", str(A.SR), "-f", "wav", str(out)], check=True)
     import wave
     with wave.open(str(out)) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
@@ -404,7 +495,15 @@ if __name__ == "__main__":
     if a[0] == "tail":
         tail(a[1])
     elif a[0] == "swap":
-        swap(a[1], a[a.index("--at") + 1] if "--at" in a else None)
+        at = a[a.index("--at") + 1] if "--at" in a else None
+        if "--next-free" in a:   # 今すでに予約されている長尺の後ろの、7:30 が空いているいちばん早い日（2026-12-01 CEO）
+            import youtube_upload as U
+            at = next_free_long_slot(U.access_token())
+            print("予約：", at)
+        swap(a[1], at)
+    elif a[0] == "nextfree":
+        import youtube_upload as U
+        print(next_free_long_slot(U.access_token()))
     elif a[0] == "_title":
         _title(a[1], a[2], a[3])
     else:
