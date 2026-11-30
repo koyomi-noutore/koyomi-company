@@ -1270,36 +1270,36 @@
     {
      "id": 1,
      "type": "色",
-     "label": "小鉢が黄色",
-     "line": "左の、小鉢が、黄色く、なりました。",
+     "label": "窓の明かりがピンク",
+     "line": "上の、窓の明かりが、ピンクに、なりました。",
      "box_px": [
-      45,
-      255,
-      185,
-      395
+      835,
+      160,
+      960,
+      455
      ],
      "box_screen": [
-      23,
-      132,
-      96,
-      204
+      432,
+      83,
+      497,
+      235
      ],
      "circle_a_screen": [
-      23,
-      132,
-      96,
-      204
+      432,
+      83,
+      497,
+      235
      ],
      "circle_b_screen": [
-      23,
-      132,
-      96,
-      204
+      432,
+      83,
+      497,
+      235
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
-     "in_level_range": true,
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
