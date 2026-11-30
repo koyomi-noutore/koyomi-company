@@ -877,10 +877,13 @@ def build(folder):
         d = say(f"end{j + 1}", at)
         texts.append((at, at + 0.3 + d + 0.3, V[f"end{j + 1}"][2][0]))
         at += 0.3 + d + 0.7
-    # 最後の20秒は終了画面の標準（scripts/endscreen_template.py・knowledge/endscreen.md。2026-11-30 CEO）。エンディングは20秒以上にする
-    e_len = max(ES.DURATION, P["ending"].get("min_len", 20.0), at - e0 + 1.0)
+    # 最後の20秒は終了画面の標準（scripts/endscreen_template.py・knowledge/endscreen.md。2026-11-30 CEO）。
+    # 2026-12-01 CEO：「おつかれさまでした」の画面はなくし、最後の答えのあと、すぐ終了画面。エンディングの声は終了画面の上で流す（20秒以内）
+    if at - e0 + 0.5 > ES.DURATION:
+        raise SystemExit(f"エンディングの声が {at - e0:.1f} 秒（終了画面の20秒に収まらない）。problem.json の ending.lines を短くする")
+    e_len = ES.DURATION
     en = P["ending"]
-    e_n, es_k, es_im = int(e_len * 10), int(e_len * 10) - int(ES.DURATION * 10), {}
+    e_n, es_k, es_im = int(e_len * 10), 0, {}
     for k in range(e_n):
         tt = k / 10
         cur = next((s for a, b, s in texts if a + 0.0 <= e0 + tt < b), None)
