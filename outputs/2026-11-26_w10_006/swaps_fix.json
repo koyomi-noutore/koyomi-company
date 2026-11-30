@@ -1,0 +1,178 @@
+[
+ {
+  "q": 1,
+  "id": 3,
+  "type": "大きさ",
+  "label": "火鉢が小さい",
+  "line": "火鉢が、小さくなりました。",
+  "voice": "ひばちが、ちいさく、なりました。",
+  "box": [
+   1313,
+   1494,
+   1632,
+   1771
+  ],
+  "object_w": 230,
+  "prompt": "Edit this picture-book illustration: make ONLY the round clay brazier (hibachi) with red embers clearly smaller, about 70% of its size, same colors and design, sitting at the same place on the tatami mat. Repaint the freed tatami floor around it naturally with the same weave and soft shadow."
+ },
+ {
+  "q": 2,
+  "id": 3,
+  "type": "向き",
+  "label": "げたが片方ひっくり返る",
+  "line": "げたが、片方、ひっくり返りました。",
+  "voice": "げたが、かたほう、ひっくりかえりました。",
+  "box": [
+   270,
+   1750,
+   630,
+   1985
+  ],
+  "object_w": 330,
+  "prompt": "Edit this picture-book illustration: change ONLY the pair of wooden geta clogs on the snowy stone: turn the right clog upside down so its two wooden teeth point up, the left clog stays exactly as it is. Same colors and style, same stone and snow."
+ },
+ {
+  "q": 3,
+  "id": 1,
+  "type": "向き",
+  "label": "小鳥の向きが反対",
+  "line": "小鳥の向きが、反対になりました。",
+  "voice": "ことりの、むきが、はんたいに、なりました。",
+  "box": [
+   400,
+   119,
+   601,
+   246
+  ],
+  "object_w": 200,
+  "prompt": "(画像APIは使わず、小鳥を左右反転して貼った)"
+ },
+ {
+  "q": 3,
+  "id": 3,
+  "type": "模様",
+  "label": "手ぬぐいにしま模様",
+  "line": "手ぬぐいに、青いしま模様がつきました。",
+  "voice": "てぬぐいに、あおい、しまもようが、つきました。",
+  "box": [
+   1282,
+   994,
+   1573,
+   1131
+  ],
+  "object_w": 290,
+  "prompt": "Edit this picture-book illustration: on ONLY the folded white towel resting on the rock, add two thin blue stripes running along it. The towel stays white with the same shape, folds and shadow; only the stripe pattern is new."
+ },
+ {
+  "q": 5,
+  "id": 2,
+  "type": "大きさ",
+  "label": "おちょこが小さい",
+  "line": "おちょこが、小さくなりました。",
+  "voice": "おちょこが、ちいさく、なりました。",
+  "box": [
+   1401,
+   840,
+   1595,
+   1057
+  ],
+  "object_w": 130,
+  "prompt": "Edit this picture-book illustration: make ONLY the small sake cup clearly smaller, about 65% of its size, same color and design, standing at the same place on the wooden table. Repaint the freed table surface with the same wood grain."
+ },
+ {
+  "q": 6,
+  "id": 3,
+  "type": "大きさ",
+  "label": "腰かけが小さい",
+  "line": "腰かけが、小さくなりました。",
+  "voice": "こしかけが、ちいさく、なりました。",
+  "box": [
+   1290,
+   1555,
+   1590,
+   1925
+  ],
+  "object_w": 230,
+  "prompt": "Edit this picture-book illustration: make ONLY the small round wooden stool clearly smaller, about 70% of its size, same wood color and design, standing on the same spot of the snowy wooden floor. Repaint the freed floor and snow naturally."
+ },
+ {
+  "q": 7,
+  "id": 1,
+  "type": "模様",
+  "label": "花びんに水玉模様",
+  "line": "花びんに、水玉模様がつきました。",
+  "voice": "はなびんに、みずたまもようが、つきました。",
+  "box": [
+   170,
+   140,
+   313,
+   385
+  ],
+  "object_w": 125,
+  "prompt": "Edit this picture-book illustration: on ONLY the brown glazed vase on the shelf, paint a few small cream-white polka dots on the body. The vase keeps the same base color, shape, shine, the camellia flower, leaves and shadow."
+ },
+ {
+  "q": 9,
+  "id": 1,
+  "type": "模様",
+  "label": "こけしの模様がしま",
+  "line": "こけしの模様が、しまになりました。",
+  "voice": "こけしの、もようが、しまに、なりました。",
+  "box": [
+   140,
+   28,
+   262,
+   360
+  ],
+  "object_w": 119,
+  "prompt": "Edit this picture-book illustration: on ONLY the kokeshi doll, replace the flower pattern on its body with two horizontal red stripes. Head, hair, face, body base color, size and position stay exactly the same."
+ },
+ {
+  "q": 9,
+  "id": 2,
+  "type": "形",
+  "label": "鈴のひもが短い",
+  "line": "鈴のひもが、短くなりました。",
+  "voice": "すずの、ひもが、みじかく、なりました。",
+  "box": [
+   1640,
+   785,
+   1775,
+   1110
+  ],
+  "object_w": 115,
+  "prompt": "Edit this picture-book illustration: on ONLY the bell hanging with a cord, make the cord/tassel hanging below the bell about half as long. Same colors and bell. Repaint the freed wall/table area naturally."
+ },
+ {
+  "q": 10,
+  "id": 1,
+  "type": "大きさ",
+  "label": "うさぎの右の葉が小さい",
+  "line": "うさぎの右の葉が、小さくなりました。",
+  "voice": "うさぎの、みぎの、はが、ちいさく、なりました。",
+  "box": [
+   430,
+   990,
+   520,
+   1120
+  ],
+  "object_w": 90,
+  "prompt": "Edit this picture-book illustration: on ONLY the snow rabbit, make the right green leaf ear clearly smaller, about half its size, same green and style. The left leaf, rabbit body and bamboo behind stay the same. Repaint the freed area as the bamboo fence."
+ },
+ {
+  "q": 10,
+  "id": 3,
+  "type": "形",
+  "label": "灯籠の窓が丸い",
+  "line": "灯籠の窓が、丸くなりました。",
+  "voice": "とうろうの、まどが、まるく、なりました。",
+  "box": [
+   1735,
+   810,
+   1856,
+   890
+  ],
+  "object_w": 118,
+  "prompt": "Edit this picture-book illustration: on ONLY the stone lantern, change its square window openings into round ones, same gray-blue color. Everything else of the lantern, snow and background stays the same."
+ }
+]
