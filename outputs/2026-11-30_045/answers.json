@@ -49,8 +49,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 382,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 137,
+   "outside_box_max_distance_px": 6.0,
    "answers": [
     {
      "id": 1,
@@ -93,38 +93,38 @@
     {
      "id": 2,
      "type": "なくなる",
-     "label": "つり下げのツタがない",
-     "line": "左上の、つり下げたツタが、なくなりました。",
+     "label": "長ぐつがない",
+     "line": "右下の、長ぐつが、なくなりました。",
      "box_px": [
-      42,
-      6,
-      439,
-      825
+      1600,
+      1620,
+      1856,
+      1990
      ],
      "box_screen": [
-      22,
-      3,
-      227,
-      427
+      828,
+      838,
+      960,
+      1029
      ],
      "circle_a_screen": [
-      22,
-      3,
-      227,
-      427
+      828,
+      838,
+      960,
+      1029
      ],
      "circle_b_screen": [
-      22,
-      3,
-      227,
-      427
+      828,
+      838,
+      960,
+      1029
      ],
-     "object_w_px": 330,
-     "object_picture_width_pct": 17.78,
-     "object_screen_width_pct": 8.89,
-     "in_level_range": false,
+     "object_w_px": 235,
+     "object_picture_width_pct": 12.66,
+     "object_screen_width_pct": 6.33,
+     "in_level_range": true,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -184,8 +184,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 2003,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 1163,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -233,25 +233,25 @@
      "box_px": [
       307,
       1544,
-      696,
+      780,
       1926
      ],
      "box_screen": [
       159,
       799,
-      360,
+      403,
       996
      ],
      "circle_a_screen": [
       159,
       799,
-      360,
+      403,
       996
      ],
      "circle_b_screen": [
       159,
       799,
-      360,
+      403,
       996
      ],
      "object_w_px": 335,
@@ -266,38 +266,38 @@
     {
      "id": 3,
      "type": "色",
-     "label": "カーディガンが緑",
-     "line": "女の人の、カーディガンが、緑に、なりました。",
+     "label": "髪が黒い",
+     "line": "女の人の、髪が、黒く、なりました。",
      "box_px": [
-      1153,
-      724,
-      1596,
-      1326
+      1245,
+      725,
+      1460,
+      905
      ],
      "box_screen": [
-      596,
-      374,
-      826,
-      686
+      644,
+      375,
+      755,
+      468
      ],
      "circle_a_screen": [
-      596,
-      374,
-      826,
-      686
+      644,
+      375,
+      755,
+      468
      ],
      "circle_b_screen": [
-      596,
-      374,
-      826,
-      686
+      644,
+      375,
+      755,
+      468
      ],
-     "object_w_px": 400,
-     "object_picture_width_pct": 21.55,
-     "object_screen_width_pct": 10.78,
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1913,
+   "outside_box_pixels_diff_gt15": 1819,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -672,30 +672,30 @@
      "id": 3,
      "type": "色",
      "label": "作業着が紫",
-     "line": "しゃがんだ人の、作業着が、紫に、なりました。",
+     "line": "人の、作業着が、紫に、なりました。",
      "box_px": [
-      1003,
-      1003,
-      1416,
-      1326
+      960,
+      1100,
+      1480,
+      1400
      ],
      "box_screen": [
-      519,
-      519,
-      732,
-      686
+      497,
+      569,
+      766,
+      724
      ],
      "circle_a_screen": [
-      519,
-      519,
-      732,
-      686
+      497,
+      569,
+      766,
+      724
      ],
      "circle_b_screen": [
-      519,
-      519,
-      732,
-      686
+      497,
+      569,
+      766,
+      724
      ],
      "object_w_px": 380,
      "object_picture_width_pct": 20.47,
@@ -1129,8 +1129,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 924,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 747,
+   "outside_box_max_distance_px": 9.0,
    "answers": [
     {
      "id": 1,
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "街灯の笠が緑",
-     "line": "街灯の笠が、緑に、なりました。",
+     "type": "形",
+     "label": "街灯の笠が細長い",
+     "line": "街灯の、笠が、細長く、なりました。",
      "box_px": [
-      1508,
-      226,
-      1646,
-      426
+      1495,
+      210,
+      1665,
+      470
      ],
      "box_screen": [
-      780,
-      117,
-      851,
-      220
+      773,
+      109,
+      861,
+      243
      ],
      "circle_a_screen": [
-      780,
-      117,
-      851,
-      220
+      773,
+      109,
+      861,
+      243
      ],
      "circle_b_screen": [
-      780,
-      117,
-      851,
-      220
+      773,
+      109,
+      861,
+      243
      ],
      "object_w_px": 114,
      "object_picture_width_pct": 6.14,
      "object_screen_width_pct": 3.07,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1264,8 +1264,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1371,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 601,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
@@ -1308,38 +1308,38 @@
     {
      "id": 2,
      "type": "色",
-     "label": "つり下げの入れ物が黒",
-     "line": "右上の、つり下げの入れ物が、黒く、なりました。",
+     "label": "ひげが茶色",
+     "line": "おじいさんの、ひげが、茶色に、なりました。",
      "box_px": [
-      1613,
-      493,
-      1766,
-      666
+      940,
+      1440,
+      1050,
+      1525
      ],
      "box_screen": [
-      834,
-      255,
-      913,
-      344
+      486,
+      745,
+      543,
+      789
      ],
      "circle_a_screen": [
-      834,
-      255,
-      913,
-      344
+      486,
+      745,
+      543,
+      789
      ],
      "circle_b_screen": [
-      834,
-      255,
-      913,
-      344
+      486,
+      745,
+      543,
+      789
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
-     "in_level_range": true,
+     "object_w_px": 95,
+     "object_picture_width_pct": 5.12,
+     "object_screen_width_pct": 2.56,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
