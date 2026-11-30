@@ -69,6 +69,15 @@ def _objects_of(label):
     return {o for o in objs if o}
 
 
+def _line_label(line):
+    """字幕の文（例「女の人の、服が、緑になりました。」）を label の形（「女の人の服が緑」）にする。"""
+    t = re.sub(r"[、。！？\s]", "", str(line or ""))
+    t = re.sub(r"(に|く)?(なりました|ました|ています|ます|た)$", "", t)
+    for a in ("右の", "左の", "上の", "下の", "奥の", "手前の", "真ん中の", "まんなかの"):
+        t = t.replace(a, "")
+    return t
+
+
 def _same_obj(a, b):
     """同じ物か。表記の一方がもう一方を含む（植木／植木鉢、みかん／みかん箱）なら同じ物と数える（2026-11-26 監査 W10-3-1）。"""
     if a == b:
@@ -90,7 +99,7 @@ def repeat_problems():
             lab = str(d.get("label", "")).strip()
             if not lab:
                 continue
-            objs = _objects_of(lab)
+            objs = _objects_of(lab) | _objects_of(_line_label(d.get("line", "")))   # 字幕の物の名でも比べる（label の言い換えで通り抜けない。2026-11-30 第45回監査）
             key = (Q["q"], d["id"])
             hit = next(((o, seen_obj[s_]) for o in objs for s_ in seen_obj if _same_obj(o, s_)), None)
             if lab in seen_label:
