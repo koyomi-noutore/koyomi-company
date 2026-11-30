@@ -659,14 +659,20 @@
    "detail": "voice q1_ans3 q5_ans1 q6_ans1 q6_ans3 q7_ans2 q8_ans1 q8_ans3 q10_ans1 q10_ans3",
    "sec": 13.8,
    "at": "2026-11-30T03:52:40+00:00"
+  },
+  {
+   "step": "音声",
+   "detail": "audio",
+   "sec": 14.3,
+   "at": "2026-11-30T03:53:50+00:00"
   }
  ],
  "total_sec_by_step": {
   "setup": 3.2,
   "絵": 1581.7,
   "監査（数値チェック）": 155.6,
-  "音声": 204.6,
+  "音声": 218.9,
   "書き出し": 584.9
  },
- "total_sec_all": 2530.0
+ "total_sec_all": 2544.3
 }
