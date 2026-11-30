@@ -20,7 +20,7 @@ def phrases(text):
     for n in nj:
         s, m = n["string"], max(0, n["mora_size"])
         g1 = n["pos_group1"]
-        if g1 == "数":  # 数字は元の表記（1911）に戻す
+        if g1 == "数" and re.search(r"[0-9０-９]", text):  # 数字は元の表記（1911）に戻す（漢数字の原稿ではそのまま）
             s = "" if (prev is not None and prev["pos_group1"] == "数") else next(digits, s)
         attach = (n["pos"] in ("助詞", "助動詞", "記号") or g1 in ("接尾", "非自立") or m == 0
                   or (prev is not None and prev["pos_group1"] == "数" and g1 == "数"))
