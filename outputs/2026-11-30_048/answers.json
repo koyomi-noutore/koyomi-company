@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 818,
+   "outside_box_pixels_diff_gt15": 531,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -98,25 +98,25 @@
      "box_px": [
       800,
       1480,
-      1010,
+      1060,
       1700
      ],
      "box_screen": [
       414,
       766,
-      522,
+      548,
       879
      ],
      "circle_a_screen": [
       414,
       766,
-      522,
+      548,
       879
      ],
      "circle_b_screen": [
       414,
       766,
-      522,
+      548,
       879
      ],
      "object_w_px": 190,
@@ -124,7 +124,7 @@
      "object_screen_width_pct": 5.12,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
