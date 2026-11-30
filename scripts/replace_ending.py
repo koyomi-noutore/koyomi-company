@@ -23,6 +23,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 JST = dt.timezone(dt.timedelta(hours=9))
+os.environ.setdefault("KOYOMI_EPISODE_DIR", str(ROOT / "outputs/2026-11-23_012"))   # ep_audio・ep_voice の読み込みに要る（声と BGM の部品だけ使う）
 
 
 # ---------------- YouTube ----------------
@@ -349,8 +350,13 @@ def tail_text(folder, P, kind):
     import ep_audio as A
     xs = [(sub, voice_wav(vt, vdir / f"end{j + 1}_{__import__('hashlib').sha1(vt.encode()).hexdigest()[:10]}.wav")) for j, (sub, vt) in enumerate(lines)]
     ds = [len(x) / A.SR for _, x in xs]
-    gap = min(0.45, (ES.DURATION - 0.6 - sum(ds)) / max(1, len(ds)))   # 声と声のあいだ（20秒に収まるように詰める。最小 0.25 秒）
-    if gap < 0.25:
+    gap = min(0.45, (ES.DURATION - 0.6 - sum(ds)) / max(1, len(ds)))   # 声と声のあいだ（聞こえる無音 0.4 秒以上を守る）
+    if gap < 0.45 and lines and lines[0][0].startswith("全部で"):   # 収まらないときは、最初の台詞を短く（「いくつ、わかりましたか？」）
+        lines[0] = ["いくつ、わかりましたか？", "いくつ、わかりましたか？"]
+        xs[0] = (lines[0][0], voice_wav(lines[0][1], vdir / f"end1_{__import__('hashlib').sha1(lines[0][1].encode()).hexdigest()[:10]}.wav"))
+        ds[0] = len(xs[0][1]) / A.SR
+        gap = min(0.45, (ES.DURATION - 0.6 - sum(ds)) / max(1, len(ds)))
+    if gap < 0.4:
         sys.exit(f"エンディングの声が {sum(ds):.1f} 秒（20秒の終了画面に収まらない）：{[l[0] for l in lines]}")
     voices, texts, at = [], [], 0.3
     for (sub, x), d in zip(xs, ds):
