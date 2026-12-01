@@ -1,5 +1,37 @@
 [
  {
+  "q": 1,
+  "id": 3,
+  "type": "形",
+  "label": "豆腐が三角",
+  "line": "豆腐が、三角になりました。",
+  "voice": "とうふが、さんかくに、なりました。",
+  "box": [
+   19,
+   900,
+   387,
+   1173
+  ],
+  "object_w": 345,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 2,
+  "id": 3,
+  "type": "形",
+  "label": "腰かけの脚が長い",
+  "line": "腰かけの脚が、長くなりました。",
+  "voice": "こしかけの、あしが、ながく、なりました。",
+  "box": [
+   90,
+   1215,
+   500,
+   1735
+  ],
+  "object_w": 370,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
   "q": 3,
   "id": 2,
   "type": "増える",
@@ -19,10 +51,10 @@
  {
   "q": 3,
   "id": 3,
-  "type": "色",
-  "label": "白菜が赤",
-  "line": "白菜が、赤くなりました。",
-  "voice": "はくさいが、あかくなりました。",
+  "type": "形",
+  "label": "とっくりが太い",
+  "line": "とっくりが、太くなりました。",
+  "voice": "とっくりが、ふとく、なりました。",
   "box": [
    880,
    900,
@@ -30,23 +62,39 @@
    995
   ],
   "object_w": 190,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the large pale light-green leafy cabbage leaf at the top centre-right of the food inside the pot (to the right of the dark green spinach and above the orange carrot slice) so that it becomes clearly RED, same shape and outlines. The spinach, carrot, tofu, mushroom, other vegetables, broth and everything else stay exactly the same."
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
   "q": 4,
   "id": 1,
   "type": "なくなる",
-  "label": "薪が1本ない",
-  "line": "薪が、1本、なくなりました。",
-  "voice": "まきが、いっぽん、なくなりました。",
+  "label": "薪の束がない",
+  "line": "薪の束が、なくなりました。",
+  "voice": "まきの、たばが、なくなりました。",
   "box": [
-   1130,
-   1380,
-   1620,
-   1775
+   1100,
+   1300,
+   1660,
+   1800
+  ],
+  "object_w": 490,
+  "prompt": "Edit this picture-book illustration: in the bundle of firewood logs tied with rope (right of the clay stove), remove exactly ONE log (the top-left log sticking out of the bundle). The rest of the bundle, the rope and the stove stay exactly the same; fill the gap naturally with the other logs or the ground. No ghost outline."
+ },
+ {
+  "q": 4,
+  "id": 2,
+  "type": "形",
+  "label": "かけ板が長い",
+  "line": "かけ板が、長くなりました。",
+  "voice": "かけいたが、ながく、なりました。",
+  "box": [
+   1400,
+   500,
+   1670,
+   1120
   ],
   "object_w": 200,
-  "prompt": "Edit this picture-book illustration: in the bundle of firewood logs tied with rope (right of the clay stove), remove exactly ONE log (the top-left log sticking out of the bundle). The rest of the bundle, the rope and the stove stay exactly the same; fill the gap naturally with the other logs or the ground. No ghost outline."
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
   "q": 4,
@@ -65,12 +113,44 @@
   "prompt": "Edit this picture-book illustration: recolor ONLY the wooden lid (the round lid with two wooden slats on top) of the topmost bamboo steamer so that it becomes clearly GREEN, same shape and outlines. The steamer body, steam, pots and everything else stay exactly the same."
  },
  {
+  "q": 5,
+  "id": 1,
+  "type": "大きさ",
+  "label": "びんが大きい",
+  "line": "びんが、大きくなりました。",
+  "voice": "びんが、おおきく、なりました。",
+  "box": [
+   1498,
+   1066,
+   1813,
+   1552
+  ],
+  "object_w": 291,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 5,
+  "id": 3,
+  "type": "形",
+  "label": "塩のつぼが四角い",
+  "line": "塩のつぼが、四角になりました。",
+  "voice": "しおの、つぼが、しかくに、なりました。",
+  "box": [
+   484,
+   104,
+   673,
+   286
+  ],
+  "object_w": 177,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
   "q": 6,
   "id": 2,
   "type": "色",
   "label": "下駄が青",
   "line": "右の下駄が、青くなりました。",
-  "voice": "みぎの、げたが、あおくなりました。",
+  "voice": "みぎの、げたが、あおく、なりました。",
   "box": [
    225,
    1650,
@@ -83,10 +163,10 @@
  {
   "q": 6,
   "id": 3,
-  "type": "色",
-  "label": "植木鉢が白",
-  "line": "植木鉢が、白くなりました。",
-  "voice": "うえきばちが、しろくなりました。",
+  "type": "形",
+  "label": "植木鉢が背高い",
+  "line": "植木鉢が、背高くなりました。",
+  "voice": "うえきばちが、せたかく、なりました。",
   "box": [
    1600,
    755,
@@ -97,12 +177,69 @@
   "prompt": "Edit this picture-book illustration: recolor ONLY the terracotta flower pot (the pot itself, not the plant or flowers) standing on the small wall shelf so that it becomes clearly WHITE (white ceramic), same shape and outlines. The camellia plant, the shelf and everything else stay exactly the same."
  },
  {
+  "q": 7,
+  "id": 1,
+  "type": "向き",
+  "label": "だるまが傾く",
+  "line": "だるまが、傾きました。",
+  "voice": "だるまが、かたむきました。",
+  "box": [
+   405,
+   138,
+   564,
+   266
+  ],
+  "object_w": 143,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 7,
+  "id": 2,
+  "type": "大きさ",
+  "label": "はし置きが大きい",
+  "line": "はし置きが、大きくなりました。",
+  "voice": "はしおきが、おおきく、なりました。",
+  "box": [
+   219,
+   1208,
+   527,
+   1372
+  ],
+  "object_w": 284,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 8,
+  "id": 2,
+  "label": "お皿が小さい",
+  "line": "重ねたお皿が、小さくなりました。",
+  "voice": "かさねた、おさらが、ちいさく、なりました。",
+  "type": "大きさ",
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 8,
+  "id": 3,
+  "type": "模様",
+  "label": "器に水玉模様",
+  "line": "器に、水玉模様がつきました。",
+  "voice": "うつわに、みずたまもようが、つきました。",
+  "box": [
+   1490,
+   1035,
+   1785,
+   1270
+  ],
+  "object_w": 262,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
   "q": 9,
   "id": 1,
-  "type": "色",
-  "label": "火が赤",
-  "line": "コンロの火が、赤くなりました。",
-  "voice": "コンロの、ひが、あかくなりました。",
+  "type": "なくなる",
+  "label": "ガスの火がない",
+  "line": "ガスの火が、なくなりました。",
+  "voice": "がすの、ひが、なくなりました。",
   "box": [
    790,
    1040,
@@ -115,10 +252,10 @@
  {
   "q": 9,
   "id": 2,
-  "type": "色",
-  "label": "実が黄色",
-  "line": "赤い実が、黄色くなりました。",
-  "voice": "あかい、みが、きいろくなりました。",
+  "type": "大きさ",
+  "label": "植木の実が大きい",
+  "line": "植木の、赤い実が、大きくなりました。",
+  "voice": "うえきの、あかい、みが、おおきく、なりました。",
   "box": [
    1540,
    170,
@@ -126,7 +263,7 @@
    340
   ],
   "object_w": 148,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the small red berries on the leafy plant at the upper right so that they all become clearly YELLOW, same size, shape and positions. The leaves, the pot and everything else stay exactly the same."
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
   "q": 9,
@@ -158,7 +295,7 @@
    230,
    420
   ],
-  "object_w": 150,
+  "object_w": 148,
   "context": "雪の積もった手すりの上に、小さな雪だるまが乗っている。手すりの上は物を置ける平らな所。",
   "prompt": "Edit this picture-book illustration: add ONE small snowman (two stacked snowballs with a tiny face and two stick arms, about the size of a fist) standing on top of the snowy wooden railing at the left of the crop (the railing top is the flat snowy rail on the left side, left of the sparrow). It must clearly rest on the rail. Same watercolor picture-book style with thick dark outlines. Everything else, including the sparrow, stays exactly the same."
  },

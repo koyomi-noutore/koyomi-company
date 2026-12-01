@@ -2,18 +2,50 @@
  {
   "q": 1,
   "id": 1,
-  "type": "色",
-  "label": "ねこが白い",
-  "line": "下のねこが、白くなりました。",
-  "voice": "したの、ねこが、しろく、なりました。",
+  "type": "向き",
+  "label": "ねこの向きが反対",
+  "line": "ねこの向きが、反対になりました。",
+  "voice": "ねこの、むきが、はんたいに、なりました。",
   "box": [
-   1350,
-   1700,
-   1640,
-   2080
+   1320,
+   1715,
+   1720,
+   2088
   ],
-  "object_w": 240,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the orange tabby cat sitting at the bottom right so that its fur becomes PURE WHITE (clean white fur, with its stripes drawn only as faint light grey lines; no orange or yellow left anywhere on the fur), same shape, size, pose, thick outlines and position. The snow, the wooden box and everything else stay exactly the same."
+  "object_w": 290,
+  "prompt": "(範囲の中のねこを、左右反転して貼った。プログラム加工)"
+ },
+ {
+  "q": 2,
+  "id": 2,
+  "type": "模様",
+  "label": "やかんに花模様",
+  "line": "やかんに、花模様がつきました。",
+  "voice": "やかんに、はなもようが、つきました。",
+  "box": [
+   1420,
+   1210,
+   1685,
+   1495
+  ],
+  "object_w": 265,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 3,
+  "id": 1,
+  "type": "模様",
+  "label": "おけにしま模様",
+  "line": "おけに、白いしま模様がつきました。",
+  "voice": "おけに、しろい、しまもようが、つきました。",
+  "box": [
+   1510,
+   860,
+   1815,
+   1215
+  ],
+  "object_w": 259,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
   "q": 3,
@@ -49,6 +81,22 @@
  },
  {
   "q": 6,
+  "id": 2,
+  "type": "模様",
+  "label": "ふきんに星模様",
+  "line": "ふきんに、星模様がつきました。",
+  "voice": "ふきんに、ほしもようが、つきました。",
+  "box": [
+   45,
+   390,
+   240,
+   908
+  ],
+  "object_w": 195,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 6,
   "id": 3,
   "type": "色",
   "label": "つぼが赤",
@@ -66,10 +114,10 @@
  {
   "q": 9,
   "id": 1,
-  "type": "色",
-  "label": "街灯の電球が青",
-  "line": "街灯の灯りが、青くなりました。",
-  "voice": "がいとうの、あかりが、あおく、なりました。",
+  "type": "形",
+  "label": "街灯の電球が四角い",
+  "line": "街灯の電球が、四角くなりました。",
+  "voice": "がいとうの、でんきゅうが、しかくく、なりました。",
   "box": [
    1350,
    590,
@@ -82,10 +130,10 @@
  {
   "q": 9,
   "id": 2,
-  "type": "色",
-  "label": "シャベルの持ち手が黄色",
-  "line": "シャベルの持ち手が、黄色くなりました。",
-  "voice": "シャベルの、もちてが、きいろく、なりました。",
+  "type": "模様",
+  "label": "シャベルの持ち手が格子",
+  "line": "シャベルの持ち手に、格子模様がつきました。",
+  "voice": "しゃべるの、もちてに、こうしもようが、つきました。",
   "box": [
    90,
    1295,
@@ -114,34 +162,34 @@
  {
   "q": 10,
   "id": 1,
-  "type": "色",
-  "label": "雨どいが赤",
-  "line": "左の雨どいが、赤くなりました。",
-  "voice": "ひだりの、あまどいが、あかく、なりました。",
+  "type": "大きさ",
+  "label": "雨どいが太い",
+  "line": "雨どいが、太くなりました。",
+  "voice": "あまどいが、ふとく、なりました。",
   "box": [
-   345,
+   350,
    30,
-   495,
+   527,
    585
   ],
-  "object_w": 130,
+  "object_w": 118,
   "prompt": "Edit this picture-book illustration: recolor ONLY the grey vertical rain gutter pipe (downspout) running down along the left of the wooden wall, including its small bracket, so that it becomes clearly bright RED, same shape, size and thick outlines. The wall, the fence, the sky and everything else stay exactly the same."
  },
  {
   "q": 10,
   "id": 2,
-  "type": "色",
-  "label": "ランタンのガラスが黄色",
-  "line": "壁のランタンのガラスが、黄色くなりました。",
-  "voice": "かべの、らんたんの、がらすが、きいろく、なりました。",
+  "type": "形",
+  "label": "ランタンが細く縦長",
+  "line": "ランタンが、細く、縦長になりました。",
+  "voice": "ランタンが、ほそく、たてながに、なりました。",
   "box": [
-   1490,
-   480,
-   1710,
-   710
+   1480,
+   440,
+   1720,
+   745
   ],
   "object_w": 135,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the glass panes inside the black iron lantern hanging on the wall so that they glow clearly warm YELLOW as if the lantern is lit, same shape and size. The black metal frame, the wall and everything else stay exactly the same."
+  "prompt": "Edit this picture-book illustration: redraw ONLY the black iron hanging lantern so that it becomes clearly much slimmer and taller: its width about two thirds of the current width (visibly narrow) and its height about ten percent taller, the roof, the hanging ring at the top, the glass panes and the thick dark outlines kept in the same style, hung from the same ring at the same place. Fill the space left on both sides with the wooden wall behind it, exactly as the wall looks around. Nothing else changes."
  },
  {
   "q": 10,

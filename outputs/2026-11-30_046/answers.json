@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 286,
+   "outside_box_pixels_diff_gt15": 275,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -130,39 +130,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "ベンチが水色",
-     "line": "右下の、ベンチが、水色に、なりました。",
+     "type": "なくなる",
+     "label": "棚の本がない",
+     "line": "上の、棚の、茶色い本が、なくなりました。",
      "box_px": [
-      1570,
-      1590,
-      1840,
-      2010
+      590,
+      215,
+      780,
+      345
      ],
      "box_screen": [
-      812,
-      822,
-      952,
-      1040
+      305,
+      111,
+      403,
+      178
      ],
      "circle_a_screen": [
-      812,
-      822,
-      952,
-      1040
+      305,
+      111,
+      403,
+      178
      ],
      "circle_b_screen": [
-      812,
-      822,
-      952,
-      1040
+      305,
+      111,
+      403,
+      178
      ],
-     "object_w_px": 240,
-     "object_picture_width_pct": 12.93,
-     "object_screen_width_pct": 6.47,
-     "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "2",
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 645,
+   "outside_box_pixels_diff_gt15": 653,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -227,39 +227,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ストーブが青",
-     "line": "まん中の、ストーブが、青く、なりました。",
+     "type": "なくなる",
+     "label": "麻袋がない",
+     "line": "左の、麻袋が、なくなりました。",
      "box_px": [
-      925,
-      820,
-      1175,
-      1255
+      0,
+      950,
+      200,
+      1210
      ],
      "box_screen": [
-      478,
-      424,
-      608,
-      649
+      0,
+      491,
+      103,
+      626
      ],
      "circle_a_screen": [
-      478,
-      424,
-      608,
-      649
+      0,
+      491,
+      103,
+      626
      ],
      "circle_b_screen": [
-      478,
-      424,
-      608,
-      649
+      0,
+      491,
+      103,
+      626
      ],
-     "object_w_px": 220,
-     "object_picture_width_pct": 11.85,
-     "object_screen_width_pct": 5.93,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 974,
+   "outside_box_pixels_diff_gt15": 1917,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -400,39 +400,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "トレーが黄色",
-     "line": "左の、トレーが、黄色に、なりました。",
+     "type": "大きさ",
+     "label": "ヒーターが大きい",
+     "line": "右の、ヒーターが、大きく、なりました。",
      "box_px": [
-      88,
-      1185,
-      662,
-      1473
+      1560,
+      1140,
+      1856,
+      1660
      ],
      "box_screen": [
-      46,
-      613,
-      342,
-      762
+      807,
+      590,
+      960,
+      859
      ],
      "circle_a_screen": [
-      46,
-      613,
-      342,
-      762
+      807,
+      590,
+      960,
+      859
      ],
      "circle_b_screen": [
-      46,
-      613,
-      342,
-      762
+      807,
+      590,
+      960,
+      859
      ],
-     "object_w_px": 450,
-     "object_picture_width_pct": 24.25,
-     "object_screen_width_pct": 12.12,
-     "in_level_range": false,
+     "object_w_px": 220,
+     "object_picture_width_pct": 11.85,
+     "object_screen_width_pct": 5.93,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -454,14 +454,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 996,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 797,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "ヘルメットが紫",
-     "line": "右の、ヘルメットが、紫に、なりました。",
+     "type": "なくなる",
+     "label": "ヘルメットがない",
+     "line": "バイクの、ヘルメットが、なくなりました。",
      "box_px": [
       1330,
       1100,
@@ -486,12 +486,12 @@
       817,
       683
      ],
-     "object_w_px": 170,
-     "object_picture_width_pct": 9.16,
-     "object_screen_width_pct": 4.58,
-     "in_level_range": true,
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1144,
+   "outside_box_pixels_diff_gt15": 583,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -632,9 +632,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "かごが青",
-     "line": "右下の、かごが、青く、なりました。",
+     "type": "なくなる",
+     "label": "かごの中身がない",
+     "line": "右下の、かごの、中身が、なくなりました。",
      "box_px": [
       1327,
       1640,
@@ -659,12 +659,12 @@
       897,
       972
      ],
-     "object_w_px": 400,
-     "object_picture_width_pct": 21.55,
-     "object_screen_width_pct": 10.78,
+     "object_w_px": 330,
+     "object_picture_width_pct": 17.78,
+     "object_screen_width_pct": 8.89,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -724,44 +724,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 153,
+   "outside_box_pixels_diff_gt15": 244,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "傘立てが水色",
-     "line": "右下の、傘立てが、水色に、なりました。",
+     "type": "大きさ",
+     "label": "トレーが大きい",
+     "line": "机の、トレーが、大きく、なりました。",
      "box_px": [
-      1480,
-      1440,
-      1800,
-      2088
+      1330,
+      930,
+      1700,
+      1130
      ],
      "box_screen": [
-      766,
-      745,
-      931,
-      1080
+      688,
+      481,
+      879,
+      584
      ],
      "circle_a_screen": [
-      766,
-      745,
-      931,
-      1080
+      688,
+      481,
+      879,
+      584
      ],
      "circle_b_screen": [
-      766,
-      745,
-      931,
-      1080
+      688,
+      481,
+      879,
+      584
      ],
-     "object_w_px": 290,
-     "object_picture_width_pct": 15.62,
-     "object_screen_width_pct": 7.81,
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -859,7 +859,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 882,
+   "outside_box_pixels_diff_gt15": 681,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -902,39 +902,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "木箱が水色",
-     "line": "右の、木箱が、水色に、なりました。",
+     "type": "大きさ",
+     "label": "棚の箱が大きい",
+     "line": "上の、棚の、小さな箱が、大きく、なりました。",
      "box_px": [
-      1600,
-      1190,
-      1856,
-      1640
+      1400,
+      30,
+      1700,
+      260
      ],
      "box_screen": [
-      828,
-      616,
-      960,
-      848
+      724,
+      16,
+      879,
+      134
      ],
      "circle_a_screen": [
-      828,
-      616,
-      960,
-      848
+      724,
+      16,
+      879,
+      134
      ],
      "circle_b_screen": [
-      828,
-      616,
-      960,
-      848
+      724,
+      16,
+      879,
+      134
      ],
-     "object_w_px": 240,
-     "object_picture_width_pct": 12.93,
-     "object_screen_width_pct": 6.47,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "2",
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,7 +994,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 331,
+   "outside_box_pixels_diff_gt15": 246,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1075,39 +1075,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "プラグが青",
-     "line": "右の、プラグが、青く、なりました。",
+     "type": "数",
+     "label": "巻き紙が2本",
+     "line": "かごの、巻き紙が、2本に、なりました。",
      "box_px": [
-      1745,
-      1385,
-      1850,
-      1550
+      1085,
+      790,
+      1330,
+      1090
      ],
      "box_screen": [
-      903,
-      716,
-      957,
-      802
+      561,
+      409,
+      688,
+      564
      ],
      "circle_a_screen": [
-      903,
-      716,
-      957,
-      802
+      561,
+      409,
+      688,
+      564
      ],
      "circle_b_screen": [
-      903,
-      716,
-      957,
-      802
+      561,
+      409,
+      688,
+      564
      ],
-     "object_w_px": 100,
-     "object_picture_width_pct": 5.39,
-     "object_screen_width_pct": 2.69,
-     "in_level_range": false,
+     "object_w_px": 115,
+     "object_picture_width_pct": 6.2,
+     "object_screen_width_pct": 3.1,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 706,
+   "outside_box_pixels_diff_gt15": 756,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "手紙のひもがピンク",
-     "line": "左の、手紙の、ひもが、ピンクに、なりました。",
+     "type": "なくなる",
+     "label": "手紙のひもがない",
+     "line": "左の、手紙の、ひもが、なくなりました。",
      "box_px": [
-      650,
-      980,
-      810,
-      1110
+      640,
+      970,
+      900,
+      1140
      ],
      "box_screen": [
-      336,
-      507,
-      419,
-      574
+      331,
+      502,
+      466,
+      590
      ],
      "circle_a_screen": [
-      336,
-      507,
-      419,
-      574
+      331,
+      502,
+      466,
+      590
      ],
      "circle_b_screen": [
-      336,
-      507,
-      419,
-      574
+      331,
+      502,
+      466,
+      590
      ],
      "object_w_px": 110,
      "object_picture_width_pct": 5.93,
      "object_screen_width_pct": 2.96,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1264,44 +1264,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 451,
+   "outside_box_pixels_diff_gt15": 299,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "タオルが黄色",
-     "line": "左上の、タオルが、黄色に、なりました。",
+     "type": "大きさ",
+     "label": "タオルが長い",
+     "line": "左上の、タオルが、長く、なりました。",
      "box_px": [
       40,
       310,
       200,
-      870
+      980
      ],
      "box_screen": [
       21,
       160,
       103,
-      450
+      507
      ],
      "circle_a_screen": [
       21,
       160,
       103,
-      450
+      507
      ],
      "circle_b_screen": [
       21,
       160,
       103,
-      450
+      507
      ],
      "object_w_px": 140,
      "object_picture_width_pct": 7.54,
      "object_screen_width_pct": 3.77,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1345,9 +1345,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "小箱が青",
-     "line": "上の、小箱が、青く、なりました。",
+     "type": "模様",
+     "label": "小箱に花もよう",
+     "line": "上の、小箱に、花もようが、つきました。",
      "box_px": [
       1005,
       70,
@@ -1377,7 +1377,7 @@
      "object_screen_width_pct": 2.96,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }

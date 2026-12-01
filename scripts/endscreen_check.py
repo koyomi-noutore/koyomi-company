@@ -2,7 +2,7 @@
 
 video.mp4 の最後の20秒から数コマ取り（ffmpeg -loglevel error）、季節の背景（scripts/endscreen_template.py で作り直したもの）と比べる：
   ① 動画が25秒以上（YouTube の終了画面の条件）
-  ② 枠（video_left・video_right）と丸（subscribe）の中が背景のまま（紺色の枠の中・白い丸の中に、ほかの画素が無い）
+  ② 枠（video_left・video_right）の中が背景のまま（紺色の枠の中に、ほかの画素が無い）。2026-12-01：登録の丸はなくした（丸のある古い終了画面は③で不合格になる）
   ③ 字幕（白い字・縁取り）やほかの文字・絵が subtitle_zone の外に出ていない（zone の外は背景と同じ）
 季節は回のフォルダの plan.json／problem.json の theme・season から。分からないときは season_theme.json の全テーマから一番近いもの。
 
@@ -61,8 +61,6 @@ def masks():
     for k in ("video_left", "video_right"):
         x0, y0, x1, y1 = ES.SPEC[k]["box"]
         inside[k] = (xx >= x0 + 12) & (xx < x1 - 12) & (yy >= y0 + 12) & (yy < y1 - 12)
-    (cx, cy), r = ES.SPEC["subscribe"]["center"], ES.SPEC["subscribe"]["diameter"] / 2
-    inside["subscribe"] = (xx - cx) ** 2 + (yy - cy) ** 2 <= (r - 10) ** 2
     x0, y0, x1, y1 = ES.SPEC["subtitle_zone"]["box"]
     zone = (xx >= x0 - 4) & (xx < x1 + 4) & (yy >= y0 - 4) & (yy < y1 + 4)
     return inside, ~zone

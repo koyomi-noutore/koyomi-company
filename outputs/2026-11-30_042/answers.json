@@ -265,7 +265,7 @@
     },
     {
      "id": 3,
-     "type": "一部欠け",
+     "type": "なくなる",
      "label": "門柱のかぶり雪がない",
      "line": "左上の、門柱の、雪が、なくなりました。",
      "box_px": [
@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 576,
+   "outside_box_pixels_diff_gt15": 1046,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -400,39 +400,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "かごが紺",
-     "line": "まん中の、かごが、紺色に、なりました。",
+     "type": "大きさ",
+     "label": "ねぎが長い",
+     "line": "左の、かごのねぎが、長く、なりました。",
      "box_px": [
-      930,
-      900,
-      1520,
-      1565
+      800,
+      918,
+      1150,
+      1240
      ],
      "box_screen": [
-      481,
-      466,
-      786,
-      809
+      414,
+      475,
+      595,
+      641
      ],
      "circle_a_screen": [
-      481,
-      466,
-      786,
-      809
+      414,
+      475,
+      595,
+      641
      ],
      "circle_b_screen": [
-      481,
-      466,
-      786,
-      809
+      414,
+      475,
+      595,
+      641
      ],
-     "object_w_px": 500,
-     "object_picture_width_pct": 26.94,
-     "object_screen_width_pct": 13.47,
+     "object_w_px": 350,
+     "object_picture_width_pct": 18.86,
+     "object_screen_width_pct": 9.43,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "4",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -454,44 +454,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 378,
+   "outside_box_pixels_diff_gt15": 233,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "前かけが紫",
-     "line": "右の、前かけが、紫に、なりました。",
+     "type": "大きさ",
+     "label": "前かけが大きい",
+     "line": "右の、前かけが、大きく、なりました。",
      "box_px": [
-      1133,
+      1086,
       1072,
-      1367,
-      1290
+      1414,
+      1377
      ],
      "box_screen": [
-      586,
+      562,
       554,
-      707,
-      667
+      731,
+      712
      ],
      "circle_a_screen": [
-      586,
+      562,
       554,
-      707,
-      667
+      731,
+      712
      ],
      "circle_b_screen": [
-      586,
+      562,
       554,
-      707,
-      667
+      731,
+      712
      ],
-     "object_w_px": 170,
-     "object_picture_width_pct": 9.16,
-     "object_screen_width_pct": 4.58,
-     "in_level_range": true,
+     "object_w_px": 328,
+     "object_picture_width_pct": 17.67,
+     "object_screen_width_pct": 8.84,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -535,7 +535,7 @@
     },
     {
      "id": 3,
-     "type": "一部欠け",
+     "type": "なくなる",
      "label": "積み石の頂がない",
      "line": "右下の、積み石の、上の石が、なくなりました。",
      "box_px": [
@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 528,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 42,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
@@ -767,77 +767,77 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "杖が青",
-     "line": "左の、杖が、青く、なりました。",
+     "type": "なくなる",
+     "label": "右の小さな家がない",
+     "line": "右上の、遠くの小さな家が、なくなりました。",
      "box_px": [
-      660,
-      1180,
-      870,
-      1830
+      1630,
+      530,
+      1775,
+      635
      ],
      "box_screen": [
-      341,
-      610,
-      450,
-      947
+      843,
+      274,
+      918,
+      328
      ],
      "circle_a_screen": [
-      341,
-      610,
-      450,
-      947
+      843,
+      274,
+      918,
+      328
      ],
      "circle_b_screen": [
-      341,
-      610,
-      450,
-      947
+      843,
+      274,
+      918,
+      328
      ],
-     "object_w_px": 80,
-     "object_picture_width_pct": 4.31,
-     "object_screen_width_pct": 2.16,
+     "object_w_px": 135,
+     "object_picture_width_pct": 7.27,
+     "object_screen_width_pct": 3.64,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "2",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "棚の缶が紺",
-     "line": "左上の、棚の缶が、紺色に、なりました。",
+     "type": "大きさ",
+     "label": "棚の缶が大きい",
+     "line": "左上の、棚の缶が、大きく、なりました。",
      "box_px": [
       330,
-      480,
-      530,
+      400,
+      640,
       600
      ],
      "box_screen": [
       171,
-      248,
-      274,
+      207,
+      331,
       310
      ],
      "circle_a_screen": [
       171,
-      248,
-      274,
+      207,
+      331,
       310
      ],
      "circle_b_screen": [
       171,
-      248,
-      274,
+      207,
+      331,
       310
      ],
-     "object_w_px": 150,
-     "object_picture_width_pct": 8.08,
-     "object_screen_width_pct": 4.04,
-     "in_level_range": true,
+     "object_w_px": 310,
+     "object_picture_width_pct": 16.7,
+     "object_screen_width_pct": 8.35,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -859,44 +859,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1256,
+   "outside_box_pixels_diff_gt15": 895,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "一部欠け",
-     "label": "キャベツの雪化粧がない",
-     "line": "右の、キャベツの雪が、なくなりました。",
+     "type": "大きさ",
+     "label": "手前の左のキャベツが大きい",
+     "line": "左の、畑のキャベツが、大きく、なりました。",
      "box_px": [
-      1640,
-      1020,
-      1850,
-      1250
+      0,
+      995,
+      279,
+      1256
      ],
      "box_screen": [
-      848,
-      528,
-      957,
-      647
+      0,
+      515,
+      144,
+      650
      ],
      "circle_a_screen": [
-      848,
-      528,
-      957,
-      647
+      0,
+      515,
+      144,
+      650
      ],
      "circle_b_screen": [
-      848,
-      528,
-      957,
-      647
+      0,
+      515,
+      144,
+      650
      ],
-     "object_w_px": 200,
-     "object_picture_width_pct": 10.78,
-     "object_screen_width_pct": 5.39,
+     "object_w_px": 279,
+     "object_picture_width_pct": 15.03,
+     "object_screen_width_pct": 7.52,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "5",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,44 +994,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 881,
+   "outside_box_pixels_diff_gt15": 734,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "鈴が青",
-     "line": "まん中の、自転車の鈴が、青く、なりました。",
+     "type": "大きさ",
+     "label": "鈴が大きい",
+     "line": "まん中の、自転車の鈴が、大きく、なりました。",
      "box_px": [
-      800,
-      905,
-      900,
-      985
+      765,
+      877,
+      935,
+      1013
      ],
      "box_screen": [
-      414,
-      468,
-      466,
-      509
+      396,
+      454,
+      484,
+      524
      ],
      "circle_a_screen": [
-      414,
-      468,
-      466,
-      509
+      396,
+      454,
+      484,
+      524
      ],
      "circle_b_screen": [
-      414,
-      468,
-      466,
-      509
+      396,
+      454,
+      484,
+      524
      ],
      "object_w_px": 70,
      "object_picture_width_pct": 3.77,
      "object_screen_width_pct": 1.89,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 227,
+   "outside_box_pixels_diff_gt15": 172,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "巾着が水色",
-     "line": "まん中の、巾着が、水色に、なりました。",
+     "type": "大きさ",
+     "label": "巾着が大きい",
+     "line": "まん中の、巾着が、大きく、なりました。",
      "box_px": [
-      1016,
+      994,
       1140,
-      1123,
-      1382
+      1144,
+      1479
      ],
      "box_screen": [
-      526,
+      514,
       590,
-      581,
-      715
+      592,
+      765
      ],
      "circle_a_screen": [
-      526,
+      514,
       590,
-      581,
-      715
+      592,
+      765
      ],
      "circle_b_screen": [
-      526,
+      514,
       590,
-      581,
-      715
+      592,
+      765
      ],
      "object_w_px": 100,
      "object_picture_width_pct": 5.39,
      "object_screen_width_pct": 2.69,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 311,
+   "outside_box_pixels_diff_gt15": 460,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1307,39 +1307,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "家の窓が青",
-     "line": "右上の、遠くの家の窓が、青く、なりました。",
+     "type": "大きさ",
+     "label": "斧の刃が大きい",
+     "line": "切り株の、斧の刃が、大きく、なりました。",
      "box_px": [
-      1290,
-      700,
-      1480,
-      785
+      320,
+      1430,
+      480,
+      1610
      ],
      "box_screen": [
-      667,
-      362,
-      766,
-      406
+      166,
+      740,
+      248,
+      833
      ],
      "circle_a_screen": [
-      667,
-      362,
-      766,
-      406
+      166,
+      740,
+      248,
+      833
      ],
      "circle_b_screen": [
-      667,
-      362,
-      766,
-      406
+      166,
+      740,
+      248,
+      833
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
-     "in_level_range": true,
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },

@@ -2,8 +2,8 @@
 
 長尺の仕組み（ep_video.py・text_long.py（sil_long も）・mushi_long.py。combine_episodes.py は make_episode→ep_video を通る）は、
 動画の最後の DURATION 秒（20秒）を frame() の画面にする。種類によって変えない。
-  - 背景：季節の背景色（season_theme.json の bg）に、見出し・2つの枠（紺色）・ラベル・登録の丸を描いたもの（位置は SPEC＝assets/endscreen/endscreen_spec.json）。
-  - こよみ先生の声の字幕は、subtitle_zone の中にだけ出す（白い字・縁取り）。枠と丸の中には何も置かない（こよみ先生の絵も出さない）。
+  - 背景：季節の背景色（season_theme.json の bg）に、見出し・2つの枠（紺色）・ラベルを描いたもの（登録の丸は 2026-12-01 になくした）（位置は SPEC＝assets/endscreen/endscreen_spec.json）。
+  - こよみ先生の声の字幕は、subtitle_zone の中にだけ出す（白い字・縁取り）。枠の中には何も置かない（こよみ先生の絵も出さない）。
 
     import endscreen_template as ES
     im = ES.frame(theme="winter_A", subtitle="チャンネル登録とベルで…")   # 1920×1080 の RGB
@@ -35,10 +35,9 @@ SPEC = {
  "frame": [1920, 1080],
  "heading": {"box": [160, 50, 1760, 190], "text": "つづけて 頭の体操しませんか？"},
  "video_left": {"box": [150, 230, 870, 635], "studio": "動画（視聴者に最適）"},
- "video_right": {"box": [1050, 230, 1770, 635], "studio": "動画（最新のアップロード）"},
- "label_left": {"box": [150, 645, 870, 715], "text": "つぎの おすすめ"},
- "label_right": {"box": [1050, 645, 1770, 715], "text": "いちばん 新しい動画"},
- "subscribe": {"center": [960, 790], "diameter": 170, "studio": "チャンネル登録"},
+ "video_right": {"box": [1050, 230, 1770, 635], "studio": "再生リスト「間違い探し｜毎日の脳トレ」"},
+ "label_left": {"box": [150, 645, 870, 715], "text": "次のおすすめ"},
+ "label_right": {"box": [1050, 645, 1770, 715], "text": "ぜんぶまとめて"},
  "subtitle_zone": {"box": [120, 910, 1800, 1060], "note": "こよみ先生の声の字幕だけを置く。ほかの文字は置かない"},
  "duration_sec": 20
 }
@@ -89,11 +88,7 @@ def draw(guide=False, bg=(236, 242, 248), ink=(30, 40, 60), dot=WHITE):
     for k in ['label_left', 'label_right']:
         x0, y0, x1, y1 = SPEC[k]['box']; t = SPEC[k]['text']; ft = f(54); w, b = tw(t, ft)
         d.text(((x0 + x1) // 2 - w // 2 - b[0], y0 + 8 - b[1]), t, font=ft, fill=tuple(ink))
-    cx, cy = SPEC['subscribe']['center']; r = SPEC['subscribe']['diameter'] // 2
-    d.ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=RED)
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHITE)
-    if guide:
-        ft2 = f(30); t = '登録'; w2, b2 = tw(t, ft2); d.text((cx - w2 // 2 - b2[0], cy - 18), t, font=ft2, fill=RED)
+    if guide:   # 2026-12-01 CEO：登録の丸はなくした（Studio の登録ボタンが枠に重なるため）
         x0, y0, x1, y1 = SPEC['subtitle_zone']['box']
         for xx in range(x0, x1, 30): d.line((xx, y0, xx + 15, y0), fill=(120, 120, 120), width=3); d.line((xx, y1, xx + 15, y1), fill=(120, 120, 120), width=3)
         ft2 = f(40); t = '字幕のスペース（こよみ先生の声）'; w2, b2 = tw(t, ft2); d.text(((x0 + x1) // 2 - w2 // 2, y0 + 45), t, font=ft2, fill=(120, 120, 120))

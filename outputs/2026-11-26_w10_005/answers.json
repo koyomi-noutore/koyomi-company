@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1002,
+   "outside_box_pixels_diff_gt15": 1579,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -130,9 +130,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "豆腐が黄色",
-     "line": "豆腐が、黄色になりました。",
+     "type": "形",
+     "label": "豆腐が三角",
+     "line": "豆腐が、三角になりました。",
      "box_px": [
       19,
       900,
@@ -162,7 +162,7 @@
      "object_screen_width_pct": 9.29,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -184,8 +184,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 110,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 47,
+   "outside_box_max_distance_px": 5.0,
    "answers": [
     {
      "id": 1,
@@ -265,39 +265,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "腰かけが緑",
-     "line": "左の腰かけが、緑になりました。",
+     "type": "形",
+     "label": "腰かけの脚が長い",
+     "line": "腰かけの脚が、長くなりました。",
      "box_px": [
       90,
       1215,
       500,
-      1625
+      1735
      ],
      "box_screen": [
       47,
       628,
       259,
-      841
+      897
      ],
      "circle_a_screen": [
       47,
       628,
       259,
-      841
+      897
      ],
      "circle_b_screen": [
       47,
       628,
       259,
-      841
+      897
      ],
      "object_w_px": 370,
      "object_picture_width_pct": 19.94,
      "object_screen_width_pct": 9.97,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -319,8 +319,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 38,
-   "outside_box_max_distance_px": 2.0,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
    "answers": [
     {
      "id": 1,
@@ -400,36 +400,36 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "白菜が赤",
-     "line": "白菜が、赤くなりました。",
+     "type": "形",
+     "label": "とっくりが太い",
+     "line": "とっくりが、太くなりました。",
      "box_px": [
-      880,
-      900,
-      1070,
-      995
+      1380,
+      620,
+      1690,
+      1010
      ],
      "box_screen": [
-      455,
-      466,
-      553,
-      515
+      714,
+      321,
+      874,
+      522
      ],
      "circle_a_screen": [
-      455,
-      466,
-      553,
-      515
+      714,
+      321,
+      874,
+      522
      ],
      "circle_b_screen": [
-      455,
-      466,
-      553,
-      515
+      714,
+      321,
+      874,
+      522
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
+     "object_w_px": 216,
+     "object_picture_width_pct": 11.64,
+     "object_screen_width_pct": 5.82,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -454,8 +454,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1002,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 1227,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -464,25 +464,25 @@
      "line": "薪の束が、なくなりました。",
      "box_px": [
       1100,
-      1300,
+      1312,
       1660,
       1800
      ],
      "box_screen": [
       569,
-      672,
+      679,
       859,
       931
      ],
      "circle_a_screen": [
       569,
-      672,
+      679,
       859,
       931
      ],
      "circle_b_screen": [
       569,
-      672,
+      679,
       859,
       931
      ],
@@ -497,39 +497,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ひしゃくがピンク",
-     "line": "右のひしゃくが、ピンクになりました。",
+     "type": "形",
+     "label": "かけ板が長い",
+     "line": "かけ板が、長くなりました。",
      "box_px": [
-      1400,
-      500,
-      1670,
-      1120
+      1356,
+      430,
+      1700,
+      592
      ],
      "box_screen": [
-      724,
-      259,
-      864,
-      579
+      701,
+      222,
+      879,
+      306
      ],
      "circle_a_screen": [
-      724,
-      259,
-      864,
-      579
+      701,
+      222,
+      879,
+      306
      ],
      "circle_b_screen": [
-      724,
-      259,
-      864,
-      579
+      701,
+      222,
+      879,
+      306
      ],
-     "object_w_px": 200,
-     "object_picture_width_pct": 10.78,
-     "object_screen_width_pct": 5.39,
-     "in_level_range": true,
+     "object_w_px": 290,
+     "object_picture_width_pct": 15.62,
+     "object_screen_width_pct": 7.81,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -589,44 +589,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 238,
+   "outside_box_pixels_diff_gt15": 283,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "びんが赤",
-     "line": "右のびんが、赤くなりました。",
+     "type": "大きさ",
+     "label": "びんが大きい",
+     "line": "びんが、大きくなりました。",
      "box_px": [
-      1541,
-      1172,
-      1770,
-      1538
+      1498,
+      1066,
+      1813,
+      1552
      ],
      "box_screen": [
-      797,
-      606,
-      916,
-      796
+      775,
+      551,
+      938,
+      803
      ],
      "circle_a_screen": [
-      797,
-      606,
-      916,
-      796
+      775,
+      551,
+      938,
+      803
      ],
      "circle_b_screen": [
-      797,
-      606,
-      916,
-      796
+      775,
+      551,
+      938,
+      803
      ],
-     "object_w_px": 217,
-     "object_picture_width_pct": 11.69,
-     "object_screen_width_pct": 5.85,
-     "in_level_range": true,
+     "object_w_px": 291,
+     "object_picture_width_pct": 15.68,
+     "object_screen_width_pct": 7.84,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -670,39 +670,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "塩のつぼが青",
-     "line": "塩のつぼが、青くなりました。",
+     "type": "形",
+     "label": "塩のつぼが四角い",
+     "line": "塩のつぼが、四角になりました。",
      "box_px": [
-      484,
-      104,
-      673,
-      286
+      462,
+      92,
+      706,
+      302
      ],
      "box_screen": [
-      250,
-      54,
-      348,
-      148
+      239,
+      48,
+      365,
+      156
      ],
      "circle_a_screen": [
-      250,
-      54,
-      348,
-      148
+      239,
+      48,
+      365,
+      156
      ],
      "circle_b_screen": [
-      250,
-      54,
-      348,
-      148
+      239,
+      48,
+      365,
+      156
      ],
      "object_w_px": 177,
      "object_picture_width_pct": 9.54,
      "object_screen_width_pct": 4.77,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -724,7 +724,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 121,
+   "outside_box_pixels_diff_gt15": 122,
    "outside_box_max_distance_px": 8.0,
    "answers": [
     {
@@ -805,9 +805,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "植木鉢が白",
-     "line": "植木鉢が、白くなりました。",
+     "type": "形",
+     "label": "植木鉢が背高い",
+     "line": "植木鉢が、背高くなりました。",
      "box_px": [
       1600,
       755,
@@ -859,82 +859,82 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 0,
-   "outside_box_max_distance_px": 0.0,
+   "outside_box_pixels_diff_gt15": 46,
+   "outside_box_max_distance_px": 4.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "おちょこが赤",
-     "line": "白いおちょこが、赤くなりました。",
+     "type": "向き",
+     "label": "だるまが傾く",
+     "line": "だるまが、傾きました。",
      "box_px": [
-      405,
-      138,
-      564,
-      266
+      740,
+      30,
+      1030,
+      330
      ],
      "box_screen": [
-      209,
-      71,
-      292,
-      138
+      383,
+      16,
+      533,
+      171
      ],
      "circle_a_screen": [
-      209,
-      71,
-      292,
-      138
+      383,
+      16,
+      533,
+      171
      ],
      "circle_b_screen": [
-      209,
-      71,
-      292,
-      138
+      383,
+      16,
+      533,
+      171
      ],
-     "object_w_px": 143,
-     "object_picture_width_pct": 7.7,
-     "object_screen_width_pct": 3.85,
+     "object_w_px": 217,
+     "object_picture_width_pct": 11.69,
+     "object_screen_width_pct": 5.85,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "p",
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "はし置きが赤",
-     "line": "青いはし置きが、赤くなりました。",
+     "type": "大きさ",
+     "label": "はし置きが大きい",
+     "line": "はし置きが、大きくなりました。",
      "box_px": [
-      270,
-      1258,
-      479,
-      1358
+      219,
+      1208,
+      527,
+      1372
      ],
      "box_screen": [
-      140,
-      651,
-      248,
-      702
+      113,
+      625,
+      273,
+      710
      ],
      "circle_a_screen": [
-      140,
-      651,
-      248,
-      702
+      113,
+      625,
+      273,
+      710
      ],
      "circle_b_screen": [
-      140,
-      651,
-      248,
-      702
+      113,
+      625,
+      273,
+      710
      ],
-     "object_w_px": 193,
-     "object_picture_width_pct": 10.4,
-     "object_screen_width_pct": 5.2,
+     "object_w_px": 284,
+     "object_picture_width_pct": 15.3,
+     "object_screen_width_pct": 7.65,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "p",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,8 +994,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 19,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 2,
+   "outside_box_max_distance_px": 2.0,
    "answers": [
     {
      "id": 1,
@@ -1037,47 +1037,47 @@
     },
     {
      "id": 2,
-     "type": "入れ替え",
-     "label": "あんこが大根おろしに",
-     "line": "左のあんこが、大根おろしになりました。",
+     "type": "大きさ",
+     "label": "お皿が小さい",
+     "line": "重ねたお皿が、小さくなりました。",
      "box_px": [
-      260,
-      895,
+      90,
+      330,
       520,
-      1065
+      640
      ],
      "box_screen": [
-      134,
-      463,
+      47,
+      171,
       269,
-      551
+      331
      ],
      "circle_a_screen": [
-      134,
-      463,
+      47,
+      171,
       269,
-      551
+      331
      ],
      "circle_b_screen": [
-      134,
-      463,
+      47,
+      171,
       269,
-      551
+      331
      ],
-     "object_w_px": 250,
-     "object_picture_width_pct": 13.47,
-     "object_screen_width_pct": 6.73,
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "器が紫",
-     "line": "きな粉の器が、紫になりました。",
+     "type": "模様",
+     "label": "器に水玉模様",
+     "line": "器に、水玉模様がつきました。",
      "box_px": [
       1490,
       1035,
@@ -1107,7 +1107,7 @@
      "object_screen_width_pct": 7.06,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "4",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,14 +1129,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 208,
+   "outside_box_pixels_diff_gt15": 234,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "ガスの火が赤",
-     "line": "ガスの火が、赤くなりました。",
+     "type": "なくなる",
+     "label": "ガスの火がない",
+     "line": "ガスの火が、なくなりました。",
      "box_px": [
       790,
       1040,
@@ -1172,9 +1172,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "実が黄色",
-     "line": "赤い実が、黄色くなりました。",
+     "type": "大きさ",
+     "label": "植木の実が大きい",
+     "line": "植木の、赤い実が、大きくなりました。",
      "box_px": [
       1540,
       170,
