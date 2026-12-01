@@ -276,8 +276,12 @@ def numeric(out_dir, work):
     except ImportError:
         pass
     import picture_natural_check as _NC   # 2026-11-29 CEO緊急：白い面に物が並ぶ・左右対称の絵は止める（数値の一次チェック。最後は目で見る）
+    _ok = set()
+    if (out / "natural_ok.json").exists():   # 品質監査が目で見て自然と判定した絵（preflight と同じ扱い。2026-12-01）
+        _ok = set(json.loads((out / "natural_ok.json").read_text(encoding="utf-8")).get("files", []))
     for qa in sorted(out.glob("q*_a.png")):
-        blocking += _NC.image_problems(qa)
+        pr = _NC.image_problems(qa)
+        (problems if qa.name in _ok else blocking).extend((["（監査が目で自然と判定済み）"] if qa.name in _ok and pr else []) + pr)
     vj = work / "voice" / "voice.json"
     import ep_timeline as T
     problems += [f"読み・間：{p}" for p in T.readings_check(out / "readings_check.md")]
