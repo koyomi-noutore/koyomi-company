@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 781,
+   "outside_box_pixels_diff_gt15": 483,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -92,36 +92,36 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "戸棚の下のびんがない",
-     "line": "左の、戸棚の下の、びんが、なくなりました。",
+     "type": "形",
+     "label": "かごが四角い",
+     "line": "左の、かごが、四角く、なりました。",
      "box_px": [
-      860,
-      825,
+      70,
       1060,
-      950
+      490,
+      1335
      ],
      "box_screen": [
-      445,
-      427,
+      36,
       548,
-      491
+      253,
+      691
      ],
      "circle_a_screen": [
-      445,
-      427,
+      36,
       548,
-      491
+      253,
+      691
      ],
      "circle_b_screen": [
-      445,
-      427,
+      36,
       548,
-      491
+      253,
+      691
      ],
-     "object_w_px": 200,
-     "object_picture_width_pct": 10.78,
-     "object_screen_width_pct": 5.39,
+     "object_w_px": 390,
+     "object_picture_width_pct": 21.01,
+     "object_screen_width_pct": 10.51,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
