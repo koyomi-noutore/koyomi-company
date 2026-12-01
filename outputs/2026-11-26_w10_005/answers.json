@@ -319,8 +319,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 359,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
    "answers": [
     {
      "id": 1,
@@ -400,36 +400,36 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "白菜がない",
-     "line": "鍋の白菜が、なくなりました。",
+     "type": "形",
+     "label": "とっくりが太い",
+     "line": "とっくりが、太くなりました。",
      "box_px": [
-      880,
-      900,
-      1070,
-      995
+      1380,
+      620,
+      1690,
+      1010
      ],
      "box_screen": [
-      455,
-      466,
-      553,
-      515
+      714,
+      321,
+      874,
+      522
      ],
      "circle_a_screen": [
-      455,
-      466,
-      553,
-      515
+      714,
+      321,
+      874,
+      522
      ],
      "circle_b_screen": [
-      455,
-      466,
-      553,
-      515
+      714,
+      321,
+      874,
+      522
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
+     "object_w_px": 216,
+     "object_picture_width_pct": 11.64,
+     "object_screen_width_pct": 5.82,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -454,8 +454,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1437,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 866,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -497,38 +497,38 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "ひしゃくの柄が長い",
-     "line": "ひしゃくの柄が、長くなりました。",
+     "type": "大きさ",
+     "label": "ねこが小さい",
+     "line": "ねこが、小さくなりました。",
      "box_px": [
-      1400,
-      500,
-      1670,
-      1120
+      160,
+      1600,
+      540,
+      2088
      ],
      "box_screen": [
-      724,
-      259,
-      864,
-      579
+      83,
+      828,
+      279,
+      1080
      ],
      "circle_a_screen": [
-      724,
-      259,
-      864,
-      579
+      83,
+      828,
+      279,
+      1080
      ],
      "circle_b_screen": [
-      724,
-      259,
-      864,
-      579
+      83,
+      828,
+      279,
+      1080
      ],
-     "object_w_px": 200,
-     "object_picture_width_pct": 10.78,
-     "object_screen_width_pct": 5.39,
-     "in_level_range": true,
-     "in_safe_y": true,
+     "object_w_px": 258,
+     "object_picture_width_pct": 13.9,
+     "object_screen_width_pct": 6.95,
+     "in_level_range": false,
+     "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -672,7 +672,7 @@
      "id": 3,
      "type": "形",
      "label": "塩のつぼが四角い",
-     "line": "塩のつぼが、四角くなりました。",
+     "line": "塩のつぼが、四角になりました。",
      "box_px": [
       462,
       92,
@@ -859,43 +859,43 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 0,
-   "outside_box_max_distance_px": 0.0,
+   "outside_box_pixels_diff_gt15": 46,
+   "outside_box_max_distance_px": 4.0,
    "answers": [
     {
      "id": 1,
-     "type": "模様",
-     "label": "おちょこにしま模様",
-     "line": "おちょこに、しま模様がつきました。",
+     "type": "向き",
+     "label": "だるまが傾く",
+     "line": "だるまが、傾きました。",
      "box_px": [
-      405,
-      138,
-      564,
-      266
+      740,
+      30,
+      1030,
+      330
      ],
      "box_screen": [
-      209,
-      71,
-      292,
-      138
+      383,
+      16,
+      533,
+      171
      ],
      "circle_a_screen": [
-      209,
-      71,
-      292,
-      138
+      383,
+      16,
+      533,
+      171
      ],
      "circle_b_screen": [
-      209,
-      71,
-      292,
-      138
+      383,
+      16,
+      533,
+      171
      ],
-     "object_w_px": 143,
-     "object_picture_width_pct": 7.7,
-     "object_screen_width_pct": 3.85,
+     "object_w_px": 217,
+     "object_picture_width_pct": 11.69,
+     "object_screen_width_pct": 5.85,
      "in_level_range": false,
-     "in_safe_y": true,
+     "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -994,8 +994,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 13,
-   "outside_box_max_distance_px": 4.0,
+   "outside_box_pixels_diff_gt15": 2,
+   "outside_box_max_distance_px": 2.0,
    "answers": [
     {
      "id": 1,
@@ -1037,39 +1037,39 @@
     },
     {
      "id": 2,
-     "type": "入れ替え",
-     "label": "あんこが大根おろしに",
-     "line": "左のあんこが、大根おろしになりました。",
+     "type": "大きさ",
+     "label": "たらいが小さい",
+     "line": "たらいが、小さくなりました。",
      "box_px": [
-      260,
-      895,
-      520,
-      1065
+      120,
+      1620,
+      700,
+      2040
      ],
      "box_screen": [
-      134,
-      463,
-      269,
-      551
+      62,
+      838,
+      362,
+      1055
      ],
      "circle_a_screen": [
-      134,
-      463,
-      269,
-      551
+      62,
+      838,
+      362,
+      1055
      ],
      "circle_b_screen": [
-      134,
-      463,
-      269,
-      551
+      62,
+      838,
+      362,
+      1055
      ],
-     "object_w_px": 250,
-     "object_picture_width_pct": 13.47,
-     "object_screen_width_pct": 6.73,
+     "object_w_px": 475,
+     "object_picture_width_pct": 25.59,
+     "object_screen_width_pct": 12.8,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },

@@ -51,10 +51,10 @@
  {
   "q": 3,
   "id": 3,
-  "type": "なくなる",
-  "label": "白菜がない",
-  "line": "鍋の白菜が、なくなりました。",
-  "voice": "なべの、はくさいが、なくなりました。",
+  "type": "形",
+  "label": "とっくりが太い",
+  "line": "とっくりが、太くなりました。",
+  "voice": "とっくりが、ふとく、なりました。",
   "box": [
    880,
    900,
@@ -62,7 +62,7 @@
    995
   ],
   "object_w": 190,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the large pale light-green leafy cabbage leaf at the top centre-right of the food inside the pot (to the right of the dark green spinach and above the orange carrot slice) so that it becomes clearly RED, same shape and outlines. The spinach, carrot, tofu, mushroom, other vegetables, broth and everything else stay exactly the same."
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
   "q": 4,
@@ -83,10 +83,10 @@
  {
   "q": 4,
   "id": 2,
-  "type": "形",
-  "label": "ひしゃくの柄が長い",
-  "line": "ひしゃくの柄が、長くなりました。",
-  "voice": "ひしゃくの、えが、ながく、なりました。",
+  "type": "大きさ",
+  "label": "ねこが小さい",
+  "line": "ねこが、小さくなりました。",
+  "voice": "ねこが、ちいさく、なりました。",
   "box": [
    1400,
    500,
@@ -133,8 +133,8 @@
   "id": 3,
   "type": "形",
   "label": "塩のつぼが四角い",
-  "line": "塩のつぼが、四角くなりました。",
-  "voice": "しおの、つぼが、しかく、なりました。",
+  "line": "塩のつぼが、四角になりました。",
+  "voice": "しおの、つぼが、しかくに、なりました。",
   "box": [
    484,
    104,
@@ -179,10 +179,10 @@
  {
   "q": 7,
   "id": 1,
-  "type": "模様",
-  "label": "おちょこにしま模様",
-  "line": "おちょこに、しま模様がつきました。",
-  "voice": "おちょこに、しまもようが、つきました。",
+  "type": "向き",
+  "label": "だるまが傾く",
+  "line": "だるまが、傾きました。",
+  "voice": "だるまが、かたむきました。",
   "box": [
    405,
    138,
@@ -206,6 +206,15 @@
    1372
   ],
   "object_w": 284,
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
+ },
+ {
+  "q": 8,
+  "id": 2,
+  "label": "たらいが小さい",
+  "line": "たらいが、小さくなりました。",
+  "voice": "たらいが、ちいさく、なりました。",
+  "type": "大きさ",
   "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
