@@ -1,15 +1,18 @@
 {
- "video_id": "IJj0uh21YaU",
- "url": "https://youtu.be/IJj0uh21YaU",
- "studio": "https://studio.youtube.com/video/IJj0uh21YaU/edit",
+ "video_id": "mXkgq4tOPsQ",
+ "url": "https://youtu.be/mXkgq4tOPsQ",
+ "studio": "https://studio.youtube.com/video/mXkgq4tOPsQ/edit",
  "privacy": "private",
  "title": "【間違い探し】高齢者の認知症予防｜冬の居間の編み物 全10問",
  "thumbnail": true,
  "short": false,
  "category": "27",
  "playlists": [
-  "間違い探し｜毎日の脳トレ",
-  "冬の間違い探し"
+  "冬の間違い探し",
+  "間違い探し｜毎日の脳トレ"
  ],
- "publishAt": null
+ "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
+ "publishAt": "2026-12-20T22:30:00Z",
+ "replaced": "IJj0uh21YaU",
+ "ending_style": "2026-12-01"
 }
