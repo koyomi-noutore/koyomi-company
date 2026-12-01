@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 483,
+   "outside_box_pixels_diff_gt15": 451,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -92,36 +92,36 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "かごが四角い",
-     "line": "左の、かごが、四角く、なりました。",
+     "type": "増える",
+     "label": "戸棚の茶わんが増える",
+     "line": "左の、戸棚の、茶わんが、増えました。",
      "box_px": [
-      70,
-      1060,
-      490,
-      1335
+      860,
+      650,
+      1030,
+      810
      ],
      "box_screen": [
-      36,
-      548,
-      253,
-      691
+      445,
+      336,
+      533,
+      419
      ],
      "circle_a_screen": [
-      36,
-      548,
-      253,
-      691
+      445,
+      336,
+      533,
+      419
      ],
      "circle_b_screen": [
-      36,
-      548,
-      253,
-      691
+      445,
+      336,
+      533,
+      419
      ],
-     "object_w_px": 390,
-     "object_picture_width_pct": 21.01,
-     "object_screen_width_pct": 10.51,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
