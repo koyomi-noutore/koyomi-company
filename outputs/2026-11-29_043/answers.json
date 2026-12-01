@@ -319,7 +319,7 @@
     2056
    ],
    "scale_to_screen": 0.53333,
-   "outside_box_pixels_diff_gt15": 1148,
+   "outside_box_pixels_diff_gt15": 1990,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -366,28 +366,28 @@
      "label": "小屋の入口が大きい",
      "line": "小屋の、入口が、大きく、なりました。",
      "box_px": [
-      600,
-      310,
-      830,
-      590
+      560,
+      300,
+      880,
+      640
      ],
      "box_screen": [
-      305,
-      149,
-      428,
-      298
+      284,
+      143,
+      454,
+      325
      ],
      "circle_a_screen": [
-      305,
-      149,
-      428,
-      298
+      284,
+      143,
+      454,
+      325
      ],
      "circle_b_screen": [
-      305,
-      149,
-      428,
-      298
+      284,
+      143,
+      454,
+      325
      ],
      "object_w_px": 200,
      "object_picture_width_pct": 11.11,
@@ -1129,8 +1129,8 @@
     1971
    ],
    "scale_to_screen": 0.58252,
-   "outside_box_pixels_diff_gt15": 196,
-   "outside_box_max_distance_px": 6.0,
+   "outside_box_pixels_diff_gt15": 158,
+   "outside_box_max_distance_px": 3.0,
    "answers": [
     {
      "id": 1,
@@ -1211,35 +1211,35 @@
     {
      "id": 3,
      "type": "増える",
-     "label": "ベンチにスズメが増える",
-     "line": "ベンチに、スズメが、増えました。",
+     "label": "ベンチに水筒が増える",
+     "line": "ベンチに、水筒が、増えました。",
      "box_px": [
-      430,
-      1250,
-      590,
-      1395
+      520,
+      1420,
+      720,
+      1680
      ],
      "box_screen": [
-      190,
-      660,
-      283,
-      744
+      242,
+      759,
+      359,
+      910
      ],
      "circle_a_screen": [
-      190,
-      660,
-      283,
-      744
+      242,
+      759,
+      359,
+      910
      ],
      "circle_b_screen": [
-      190,
-      660,
-      283,
-      744
+      242,
+      759,
+      359,
+      910
      ],
-     "object_w_px": 120,
-     "object_picture_width_pct": 7.28,
-     "object_screen_width_pct": 3.64,
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.89,
+     "object_screen_width_pct": 3.94,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
