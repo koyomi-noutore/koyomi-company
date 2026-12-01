@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 673,
+   "outside_box_pixels_diff_gt15": 468,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -92,39 +92,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "急須が青",
-     "line": "左の、急須が、青く、なりました。",
+     "type": "数",
+     "label": "みかんが2つ減る",
+     "line": "左の、お皿の、みかんが、2つ、減りました。",
      "box_px": [
-      557,
-      1070,
-      856,
-      1272
+      450,
+      1215,
+      730,
+      1335
      ],
      "box_screen": [
-      288,
-      553,
-      443,
-      658
+      233,
+      628,
+      378,
+      691
      ],
      "circle_a_screen": [
-      288,
-      553,
-      443,
-      658
+      233,
+      628,
+      378,
+      691
      ],
      "circle_b_screen": [
-      288,
-      553,
-      443,
-      658
+      233,
+      628,
+      378,
+      691
      ],
-     "object_w_px": 296,
-     "object_picture_width_pct": 15.95,
-     "object_screen_width_pct": 7.97,
+     "object_w_px": 280,
+     "object_picture_width_pct": 15.09,
+     "object_screen_width_pct": 7.54,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -265,7 +265,7 @@
     },
     {
      "id": 3,
-     "type": "入れ替え",
+     "type": "形",
      "label": "げたが長ぐつに",
      "line": "右下の、げたが、長ぐつに、なりました。",
      "box_px": [
@@ -459,7 +459,7 @@
    "answers": [
     {
      "id": 1,
-     "type": "形",
+     "type": "増える",
      "label": "帽子に丸い玉",
      "line": "右上の、帽子に、丸い玉が、つきました。",
      "box_px": [
@@ -859,7 +859,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 660,
+   "outside_box_pixels_diff_gt15": 544,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -902,39 +902,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ポットが緑",
-     "line": "左の、ポットが、緑に、なりました。",
+     "type": "向き",
+     "label": "魔法びんの持ち手が反対",
+     "line": "左の、魔法びんの、持ち手が、反対に、なりました。",
      "box_px": [
-      220,
-      741,
-      387,
-      1108
+      215,
+      700,
+      405,
+      1115
      ],
      "box_screen": [
-      114,
-      383,
-      200,
-      573
+      111,
+      362,
+      209,
+      577
      ],
      "circle_a_screen": [
-      114,
-      383,
-      200,
-      573
+      111,
+      362,
+      209,
+      577
      ],
      "circle_b_screen": [
-      114,
-      383,
-      200,
-      573
+      111,
+      362,
+      209,
+      577
      ],
-     "object_w_px": 167,
-     "object_picture_width_pct": 9.0,
-     "object_screen_width_pct": 4.5,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,44 +994,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 406,
+   "outside_box_pixels_diff_gt15": 194,
    "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "一部欠け",
-     "label": "かごの持ち手の穴がない",
-     "line": "右上の、かごの、持ち手の穴が、なくなりました。",
+     "type": "数",
+     "label": "毛糸玉が1つ減る",
+     "line": "右上の、棚の、毛糸玉が、1つ、減りました。",
      "box_px": [
-      1680,
-      60,
-      1830,
-      200
+      1255,
+      540,
+      1405,
+      635
      ],
      "box_screen": [
-      869,
-      31,
-      947,
-      103
+      649,
+      279,
+      727,
+      328
      ],
      "circle_a_screen": [
-      869,
-      31,
-      947,
-      103
+      649,
+      279,
+      727,
+      328
      ],
      "circle_b_screen": [
-      869,
-      31,
-      947,
-      103
+      649,
+      279,
+      727,
+      328
      ],
-     "object_w_px": 110,
-     "object_picture_width_pct": 5.93,
-     "object_screen_width_pct": 2.96,
-     "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 529,
+   "outside_box_pixels_diff_gt15": 462,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "形",
-     "label": "箱のつまみが丸い",
-     "line": "右上の、つまみが、丸く、なりました。",
+     "type": "消える",
+     "label": "かごの左の持ち手がない",
+     "line": "下の、かごの、左の持ち手が、なくなりました。",
      "box_px": [
-      1590,
-      150,
-      1690,
-      240
+      810,
+      1655,
+      960,
+      1760
      ],
      "box_screen": [
-      822,
-      78,
-      874,
-      124
+      419,
+      856,
+      497,
+      910
      ],
      "circle_a_screen": [
-      822,
-      78,
-      874,
-      124
+      419,
+      856,
+      497,
+      910
      ],
      "circle_b_screen": [
-      822,
-      78,
-      874,
-      124
+      419,
+      856,
+      497,
+      910
      ],
-     "object_w_px": 60,
-     "object_picture_width_pct": 3.23,
-     "object_screen_width_pct": 1.62,
-     "in_level_range": false,
+     "object_w_px": 120,
+     "object_picture_width_pct": 6.47,
+     "object_screen_width_pct": 3.23,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 207,
+   "outside_box_pixels_diff_gt15": 175,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1307,39 +1307,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "湯のみが紺",
-     "line": "左下の、湯のみが、紺色に、なりました。",
+     "type": "向き",
+     "label": "カップの持ち手が反対",
+     "line": "左下の、カップの、持ち手が、逆に、なりました。",
      "box_px": [
-      435,
-      1515,
-      577,
-      1639
+      425,
+      1505,
+      590,
+      1645
      ],
      "box_screen": [
-      225,
-      784,
-      298,
-      848
+      220,
+      778,
+      305,
+      851
      ],
      "circle_a_screen": [
-      225,
-      784,
-      298,
-      848
+      220,
+      778,
+      305,
+      851
      ],
      "circle_b_screen": [
-      225,
-      784,
-      298,
-      848
+      220,
+      778,
+      305,
+      851
      ],
-     "object_w_px": 120,
-     "object_picture_width_pct": 6.47,
-     "object_screen_width_pct": 3.23,
-     "in_level_range": true,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
