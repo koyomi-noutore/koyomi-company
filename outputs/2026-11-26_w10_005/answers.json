@@ -464,25 +464,25 @@
      "line": "薪の束が、なくなりました。",
      "box_px": [
       1100,
-      1300,
+      1312,
       1660,
       1800
      ],
      "box_screen": [
       569,
-      672,
+      679,
       859,
       931
      ],
      "circle_a_screen": [
       569,
-      672,
+      679,
       859,
       931
      ],
      "circle_b_screen": [
       569,
-      672,
+      679,
       859,
       931
      ],
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 681,
+   "outside_box_pixels_diff_gt15": 283,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -671,37 +671,37 @@
     {
      "id": 3,
      "type": "形",
-     "label": "塩のつぼが細長い",
-     "line": "塩のつぼが、細長くなりました。",
+     "label": "塩のつぼが四角い",
+     "line": "塩のつぼが、四角くなりました。",
      "box_px": [
-      484,
-      104,
-      673,
-      286
+      462,
+      92,
+      706,
+      302
      ],
      "box_screen": [
-      250,
-      54,
-      348,
-      148
+      239,
+      48,
+      365,
+      156
      ],
      "circle_a_screen": [
-      250,
-      54,
-      348,
-      148
+      239,
+      48,
+      365,
+      156
      ],
      "circle_b_screen": [
-      250,
-      54,
-      348,
-      148
+      239,
+      48,
+      365,
+      156
      ],
      "object_w_px": 177,
      "object_picture_width_pct": 9.54,
      "object_screen_width_pct": 4.77,
      "in_level_range": false,
-     "in_safe_y": true,
+     "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 259,
+   "outside_box_pixels_diff_gt15": 234,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -1172,9 +1172,9 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "実が少ない",
-     "line": "実が、少なくなりました。",
+     "type": "大きさ",
+     "label": "植木の実が大きい",
+     "line": "植木の、赤い実が、大きくなりました。",
      "box_px": [
       1540,
       170,

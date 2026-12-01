@@ -132,9 +132,9 @@
   "q": 5,
   "id": 3,
   "type": "形",
-  "label": "塩のつぼが細長い",
-  "line": "塩のつぼが、細長くなりました。",
-  "voice": "しおの、つぼが、ほそながく、なりました。",
+  "label": "塩のつぼが四角い",
+  "line": "塩のつぼが、四角くなりました。",
+  "voice": "しおの、つぼが、しかく、なりました。",
   "box": [
    484,
    104,
@@ -243,10 +243,10 @@
  {
   "q": 9,
   "id": 2,
-  "type": "数",
-  "label": "実が少ない",
-  "line": "実が、少なくなりました。",
-  "voice": "みが、すくなく、なりました。",
+  "type": "大きさ",
+  "label": "植木の実が大きい",
+  "line": "植木の、赤い実が、大きくなりました。",
+  "voice": "うえきの、あかい、みが、おおきく、なりました。",
   "box": [
    1540,
    170,
@@ -254,7 +254,7 @@
    340
   ],
   "object_w": 148,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the small red berries on the leafy plant at the upper right so that they all become clearly YELLOW, same size, shape and positions. The leaves, the pot and everything else stay exactly the same."
+  "prompt": "(画像APIで範囲の中だけ描き直した)"
  },
  {
   "q": 9,
