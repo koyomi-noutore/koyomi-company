@@ -401,8 +401,8 @@
     {
      "id": 3,
      "type": "大きさ",
-     "label": "裁ちばさみが大きい",
-     "line": "手前の、裁ちばさみが、大きくなりました。",
+     "label": "はさみが大きい",
+     "line": "手前の、はさみが、大きくなりました。",
      "box_px": [
       260,
       1220,
@@ -947,31 +947,31 @@
       1283,
       1051,
       1479,
-      1932
+      1700
      ],
      "box_screen": [
       664,
       544,
       765,
-      999
+      879
      ],
      "circle_a_screen": [
       664,
       544,
       765,
-      999
+      879
      ],
      "circle_b_screen": [
       664,
       544,
       765,
-      999
+      879
      ],
      "object_w_px": 190,
      "object_picture_width_pct": 10.24,
      "object_screen_width_pct": 5.12,
      "in_level_range": false,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
