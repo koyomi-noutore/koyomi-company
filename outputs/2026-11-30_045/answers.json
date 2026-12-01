@@ -49,8 +49,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 137,
-   "outside_box_max_distance_px": 6.0,
+   "outside_box_pixels_diff_gt15": 656,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
@@ -130,39 +130,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "クッションが緑",
-     "line": "奥の、クッションが、緑に、なりました。",
+     "type": "大きさ",
+     "label": "クッションが大きい",
+     "line": "奥の、クッションが、大きく、なりました。",
      "box_px": [
-      1137,
-      1364,
-      1363,
-      1460
+      1118,
+      1332,
+      1421,
+      1454
      ],
      "box_screen": [
-      588,
-      706,
-      705,
-      755
+      578,
+      689,
+      735,
+      752
      ],
      "circle_a_screen": [
-      588,
-      706,
-      705,
-      755
+      578,
+      689,
+      735,
+      752
      ],
      "circle_b_screen": [
-      588,
-      706,
-      705,
-      755
+      578,
+      689,
+      735,
+      752
      ],
-     "object_w_px": 226,
-     "object_picture_width_pct": 12.18,
-     "object_screen_width_pct": 6.09,
-     "in_level_range": true,
+     "object_w_px": 293,
+     "object_picture_width_pct": 15.79,
+     "object_screen_width_pct": 7.89,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1163,
+   "outside_box_pixels_diff_gt15": 907,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -265,36 +265,36 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "髪が黒い",
-     "line": "女の人の、髪が、黒く、なりました。",
+     "type": "形",
+     "label": "鉢が四角い",
+     "line": "下の棚の、鉢が、四角く、なりました。",
      "box_px": [
-      1245,
-      725,
-      1460,
-      905
+      1305,
+      1665,
+      1430,
+      1775
      ],
      "box_screen": [
-      644,
-      375,
-      755,
-      468
+      675,
+      861,
+      740,
+      918
      ],
      "circle_a_screen": [
-      644,
-      375,
-      755,
-      468
+      675,
+      861,
+      740,
+      918
      ],
      "circle_b_screen": [
-      644,
-      375,
-      755,
-      468
+      675,
+      861,
+      740,
+      918
      ],
-     "object_w_px": 200,
-     "object_picture_width_pct": 10.78,
-     "object_screen_width_pct": 5.39,
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -319,8 +319,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 438,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 125,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
@@ -362,9 +362,9 @@
     },
     {
      "id": 2,
-     "type": "向き",
-     "label": "ごての向きが反対",
-     "line": "作業台の、ごてが、反対向きに、なりました。",
+     "type": "なくなる",
+     "label": "ごてがない",
+     "line": "台の上の、ごてが、なくなりました。",
      "box_px": [
       1346,
       1305,
@@ -394,15 +394,15 @@
      "object_screen_width_pct": 6.73,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "つり下げの草が緑",
-     "line": "上の、つり下げの草が、緑に、なりました。",
+     "type": "大きさ",
+     "label": "つり下げの草が小さい",
+     "line": "つり下げの草が、小さく、なりました。",
      "box_px": [
       763,
       383,
@@ -432,7 +432,7 @@
      "object_screen_width_pct": 7.27,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -454,44 +454,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1019,
+   "outside_box_pixels_diff_gt15": 838,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "男の子の服が緑",
-     "line": "男の子の、服が、緑に、なりました。",
+     "type": "数",
+     "label": "鉢の茎が2本",
+     "line": "鉢の、茎が、2本に、なりました。",
      "box_px": [
-      1199,
-      1211,
-      1489,
-      1634
+      1530,
+      920,
+      1740,
+      1090
      ],
      "box_screen": [
-      620,
-      626,
-      770,
-      845
+      791,
+      476,
+      900,
+      564
      ],
      "circle_a_screen": [
-      620,
-      626,
-      770,
-      845
+      791,
+      476,
+      900,
+      564
      ],
      "circle_b_screen": [
-      620,
-      626,
-      770,
-      845
+      791,
+      476,
+      900,
+      564
      ],
-     "object_w_px": 290,
-     "object_picture_width_pct": 15.62,
-     "object_screen_width_pct": 7.81,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1819,
+   "outside_box_pixels_diff_gt15": 1552,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -632,39 +632,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "睡蓮が黄色",
-     "line": "手前の、睡蓮が、黄色に、なりました。",
+     "type": "大きさ",
+     "label": "木箱が大きい",
+     "line": "木箱が、大きく、なりました。",
      "box_px": [
-      165,
-      1856,
-      438,
-      2082
+      1359,
+      1336,
+      1725,
+      1620
      ],
      "box_screen": [
-      85,
-      960,
-      227,
-      1077
+      703,
+      691,
+      892,
+      838
      ],
      "circle_a_screen": [
-      85,
-      960,
-      227,
-      1077
+      703,
+      691,
+      892,
+      838
      ],
      "circle_b_screen": [
-      85,
-      960,
-      227,
-      1077
+      703,
+      691,
+      892,
+      838
      ],
-     "object_w_px": 273,
-     "object_picture_width_pct": 14.71,
-     "object_screen_width_pct": 7.35,
+     "object_w_px": 366,
+     "object_picture_width_pct": 19.72,
+     "object_screen_width_pct": 9.86,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 714,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 1107,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
@@ -805,39 +805,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "ハイビスカスがピンク",
-     "line": "ハイビスカスが、ピンクに、なりました。",
+     "type": "形",
+     "label": "帽子がとがる",
+     "line": "男の人の、帽子が、とがりました。",
      "box_px": [
-      12,
-      1471,
-      377,
-      1849
+      1030,
+      780,
+      1270,
+      900
      ],
      "box_screen": [
-      6,
-      761,
-      195,
-      956
+      533,
+      403,
+      657,
+      466
      ],
      "circle_a_screen": [
-      6,
-      761,
-      195,
-      956
+      533,
+      403,
+      657,
+      466
      ],
      "circle_b_screen": [
-      6,
-      761,
-      195,
-      956
+      533,
+      403,
+      657,
+      466
      ],
-     "object_w_px": 365,
-     "object_picture_width_pct": 19.67,
-     "object_screen_width_pct": 9.83,
-     "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -859,44 +859,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 459,
+   "outside_box_pixels_diff_gt15": 1879,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "エプロンが緑",
-     "line": "壁の、エプロンが、緑に、なりました。",
+     "type": "なくなる",
+     "label": "エプロンがない",
+     "line": "壁の、エプロンが、なくなりました。",
      "box_px": [
-      209,
-      172,
-      471,
-      997
+      200,
+      160,
+      480,
+      1010
      ],
      "box_screen": [
-      108,
-      89,
-      244,
-      516
+      103,
+      83,
+      248,
+      522
      ],
      "circle_a_screen": [
-      108,
-      89,
-      244,
-      516
+      103,
+      83,
+      248,
+      522
      ],
      "circle_b_screen": [
-      108,
-      89,
-      244,
-      516
+      103,
+      83,
+      248,
+      522
      ],
-     "object_w_px": 230,
-     "object_picture_width_pct": 12.39,
-     "object_screen_width_pct": 6.2,
+     "object_w_px": 250,
+     "object_picture_width_pct": 13.47,
+     "object_screen_width_pct": 6.73,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -904,7 +904,7 @@
      "id": 2,
      "type": "数",
      "label": "苗の数が減る",
-     "line": "右の箱の、苗が、減りました。",
+     "line": "箱の、苗が、へりました。",
      "box_px": [
       861,
       1142,
@@ -994,7 +994,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 787,
+   "outside_box_pixels_diff_gt15": 589,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -1075,9 +1075,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "ドライフラワーが紫",
-     "line": "右上の、ドライフラワーが、紫に、なりました。",
+     "type": "数",
+     "label": "ドライフラワーが2つ",
+     "line": "ドライフラワーが、ふたつに、なりました。",
      "box_px": [
       1420,
       528,
@@ -1107,7 +1107,7 @@
      "object_screen_width_pct": 10.16,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 747,
+   "outside_box_pixels_diff_gt15": 873,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -1210,37 +1210,37 @@
     },
     {
      "id": 3,
-     "type": "形",
-     "label": "街灯の笠が細長い",
-     "line": "街灯の、笠が、細長く、なりました。",
+     "type": "なくなる",
+     "label": "かばんがない",
+     "line": "女の人の、かばんが、なくなりました。",
      "box_px": [
-      1495,
-      210,
-      1665,
-      470
+      740,
+      1170,
+      990,
+      1640
      ],
      "box_screen": [
-      773,
-      109,
-      861,
-      243
+      383,
+      605,
+      512,
+      848
      ],
      "circle_a_screen": [
-      773,
-      109,
-      861,
-      243
+      383,
+      605,
+      512,
+      848
      ],
      "circle_b_screen": [
-      773,
-      109,
-      861,
-      243
+      383,
+      605,
+      512,
+      848
      ],
-     "object_w_px": 114,
-     "object_picture_width_pct": 6.14,
-     "object_screen_width_pct": 3.07,
-     "in_level_range": true,
+     "object_w_px": 85,
+     "object_picture_width_pct": 4.58,
+     "object_screen_width_pct": 2.29,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1264,8 +1264,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 601,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 753,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
@@ -1307,37 +1307,37 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ひげが茶色",
-     "line": "おじいさんの、ひげが、茶色に、なりました。",
+     "type": "大きさ",
+     "label": "スケッチ帳が小さい",
+     "line": "スケッチ帳が、小さく、なりました。",
      "box_px": [
-      940,
-      1440,
-      1050,
-      1525
+      1030,
+      1520,
+      1210,
+      1730
      ],
      "box_screen": [
-      486,
-      745,
-      543,
-      789
+      533,
+      786,
+      626,
+      895
      ],
      "circle_a_screen": [
-      486,
-      745,
-      543,
-      789
+      533,
+      786,
+      626,
+      895
      ],
      "circle_b_screen": [
-      486,
-      745,
-      543,
-      789
+      533,
+      786,
+      626,
+      895
      ],
-     "object_w_px": 95,
-     "object_picture_width_pct": 5.12,
-     "object_screen_width_pct": 2.56,
-     "in_level_range": false,
+     "object_w_px": 115,
+     "object_picture_width_pct": 6.2,
+     "object_screen_width_pct": 3.1,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
