@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 368,
+   "outside_box_pixels_diff_gt15": 275,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -265,9 +265,9 @@
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "げたが片方ひっくり返る",
-     "line": "げたが、片方、ひっくり返りました。",
+     "type": "形",
+     "label": "げたの歯が高い",
+     "line": "げたの歯が、高くなりました。",
      "box_px": [
       270,
       1750,
@@ -319,42 +319,42 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 383,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
    "answers": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "小鳥の向きが反対",
-     "line": "小鳥の向きが、反対になりました。",
+     "type": "大きさ",
+     "label": "小鳥が大きい",
+     "line": "小鳥が、大きくなりました。",
      "box_px": [
-      380,
-      100,
-      620,
-      265
+      365,
+      60,
+      640,
+      262
      ],
      "box_screen": [
-      197,
-      52,
-      321,
-      137
+      189,
+      31,
+      331,
+      136
      ],
      "circle_a_screen": [
-      197,
-      52,
-      321,
-      137
+      189,
+      31,
+      331,
+      136
      ],
      "circle_b_screen": [
-      197,
-      52,
-      321,
-      137
+      189,
+      31,
+      331,
+      136
      ],
-     "object_w_px": 200,
-     "object_picture_width_pct": 10.78,
-     "object_screen_width_pct": 5.39,
-     "in_level_range": true,
+     "object_w_px": 260,
+     "object_picture_width_pct": 14.01,
+     "object_screen_width_pct": 7.0,
+     "in_level_range": false,
      "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1346,8 +1346,8 @@
     {
      "id": 3,
      "type": "形",
-     "label": "灯籠の窓が丸い",
-     "line": "灯籠の窓が、丸くなりました。",
+     "label": "灯籠の窓が細長い",
+     "line": "灯籠の窓が、細長くなりました。",
      "box_px": [
       1735,
       810,
