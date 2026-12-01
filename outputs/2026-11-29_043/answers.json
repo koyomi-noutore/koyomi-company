@@ -49,44 +49,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 502,
+   "outside_box_pixels_diff_gt15": 262,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "おけが紫",
-     "line": "おけが、紫に、なりました。",
+     "type": "大きさ",
+     "label": "手押し車のわらが大きい",
+     "line": "手押し車の、わらが、大きく、なりました。",
      "box_px": [
-      935,
-      1690,
-      1243,
-      1976
+      1440,
+      500,
+      1800,
+      740
      ],
      "box_screen": [
-      484,
-      874,
-      643,
-      1022
+      745,
+      259,
+      931,
+      383
      ],
      "circle_a_screen": [
-      484,
-      874,
-      643,
-      1022
+      745,
+      259,
+      931,
+      383
      ],
      "circle_b_screen": [
-      484,
-      874,
-      643,
-      1022
+      745,
+      259,
+      931,
+      383
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
+     "object_w_px": 340,
+     "object_picture_width_pct": 18.32,
+     "object_screen_width_pct": 9.16,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "5",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -319,7 +319,7 @@
     2056
    ],
    "scale_to_screen": 0.53333,
-   "outside_box_pixels_diff_gt15": 1352,
+   "outside_box_pixels_diff_gt15": 1148,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -362,39 +362,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "手押し車が緑",
-     "line": "手押し車が、緑に、なりました。",
+     "type": "大きさ",
+     "label": "小屋の入口が大きい",
+     "line": "小屋の、入口が、大きく、なりました。",
      "box_px": [
-      1441,
-      1459,
-      1812,
-      1807
+      600,
+      310,
+      830,
+      590
      ],
      "box_screen": [
-      754,
-      762,
-      951,
-      947
+      305,
+      149,
+      428,
+      298
      ],
      "circle_a_screen": [
-      754,
-      762,
-      951,
-      947
+      305,
+      149,
+      428,
+      298
      ],
      "circle_b_screen": [
-      754,
-      762,
-      951,
-      947
+      305,
+      149,
+      428,
+      298
      ],
-     "object_w_px": 370,
-     "object_picture_width_pct": 20.56,
-     "object_screen_width_pct": 10.28,
-     "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "2",
+     "object_w_px": 200,
+     "object_picture_width_pct": 11.11,
+     "object_screen_width_pct": 5.56,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -589,44 +589,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1797,
+   "outside_box_pixels_diff_gt15": 1624,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "トートバッグが緑",
-     "line": "手前の、バッグが、緑に、なりました。",
+     "type": "大きさ",
+     "label": "茶色のかめが小さい",
+     "line": "棚の、かめが、小さく、なりました。",
      "box_px": [
-      166,
-      1636,
-      467,
-      1942
+      1215,
+      285,
+      1370,
+      470
      ],
      "box_screen": [
-      86,
-      846,
-      242,
-      1004
+      628,
+      147,
+      709,
+      243
      ],
      "circle_a_screen": [
-      86,
-      846,
-      242,
-      1004
+      628,
+      147,
+      709,
+      243
      ],
      "circle_b_screen": [
-      86,
-      846,
-      242,
-      1004
+      628,
+      147,
+      709,
+      243
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
+     "object_w_px": 125,
+     "object_picture_width_pct": 6.73,
+     "object_screen_width_pct": 3.37,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,8 +994,8 @@
     2056
    ],
    "scale_to_screen": 0.53333,
-   "outside_box_pixels_diff_gt15": 259,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 140,
+   "outside_box_max_distance_px": 9.0,
    "answers": [
     {
      "id": 1,
@@ -1037,39 +1037,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "バケツが青",
-     "line": "バケツが、青く、なりました。",
+     "type": "向き",
+     "label": "ほうきが逆さ",
+     "line": "ほうきが、さかさまに、なりました。",
      "box_px": [
-      1502,
-      824,
-      1647,
-      1044
+      1640,
+      515,
+      1815,
+      1095
      ],
      "box_screen": [
-      786,
-      423,
-      863,
-      540
+      860,
+      258,
+      953,
+      567
      ],
      "circle_a_screen": [
-      786,
-      423,
-      863,
-      540
+      860,
+      258,
+      953,
+      567
      ],
      "circle_b_screen": [
-      786,
-      423,
-      863,
-      540
+      860,
+      258,
+      953,
+      567
      ],
      "object_w_px": 150,
      "object_picture_width_pct": 8.33,
      "object_screen_width_pct": 4.17,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,7 +1129,7 @@
     1971
    ],
    "scale_to_screen": 0.58252,
-   "outside_box_pixels_diff_gt15": 782,
+   "outside_box_pixels_diff_gt15": 196,
    "outside_box_max_distance_px": 6.0,
    "answers": [
     {
@@ -1172,76 +1172,76 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "サドルが紫",
-     "line": "自転車の、サドルが、紫に、なりました。",
+     "type": "大きさ",
+     "label": "街灯のあかりが大きい",
+     "line": "街灯の、あかりが、大きく、なりました。",
      "box_px": [
-      590,
-      1805,
-      760,
-      1915
+      104,
+      250,
+      420,
+      640
      ],
      "box_screen": [
-      283,
-      983,
-      382,
-      1047
+      0,
+      77,
+      184,
+      305
      ],
      "circle_a_screen": [
-      283,
-      983,
-      382,
-      1047
+      0,
+      77,
+      184,
+      305
      ],
      "circle_b_screen": [
-      283,
-      983,
-      382,
-      1047
+      0,
+      77,
+      184,
+      305
      ],
-     "object_w_px": 128,
-     "object_picture_width_pct": 7.77,
-     "object_screen_width_pct": 3.88,
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.89,
+     "object_screen_width_pct": 3.94,
      "in_level_range": true,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "アーチの石がピンク",
-     "line": "アーチの、石が、ピンクに、なりました。",
+     "type": "増える",
+     "label": "ベンチにスズメが増える",
+     "line": "ベンチに、スズメが、増えました。",
      "box_px": [
-      1045,
-      50,
-      1205,
-      210
+      430,
+      1250,
+      590,
+      1395
      ],
      "box_screen": [
-      548,
-      -39,
-      641,
-      54
+      190,
+      660,
+      283,
+      744
      ],
      "circle_a_screen": [
-      548,
-      -39,
-      641,
-      54
+      190,
+      660,
+      283,
+      744
      ],
      "circle_b_screen": [
-      548,
-      -39,
-      641,
-      54
+      190,
+      660,
+      283,
+      744
      ],
      "object_w_px": 120,
      "object_picture_width_pct": 7.28,
      "object_screen_width_pct": 3.64,
      "in_level_range": true,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1918,
+   "outside_box_pixels_diff_gt15": 2076,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1345,36 +1345,36 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "にんじんの葉がピンク",
-     "line": "にんじんの、葉が、ピンクに、なりました。",
+     "type": "数",
+     "label": "にんじんの輪切りが少ない",
+     "line": "にんじんの、輪切りが、少なく、なりました。",
      "box_px": [
-      610,
-      1480,
-      780,
-      1610
+      690,
+      1395,
+      910,
+      1515
      ],
      "box_screen": [
-      316,
-      766,
-      403,
-      833
+      357,
+      722,
+      471,
+      784
      ],
      "circle_a_screen": [
-      316,
-      766,
-      403,
-      833
+      357,
+      722,
+      471,
+      784
      ],
      "circle_b_screen": [
-      316,
-      766,
-      403,
-      833
+      357,
+      722,
+      471,
+      784
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
+     "object_w_px": 148,
+     "object_picture_width_pct": 7.97,
+     "object_screen_width_pct": 3.99,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
