@@ -100,16 +100,16 @@
   "id": 2,
   "label": "木箱が大きい",
   "type": "大きさ",
-  "line": "岩の横の、木箱が、大きく、なりました。",
-  "voice": "いわの、よこの、きばこが、おおきく、なりました。",
+  "line": "木箱が、大きく、なりました。",
+  "voice": "きばこが、おおきく、なりました。",
   "box": [
-   1380,
-   1380,
-   1780,
-   1700
+   1359,
+   1336,
+   1725,
+   1620
   ],
-  "object_w": 330,
-  "prompt": "Edit this illustration and make exactly this one change: the wooden feed crate full of brown pellets on the stone floor becomes DOUBLE its size, about 2 times larger in width and height, a clearly much bigger crate (same wood, same pellets inside, same place, bottom edge stays near the same spot); the long net pole beside it stays."
+  "object_w": 366,
+  "prompt": "(プログラム処理：左の絵の木箱を GrabCut で切り出し、1.45倍に拡大して貼る。Vertex は使っていない)"
  },
  {
   "q": 6,
@@ -162,18 +162,18 @@
  {
   "q": 9,
   "id": 3,
-  "label": "ごみ箱がない",
+  "label": "かばんがない",
   "type": "なくなる",
-  "line": "街灯の横の、ごみ箱が、なくなりました。",
-  "voice": "がいとうの、よこの、ごみばこが、なくなりました。",
+  "line": "女の人の、かばんが、なくなりました。",
+  "voice": "おんなのひとの、かばんが、なくなりました。",
   "box": [
-   1430,
-   920,
-   1590,
-   1170
+   740,
+   1170,
+   990,
+   1640
   ],
-  "object_w": 130,
-  "prompt": "Edit this illustration and make exactly this one change: the green trash bin next to the street lamp is removed completely, and the snow and the background continue naturally where it was."
+  "object_w": 85,
+  "prompt": "Edit this illustration and make exactly this one change: the brown leather shoulder bag together with its thin shoulder strap on the woman in the green coat is removed completely, and the plain green coat continues naturally where they were. Her hand with the coffee cup stays."
  },
  {
   "q": 10,

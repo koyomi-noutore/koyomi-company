@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1591,
+   "outside_box_pixels_diff_gt15": 1552,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -636,32 +636,32 @@
      "label": "木箱が大きい",
      "line": "木箱が、大きく、なりました。",
      "box_px": [
-      1380,
-      1380,
-      1780,
-      1700
+      1359,
+      1336,
+      1725,
+      1620
      ],
      "box_screen": [
-      714,
-      714,
-      921,
-      879
+      703,
+      691,
+      892,
+      838
      ],
      "circle_a_screen": [
-      714,
-      714,
-      921,
-      879
+      703,
+      691,
+      892,
+      838
      ],
      "circle_b_screen": [
-      714,
-      714,
-      921,
-      879
+      703,
+      691,
+      892,
+      838
      ],
-     "object_w_px": 330,
-     "object_picture_width_pct": 17.78,
-     "object_screen_width_pct": 8.89,
+     "object_w_px": 366,
+     "object_picture_width_pct": 19.72,
+     "object_screen_width_pct": 9.86,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 835,
+   "outside_box_pixels_diff_gt15": 873,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
@@ -1211,36 +1211,36 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "ごみ箱がない",
-     "line": "街灯の横の、ごみ箱が、なくなりました。",
+     "label": "かばんがない",
+     "line": "女の人の、かばんが、なくなりました。",
      "box_px": [
-      1430,
-      920,
-      1590,
-      1170
+      740,
+      1170,
+      990,
+      1640
      ],
      "box_screen": [
-      740,
-      476,
-      822,
-      605
+      383,
+      605,
+      512,
+      848
      ],
      "circle_a_screen": [
-      740,
-      476,
-      822,
-      605
+      383,
+      605,
+      512,
+      848
      ],
      "circle_b_screen": [
-      740,
-      476,
-      822,
-      605
+      383,
+      605,
+      512,
+      848
      ],
-     "object_w_px": 130,
-     "object_picture_width_pct": 7.0,
-     "object_screen_width_pct": 3.5,
-     "in_level_range": true,
+     "object_w_px": 85,
+     "object_picture_width_pct": 4.58,
+     "object_screen_width_pct": 2.29,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
