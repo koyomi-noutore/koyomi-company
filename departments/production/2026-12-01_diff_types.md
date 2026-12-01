@@ -29,3 +29,4 @@ scripts/diff_types.py で数えた（plan.json の type。無い違いは答え�
 | ls61jyKvo4A 第43回 | 直して入れ替え → z24YIH4BzsE（12/17 07:30）。12/1 の直しで差し戻し1回のあと合格 |
 | eRvAxpqXXaI 第45回 | 直して入れ替え → 86jUk2LhqCw（12/15 07:30）。12/1 の直しで差し戻し1回のあと合格 |
 - 17:11 予定表：旧 ls61jyKvo4A・QHmMvqre7G4・eRvAxpqXXaI を「削除」、schedule_sync で全体を最新に（動画218本・注意0）。
+| 1OMXwRuaqo8 第48回 | 直して入れ替え → tS7JzYyDEfA（12/19 07:30）。12/1 の直しで差し戻し1回のあと合格 |
