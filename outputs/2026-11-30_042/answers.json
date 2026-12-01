@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 132,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 42,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
@@ -768,35 +768,35 @@
     {
      "id": 2,
      "type": "なくなる",
-     "label": "枯れ草がない",
-     "line": "右の、枯れ草が、なくなりました。",
+     "label": "右の小さな家がない",
+     "line": "右上の、遠くの小さな家が、なくなりました。",
      "box_px": [
-      845,
-      1150,
-      1010,
-      1390
+      1630,
+      530,
+      1775,
+      635
      ],
      "box_screen": [
-      437,
-      595,
-      522,
-      719
+      843,
+      274,
+      918,
+      328
      ],
      "circle_a_screen": [
-      437,
-      595,
-      522,
-      719
+      843,
+      274,
+      918,
+      328
      ],
      "circle_b_screen": [
-      437,
-      595,
-      522,
-      719
+      843,
+      274,
+      918,
+      328
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
+     "object_w_px": 135,
+     "object_picture_width_pct": 7.27,
+     "object_screen_width_pct": 3.64,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -859,41 +859,41 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 898,
+   "outside_box_pixels_diff_gt15": 895,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
      "type": "大きさ",
-     "label": "キャベツが大きい",
-     "line": "右の、キャベツが、大きく、なりました。",
+     "label": "手前の左のキャベツが大きい",
+     "line": "左の、畑のキャベツが、大きく、なりました。",
      "box_px": [
-      1600,
-      930,
-      1856,
-      1250
+      0,
+      995,
+      279,
+      1256
      ],
      "box_screen": [
-      828,
-      481,
-      960,
-      647
+      0,
+      515,
+      144,
+      650
      ],
      "circle_a_screen": [
-      828,
-      481,
-      960,
-      647
+      0,
+      515,
+      144,
+      650
      ],
      "circle_b_screen": [
-      828,
-      481,
-      960,
-      647
+      0,
+      515,
+      144,
+      650
      ],
-     "object_w_px": 256,
-     "object_picture_width_pct": 13.79,
-     "object_screen_width_pct": 6.9,
+     "object_w_px": 279,
+     "object_picture_width_pct": 15.03,
+     "object_screen_width_pct": 7.52,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 297,
+   "outside_box_pixels_diff_gt15": 460,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1308,36 +1308,36 @@
     {
      "id": 2,
      "type": "大きさ",
-     "label": "家の窓が大きい",
-     "line": "右上の、家の窓が、大きく、なりました。",
+     "label": "斧の刃が大きい",
+     "line": "切り株の、斧の刃が、大きく、なりました。",
      "box_px": [
-      1252,
-      683,
-      1518,
-      802
+      320,
+      1430,
+      480,
+      1610
      ],
      "box_screen": [
-      648,
-      353,
-      785,
-      415
+      166,
+      740,
+      248,
+      833
      ],
      "circle_a_screen": [
-      648,
-      353,
-      785,
-      415
+      166,
+      740,
+      248,
+      833
      ],
      "circle_b_screen": [
-      648,
-      353,
-      785,
-      415
+      166,
+      740,
+      248,
+      833
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
-     "in_level_range": true,
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
