@@ -184,8 +184,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 648,
-   "outside_box_max_distance_px": 8.0,
+   "outside_box_pixels_diff_gt15": 53,
+   "outside_box_max_distance_px": 5.0,
    "answers": [
     {
      "id": 1,
@@ -227,9 +227,9 @@
     },
     {
      "id": 2,
-     "type": "向き",
-     "label": "やかんの向きが反対",
-     "line": "やかんの向きが、反対になりました。",
+     "type": "模様",
+     "label": "やかんに花模様",
+     "line": "やかんに、花模様がつきました。",
      "box_px": [
       1420,
       1210,
@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 819,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 322,
+   "outside_box_max_distance_px": 6.0,
    "answers": [
     {
      "id": 1,
@@ -767,9 +767,9 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "ふきんが短い",
-     "line": "ふきんが、短くなりました。",
+     "type": "模様",
+     "label": "ふきんに星模様",
+     "line": "ふきんに、星模様がつきました。",
      "box_px": [
       45,
       390,
@@ -1129,8 +1129,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 991,
-   "outside_box_max_distance_px": 8.0,
+   "outside_box_pixels_diff_gt15": 436,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
@@ -1172,9 +1172,9 @@
     },
     {
      "id": 2,
-     "type": "向き",
-     "label": "シャベルが反対向き",
-     "line": "シャベルが、反対向きになりました。",
+     "type": "模様",
+     "label": "シャベルの持ち手が格子",
+     "line": "シャベルの持ち手に、格子模様がつきました。",
      "box_px": [
       90,
       1295,
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 757,
+   "outside_box_pixels_diff_gt15": 616,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -1273,32 +1273,32 @@
      "label": "雨どいが太い",
      "line": "雨どいが、太くなりました。",
      "box_px": [
-      345,
+      350,
       30,
-      495,
+      527,
       585
      ],
      "box_screen": [
-      178,
+      181,
       16,
-      256,
+      273,
       303
      ],
      "circle_a_screen": [
-      178,
+      181,
       16,
-      256,
+      273,
       303
      ],
      "circle_b_screen": [
-      178,
+      181,
       16,
-      256,
+      273,
       303
      ],
-     "object_w_px": 130,
-     "object_picture_width_pct": 7.0,
-     "object_screen_width_pct": 3.5,
+     "object_w_px": 118,
+     "object_picture_width_pct": 6.36,
+     "object_screen_width_pct": 3.18,
      "in_level_range": true,
      "in_safe_y": false,
      "edit_version": "swap",
