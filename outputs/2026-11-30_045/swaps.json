@@ -18,34 +18,34 @@
  {
   "q": 1,
   "id": 3,
-  "label": "吊り鉢が小さい",
+  "label": "クッションが大きい",
   "type": "大きさ",
-  "line": "左の、吊り鉢が、小さく、なりました。",
-  "voice": "ひだりの、つりばちが、ちいさく、なりました。",
+  "line": "奥の、クッションが、大きく、なりました。",
+  "voice": "おくの、くっしょんが、おおきく、なりました。",
   "box": [
-   60,
-   330,
-   470,
-   700
+   1118,
+   1332,
+   1421,
+   1454
   ],
-  "object_w": 330,
-  "prompt": "Edit this illustration and make exactly this one change: the hanging basket with green ivy at the upper left becomes a much smaller, tiny version, only about HALF the width and height of the original, with fewer ivy leaves, hanging by shorter strings from the same hook. The background behind where the large basket was continues naturally."
+  "object_w": 293,
+  "prompt": "(プログラム処理：左の絵のクッションを GrabCut で切り出し、1.32倍に拡大して貼る。Vertex は使っていない)"
  },
  {
   "q": 2,
   "id": 3,
-  "label": "時計が大きい",
-  "type": "大きさ",
-  "line": "柱の、時計が、大きく、なりました。",
-  "voice": "はしらの、とけいが、おおきく、なりました。",
+  "label": "鉢が四角い",
+  "type": "形",
+  "line": "下の棚の、鉢が、四角く、なりました。",
+  "voice": "たなの、したの、はちが、しかくく、なりました。",
   "box": [
-   440,
-   570,
-   640,
-   800
+   1305,
+   1665,
+   1430,
+   1775
   ],
-  "object_w": 190,
-  "prompt": "Edit this illustration and make exactly this one change: the round wall clock on the wooden pillar becomes about 1.7 times larger (same style, same pillar, same center place)."
+  "object_w": 100,
+  "prompt": "the round white flower pot on the lower shelf becomes a square box-shaped pot (Vertex)"
  },
  {
   "q": 3,
