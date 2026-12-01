@@ -467,6 +467,12 @@ def main():
     added = sync(sid, tok, videos, first or a.fill_new)
     print(f"{'初回の作成・' if first else ''}同期しました。新しい行 {added} 本。")
     report(sid, tok)
+    try:   # 2026-12-01 再発防止：再生リストの表紙が灰色にならないよう、削除された動画を外し、公開済みを新しい順に上へ（youtube_playlists.tidy）
+        import youtube_playlists as P
+        from youtube_upload import access_token
+        P.tidy(access_token())
+    except Exception as e:   # 再生リストの整理の失敗で予定表の同期を止めない
+        print("再生リストの整理に失敗：", str(e)[:200])
 
 
 if __name__ == "__main__":
