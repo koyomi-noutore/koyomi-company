@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 574,
+   "outside_box_pixels_diff_gt15": 781,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -93,37 +93,37 @@
     {
      "id": 2,
      "type": "なくなる",
-     "label": "窓の外の松がない",
-     "line": "左の、窓の外の松が、なくなりました。",
+     "label": "戸棚の下のびんがない",
+     "line": "左の、戸棚の下の、びんが、なくなりました。",
      "box_px": [
-      180,
-      70,
-      570,
-      800
+      860,
+      825,
+      1060,
+      950
      ],
      "box_screen": [
-      93,
-      36,
-      295,
-      414
+      445,
+      427,
+      548,
+      491
      ],
      "circle_a_screen": [
-      93,
-      36,
-      295,
-      414
+      445,
+      427,
+      548,
+      491
      ],
      "circle_b_screen": [
-      93,
-      36,
-      295,
-      414
+      445,
+      427,
+      548,
+      491
      ],
-     "object_w_px": 390,
-     "object_picture_width_pct": 21.01,
-     "object_screen_width_pct": 10.51,
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
      "in_level_range": false,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
