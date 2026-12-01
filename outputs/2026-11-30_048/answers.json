@@ -49,14 +49,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 531,
+   "outside_box_pixels_diff_gt15": 1179,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "裁縫箱が青",
-     "line": "左の、裁縫箱が、青くなりました。",
+     "type": "大きさ",
+     "label": "裁縫箱が小さい",
+     "line": "左の、裁縫箱が、小さくなりました。",
      "box_px": [
       175,
       1336,
@@ -86,7 +86,7 @@
      "object_screen_width_pct": 16.16,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -319,7 +319,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 488,
+   "outside_box_pixels_diff_gt15": 404,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -400,39 +400,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "裁ちばさみが黄",
-     "line": "手前の、裁ちばさみが、黄色になりました。",
+     "type": "大きさ",
+     "label": "はさみが大きい",
+     "line": "手前の、はさみが、大きくなりました。",
      "box_px": [
-      330,
-      1250,
-      640,
-      1390
+      260,
+      1220,
+      710,
+      1420
      ],
      "box_screen": [
-      171,
-      647,
-      331,
-      719
+      134,
+      631,
+      367,
+      734
      ],
      "circle_a_screen": [
-      171,
-      647,
-      331,
-      719
+      134,
+      631,
+      367,
+      734
      ],
      "circle_b_screen": [
-      171,
-      647,
-      331,
-      719
+      134,
+      631,
+      367,
+      734
      ],
-     "object_w_px": 245,
-     "object_picture_width_pct": 13.2,
-     "object_screen_width_pct": 6.6,
+     "object_w_px": 420,
+     "object_picture_width_pct": 22.63,
+     "object_screen_width_pct": 11.31,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -454,14 +454,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 280,
-   "outside_box_max_distance_px": 8.0,
+   "outside_box_pixels_diff_gt15": 234,
+   "outside_box_max_distance_px": 5.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "巻き布が青",
-     "line": "右上の、巻き布が、青くなりました。",
+     "type": "なくなる",
+     "label": "巻き布がない",
+     "line": "右上の、巻いた布が、なくなりました。",
      "box_px": [
       1200,
       235,
@@ -486,12 +486,12 @@
       791,
       173
      ],
-     "object_w_px": 290,
-     "object_picture_width_pct": 15.62,
-     "object_screen_width_pct": 7.81,
+     "object_w_px": 330,
+     "object_picture_width_pct": 17.78,
+     "object_screen_width_pct": 8.89,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -589,44 +589,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 163,
+   "outside_box_pixels_diff_gt15": 477,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "茶托が緑",
-     "line": "手前の、茶托が、緑になりました。",
+     "type": "大きさ",
+     "label": "茶托が大きい",
+     "line": "手前の、茶托が、大きくなりました。",
      "box_px": [
-      812,
-      1619,
-      957,
-      1695
+      775,
+      1600,
+      995,
+      1715
      ],
      "box_screen": [
-      420,
-      837,
-      495,
-      877
+      401,
+      828,
+      515,
+      887
      ],
      "circle_a_screen": [
-      420,
-      837,
-      495,
-      877
+      401,
+      828,
+      515,
+      887
      ],
      "circle_b_screen": [
-      420,
-      837,
-      495,
-      877
+      401,
+      828,
+      515,
+      887
      ],
-     "object_w_px": 145,
-     "object_picture_width_pct": 7.81,
-     "object_screen_width_pct": 3.91,
+     "object_w_px": 225,
+     "object_picture_width_pct": 12.12,
+     "object_screen_width_pct": 6.06,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -724,7 +724,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 390,
+   "outside_box_pixels_diff_gt15": 835,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -805,9 +805,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "汽車が緑",
-     "line": "棚の、汽車が、緑になりました。",
+     "type": "向き",
+     "label": "汽車が反対向き",
+     "line": "棚の、汽車が、反対向きになりました。",
      "box_px": [
       530,
       1203,
@@ -837,7 +837,7 @@
      "object_screen_width_pct": 8.08,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -859,7 +859,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 923,
+   "outside_box_pixels_diff_gt15": 1671,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -940,39 +940,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "靴べらが青",
-     "line": "右の、靴べらが、青くなりました。",
+     "type": "大きさ",
+     "label": "靴べらが短い",
+     "line": "右の、靴べらが、短くなりました。",
      "box_px": [
       1283,
       1051,
-      1479,
-      1932
+      1512,
+      1700
      ],
      "box_screen": [
       664,
       544,
-      765,
-      999
+      782,
+      879
      ],
      "circle_a_screen": [
       664,
       544,
-      765,
-      999
+      782,
+      879
      ],
      "circle_b_screen": [
       664,
       544,
-      765,
-      999
+      782,
+      879
      ],
      "object_w_px": 190,
      "object_picture_width_pct": 10.24,
      "object_screen_width_pct": 5.12,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 162,
+   "outside_box_pixels_diff_gt15": 78,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "針刺しが緑",
-     "line": "手前の、針刺しが、緑になりました。",
+     "type": "大きさ",
+     "label": "針刺しが大きい",
+     "line": "手前の、針刺しが、大きくなりました。",
      "box_px": [
-      1049,
-      1656,
-      1199,
-      1769
+      1010,
+      1625,
+      1240,
+      1800
      ],
      "box_screen": [
-      543,
-      857,
-      620,
-      915
+      522,
+      841,
+      641,
+      931
      ],
      "circle_a_screen": [
-      543,
-      857,
-      620,
-      915
+      522,
+      841,
+      641,
+      931
      ],
      "circle_b_screen": [
-      543,
-      857,
-      620,
-      915
+      522,
+      841,
+      641,
+      931
      ],
-     "object_w_px": 150,
-     "object_picture_width_pct": 8.08,
-     "object_screen_width_pct": 4.04,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "2",
+     "object_w_px": 230,
+     "object_picture_width_pct": 12.39,
+     "object_screen_width_pct": 6.2,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
