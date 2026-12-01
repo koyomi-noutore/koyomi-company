@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 673,
+   "outside_box_pixels_diff_gt15": 451,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -92,39 +92,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "急須が青",
-     "line": "左の、急須が、青く、なりました。",
+     "type": "増える",
+     "label": "戸棚の茶わんが増える",
+     "line": "左の、戸棚の、茶わんが、増えました。",
      "box_px": [
-      557,
-      1070,
-      856,
-      1272
+      860,
+      650,
+      1030,
+      810
      ],
      "box_screen": [
-      288,
-      553,
-      443,
-      658
+      445,
+      336,
+      533,
+      419
      ],
      "circle_a_screen": [
-      288,
-      553,
-      443,
-      658
+      445,
+      336,
+      533,
+      419
      ],
      "circle_b_screen": [
-      288,
-      553,
-      443,
-      658
+      445,
+      336,
+      533,
+      419
      ],
-     "object_w_px": 296,
-     "object_picture_width_pct": 15.95,
-     "object_screen_width_pct": 7.97,
-     "in_level_range": true,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -265,7 +265,7 @@
     },
     {
      "id": 3,
-     "type": "入れ替え",
+     "type": "形",
      "label": "げたが長ぐつに",
      "line": "右下の、げたが、長ぐつに、なりました。",
      "box_px": [
@@ -319,82 +319,82 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 712,
+   "outside_box_pixels_diff_gt15": 660,
    "outside_box_max_distance_px": 9.0,
    "answers": [
     {
      "id": 1,
      "type": "なくなる",
-     "label": "盆栽がない",
-     "line": "左上の、盆栽が、なくなりました。",
+     "label": "ブックエンドがない",
+     "line": "左上の、ブックエンドが、なくなりました。",
      "box_px": [
-      468,
-      6,
-      853,
-      395
+      280,
+      225,
+      410,
+      400
      ],
      "box_screen": [
-      242,
-      3,
-      441,
-      204
+      145,
+      116,
+      212,
+      207
      ],
      "circle_a_screen": [
-      242,
-      3,
-      441,
-      204
+      145,
+      116,
+      212,
+      207
      ],
      "circle_b_screen": [
-      242,
-      3,
-      441,
-      204
+      145,
+      116,
+      212,
+      207
      ],
-     "object_w_px": 255,
-     "object_picture_width_pct": 13.74,
-     "object_screen_width_pct": 6.87,
+     "object_w_px": 120,
+     "object_picture_width_pct": 6.47,
+     "object_screen_width_pct": 3.23,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
      "type": "色",
-     "label": "手の毛糸玉が水色",
-     "line": "まん中の、毛糸玉が、水色に、なりました。",
+     "label": "やかんが緑",
+     "line": "まん中の、やかんが、緑に、なりました。",
      "box_px": [
-      607,
-      1117,
-      786,
-      1307
+      800,
+      660,
+      1050,
+      890
      ],
      "box_screen": [
-      314,
-      578,
-      407,
-      676
+      414,
+      341,
+      543,
+      460
      ],
      "circle_a_screen": [
-      314,
-      578,
-      407,
-      676
+      414,
+      341,
+      543,
+      460
      ],
      "circle_b_screen": [
-      314,
-      578,
-      407,
-      676
+      414,
+      341,
+      543,
+      460
      ],
-     "object_w_px": 153,
-     "object_picture_width_pct": 8.24,
-     "object_screen_width_pct": 4.12,
-     "in_level_range": false,
+     "object_w_px": 220,
+     "object_picture_width_pct": 11.85,
+     "object_screen_width_pct": 5.93,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -459,7 +459,7 @@
    "answers": [
     {
      "id": 1,
-     "type": "形",
+     "type": "増える",
      "label": "帽子に丸い玉",
      "line": "右上の、帽子に、丸い玉が、つきました。",
      "box_px": [
@@ -859,90 +859,90 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 660,
+   "outside_box_pixels_diff_gt15": 1128,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "なくなる",
-     "label": "だるまがない",
-     "line": "右上の、だるまが、なくなりました。",
+     "type": "大きさ",
+     "label": "だるまが小さい",
+     "line": "右上の、だるまが、小さく、なりました。",
      "box_px": [
-      1352,
-      39,
-      1532,
-      169
+      1340,
+      25,
+      1550,
+      180
      ],
      "box_screen": [
-      699,
-      20,
-      792,
-      87
+      693,
+      13,
+      802,
+      93
      ],
      "circle_a_screen": [
-      699,
-      20,
-      792,
-      87
+      693,
+      13,
+      802,
+      93
      ],
      "circle_b_screen": [
-      699,
-      20,
-      792,
-      87
+      693,
+      13,
+      802,
+      93
      ],
      "object_w_px": 180,
      "object_picture_width_pct": 9.7,
      "object_screen_width_pct": 4.85,
      "in_level_range": true,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ポットが緑",
-     "line": "左の、ポットが、緑に、なりました。",
+     "type": "向き",
+     "label": "魔法びんの向きが反対",
+     "line": "左の、魔法びんが、反対向きに、なりました。",
      "box_px": [
-      220,
-      741,
-      387,
-      1108
+      215,
+      700,
+      405,
+      1115
      ],
      "box_screen": [
-      114,
-      383,
-      200,
-      573
+      111,
+      362,
+      209,
+      577
      ],
      "circle_a_screen": [
-      114,
-      383,
-      200,
-      573
+      111,
+      362,
+      209,
+      577
      ],
      "circle_b_screen": [
-      114,
-      383,
-      200,
-      573
+      111,
+      362,
+      209,
+      577
      ],
-     "object_w_px": 167,
-     "object_picture_width_pct": 9.0,
-     "object_screen_width_pct": 4.5,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
      "type": "模様",
-     "label": "手ぬぐいに青い線",
-     "line": "まん中の、手ぬぐいに、青い線が、つきました。",
+     "label": "手ぬぐいがしま模様",
+     "line": "まん中の、手ぬぐいが、しま模様に、なりました。",
      "box_px": [
       775,
       1246,
@@ -994,44 +994,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 406,
+   "outside_box_pixels_diff_gt15": 194,
    "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "一部欠け",
-     "label": "かごの持ち手の穴がない",
-     "line": "右上の、かごの、持ち手の穴が、なくなりました。",
+     "type": "大きさ",
+     "label": "毛糸玉が大きい",
+     "line": "右上の、毛糸玉が、大きく、なりました。",
      "box_px": [
-      1680,
-      60,
-      1830,
-      200
+      1215,
+      470,
+      1445,
+      655
      ],
      "box_screen": [
-      869,
-      31,
-      947,
-      103
+      628,
+      243,
+      747,
+      339
      ],
      "circle_a_screen": [
-      869,
-      31,
-      947,
-      103
+      628,
+      243,
+      747,
+      339
      ],
      "circle_b_screen": [
-      869,
-      31,
-      947,
-      103
+      628,
+      243,
+      747,
+      339
      ],
-     "object_w_px": 110,
-     "object_picture_width_pct": 5.93,
-     "object_screen_width_pct": 2.96,
-     "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,7 +1129,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 529,
+   "outside_box_pixels_diff_gt15": 428,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "形",
-     "label": "箱のつまみが丸い",
-     "line": "右上の、つまみが、丸く、なりました。",
+     "type": "なくなる",
+     "label": "ストーブの取っ手がない",
+     "line": "左下の、ストーブの、取っ手が、なくなりました。",
      "box_px": [
-      1590,
-      150,
-      1690,
-      240
+      195,
+      1585,
+      300,
+      1760
      ],
      "box_screen": [
-      822,
-      78,
-      874,
-      124
+      101,
+      820,
+      155,
+      910
      ],
      "circle_a_screen": [
-      822,
-      78,
-      874,
-      124
+      101,
+      820,
+      155,
+      910
      ],
      "circle_b_screen": [
-      822,
-      78,
-      874,
-      124
+      101,
+      820,
+      155,
+      910
      ],
-     "object_w_px": 60,
-     "object_picture_width_pct": 3.23,
-     "object_screen_width_pct": 1.62,
+     "object_w_px": 105,
+     "object_picture_width_pct": 5.66,
+     "object_screen_width_pct": 2.83,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -1264,7 +1264,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 207,
+   "outside_box_pixels_diff_gt15": 175,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -1307,39 +1307,39 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "湯のみが紺",
-     "line": "左下の、湯のみが、紺色に、なりました。",
+     "type": "向き",
+     "label": "カップの持ち手が反対",
+     "line": "左下の、カップの、持ち手が、逆に、なりました。",
      "box_px": [
-      435,
-      1515,
-      577,
-      1639
+      425,
+      1505,
+      590,
+      1645
      ],
      "box_screen": [
-      225,
-      784,
-      298,
-      848
+      220,
+      778,
+      305,
+      851
      ],
      "circle_a_screen": [
-      225,
-      784,
-      298,
-      848
+      220,
+      778,
+      305,
+      851
      ],
      "circle_b_screen": [
-      225,
-      784,
-      298,
-      848
+      220,
+      778,
+      305,
+      851
      ],
-     "object_w_px": 120,
-     "object_picture_width_pct": 6.47,
-     "object_screen_width_pct": 3.23,
-     "in_level_range": true,
+     "object_w_px": 140,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
