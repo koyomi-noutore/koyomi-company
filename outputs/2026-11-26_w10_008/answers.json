@@ -49,14 +49,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1468,
+   "outside_box_pixels_diff_gt15": 551,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "ねこが白い",
-     "line": "下のねこが、白くなりました。",
+     "type": "向き",
+     "label": "ねこの向きが反対",
+     "line": "ねこの向きが、反対になりました。",
      "box_px": [
       1350,
       1700,
@@ -81,9 +81,9 @@
       848,
       1076
      ],
-     "object_w_px": 240,
-     "object_picture_width_pct": 12.93,
-     "object_screen_width_pct": 6.47,
+     "object_w_px": 290,
+     "object_picture_width_pct": 15.62,
+     "object_screen_width_pct": 7.81,
      "in_level_range": true,
      "in_safe_y": false,
      "edit_version": "swap",
@@ -184,8 +184,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 81,
-   "outside_box_max_distance_px": 5.0,
+   "outside_box_pixels_diff_gt15": 648,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
@@ -227,9 +227,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "やかんが水色",
-     "line": "右のやかんが、水色になりました。",
+     "type": "向き",
+     "label": "やかんの向きが反対",
+     "line": "やかんの向きが、反対になりました。",
      "box_px": [
       1420,
       1210,
@@ -254,12 +254,12 @@
       872,
       773
      ],
-     "object_w_px": 250,
-     "object_picture_width_pct": 13.47,
-     "object_screen_width_pct": 6.73,
+     "object_w_px": 265,
+     "object_picture_width_pct": 14.28,
+     "object_screen_width_pct": 7.14,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -319,14 +319,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1117,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 36,
+   "outside_box_max_distance_px": 6.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "おけが青",
-     "line": "右のおけが、青くなりました。",
+     "type": "模様",
+     "label": "おけにしま模様",
+     "line": "おけに、白いしま模様がつきました。",
      "box_px": [
       1510,
       860,
@@ -356,7 +356,7 @@
      "object_screen_width_pct": 6.98,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -724,7 +724,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 361,
+   "outside_box_pixels_diff_gt15": 819,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -767,9 +767,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ふきんが水色",
-     "line": "左上のふきんが、水色になりました。",
+     "type": "形",
+     "label": "ふきんが短い",
+     "line": "ふきんが、短くなりました。",
      "box_px": [
       45,
       390,
@@ -799,7 +799,7 @@
      "object_screen_width_pct": 5.25,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,14 +1129,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 0,
-   "outside_box_max_distance_px": 0.0,
+   "outside_box_pixels_diff_gt15": 991,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "街灯の電球が青",
-     "line": "街灯の灯りが、青くなりました。",
+     "type": "形",
+     "label": "街灯の電球が四角い",
+     "line": "街灯の電球が、四角くなりました。",
      "box_px": [
       1350,
       590,
@@ -1172,9 +1172,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "シャベルの持ち手が黄色",
-     "line": "シャベルの持ち手が、黄色くなりました。",
+     "type": "向き",
+     "label": "シャベルが反対向き",
+     "line": "シャベルが、反対向きになりました。",
      "box_px": [
       90,
       1295,
@@ -1264,14 +1264,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 107,
+   "outside_box_pixels_diff_gt15": 757,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "雨どいが赤",
-     "line": "左の雨どいが、赤くなりました。",
+     "type": "大きさ",
+     "label": "雨どいが太い",
+     "line": "雨どいが、太くなりました。",
      "box_px": [
       345,
       30,
@@ -1307,9 +1307,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "ランタンのガラスが黄色",
-     "line": "壁のランタンのガラスが、黄色くなりました。",
+     "type": "形",
+     "label": "ランタンが細長い",
+     "line": "ランタンが、細長くなりました。",
      "box_px": [
       1490,
       480,
