@@ -319,8 +319,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 0,
-   "outside_box_max_distance_px": 0.0,
+   "outside_box_pixels_diff_gt15": 60,
+   "outside_box_max_distance_px": 4.0,
    "answers": [
     {
      "id": 1,
@@ -400,37 +400,37 @@
     },
     {
      "id": 3,
-     "type": "模様",
-     "label": "手ぬぐいに格子模様",
-     "line": "手ぬぐいに、青い格子模様がつきました。",
+     "type": "形",
+     "label": "滝の水が細い",
+     "line": "滝の水が、細くなりました。",
      "box_px": [
-      1282,
-      994,
-      1573,
-      1131
+      640,
+      1075,
+      830,
+      1320
      ],
      "box_screen": [
-      663,
-      514,
-      814,
-      585
+      331,
+      556,
+      429,
+      683
      ],
      "circle_a_screen": [
-      663,
-      514,
-      814,
-      585
+      331,
+      556,
+      429,
+      683
      ],
      "circle_b_screen": [
-      663,
-      514,
-      814,
-      585
+      331,
+      556,
+      429,
+      683
      ],
-     "object_w_px": 290,
-     "object_picture_width_pct": 15.62,
-     "object_screen_width_pct": 7.81,
-     "in_level_range": false,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
