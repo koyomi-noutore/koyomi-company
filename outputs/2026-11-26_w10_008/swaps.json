@@ -7,13 +7,13 @@
   "line": "ねこの向きが、反対になりました。",
   "voice": "ねこの、むきが、はんたいに、なりました。",
   "box": [
-   1350,
-   1700,
-   1640,
-   2080
+   1320,
+   1715,
+   1720,
+   2088
   ],
   "object_w": 290,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the orange tabby cat sitting at the bottom right so that its fur becomes PURE WHITE (clean white fur, with its stripes drawn only as faint light grey lines; no orange or yellow left anywhere on the fur), same shape, size, pose, thick outlines and position. The snow, the wooden box and everything else stay exactly the same."
+  "prompt": "(範囲の中のねこを、左右反転して貼った。プログラム加工)"
  },
  {
   "q": 2,
@@ -179,17 +179,17 @@
   "q": 10,
   "id": 2,
   "type": "形",
-  "label": "ランタンが細長い",
-  "line": "ランタンが、細長くなりました。",
-  "voice": "らんたんが、ほそながく、なりました。",
+  "label": "ランタンが細く縦長",
+  "line": "ランタンが、細く、縦長になりました。",
+  "voice": "ランタンが、ほそく、たてながに、なりました。",
   "box": [
-   1490,
-   480,
-   1710,
-   710
+   1480,
+   440,
+   1720,
+   745
   ],
   "object_w": 135,
-  "prompt": "Edit this picture-book illustration: recolor ONLY the glass panes inside the black iron lantern hanging on the wall so that they glow clearly warm YELLOW as if the lantern is lit, same shape and size. The black metal frame, the wall and everything else stay exactly the same."
+  "prompt": "Edit this picture-book illustration: redraw ONLY the black iron hanging lantern so that it becomes clearly much slimmer and taller: its width about two thirds of the current width (visibly narrow) and its height about ten percent taller, the roof, the hanging ring at the top, the glass panes and the thick dark outlines kept in the same style, hung from the same ring at the same place. Fill the space left on both sides with the wooden wall behind it, exactly as the wall looks around. Nothing else changes."
  },
  {
   "q": 10,
