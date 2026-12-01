@@ -1,0 +1,194 @@
+[
+ {
+  "q": 1,
+  "id": 3,
+  "type": "形",
+  "label": "豆腐が三角",
+  "line": "豆腐が、三角になりました。",
+  "voice": "とうふが、さんかくに、なりました。",
+  "box": [
+   19,
+   900,
+   387,
+   1173
+  ],
+  "object_w": 345,
+  "prompt": "Edit this picture-book illustration: on ONLY the block of white tofu on the small plate, change its shape from a rectangular block to a triangular wedge (cut diagonally), same white color, same plate and table."
+ },
+ {
+  "q": 2,
+  "id": 3,
+  "type": "形",
+  "label": "腰かけの脚が長い",
+  "line": "腰かけの脚が、長くなりました。",
+  "voice": "こしかけの、あしが、ながく、なりました。",
+  "box": [
+   90,
+   1215,
+   500,
+   1625
+  ],
+  "object_w": 370,
+  "prompt": "Edit this picture-book illustration: on ONLY the small round wooden stool, make its legs clearly longer (a taller stool) while the seat stays the same size, same wood color, same place on the snowy ground. Repaint ground below naturally."
+ },
+ {
+  "q": 3,
+  "id": 3,
+  "type": "なくなる",
+  "label": "白菜がない",
+  "line": "鍋の白菜が、なくなりました。",
+  "voice": "なべの、はくさいが、なくなりました。",
+  "box": [
+   880,
+   900,
+   1070,
+   995
+  ],
+  "object_w": 190,
+  "prompt": "Edit this picture-book illustration: on ONLY the nabe hot pot, remove the small piece of green napa cabbage showing at the front-center of the pot and fill that spot with the same simmering broth and other ingredients that surround it. Leave no outline or ghost."
+ },
+ {
+  "q": 4,
+  "id": 2,
+  "type": "形",
+  "label": "ひしゃくの柄が長い",
+  "line": "ひしゃくの柄が、長くなりました。",
+  "voice": "ひしゃくの、えが、ながく、なりました。",
+  "box": [
+   1400,
+   500,
+   1670,
+   1120
+  ],
+  "object_w": 200,
+  "prompt": "Edit this picture-book illustration: on ONLY the hanging ladle (hishaku) on the wall hook, make its handle clearly longer (about 1.4 times) while the cup part stays the same, same colors. Repaint any freed wall boards naturally."
+ },
+ {
+  "q": 5,
+  "id": 1,
+  "type": "なくなる",
+  "label": "びんがない",
+  "line": "びんが、なくなりました。",
+  "voice": "びんが、なくなりました。",
+  "box": [
+   1541,
+   1172,
+   1770,
+   1538
+  ],
+  "object_w": 217,
+  "prompt": "Edit this picture-book illustration: on ONLY the bottle standing on the right side of the shelf, erase the bottle completely and repaint the shelf surface and wall behind it as plain wood with the same grain and a soft shadow. Leave no outline, ghost or smudge."
+ },
+ {
+  "q": 5,
+  "id": 3,
+  "type": "形",
+  "label": "塩のつぼが細長い",
+  "line": "塩のつぼが、細長くなりました。",
+  "voice": "しおの、つぼが、ほそながく、なりました。",
+  "box": [
+   484,
+   104,
+   673,
+   286
+  ],
+  "object_w": 177,
+  "prompt": "Edit this picture-book illustration: on ONLY the small salt jar on the upper shelf, redraw it taller and narrower in proportion, same colors, same lid, same place on the shelf."
+ },
+ {
+  "q": 6,
+  "id": 3,
+  "type": "形",
+  "label": "植木鉢が背高い",
+  "line": "植木鉢が、背高くなりました。",
+  "voice": "うえきばちが、せたかく、なりました。",
+  "box": [
+   1600,
+   755,
+   1780,
+   940
+  ],
+  "object_w": 165,
+  "prompt": "Edit this picture-book illustration: on ONLY the small flower pot holding the plant at the shelf, make the pot taller and narrower (a tall slim pot), same terracotta color, the plant on top stays the same. Repaint any freed area naturally."
+ },
+ {
+  "q": 7,
+  "id": 1,
+  "type": "模様",
+  "label": "おちょこにしま模様",
+  "line": "おちょこに、しま模様がつきました。",
+  "voice": "おちょこに、しまもようが、つきました。",
+  "box": [
+   405,
+   138,
+   564,
+   266
+  ],
+  "object_w": 143,
+  "prompt": "Edit this picture-book illustration: on ONLY the small cup, paint two thin dark blue horizontal stripes around it. The cup keeps its exact shape, size, position and base color."
+ },
+ {
+  "q": 7,
+  "id": 2,
+  "type": "向き",
+  "label": "はし置きが横向き",
+  "line": "はし置きの向きが、変わりました。",
+  "voice": "はしおきの、むきが、かわりました。",
+  "box": [
+   270,
+   1258,
+   479,
+   1358
+  ],
+  "object_w": 193,
+  "prompt": "Edit this picture-book illustration: on ONLY the small chopstick rest, rotate it by 90 degrees so that it lies in the other direction, same size, same color, same place."
+ },
+ {
+  "q": 8,
+  "id": 3,
+  "type": "模様",
+  "label": "器に水玉模様",
+  "line": "器に、水玉模様がつきました。",
+  "voice": "うつわに、みずたまもようが、つきました。",
+  "box": [
+   1490,
+   1035,
+   1785,
+   1270
+  ],
+  "object_w": 262,
+  "prompt": "Edit this picture-book illustration: on ONLY the bowl, paint small white polka dots on the outside of the bowl. The bowl keeps its exact shape, size, position and base color."
+ },
+ {
+  "q": 9,
+  "id": 1,
+  "type": "なくなる",
+  "label": "ガスの火がない",
+  "line": "ガスの火が、なくなりました。",
+  "voice": "がすの、ひが、なくなりました。",
+  "box": [
+   790,
+   1040,
+   960,
+   1110
+  ],
+  "object_w": 120,
+  "prompt": "Edit this picture-book illustration: on ONLY the gas stove burner, remove the flame so the burner is unlit, repaint the burner head as plain dark metal. Leave no ghost of the flame."
+ },
+ {
+  "q": 9,
+  "id": 2,
+  "type": "数",
+  "label": "実が少ない",
+  "line": "実が、少なくなりました。",
+  "voice": "みが、すくなく、なりました。",
+  "box": [
+   1540,
+   170,
+   1800,
+   340
+  ],
+  "object_w": 148,
+  "prompt": "Edit this picture-book illustration: on ONLY the potted plant on the window sill, remove about half of the small round berries, leaving fewer berries, same leaves and pot. Repaint removed spots as leaves or background."
+ }
+]
