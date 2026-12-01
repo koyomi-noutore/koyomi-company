@@ -454,7 +454,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 866,
+   "outside_box_pixels_diff_gt15": 1227,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -497,38 +497,38 @@
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "ねこが小さい",
-     "line": "ねこが、小さくなりました。",
+     "type": "形",
+     "label": "かけ板が長い",
+     "line": "かけ板が、長くなりました。",
      "box_px": [
-      160,
-      1600,
-      540,
-      2088
+      1356,
+      430,
+      1700,
+      592
      ],
      "box_screen": [
-      83,
-      828,
-      279,
-      1080
+      701,
+      222,
+      879,
+      306
      ],
      "circle_a_screen": [
-      83,
-      828,
-      279,
-      1080
+      701,
+      222,
+      879,
+      306
      ],
      "circle_b_screen": [
-      83,
-      828,
-      279,
-      1080
+      701,
+      222,
+      879,
+      306
      ],
-     "object_w_px": 258,
-     "object_picture_width_pct": 13.9,
-     "object_screen_width_pct": 6.95,
+     "object_w_px": 290,
+     "object_picture_width_pct": 15.62,
+     "object_screen_width_pct": 7.81,
      "in_level_range": false,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -1038,37 +1038,37 @@
     {
      "id": 2,
      "type": "大きさ",
-     "label": "たらいが小さい",
-     "line": "たらいが、小さくなりました。",
+     "label": "お皿が小さい",
+     "line": "重ねたお皿が、小さくなりました。",
      "box_px": [
-      120,
-      1620,
-      700,
-      2040
+      90,
+      330,
+      520,
+      640
      ],
      "box_screen": [
-      62,
-      838,
-      362,
-      1055
+      47,
+      171,
+      269,
+      331
      ],
      "circle_a_screen": [
-      62,
-      838,
-      362,
-      1055
+      47,
+      171,
+      269,
+      331
      ],
      "circle_b_screen": [
-      62,
-      838,
-      362,
-      1055
+      47,
+      171,
+      269,
+      331
      ],
-     "object_w_px": 475,
-     "object_picture_width_pct": 25.59,
-     "object_screen_width_pct": 12.8,
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
      "in_level_range": false,
-     "in_safe_y": false,
+     "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
