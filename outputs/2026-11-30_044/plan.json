@@ -207,7 +207,11 @@
     "あと30秒です。"
    ]
   ],
-  "go_delay": 2.8
+  "go_delay": 2.8,
+  "ans_shift": {
+   "q4_ans3": 0.2,
+   "q10_ans3": 0.4
+  }
  },
  "lines": {
   "opening": [
