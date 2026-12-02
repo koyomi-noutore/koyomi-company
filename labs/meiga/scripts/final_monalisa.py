@@ -20,14 +20,14 @@ VOICE = sys.argv[2]
 #   tight   … 文と文の間を0.12秒に詰める。（間）の所だけ0.35秒残す
 #   overlap … 次の文を、前の文の終わりに0.08秒重ねて始める。（間）の所だけ0.3秒残す
 MODE = sys.argv[3] if len(sys.argv) > 3 else "base"
-def gap_of(fish_gap, pause):
+def gap_of(fish_gap, pause, prev_len=9.9):
     if MODE == "tight": return 0.35 if pause else 0.12
-    if MODE == "overlap": return 0.3 if pause else -0.08
+    if MODE == "overlap": return 0.3 if pause else (0.15 if prev_len < 2.0 else -0.08)   # 短い文（「1911年、パリ。」など）のあとは重ねない
     return fish_gap + (0.5 if pause else 0)
-# フック（2026-12-03 直し）：R2は3拍子（1小節1.5秒）。締めを小節の頭（3.0秒）に置き、カットは拍に合わせてだんだん短く
-h.HIT = 6 * B; D = 0.75; HOOK = h.HIT + 0.75 + D
-h.CUTS = [(0, 3 * B, "mona"), (3 * B, 4 * B, "steal"), (4 * B, 5 * B, "paper"), (5 * B, 5.5 * B, "crowd"),
-          (5.5 * B, h.HIT, "trunk"), (h.HIT, HOOK, "mona2")]
+# フックは決めた形のまま（2026-12-03 Ichiroの決まり：フックは変えない・間も詰めない。12/03朝の作り替えは取り消し）
+h.HIT = 6.5 * B; D = 0.75; HOOK = h.HIT + 0.75 + D
+h.CUTS = [(0, 2 * B, "mona"), (2 * B, 3 * B, "steal"), (3 * B, 4 * B, "paper"), (4 * B, 5 * B, "crowd"),
+          (5 * B, 6 * B, "trunk"), (6 * B, h.HIT, "black"), (h.HIT, HOOK, "mona2")]
 h.SUB = []; FREEZE = 4.3; BGM_DOWN = 0.7
 
 # (v3の文, 字幕の文＝声の原稿と同じ区切り, 後ろに（間）)
@@ -74,7 +74,7 @@ v = v * (0.11 / (np.sqrt((sp ** 2).mean()) + 1e-9))
 place = [0.05 - sents[0][0]]; new_start = [0.05]; t = HOOK + 0.05
 for k in range(1, len(SENT)):
     if k > 1:
-        gap = gap_of(sents[k][0] - sents[k - 1][1], SENT[k - 1][2])
+        gap = gap_of(sents[k][0] - sents[k - 1][1], SENT[k - 1][2], sents[k - 1][1] - sents[k - 1][0])
         t = new_start[k - 1] + (sents[k - 1][1] - sents[k - 1][0]) + gap
     place.append(t - sents[k][0]); new_start.append(t)
 END_VOICE = new_start[-1] + (sents[-1][1] - sents[-1][0])
@@ -128,9 +128,7 @@ n = int(T * SR); a = np.zeros(n, np.float32); hookv = np.zeros(n, np.float32); b
 for k, (s0, s1) in enumerate(sents):
     seg = v[int(max(0, s0 - 0.04) * SR):int((s1 + 0.12) * SR)]
     h.put(hookv if k == 0 else body, seg, s0 - 0.04 + place[k])
-hp = bgm.duck(norm(bgm.piano(h.HIT, 0, style="R2"), 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5)
-fo = int(0.3 * SR); hp[-fo:] *= np.linspace(1, 0, fo)      # 締めの直前に静かに消す（ぶつ切りにしない）
-h.put(a, hp, 0)
+h.put(a, bgm.duck(norm(bgm.piano(h.HIT, 0, style="R2"), 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5), 0)
 for s0, _, kk in h.CUTS:
     if kk in ("steal", "paper", "crowd", "trunk"): h.put(a, bgm.hit(0.7, 0.45), s0)
 h.put(a, bgm.suckback(0.75), h.HIT - 0.75)
