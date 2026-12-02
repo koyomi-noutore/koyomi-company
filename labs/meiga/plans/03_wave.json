@@ -1,6 +1,6 @@
 {
  "ep": "03_wave",
- "piece_cap": 300,
+ "piece_cap": 320,
  "tag": "E03神奈川沖浪裏",
  "style_ref": "src/wave.jpg",
  "style_url": "",
@@ -12,6 +12,14 @@
    "prompt": "Edo period, on the open sea. You sit inside a long narrow fast boat (oshiokuri-bune). In front of you, eight boatmen in headbands row hard with long oars; baskets of fresh fish lie in the boat. Choppy blue sea all around."
   },
   {
+   "key": "a1",
+   "label": "とれたての魚",
+   "refs": [
+    "a"
+   ],
+   "prompt": "Close view inside the same boat: wicker baskets full of fresh silver fish and bonito, a boatman's strong arms pulling an oar, sea spray."
+  },
+  {
    "key": "a2",
    "label": "大波",
    "refs": [
@@ -20,15 +28,25 @@
    "prompt": "From the same boat, looking up: a gigantic wave rises like a mountain above the boat, its crest curling into claw-like white foam. Far away under the wave, Mount Fuji looks tiny with its white snowy top. The boatmen crouch low."
   },
   {
+   "key": "a3",
+   "label": "波がのしかかる",
+   "base": "a2",
+   "prompt": "The giant wave now curls directly over the boat, its claw-like foam reaching down; the boatmen cling to the boat. Mount Fuji stays tiny and calm in the distance."
+  },
+  {
+   "key": "h",
+   "label": "北斎のアトリエ",
+   "prompt": "A cramped, messy Edo-period room: a very old thin artist over seventy, in a plain kimono, kneels on the floor drawing Mount Fuji designs with a brush; dozens of sketches of Fuji seen from different places are scattered around him."
+  },
+  {
    "key": "b",
    "label": "版元の店先",
    "prompt": "An Edo street in front of a print publisher's shop: an open shopfront with a noren curtain, rows of colorful woodblock prints of Mount Fuji hung and laid out for sale, a shopkeeper in kimono, a few townspeople looking."
   },
   {
-   "key": "b2",
-   "label": "人だかり",
-   "base": "b",
-   "prompt": "The same shopfront is now packed with a crowd of townspeople pushing to buy the Fuji prints; the shopkeeper hands prints over quickly, some customers walk away holding prints."
+   "key": "d",
+   "label": "長崎の船",
+   "prompt": "The harbor of Nagasaki in the Edo period: a Dutch sailing ship at anchor; workers carry wooden crates ashore; one crate is opened to show a lump of brilliant deep blue pigment."
   },
   {
    "key": "c",
@@ -37,6 +55,25 @@
     "b"
    ],
    "prompt": "Inside the print workshop behind the same shop: close view of a printer's hands brushing vivid, brilliant Prussian blue ink onto a carved wooden block on a low workbench, a stack of freshly printed sheets beside it."
+  },
+  {
+   "key": "b2",
+   "label": "人だかり",
+   "base": "b",
+   "prompt": "The same shopfront is now packed with a crowd of townspeople pushing to buy the Fuji prints; the shopkeeper hands prints over quickly, some customers walk away holding prints."
+  },
+  {
+   "key": "e",
+   "label": "刷り増し",
+   "refs": [
+    "c"
+   ],
+   "prompt": "The same print workshop is now crowded: many printers working side by side, stacks of blue Fuji prints piling up, a manager bringing new carved blocks. Busy and prosperous."
+  },
+  {
+   "key": "g",
+   "label": "海を越えて",
+   "prompt": "Paris in the 1880s rendered as an ukiyo-e print: a red-bearded Western man in a hat sits at a cafe table, holding up a Japanese print with a great blue wave and gazing at it in wonder."
   }
  ]
 }

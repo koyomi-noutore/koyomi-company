@@ -1,6 +1,6 @@
 {
  "ep": "02_starry",
- "piece_cap": 300,
+ "piece_cap": 320,
  "tag": "E02星月夜",
  "style_ref": "src/starry_night.jpg",
  "style_url": "",
@@ -20,15 +20,46 @@
    "prompt": "Close view over the same painter's shoulder: his paint-covered hand holding a brush, and a half-finished canvas of the wheat field on the easel. The real wheat field blurs behind."
   },
   {
+   "key": "a3",
+   "label": "テオの仕送り",
+   "refs": [
+    "a"
+   ],
+   "prompt": "Inside a modest rented room in Arles, evening: on a wooden table lie an opened letter from his brother and a few banknotes beside a candle and tubes of paint. the same red-bearded Dutch painter (Vincent van Gogh) reads the letter, seen from the side."
+  },
+  {
    "key": "b",
    "label": "黄色い家",
    "prompt": "Inside a small room of a yellow house in Arles: yellow and white walls, red tiled floor, two simple wooden chairs with straw seats facing each other, a table, sunflower paintings on the walls. Warm afternoon light, nobody in the room."
+  },
+  {
+   "key": "b1",
+   "label": "二人の画家",
+   "refs": [
+    "b",
+    "a"
+   ],
+   "prompt": "The same yellow room, daytime: the same red-bearded Dutch painter (Vincent van Gogh) and a second painter with a dark moustache and a beret (Paul Gauguin) sit at the table, both painting and talking. Sunflower paintings hang on the wall."
+  },
+  {
+   "key": "b1n",
+   "label": "言い争い",
+   "base": "b1",
+   "prompt": "It is now night, lit by one candle. The two painters stand on either side of the table, shouting at each other; the dark-moustached painter grabs his coat to leave. Harsh shadows on the yellow walls, tense and dramatic. No weapons."
   },
   {
    "key": "b2",
    "label": "壊れた夢",
    "base": "b",
    "prompt": "It is now night, lit by a single candle on the table. One chair has been knocked over onto the floor and a plate lies broken in pieces on the tiles. The room feels abandoned and tense."
+  },
+  {
+   "key": "b3",
+   "label": "包帯",
+   "refs": [
+    "b1"
+   ],
+   "prompt": "The next cold morning in the same house: the same red-bearded Dutch painter (Vincent van Gogh) sits alone by the window wearing a fur cap, his head wrapped in a clean white bandage that covers one ear, smoking a pipe, staring blankly. Calm and sad, no blood, nothing gruesome."
   },
   {
    "key": "c",
@@ -48,6 +79,26 @@
    "label": "渦",
    "base": "c2",
    "prompt": "The night sky outside the window begins to swirl: large spiralling currents of light, stars blooming into glowing halos, the cypress flickering upward like a flame. Keep the iron bars and the village the same."
+  },
+  {
+   "key": "d",
+   "label": "手紙",
+   "refs": [
+    "c",
+    "b3"
+   ],
+   "prompt": "Inside the same asylum room by lamplight: the same red-bearded Dutch painter (Vincent van Gogh) (no bandage now) writes a letter at a small table under the barred window. The handwriting on the paper is illegible."
+  },
+  {
+   "key": "e",
+   "label": "失敗作",
+   "base": "c",
+   "prompt": "A finished canvas of a swirling night sky leans against the wall of the room; the painter, seen from behind, looks at it doubtfully, shoulders dropped."
+  },
+  {
+   "key": "f",
+   "label": "今",
+   "prompt": "Today, a modern museum room: a large crowd of visitors of many nationalities gathers in front of a framed swirling night sky painting on a white wall, many holding up phones. Painted in the same Van Gogh brushwork."
   }
  ]
 }
