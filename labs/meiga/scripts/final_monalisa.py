@@ -24,9 +24,10 @@ def gap_of(fish_gap, pause):
     if MODE == "tight": return 0.35 if pause else 0.12
     if MODE == "overlap": return 0.3 if pause else -0.08
     return fish_gap + (0.5 if pause else 0)
-h.HIT = 6.5 * B; D = 0.75; HOOK = h.HIT + 0.75 + D
-h.CUTS = [(0, 2 * B, "mona"), (2 * B, 3 * B, "steal"), (3 * B, 4 * B, "paper"), (4 * B, 5 * B, "crowd"),
-          (5 * B, 6 * B, "trunk"), (6 * B, h.HIT, "black"), (h.HIT, HOOK, "mona2")]
+# フック（2026-12-03 直し）：R2は3拍子（1小節1.5秒）。締めを小節の頭（3.0秒）に置き、カットは拍に合わせてだんだん短く
+h.HIT = 6 * B; D = 0.75; HOOK = h.HIT + 0.75 + D
+h.CUTS = [(0, 3 * B, "mona"), (3 * B, 4 * B, "steal"), (4 * B, 5 * B, "paper"), (5 * B, 5.5 * B, "crowd"),
+          (5.5 * B, h.HIT, "trunk"), (h.HIT, HOOK, "mona2")]
 h.SUB = []; FREEZE = 4.3; BGM_DOWN = 0.7
 
 # (v3の文, 字幕の文＝声の原稿と同じ区切り, 後ろに（間）)
@@ -127,13 +128,23 @@ n = int(T * SR); a = np.zeros(n, np.float32); hookv = np.zeros(n, np.float32); b
 for k, (s0, s1) in enumerate(sents):
     seg = v[int(max(0, s0 - 0.04) * SR):int((s1 + 0.12) * SR)]
     h.put(hookv if k == 0 else body, seg, s0 - 0.04 + place[k])
-h.put(a, bgm.duck(norm(bgm.piano(h.HIT, 0, style="R2"), 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5), 0)
+hp = bgm.duck(norm(bgm.piano(h.HIT, 0, style="R2"), 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5)
+fo = int(0.3 * SR); hp[-fo:] *= np.linspace(1, 0, fo)      # 締めの直前に静かに消す（ぶつ切りにしない）
+h.put(a, hp, 0)
 for s0, _, kk in h.CUTS:
     if kk in ("steal", "paper", "crowd", "trunk"): h.put(a, bgm.hit(0.7, 0.45), s0)
 h.put(a, bgm.suckback(0.75), h.HIT - 0.75)
 h.put(a, bgm.stinger2("F2") * 0.6, h.HIT)
-after = HOOK - 0.3
-m = norm(bgm.piano(T - after, 0, style="R1", bpm=80), 0.28 * BGM_DOWN)
+# 本編の曲：文の始まりに拍が来るように、文と文のあいだで拍の長さを少しずつ伸び縮みさせる（基本は80BPM＝0.75秒）
+BEAT = 0.75
+anchors = new_start[1:]
+after = anchors[0] - 2 * BEAT
+grid = [after]
+for a0, a1 in zip([after] + anchors[:-1], anchors):
+    nb = max(1, round((a1 - a0) / BEAT))
+    grid += list(np.linspace(a0, a1, nb + 1)[1:])
+while grid[-1] < T + BEAT: grid.append(grid[-1] + BEAT)
+m = norm(bgm.piano(T - after, 0, style="R1", grid=[g - after for g in grid]), 0.28 * BGM_DOWN)
 m *= np.minimum(1, np.arange(len(m)) / (2.0 * SR))
 h.put(a, bgm.duck(m, body[int(after * SR):], 0.55), after)
 fade = int(5 * SR); a[n - fade:] *= np.linspace(1, 0.4, fade)

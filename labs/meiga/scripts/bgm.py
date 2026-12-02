@@ -90,16 +90,17 @@ def duck(bgm, voice, depth=0.55):
 # 本物のピアノの音源（FluidR3_GM、フリーの音色集）で MIDI を鳴らす。fluidsynth と mido が必要。
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 
-def piano(sec, start=0.0, seed=0, style="P1", bpm=120):
+def piano(sec, start=0.0, seed=0, style="P1", bpm=120, grid=None):
     """事件ものの静かなピアノ。ニ短調、1拍0.5秒。左手は低い刻み、右手はまばらな高い音。
-    start：曲の途中（秒）から始める。"""
+    start：曲の途中（秒）から始める。
+    grid：拍の時刻（秒）の並び。渡すと、その時刻に拍を置く（文の始まりに拍を合わせるため。2026-12-03）。"""
     import mido, subprocess, tempfile, os, wave as _w
     tpb = 480; mid = mido.MidiFile(ticks_per_beat=tpb); tr = mido.MidiTrack(); mid.tracks.append(tr)
-    tr.append(mido.MetaMessage("set_tempo", tempo=int(60e6 / bpm)))
+    tr.append(mido.MetaMessage("set_tempo", tempo=int(60e6 / (60 if grid is not None else bpm))))
     tr.append(mido.Message("program_change", program=0, channel=0))
     ev = []  # (拍, ノート, 強さ, 長さ拍)
     prog = [(38, 50, 53, 57), (34, 50, 53, 58), (31, 50, 55, 58), (33, 49, 52, 57)]  # Dm, B♭, Gm, A
-    beats = int((sec + start) / (60 / bpm)) + 8
+    beats = int((sec + start) / (60 / bpm)) + 8 if grid is None else len(grid) - 1
     sh = {"P1": 0, "P2": 12, "P4": 12, "P5": 12}.get(style, 24)  # 音の高さ（オクターブ）
     for b in range(0, beats):
         bar = b // 4; ch = [n + sh for n in prog[(bar // 2) % 4]]; root = prog[(bar // 2) % 4][0]
@@ -156,6 +157,9 @@ def piano(sec, start=0.0, seed=0, style="P1", bpm=120):
             mel = [81, None, 79, 77, None, None, 76, 77, 74, None, None, None]
             n = mel[b % 12]
             if n and bar >= 1: ev.append((b, n, 50, 1.8))
+    if grid is not None:   # 拍の位置 → 秒（拍と拍のあいだは直線で）
+        gi = np.arange(len(grid)); tsec = lambda x: float(np.interp(x, gi, grid, right=grid[-1] + (x - gi[-1]) * (grid[-1] - grid[-2])))
+        ev = [(tsec(b), n, v, max(0.05, tsec(b + l) - tsec(b))) for b, n, v, l in ev]
     msgs = []
     for b, n, v, l in ev:
         msgs.append((int(b * tpb), mido.Message("note_on", note=n, velocity=v)))
