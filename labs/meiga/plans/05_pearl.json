@@ -1,0 +1,34 @@
+{
+ "ep": "05_pearl",
+ "piece_cap": 300,
+ "tag": "E05真珠の耳飾り",
+ "style_ref": "src/pearl_earring.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/1665_Girl_with_a_Pearl_Earring.jpg?width=1200",
+ "style": "Paint exactly in Johannes Vermeer's style like the sample: soft cool daylight from a window on the left, luminous pearly highlights made of small dots of light, smooth thin glazes, deep ultramarine blue and lead-tin yellow, calm quiet atmosphere, fine craquelure of an old Dutch oil painting. AVOID photorealism, 3D render, anime. The scene is seen in first person from the eye level of a person standing there, with real depth. Vertical 9:16 composition. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "アトリエ",
+   "prompt": "About 1665, a painter's studio in Delft: a tall leaded window on the left lets in soft light; an easel and a table with brushes. In the light, a young girl wearing a blue and yellow turban and a pearl earring turns her head over her shoulder toward the viewer, lips slightly parted."
+  },
+  {
+   "key": "a2",
+   "label": "ラピスラズリ",
+   "refs": [
+    "a"
+   ],
+   "prompt": "Close view of the same studio table: hands grinding a deep blue lapis lazuli stone into powder on a stone slab with a glass muller, a small pile of brilliant ultramarine pigment, and on the easel behind, a turban being painted in that deep blue."
+  },
+  {
+   "key": "a3",
+   "label": "借金",
+   "base": "a",
+   "prompt": "The same studio at dusk, dim and cold. The girl is gone. On the table lie piles of unpaid bills and letters; the easel stands empty."
+  },
+  {
+   "key": "b",
+   "label": "競り",
+   "prompt": "1881, a small auction room in The Hague: an auctioneer raises his wooden gavel; an assistant holds up a small, dirty, darkened painting of a girl's head; a few bidders in dark coats sit on chairs. Dim gaslight."
+  }
+ ]
+}

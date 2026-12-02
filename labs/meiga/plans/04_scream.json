@@ -1,0 +1,27 @@
+{
+ "ep": "04_scream",
+ "piece_cap": 300,
+ "tag": "E04叫び",
+ "style_ref": "src/the_scream.jpg",
+ "style_url": "",
+ "style": "Paint exactly in Edvard Munch's expressionist style like the sample: long undulating wavy lines, simplified forms, strong blood-orange and red sky against deep blue fjord, thin oil and tempera on cardboard with the board texture showing, anxious mood. AVOID photorealism, 3D render, anime. The scene is seen in first person from the eye level of a person standing there, with real depth. Vertical 9:16 composition. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "坂道",
+   "prompt": "1892, a road on a hillside above Kristiania (Oslo) at dusk. A long wooden railing runs along the right side of the road down into the distance; below lie the fjord, the town and small boats. A pale evening sky. Ahead of the viewer, three men in dark coats and hats walk away down the road."
+  },
+  {
+   "key": "a2",
+   "label": "赤い空",
+   "base": "a",
+   "prompt": "The sky has turned blood red and fiery orange in long wavy bands. Of the three men, one has stopped close to the viewer and leans on the railing, exhausted, while the other two keep walking far ahead."
+  },
+  {
+   "key": "a3",
+   "label": "叫び",
+   "base": "a2",
+   "prompt": "The whole landscape, fjord and sky now ripple and bend in long undulating lines, as if the world itself is screaming. Keep the man leaning on the railing and the two distant figures."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "ep": "03_wave",
+ "piece_cap": 300,
+ "tag": "E03神奈川沖浪裏",
+ "style_ref": "src/wave.jpg",
+ "style_url": "",
+ "style": "Make it exactly like a Japanese ukiyo-e woodblock print by Katsushika Hokusai, like the sample: flat areas of color, crisp black carved outlines, limited palette dominated by vivid Prussian blue and indigo with pale yellow, beige and soft grey, gentle bokashi gradation only in the sky, visible washi paper texture and wood grain. People in Edo-period clothing. AVOID photorealism, 3D, anime, Western oil painting. The scene is seen in first person from the eye level of a person standing there, with real depth. Vertical 9:16 composition. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "押送船",
+   "prompt": "Edo period, on the open sea. You sit inside a long narrow fast boat (oshiokuri-bune). In front of you, eight boatmen in headbands row hard with long oars; baskets of fresh fish lie in the boat. Choppy blue sea all around."
+  },
+  {
+   "key": "a2",
+   "label": "大波",
+   "refs": [
+    "a"
+   ],
+   "prompt": "From the same boat, looking up: a gigantic wave rises like a mountain above the boat, its crest curling into claw-like white foam. Far away under the wave, Mount Fuji looks tiny with its white snowy top. The boatmen crouch low."
+  },
+  {
+   "key": "b",
+   "label": "版元の店先",
+   "prompt": "An Edo street in front of a print publisher's shop: an open shopfront with a noren curtain, rows of colorful woodblock prints of Mount Fuji hung and laid out for sale, a shopkeeper in kimono, a few townspeople looking."
+  },
+  {
+   "key": "b2",
+   "label": "人だかり",
+   "base": "b",
+   "prompt": "The same shopfront is now packed with a crowd of townspeople pushing to buy the Fuji prints; the shopkeeper hands prints over quickly, some customers walk away holding prints."
+  },
+  {
+   "key": "c",
+   "label": "ベロ藍",
+   "refs": [
+    "b"
+   ],
+   "prompt": "Inside the print workshop behind the same shop: close view of a printer's hands brushing vivid, brilliant Prussian blue ink onto a carved wooden block on a low workbench, a stack of freshly printed sheets beside it."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "ep": "06_monet",
+ "piece_cap": 300,
+ "tag": "E06印象日の出",
+ "style_ref": "src/impression_sunrise.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression,_Sunrise.jpg?width=1600",
+ "style": "Paint exactly in Claude Monet's impressionist style like the sample: loose, quick, broken brushstrokes, thin paint, hazy misty atmosphere, blue-grey and lilac palette with small accents of bright orange, forms dissolving in light. AVOID photorealism, crisp details, 3D render, anime. The scene is seen in first person from the eye level of a person standing there, with real depth. Vertical 9:16 composition. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "窓辺",
+   "prompt": "1872, early morning at a hotel window above the harbor of Le Havre: through the open window, a misty port with ship masts, chimneys and cranes, small rowing boats on the water. Beside the viewer at the window, a bearded painter stands at a small easel, seen from behind and the side."
+  },
+  {
+   "key": "a2",
+   "label": "日の出",
+   "base": "a",
+   "prompt": "An orange sun has risen through the mist with a bright orange reflection on the water; the painter's brush moves fast across his canvas."
+  },
+  {
+   "key": "b",
+   "label": "展覧会",
+   "prompt": "1874, a small exhibition in a photographer's former studio in Paris: plain walls hung densely with framed paintings; at eye level in the center hangs a small misty harbor picture with an orange sun. A few visitors."
+  },
+  {
+   "key": "b2",
+   "label": "しかめ面",
+   "base": "b",
+   "prompt": "Gentlemen in top hats and frock coats crowd in front of the small harbor picture, frowning, pointing and laughing at it mockingly."
+  },
+  {
+   "key": "b3",
+   "label": "画家たち",
+   "base": "b",
+   "prompt": "Evening after closing: a group of young painters in casual clothes gather around a table in the same room, holding up a newspaper page and laughing together, defiant and cheerful. The newspaper text is illegible."
+  }
+ ]
+}

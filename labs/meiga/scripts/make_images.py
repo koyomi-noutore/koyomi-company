@@ -1,0 +1,75 @@
+"""台本1本分の場面の静止画を作る（Gemini 3 Pro Image・Vertex AI）。2026-12-02。
+計画は plans/<回>.json に書く（このファイルは計画を読むだけで、毎回書き直さない）。
+- 画風：本物の絵（style_ref）を手本にして、その画家が描いたように。
+- 同じ場所は「マスター画像」を1枚作り、ほかのカットはそれを編集して作る（production_rules の決まり）。
+- できた画像は作り直さない（お金を二重に使わない）。作り直したいカットは、その画像を消してから実行。
+- 1本の上限 piece_cap 円（vertex.py が超える前に止める）。
+- 出力：assets/<回>/<カット>.jpg（ほかの環境でも使えるようリポジトリに入れる）と、一覧 out/images/<回>_一覧.jpg
+使い方: python3 scripts/make_images.py plans/02_starry.json
+"""
+import os, sys, json, urllib.request
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(__file__))
+import vertex as V
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+plan = json.load(open(sys.argv[1], encoding="utf-8"))
+EP = plan["ep"]; TAG = plan["tag"]
+WORK = os.path.join(ROOT, "work", EP); os.makedirs(WORK, exist_ok=True)
+ASSET = os.path.join(ROOT, "assets", EP); os.makedirs(ASSET, exist_ok=True)
+os.makedirs(os.path.join(ROOT, "out", "images"), exist_ok=True)
+V.PIECE = (TAG, plan.get("piece_cap", 300))
+
+# 画風の手本（本物の絵）。なければウィキメディアから取る
+ref = os.path.join(ROOT, plan["style_ref"])
+if not os.path.exists(ref):
+    try:
+        req = urllib.request.Request(plan["style_url"], headers={"User-Agent": "meiga-lab/1.0"})
+        open(ref, "wb").write(urllib.request.urlopen(req, timeout=60).read())
+        Image.open(ref).verify()
+    except Exception as e:
+        raise SystemExit(f"画風の手本 {plan['style_ref']} を取れませんでした（{e}）。Ichiroに本物の絵の画像を添付してもらい、"
+                         f"そのパスに置いてから、もう一度実行してください。")
+
+STYLE = plan["style"]
+KEEP = ("Edit this exact image. Keep everything unchanged: same camera position, same eye level, same framing, same place, "
+        "same objects, same light and colors, same painting style and brushwork. Change only what is described. ")
+CONT = ("The other reference image(s) after the first one show the same story a moment earlier: keep the same place, the same "
+        "people (same faces, hair and clothes) and the same lighting so this looks like the next moment. ")
+
+def path(k): return os.path.join(WORK, k + ".png")
+
+for s in plan["shots"]:
+    k = s["key"]; p = path(k)
+    if os.path.exists(p):
+        continue
+    if s.get("crop"):           # 切り出しだけ（費用なし）：別のカットの一部を拡大
+        b = Image.open(path(s["base"])).convert("RGB"); W_, H_ = b.size
+        x0, y0, x1, y1 = s["crop"]
+        c = b.crop((int(x0 * W_), int(y0 * H_), int(x1 * W_), int(y1 * H_)))
+        cw, ch = c.size; tw = int(ch * 9 / 16)
+        if tw <= cw: c = c.crop(((cw - tw) // 2, 0, (cw - tw) // 2 + tw, ch))
+        c.resize((1152, 2048), Image.LANCZOS).save(p); continue
+    if s.get("base"):           # 編集：マスター（など）を手本に、指示の所だけ変える
+        V.image(KEEP + s["prompt"] + " " + STYLE, p, refs=[path(s["base"])], size="2K", ref_side=2048,
+                what=f"{TAG} {k} 編集")
+    else:                       # 新しい場所のマスター
+        refs = [ref] + [path(r) for r in s.get("refs", [])]
+        V.image("STYLE (most important): the first reference image is the style sample. " + STYLE + " " + s["prompt"]
+                + (" " + CONT if s.get("refs") else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画")
+
+# リポジトリに入れる版（JPEG）と一覧
+font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 40)
+tiles = []
+for s in plan["shots"]:
+    k = s["key"]; im = Image.open(path(k)).convert("RGB")
+    im.save(os.path.join(ASSET, k + ".jpg"), quality=92)
+    t = im.resize((360, 640)); d = ImageDraw.Draw(t)
+    d.rectangle((0, 0, 360, 56), fill=(0, 0, 0)); d.text((10, 6), f"{k} {s.get('label', '')}"[:16], font=font, fill="white")
+    tiles.append(t)
+cols = min(6, len(tiles)); rows = (len(tiles) + cols - 1) // cols
+sheet = Image.new("RGB", (360 * cols, 640 * rows), (30, 30, 30))
+for i, t in enumerate(tiles): sheet.paste(t, ((i % cols) * 360, (i // cols) * 640))
+out = os.path.join(ROOT, "out", "images", f"{EP}_一覧.jpg"); sheet.save(out, quality=88)
+print("一覧:", out, " この1本の費用:", V.spent_piece(TAG), "円")

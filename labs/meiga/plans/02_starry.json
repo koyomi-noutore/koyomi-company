@@ -1,0 +1,53 @@
+{
+ "ep": "02_starry",
+ "piece_cap": 300,
+ "tag": "E02星月夜",
+ "style_ref": "src/starry_night.jpg",
+ "style_url": "",
+ "style": "Paint exactly in Vincent van Gogh's late style like the sample: thick impasto oil paint, short directional brushstrokes everywhere, swirling rhythm, visible canvas texture, bold dark contours, strong complementary colors (cobalt and ultramarine blue against chrome yellow and orange). AVOID photorealism, smooth digital gradients, 3D render, anime. The scene is seen in first person from the eye level of a person standing there, with real depth. Vertical 9:16 composition. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "麦畑",
+   "prompt": "1888, Arles in southern France, blazing midday. A golden wheat field under a huge yellow sun. On the right, close to the viewer, a red-bearded Dutch painter in a straw hat and blue smock sets up a wooden easel, seen in three-quarter back view."
+  },
+  {
+   "key": "a2",
+   "label": "手元",
+   "refs": [
+    "a"
+   ],
+   "prompt": "Close view over the same painter's shoulder: his paint-covered hand holding a brush, and a half-finished canvas of the wheat field on the easel. The real wheat field blurs behind."
+  },
+  {
+   "key": "b",
+   "label": "黄色い家",
+   "prompt": "Inside a small room of a yellow house in Arles: yellow and white walls, red tiled floor, two simple wooden chairs with straw seats facing each other, a table, sunflower paintings on the walls. Warm afternoon light, nobody in the room."
+  },
+  {
+   "key": "b2",
+   "label": "壊れた夢",
+   "base": "b",
+   "prompt": "It is now night, lit by a single candle on the table. One chair has been knocked over onto the floor and a plate lies broken in pieces on the tiles. The room feels abandoned and tense."
+  },
+  {
+   "key": "c",
+   "label": "療養院",
+   "prompt": "A small bare room in an asylum in Saint-Remy: whitewashed walls, a narrow iron bed, a chair, and one small window with thick iron bars. Blue-grey early morning darkness outside. Lonely and quiet."
+  },
+  {
+   "key": "c2",
+   "label": "明けの明星",
+   "refs": [
+    "c"
+   ],
+   "prompt": "Looking out through the same barred window before dawn: a dark deep blue sky over a sleeping village with a church spire and a tall dark cypress, hills on the horizon, and one very large, very bright morning star low in the sky. The iron bars are in the foreground."
+  },
+  {
+   "key": "c3",
+   "label": "渦",
+   "base": "c2",
+   "prompt": "The night sky outside the window begins to swirl: large spiralling currents of light, stars blooming into glowing halos, the cypress flickering upward like a flame. Keep the iron bars and the village the same."
+  }
+ ]
+}
