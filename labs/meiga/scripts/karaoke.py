@@ -177,8 +177,9 @@ def unit_list(sents, keys, maxc=12):
 
 def draw_unit(im, units, t, y=1540, size=84, base=(255, 255, 255), emph=RED, hold=0.15):
     """今の塊を1行で出す。大きさはすべて同じ。強調は色だけ。"""
-    k = next((i for i, (c, a, b) in enumerate(units) if a <= t < b + hold), None)
-    if k is None: return im
+    ks = [i for i, (c, a, b) in enumerate(units) if a <= t < b + hold]
+    if not ks: return im
+    k = ks[-1]   # 声が重なる所では、新しく始まった方を出す
     chars = units[k][0]; f = ImageFont.truetype(SANS, size)
     im = im.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     x = (im.width - sum(d.textlength(c, font=f) for c, _ in chars)) / 2

@@ -15,6 +15,15 @@ from yomi import to_tts
 out = os.path.join(h.ROOT, "out", "final"); os.makedirs(out, exist_ok=True)
 W = h.WORK; SR = h.SR; FPS = h.FPS; B = h.B
 VOICE = sys.argv[2]
+# 文と文のつなぎ方（2026-12-02 Ichiro：ショートは間を詰める／一瞬重ねる手法がある、の検証）
+#   base    … 声のすき間のまま（約0.55秒）＋（間）の所に0.5秒
+#   tight   … 文と文の間を0.12秒に詰める。（間）の所だけ0.35秒残す
+#   overlap … 次の文を、前の文の終わりに0.08秒重ねて始める。（間）の所だけ0.3秒残す
+MODE = sys.argv[3] if len(sys.argv) > 3 else "base"
+def gap_of(fish_gap, pause):
+    if MODE == "tight": return 0.35 if pause else 0.12
+    if MODE == "overlap": return 0.3 if pause else -0.08
+    return fish_gap + (0.5 if pause else 0)
 h.HIT = 6.5 * B; D = 0.75; HOOK = h.HIT + 0.75 + D
 h.CUTS = [(0, 2 * B, "mona"), (2 * B, 3 * B, "steal"), (3 * B, 4 * B, "paper"), (4 * B, 5 * B, "crowd"),
           (5 * B, 6 * B, "trunk"), (6 * B, h.HIT, "black"), (h.HIT, HOOK, "mona2")]
@@ -64,7 +73,7 @@ v = v * (0.11 / (np.sqrt((sp ** 2).mean()) + 1e-9))
 place = [0.05 - sents[0][0]]; new_start = [0.05]; t = HOOK + 0.05
 for k in range(1, len(SENT)):
     if k > 1:
-        gap = sents[k][0] - sents[k - 1][1] + (0.5 if SENT[k - 1][2] else 0)
+        gap = gap_of(sents[k][0] - sents[k - 1][1], SENT[k - 1][2])
         t = new_start[k - 1] + (sents[k - 1][1] - sents[k - 1][0]) + gap
     place.append(t - sents[k][0]); new_start.append(t)
 END_VOICE = new_start[-1] + (sents[-1][1] - sents[-1][0])
@@ -95,7 +104,7 @@ def clean(fr):
     return np.ascontiguousarray(big[:, x0:x0 + Ww])
 
 # ---- 映像 ----
-raw = os.path.join(W, "final.mp4")
+raw = os.path.join(W, f"final_{MODE}.mp4")
 vw = cv2.VideoWriter(raw, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (h.W, h.H))
 idx, cur, cache_i, cache_f = -1, None, -2, None
 for i in range(int(T * FPS)):
@@ -129,6 +138,7 @@ m *= np.minimum(1, np.arange(len(m)) / (2.0 * SR))
 h.put(a, bgm.duck(m, body[int(after * SR):], 0.55), after)
 fade = int(5 * SR); a[n - fade:] *= np.linspace(1, 0.4, fade)
 a += hookv + body
-wav = os.path.join(W, "final.wav"); h.write_wav(wav, a)
-h.mux(raw, wav, os.path.join(out, "M1_モナ・リザ_本番の声.mp4"))
+wav = os.path.join(W, f"final_{MODE}.wav"); h.write_wav(wav, a)
+NAME = {"base": "M1_モナ・リザ_本番の声", "tight": "M1_モナ・リザ_本番の声_間を詰める", "overlap": "M1_モナ・リザ_本番の声_一瞬重ねる"}[MODE]
+h.mux(raw, wav, os.path.join(out, NAME + ".mp4"))
 os.remove(raw); os.remove(wav); print("done")
