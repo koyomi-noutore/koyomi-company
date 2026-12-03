@@ -157,6 +157,19 @@ def swap(folder, at=None):
     new_id = new["video_id"]
     tok = U.access_token()
     sn = {k: osn[k] for k in ("title", "description", "categoryId") if k in osn}
+    # 作り直した回はチャプターの時刻が少しずれる：説明欄の文は元のまま、時刻の行（0:00 …）だけ手元の description.md の時刻に置きかえる（2026-12-04）
+    import re as _re
+    try:
+        _t, _d, _ = U.read_metadata(folder / "description.md")
+        ts = _re.compile(r"^\d{1,2}:\d{2}(?::\d{2})?\s")
+        old_l = sn.get("description", "").split("\n"); new_ts = [l for l in _d.split("\n") if ts.match(l)]
+        idx = [k for k, l in enumerate(old_l) if ts.match(l)]
+        if idx and len(idx) == len(new_ts):
+            for k, l in zip(idx, new_ts):
+                old_l[k] = l
+            sn["description"] = "\n".join(old_l)
+    except Exception as e:
+        print("説明欄の時刻の置きかえをしなかった：", str(e)[:80])
     sn["tags"] = osn.get("tags", [])
     for k in ("defaultLanguage", "defaultAudioLanguage"):
         if k in osn:

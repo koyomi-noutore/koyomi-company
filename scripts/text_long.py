@@ -570,7 +570,7 @@ def lines_of(P):
             if i == 1:
                 L[f"q{i:02d}_intro"] = (f"{i}問目です。縦と横、どちらも言葉になる、ひらがなは？", f"{NUM[i]}もんめです。たてと、よこ、どちらも、ことばになる、ひらがなは？")
             else:
-                L[f"q{i:02d}_intro"] = (f"{i}問目です。しかくに、あてはまるひらがなは？", f"{NUM[i]}もんめです。しかくに、あてはまる、ひらがなは？")
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。{Q.get('intro_sub', 'しかくに、あてはまるひらがなは？')}", Q.get("intro_voice") or f"{NUM[i]}もんめです。しかくに、あてはまる、ひらがなは？")   # intro_voice：声が崩れた問だけ言い換える（2026-12-03）
             L[f"q{i:02d}_ans"] = (f"答えは「{Q['answer']}」です。{wa}と、{wd}です。", Q.get("ans_voice_full") or f"こたえは、{Q['ans_voice']}です。{wa}と、{wd}です。")
             continue
         if kanji:
@@ -1024,7 +1024,7 @@ def write_description(P, folder, chapters, total):
 
 - 作り方：python3 scripts/text_long.py build {Path(folder).name}（定義は problem.json）。長さ {mmss(total)}（{total:.0f}秒）。
 - タイトル {len(D['title'])}文字（42字以内）。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN で自動）。
-- サムネ：thumbnail.jpg（ab/thumb_A.jpg と同じ）。左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。
+- サムネ：thumbnail.jpg。{'新しい標準（上の帯＋十字のカード＋下の段。帯の色・フックは problem.json の thumbnail）。' if 'hook' in P['thumbnail'] else '左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。'}
 - 終了画面の動画の枠は、YouTube のおすすめ（視聴者に適したコンテンツ＋最新のアップロード）に任せる（エンディングの声の案内は汎用）。
 
 ## タイトル
