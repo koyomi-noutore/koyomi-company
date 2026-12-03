@@ -1,7 +1,7 @@
 {
- "video_id": "aFlGx1PgdzI",
- "url": "https://youtu.be/aFlGx1PgdzI",
- "studio": "https://studio.youtube.com/video/aFlGx1PgdzI/edit",
+ "video_id": "ShY8cBpXN0M",
+ "url": "https://youtu.be/ShY8cBpXN0M",
+ "studio": "https://studio.youtube.com/video/ShY8cBpXN0M/edit",
  "privacy": "private",
  "title": "【虫めがねクイズ】この冬のもの、なーんだ？全20問｜高齢者のレク・認知症予防",
  "thumbnail": true,
@@ -10,5 +10,8 @@
  "playlists": [
   "虫めがねクイズ｜この○○なーんだ？"
  ],
- "publishAt": null
+ "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
+ "publishAt": "2026-12-07T22:30:00Z",
+ "replaced": "aFlGx1PgdzI",
+ "ending_style": "2026-12-01"
 }
