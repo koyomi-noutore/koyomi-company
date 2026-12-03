@@ -570,7 +570,7 @@ def lines_of(P):
             if i == 1:
                 L[f"q{i:02d}_intro"] = (f"{i}問目です。縦と横、どちらも言葉になる、ひらがなは？", f"{NUM[i]}もんめです。たてと、よこ、どちらも、ことばになる、ひらがなは？")
             else:
-                L[f"q{i:02d}_intro"] = (f"{i}問目です。しかくに、あてはまるひらがなは？", f"{NUM[i]}もんめです。しかくに、あてはまる、ひらがなは？")
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。しかくに、あてはまるひらがなは？", Q.get("intro_voice") or f"{NUM[i]}もんめです。しかくに、あてはまる、ひらがなは？")   # intro_voice：声が崩れた問だけ言い換える（2026-12-03）
             L[f"q{i:02d}_ans"] = (f"答えは「{Q['answer']}」です。{wa}と、{wd}です。", Q.get("ans_voice_full") or f"こたえは、{Q['ans_voice']}です。{wa}と、{wd}です。")
             continue
         if kanji:
