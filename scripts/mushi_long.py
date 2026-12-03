@@ -350,7 +350,9 @@ def build(folder):
     tmp.rmdir()
     write_description(P, folder, chapters, total)
     make_thumbnail(P, folder)
-    (folder / "timeline.json").write_text(json.dumps({"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (folder / "timeline.json").write_text(json.dumps({"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
+                                                      "ending_style": "2026-12-01", "ending_start": round(e0, 2)},   # preflight ⑧
+                                                     ensure_ascii=False, indent=1), encoding="utf-8")
     return round(total, 1)
 
 
