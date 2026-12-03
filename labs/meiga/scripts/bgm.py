@@ -258,3 +258,57 @@ def hook_piano(cut_beats, hit_beat, sec):
     x = _render(ev, room="0.6", level="0.5")
     x = x[:int(sec * SR)]
     return np.pad(x, (0, max(0, int(sec * SR) - len(x)))).astype(np.float32)
+
+def hook_music(style, cut_beats, hit_beat, sec):
+    """フックの曲を5通り（2026-12-03）。どれも音の頭をカットの切り替わり（拍＝0.5秒）にそろえ、締め（hit_beat）へ向かう。
+    S1 ピアノ高音（今の形）／S2 ピアノの刻み（R1の音色・だんだん細かく）／S3 弦のピチカート＋ピアノ（クラシック風）
+    S4 ピアノ単音が半音ずつ上がる（不穏・静か）／S5 チェンバロ（ダ・ヴィンチの時代の古風な響き）"""
+    prog = [(74, 81), (70, 77), (67, 74), (69, 76), (73, 76), (74, 81)]
+    ev = []
+    last = cut_beats[-1]
+    def run(top=86, prg=0):
+        for j, n in enumerate([74, 77, 81, top]):
+            ev.append((last + (hit_beat - last) * j / 4, n, 50 + 8 * j, 0.2, prg))
+    if style == "S1":
+        ev += [(0, 81, 40, 2, 0), (0, 86, 34, 2, 0), (1, 77, 34, 1, 0)]
+        for i, b in enumerate(cut_beats):
+            lo, hi = prog[i % 6]; v = 52 + 8 * i
+            ev += [(b, lo, v, 0.9, 0), (b, hi, v, 0.9, 0), (b, lo - 12, v - 10, 0.9, 0)]
+        run()
+    elif style == "S2":
+        ev += [(0, 50, 46, 2, 0), (0, 57, 40, 2, 0)]
+        for i, b in enumerate(cut_beats):
+            nxt = cut_beats[i + 1] if i + 1 < len(cut_beats) else hit_beat
+            lo, hi = prog[i % 6]; step = 0.5 if nxt - b >= 1 else 0.25
+            t = b
+            while t < nxt - 1e-6:
+                acc = abs(t - b) < 1e-6
+                ev.append((t, lo - 12, 60 + 6 * i if acc else 38, step * 0.8, 0))
+                if acc: ev.append((t, hi - 12, 55 + 6 * i, 0.4, 0))
+                t += step
+    elif style == "S3":
+        ev += [(0, 81, 38, 2, 0), (1, 77, 32, 1, 0), (0, 38, 60, 1, 45)]
+        for i, b in enumerate(cut_beats):
+            lo, hi = prog[i % 6]; v = 60 + 7 * i
+            ev += [(b, lo - 24, v, 0.5, 45), (b, lo - 12, v - 8, 0.5, 45), (b, hi, v - 10, 0.8, 0)]
+            nxt = cut_beats[i + 1] if i + 1 < len(cut_beats) else hit_beat
+            if nxt - b >= 1: ev.append((b + 0.5, lo - 17, 45, 0.4, 45))
+        run()
+    elif style == "S4":
+        ev += [(0, 38, 50, 4, 0), (0, 74, 40, 2, 0)]
+        notes = [74, 75, 76, 77, 78, 79, 80]
+        for i, b in enumerate(cut_beats):
+            ev += [(b, notes[i], 48 + 7 * i, 1.0, 0), (b, notes[i] - 12, 40 + 6 * i, 1.0, 0)]
+    elif style == "S5":
+        arp = [62, 65, 69, 74]
+        t = 0.0
+        while t < hit_beat - 1e-6:
+            i = sum(1 for b in cut_beats if b <= t + 1e-6)
+            lo, hi = prog[(i - 1) % 6] if i else (62, 69)
+            k = int(round(t * 2)) % 4
+            ev.append((t, [lo - 12, lo, hi - 12 + 5, hi][k] if i else arp[k], 50 + 5 * i if k == 0 else 38 + 4 * i, 0.45, 6))
+            t += 0.5 if t < cut_beats[-2] - 1e-6 else 0.25
+        for b in cut_beats: ev.append((b, prog[cut_beats.index(b) % 6][0] - 24, 62, 0.8, 6))
+    x = _render(ev, room="0.6", level="0.5")
+    x = x[:int(sec * SR)]
+    return np.pad(x, (0, max(0, int(sec * SR) - len(x)))).astype(np.float32)
