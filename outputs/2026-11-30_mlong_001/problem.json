@@ -401,7 +401,7 @@
    "kind": "生き物",
    "kind_voice": "いきもの",
    "answer": "ぶり",
-   "answer_voice": "ぶり",
+   "answer_voice": "さかなの、ぶり",
    "prompt_subject": "one whole yellowtail fish (buri), side view: streamlined body, dark blue-green back, silver-white belly, a yellow stripe along its side, yellow forked tail.",
    "lens": 0.3,
    "think": 14,
