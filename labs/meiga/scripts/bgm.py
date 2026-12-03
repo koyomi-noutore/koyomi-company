@@ -270,9 +270,10 @@ def hook_music(style, cut_beats, hit_beat, sec):
         for j, n in enumerate([74, 77, 81, top]):
             ev.append((last + (hit_beat - last) * j / 4, n, 50 + 8 * j, 0.2, prg))
     if style == "S1":
-        ev += [(0, 81, 40, 2, 0), (0, 86, 34, 2, 0), (1, 77, 34, 1, 0)]
+        # 2026-12-03 直し：出だしが小さすぎて聞こえなかった（強さ34〜40＋声で下げていた）。出だしもはっきり鳴らし、強まり方はゆるやかに
+        ev += [(0, 81, 104, 2, 0), (0, 86, 98, 2, 0), (0, 69, 92, 2, 0), (1, 77, 100, 1, 0)]
         for i, b in enumerate(cut_beats):
-            lo, hi = prog[i % 6]; v = 52 + 8 * i
+            lo, hi = prog[i % 6]; v = 72 + 2 * i
             ev += [(b, lo, v, 0.9, 0), (b, hi, v, 0.9, 0), (b, lo - 12, v - 10, 0.9, 0)]
         run()
     elif style == "S2":

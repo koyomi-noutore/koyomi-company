@@ -29,14 +29,16 @@ cut_beats = [s0 / B for s0, _, k in h.CUTS if k not in ("mona", "mona2")]
 NAMES = {"S1": "S1_ピアノ高音_今の形", "S2": "S2_ピアノの刻み_だんだん細かく", "S3": "S3_弦のピチカートとピアノ_クラシック風",
          "S4": "S4_ピアノ単音が半音ずつ上がる_不穏", "S5": "S5_チェンバロ_古風"}
 wav = os.path.join(W, "hc.wav")
+ONLY = sys.argv[3:]   # 例：S1 だけ作る
 for st, name in NAMES.items():
+    if ONLY and st not in ONLY: continue
     a = np.zeros(n, np.float32)
     m = bgm.hook_music(st, cut_beats, h.HIT / B, h.HIT)
-    h.put(a, bgm.duck(m / (np.abs(m).max() + 1e-9) * 0.32 * 0.7, voice[:int(h.HIT * SR)], 0.5), 0)
+    h.put(a, bgm.duck(m / (np.abs(m).max() + 1e-9) * 0.30, voice[:int(h.HIT * SR)], 0.3), 0)   # 声の下げ幅を小さく（出だしの音が消えないように）
     for s0, _, k in h.CUTS:
         if k in ("enter", "steal", "paper", "crowd", "trunk"): h.put(a, bgm.hit(0.7, 0.45), s0)
     h.put(a, bgm.suckback(0.75), h.HIT - 0.75)
     h.put(a, bgm.stinger2("F2") * 0.6, h.HIT)
     a += voice
-    h.write_wav(wav, a); h.mux(raw, wav, os.path.join(out, name + ".mp4")); print("done", name)
+    h.write_wav(wav, a); h.mux(raw, wav, os.path.join(out, name + ("_出だし直し" if ONLY else "") + ".mp4")); print("done", name)
 os.remove(raw); os.remove(wav)
