@@ -79,6 +79,7 @@ for k in range(1, len(SENT)):
     place.append(t - sents[k][0]); new_start.append(t)
 END_VOICE = new_start[-1] + (sents[-1][1] - sents[-1][0])
 T = END_VOICE + 1.4
+if len(sys.argv) > 4 and sys.argv[4] == "hookonly": T = HOOK + 2.5   # フックだけの確認用
 print(f"全体 {T:.1f}秒")
 
 # 映像の時刻の対応（本番の時刻 → v3の時刻）
@@ -128,7 +129,10 @@ n = int(T * SR); a = np.zeros(n, np.float32); hookv = np.zeros(n, np.float32); b
 for k, (s0, s1) in enumerate(sents):
     seg = v[int(max(0, s0 - 0.04) * SR):int((s1 + 0.12) * SR)]
     h.put(hookv if k == 0 else body, seg, s0 - 0.04 + place[k])
-h.put(a, bgm.duck(norm(bgm.piano(h.HIT, 0, style="R2"), 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5), 0)
+# フックのピアノ（2026-12-03 直し）：R2の3拍子だとカット（0.5秒ごと）と強拍がずれる。音の頭をカットの切り替わりにそろえた専用の短い曲にする
+cut_beats = [s0 / B for s0, _, kk in h.CUTS if kk in ("steal", "paper", "crowd", "trunk", "black")]
+hp = bgm.hook_piano(cut_beats, h.HIT / B, h.HIT)
+h.put(a, bgm.duck(norm(hp, 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5), 0)
 for s0, _, kk in h.CUTS:
     if kk in ("steal", "paper", "crowd", "trunk"): h.put(a, bgm.hit(0.7, 0.45), s0)
 h.put(a, bgm.suckback(0.75), h.HIT - 0.75)
@@ -145,9 +149,11 @@ while grid[-1] < T + BEAT: grid.append(grid[-1] + BEAT)
 m = norm(bgm.piano(T - after, 0, style="R1", grid=[g - after for g in grid]), 0.28 * BGM_DOWN)
 m *= np.minimum(1, np.arange(len(m)) / (2.0 * SR))
 h.put(a, bgm.duck(m, body[int(after * SR):], 0.55), after)
-fade = int(5 * SR); a[n - fade:] *= np.linspace(1, 0.4, fade)
+if T >= 10:
+    fade = int(5 * SR); a[n - fade:] *= np.linspace(1, 0.4, fade)
 a += hookv + body
 wav = os.path.join(W, f"final_{MODE}.wav"); h.write_wav(wav, a)
-NAME = {"base": "M1_モナ・リザ_本番の声", "tight": "M1_モナ・リザ_本番の声_間を詰める", "overlap": "M1_モナ・リザ_本番の声_一瞬重ねる"}[MODE]
+NAME0 = {"base": "M1_モナ・リザ_本番の声", "tight": "M1_モナ・リザ_本番の声_間を詰める", "overlap": "M1_モナ・リザ_本番の声_一瞬重ねる"}[MODE]
+NAME = NAME0 + ("_フックだけ" if T < 10 else "")
 h.mux(raw, wav, os.path.join(out, NAME + ".mp4"))
 os.remove(raw); os.remove(wav); print("done")

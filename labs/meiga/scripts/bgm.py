@@ -238,3 +238,23 @@ def stinger2(kind, g=0.7):
     if kind == "F1":
         cut = int(0.6 * SR); x = x[:cut + int(0.3 * SR)]; x[cut:] *= np.linspace(1, 0, len(x) - cut)
     return (x / np.abs(x).max() * g).astype(np.float32)
+
+def hook_piano(cut_beats, hit_beat, sec):
+    """フック用のピアノ（2026-12-03）。R2と同じ高い音域・オルゴールの響きのまま、
+    音の頭をカットの切り替わり（cut_beats、1拍=0.5秒）にぴったり置く。
+    カットごとに和音を1つ（だんだん強く）、そのあいだに8分の音を1つ。締めの直前は駆け上がり。"""
+    prog = [(74, 81), (70, 77), (67, 74), (73, 76), (74, 81)]  # Dm, B♭, Gm, A, Dm（高い音域）
+    ev = [(0, 81, 40, 2), (0, 86, 34, 2), (1, 77, 34, 1)]       # 絵だけの間：静かに2音
+    for i, b in enumerate(cut_beats):
+        lo, hi = prog[i % len(prog)]
+        v = 52 + 9 * i
+        ev += [(b, lo, v, 0.9), (b, hi, v, 0.9), (b, lo - 12, v - 10, 0.9)]
+        nxt = cut_beats[i + 1] if i + 1 < len(cut_beats) else hit_beat
+        if nxt - b >= 1: ev.append((b + 0.5, hi + 5 if i % 2 else hi - 2, 34, 0.45))
+    last = cut_beats[-1]
+    run = [74, 77, 81, 86]
+    for j, n in enumerate(run):   # 最後のカットから締めまで駆け上がる
+        ev.append((last + (hit_beat - last) * j / len(run), n, 50 + 8 * j, 0.2))
+    x = _render(ev, room="0.6", level="0.5")
+    x = x[:int(sec * SR)]
+    return np.pad(x, (0, max(0, int(sec * SR) - len(x)))).astype(np.float32)
