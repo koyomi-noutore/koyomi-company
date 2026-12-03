@@ -520,6 +520,7 @@ def tail(folder):
     if tl.exists():
         T = json.loads(tl.read_text(encoding="utf-8"))
         T["total_sec"] = round(total_new, 1)
+        T["ending_start"] = round(e0, 2)
         T["ending_style"] = "2026-12-01"
         tl.write_text(json.dumps(T, ensure_ascii=False, indent=1), encoding="utf-8")
     records(folder)

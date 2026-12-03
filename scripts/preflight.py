@@ -122,7 +122,57 @@ def check(folder, action="upload", thumb=None, short=False):
         if not short:
             P += endscreen_problems(folder)
             P += diff_type_problems(folder)
+            P += ending_problems(folder)
+            P += cross_problems(folder)
     return P
+
+
+def ending_problems(folder):
+    """⑧ 終わり方（2026-12-01 改定・2026-12-04 CEO 厳守）：「おつかれさまでした」の画面が無く、最後の答え（間違い探しは称号の発表）のあと
+    すぐ終了画面。作った仕組みが書く記録で確かめる（文字クイズ・虫めがね＝timeline.json の ending_style と ending_start、
+    間違い探し＝plan.json の screens.ending_style）。最後の20秒の中身は ⑥ endscreen_check が画素で確かめる。"""
+    folder = Path(folder)
+    out = []
+    tl = folder / "timeline.json"
+    if (folder / "plan.json").exists() and not (folder / "problem.json").exists():
+        P = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
+        if P.get("screens", {}).get("ending_style") != "2026-12-01":
+            out.append("⑧終わり方：plan.json の screens.ending_style が 2026-12-01 でない（scripts/fix_ending.py で直す。おつかれさまの画面が残る）")
+        return out
+    if not tl.exists():
+        return ["⑧終わり方：timeline.json が無い（終わり方を確かめられない）"]
+    T = json.loads(tl.read_text(encoding="utf-8"))
+    if T.get("ending_style") != "2026-12-01":
+        out.append("⑧終わり方：timeline.json の ending_style が 2026-12-01 でない（古い終わり方＝おつかれさまの画面のおそれ。作り直すか replace_ending.py tail）")
+    es, tot = T.get("ending_start"), T.get("total_sec")
+    if es is not None and tot is not None and abs((tot - es) - 20.0) > 0.6:
+        out.append(f"⑧終わり方：最後の答えから終わりまで {tot - es:.1f} 秒（20秒の終了画面だけにする。おつかれさまの画面を入れない）")
+    return out
+
+
+def cross_problems(folder):
+    """⑨ ひらがな十字（2026-12-04 CEO 厳守）：出題中の十字のパネル全体の中心が画面の中心（960, 540）。
+    text_long.py が描いたパネルの中心を timeline.json の cross_panel に書く。全問そろっていて、ずれが 3 画素以内。"""
+    folder = Path(folder)
+    pj = folder / "problem.json"
+    if not pj.exists():
+        return []
+    P = json.loads(pj.read_text(encoding="utf-8"))
+    if P.get("kind") != "cross_long":
+        return []
+    tl = folder / "timeline.json"
+    T = json.loads(tl.read_text(encoding="utf-8")) if tl.exists() else {}
+    cp = T.get("cross_panel")
+    if not cp:
+        return ["⑨ひらがな十字：timeline.json に出題中のパネルの中心の記録（cross_panel）が無い（2026-12-04 の形で作り直す）"]
+    out = []
+    qs = {q for q, _ in cp}
+    if len(qs) != len(P.get("questions", [])):
+        out.append(f"⑨ひらがな十字：パネルの記録が {len(qs)} 問分（{len(P.get('questions', []))} 問のはず）")
+    for q, (x, y) in cp:
+        if abs(x - 960) > 3 or abs(y - 540) > 3:
+            out.append(f"⑨ひらがな十字：第{q}問の出題中のパネルの中心が ({x}, {y})（画面の中心 960, 540 に置く）")
+    return out
 
 
 def diff_type_problems(folder):

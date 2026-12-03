@@ -293,34 +293,99 @@ def chigau_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=Fals
     return speaker(im, face, sub, one_line=True)
 
 
-# ---------- ひらがな十字（2026-11-28 行40：新しい種類の長尺）。たて・よこ の3文字の言葉の真ん中に入る1字 ----------
-def cross_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
-    """十字の5マス（よこ＝Q["across"]、たて＝Q["down"]、真ん中が□）。state＝1で答えの字を赤く入れ、右に2つの言葉を出す。"""
+# ---------- ひらがな十字（2026-12-04 CEO決定の新しい形）----------
+# 横の言葉（3〜6字）と縦の言葉（2〜3字）が、□のマス1つで交わる。出題中はパネル全体の中心＝画面の中心（960, 540）。
+# 答えの発表でパネルを左へスライドし、右に「横：〇〇〇」「縦：〇〇〇」（答えの1字は赤）。パネルの答えの字も赤・そのマスは黄色。
+# ラベルは漢字で「横 →」「縦 ↓」。knowledge/shorts.md・episode-checklist.md【厳守・ひらがな十字 2026-12-04】
+CROSS_CENTER = (W // 2, H // 2)          # 出題中のパネルの中心（preflight が確かめる）
+CROSS_ANS_RIGHT = 1010                   # 答えのときのパネルの右端（ここより右に「横：」「縦：」）
+CROSS_LOG = []                           # 描いたパネルの中心の記録（timeline.json の cross_panel に書く）
+
+
+def cross_shape(Q):
+    """(横の字の列, 縦の字の列, 横の□の位置, 縦の□の位置)。□は両方に1つずつ（交わるマス）。"""
+    ac, dn = list(Q["across"]), list(Q["down"])
+    return ac, dn, ac.index("□"), dn.index("□")
+
+
+def cross_geom(Q, cs):
+    """マスの中心の相対位置（交わるマス＝(0,0)）と、パネル全体の箱（相対）。"""
+    ac, dn, ia, id_ = cross_shape(Q)
+    cells = [((k - ia) * cs, 0, ch) for k, ch in enumerate(ac)]
+    cells += [(0, (k - id_) * cs, ch) for k, ch in enumerate(dn) if k != id_]
+    xs = [x for x, _, _ in cells]; ys = [y for _, y, _ in cells]
+    box = (min(xs) - cs / 2, min(ys) - cs / 2, max(xs) + cs / 2, max(ys) + cs / 2)
+    return cells, box
+
+
+def cross_cs(Q):
+    ac, dn, _, _ = cross_shape(Q)
+    return int(min(180, 930 / len(ac), 540 / len(dn)))
+
+
+def cross_panel(d, Q, center, show_answer, cs):
+    """パネルを、全体の中心が center になるように描く。描いた箱（絶対座標）を返す。"""
+    cells, (bx0, by0, bx1, by1) = cross_geom(Q, cs)
+    ox, oy = center[0] - (bx0 + bx1) / 2, center[1] - (by0 + by1) / 2
+    a = Q["answer"]
+    fs = int(cs * 0.72)
+    for x, y, ch in cells:
+        x, y = x + ox, y + oy
+        mid = ch == "□"
+        d.rounded_rectangle((x - cs / 2 + 6, y - cs / 2 + 6, x + cs / 2 - 6, y + cs / 2 - 6), 24,
+                            fill=TH["hit"] if (mid and show_answer) else TH["panel"], outline=TH["edge"], width=5)
+        if mid:
+            if show_answer:
+                tc(d, (x, y), a, fs, TH["alert"])
+            else:
+                r = cs * 0.33
+                d.rounded_rectangle((x - r, y - r, x + r, y + r), 12, outline=TH["alert"], width=9)
+        else:
+            tc(d, (x, y), ch, fs, TH["ink"])
+    ac, dn, ia, id_ = cross_shape(Q)
+    x_left = bx0 + ox
+    tc(d, (x_left - 24, oy), "横 →", 48, TH["muted"], anchor="rm")
+    top_down = oy - id_ * cs - cs / 2
+    tc(d, (ox, top_down - 10), "縦 ↓", 48, TH["muted"], anchor="mb")
+    return (bx0 + ox, by0 + oy, bx1 + ox, by1 + oy)
+
+
+def cross_word(d, x, y, label, word, a, size):
+    """「横：ゆきだるま」の形で、答えの1字だけ赤く書く（左そろえ）。"""
+    s = label + "："
+    d.text((x, y), s, font=f(size), fill=TH["ink"], anchor="lm")
+    x += d.textlength(s, font=f(size))
+    for ch in word:
+        d.text((x, y), ch, font=f(size), fill=TH["alert"] if ch == a else TH["ink"], anchor="lm")
+        x += d.textlength(ch, font=f(size))
+
+
+def cross_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15, slide=None):
+    """state 0＝出題中（パネルは画面の真ん中）。state 1＝答え（パネルを左へ寄せ、右に横・縦の言葉）。
+    slide＝0〜1（答えのスライドの途中。1で寄せ切り、右の言葉を出す）。"""
     im = Image.new("RGB", (W, H), TH["bg"])
     d = ImageDraw.Draw(im)
     header(d, i, n, Q, remain, think)
-    tc(d, (1230 if rule else 1130, 118), "たて・よこ どちらも言葉になるよ" if rule else "□にあてはまる ひらがなは？", 56 if rule else 62, TH["ink"])
-    cs, cx, cy = 186, 760, 538
-    a = Q["answer"]
-    cells = [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]
-    for dx, dy, ch in cells:
-        x, y = cx + dx * cs, cy + dy * cs
-        mid = ch == "□"
-        d.rounded_rectangle((x - cs // 2 + 7, y - cs // 2 + 7, x + cs // 2 - 7, y + cs // 2 - 7), 26,
-                            fill=TH["hit"] if (mid and state) else TH["panel"], outline=TH["edge"], width=5)
-        if mid:
-            if state:
-                tc(d, (x, y), a, 140, TH["alert"])
-            else:
-                d.rounded_rectangle((x - 62, y - 62, x + 62, y + 62), 14, outline=TH["alert"], width=10)
-        else:
-            tc(d, (x, y), ch, 140, TH["ink"])
-    tc(d, (cx - cs * 1.5 - 50, cy), "よこ→", 44, TH["muted"], anchor="rm")
-    tc(d, (cx, cy - cs * 1.5 - 2), "たて↓", 44, TH["muted"], anchor="mb")
-    if state:
+    tc(d, (1230 if rule else 1130, 118), "縦・横 どちらも言葉になるよ" if rule else "□にあてはまる ひらがなは？", 56 if rule else 62, TH["ink"])
+    cs = cross_cs(Q)
+    _, (bx0, by0, bx1, by1) = cross_geom(Q, cs)
+    pw = bx1 - bx0
+    left_cx = max(60 + pw / 2 + 110, CROSS_ANS_RIGHT - pw / 2)   # 左へ寄せたときの中心（「横 →」の分の余白を残す）
+    k = 0.0 if state == 0 else (1.0 if slide is None else slide)
+    k = k * k * (3 - 2 * k)                                     # なめらかに動かす
+    cx = CROSS_CENTER[0] + (left_cx - CROSS_CENTER[0]) * k
+    box = cross_panel(d, Q, (cx, CROSS_CENTER[1]), state != 0, cs)
+    if state == 0:
+        CROSS_LOG.append({"q": i, "center": [round((box[0] + box[2]) / 2, 1), round((box[1] + box[3]) / 2, 1)]})
+    if state != 0 and k >= 1.0:
+        a = Q["answer"]
         wa, wd = Q["across"].replace("□", a), Q["down"].replace("□", a)
-        tc(d, (1480, 410), "よこ　" + wa, 96, TH["ink"])
-        tc(d, (1480, 600), "たて　" + wd, 96, TH["ink"])
+        x = box[2] + 60
+        size = 96
+        while max(d.textlength("横：" + wa, font=f(size)), d.textlength("縦：" + wd, font=f(size))) > W - x - 50 and size > 48:
+            size -= 4
+        cross_word(d, x, CROSS_CENTER[1] - 85, "横", wa, a, size)
+        cross_word(d, x, CROSS_CENTER[1] + 85, "縦", wd, a, size)
     return speaker(im, face, sub, one_line=True)
 
 
@@ -352,13 +417,17 @@ def check_cross(folder, P):
         bad.append("難しさの順（やさしい→ふつう→むずかしい）になっていない")
     hira = re.compile(r"^[ぁ-ゖー]+$")
     words = []
+    def fits(w, pat):
+        return len(w) == len(pat) and all(pc == "□" or pc == wc for pc, wc in zip(pat, w))
+
     for i, Q in enumerate(Qs, 1):
         a = Q["answer"]
         ok_shape = True
-        for key in ("across", "down"):
+        # 2026-12-04 CEO：横は3〜6字・縦は3字まで、□は交わるマスに1つ（横にも縦にも1つずつ）
+        for key, lo, hi in (("across", 3, 6), ("down", 2, 3)):
             w = Q[key]
-            if len(w) != 3 or w[1] != "□" or not hira.match(w[0] + w[2]):
-                bad.append(f"{i}問目：{key} の形が「ひ□ら」でない：{w}"); ok_shape = False
+            if not (lo <= len(w) <= hi) or w.count("□") != 1 or not hira.match(w.replace("□", "")):
+                bad.append(f"{i}問目：{key} の形が決まりに合わない（横は3〜6字・縦は2〜3字、□は1つ）：{w}"); ok_shape = False
         if not ok_shape:
             continue
         if len(a) != 1 or not hira.match(a):
@@ -367,13 +436,13 @@ def check_cross(folder, P):
         mids = {}
         for key, w0 in (("across_words", Q["across"]), ("down_words", Q["down"])):
             ws = Q.get(key, [])
-            full = Q[key[:-6]].replace("□", a)
+            full = w0.replace("□", a)
             if full not in ws:
                 bad.append(f"{i}問目：{key} に答えの言葉 {full} がない")
             for w in ws:
-                if len(w) != 3 or w[0] != w0[0] or w[2] != w0[2]:
+                if not fits(w, w0):
                     bad.append(f"{i}問目：{key} の {w} が形 {w0} に合わない")
-            mids[key] = {w[1] for w in ws}
+            mids[key] = {w[w0.index("□")] for w in ws if fits(w, w0)}
         both = mids.get("across_words", set()) & mids.get("down_words", set())
         if both != {a}:
             bad.append(f"{i}問目：たて・よこ両方で言葉になる字が {sorted(both)}（{a} の1つだけにする）")
@@ -397,10 +466,14 @@ def check_cross(folder, P):
         bad.append("同じ形（○□○）が2回出ている：" + "・".join(sorted({x for x in shapes if shapes.count(x) > 1})))
     if len({Q["answer"] for Q in Qs}) != n:
         bad.append("同じ答えの字が2問ある")
+    order = ["やさしい", "ふつう", "むずかしい"]   # やさしい＝短く、むずかしい＝長く（横の字数の平均が下がらない）
+    avg = [sum(len(Q["across"]) for Q in Qs if Q["level"] == lv) / max(1, sum(Q["level"] == lv for Q in Qs)) for lv in order if any(Q["level"] == lv for Q in Qs)]
+    if any(b < a_ for a_, b in zip(avg, avg[1:])):
+        bad.append(f"横の字数がやさしい→むずかしいで長くなっていない（平均 {[round(x, 1) for x in avg]}）")
     md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
-          "各問の、よこ・たての形（○□○）に当てはまる3文字の言葉を、答え以外も書き出し（problem.json の across_words・down_words）、",
+          "各問の、横・縦の形（□を含む）に当てはまる言葉を、答え以外も書き出し（problem.json の across_words・down_words）、",
           "両方で言葉になる真ん中の字が答えの1つだけかを、プログラム（scripts/text_long.py check）が数えた結果。ショートで使った言葉は使っていない。", "",
-          "| 問 | 難しさ | 問題（よこ／たて） | 答え | よこの他の言葉 | たての他の言葉 | 両方で言葉になる字 |", "|---|---|---|---|---|---|---|"] + rows
+          "| 問 | 難しさ | 問題（横／縦） | 答え | 横の他の言葉 | 縦の他の言葉 | 両方で言葉になる字 |", "|---|---|---|---|---|---|---|"] + rows
     md += ["", "結果：" + ("不合格 " + str(len(bad)) + " 件" if bad else "合格（答えは全問で1つに決まる）")]
     (Path(folder) / "answer_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(bad) if bad else f"OK：{n}問")
@@ -495,9 +568,9 @@ def lines_of(P):
         if P["kind"] == "cross_long":
             wa, wd = Q["across"].replace("□", Q["answer"]), Q["down"].replace("□", Q["answer"])
             if i == 1:
-                L[f"q{i:02d}_intro"] = (f"{i}問目です。たてとよこ、どちらも言葉になる、ひらがなは？", f"{NUM[i]}もんめです。たてと、よこ、どちらも、ことばになる、ひらがなは？")
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。縦と横、どちらも言葉になる、ひらがなは？", f"{NUM[i]}もんめです。たてと、よこ、どちらも、ことばになる、ひらがなは？")
             else:
-                L[f"q{i:02d}_intro"] = (f"{i}問目です。真ん中に、あてはまるひらがなは？", f"{NUM[i]}もんめです。まんなかに、あてはまる、ひらがなは？")
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。しかくに、あてはまるひらがなは？", f"{NUM[i]}もんめです。しかくに、あてはまる、ひらがなは？")
             L[f"q{i:02d}_ans"] = (f"答えは「{Q['answer']}」です。{wa}と、{wd}です。", Q.get("ans_voice_full") or f"こたえは、{Q['ans_voice']}です。{wa}と、{wd}です。")
             continue
         if kanji:
@@ -867,6 +940,9 @@ def build(folder):
         ev["pon"].append(t + 0.35)
         d = say(f"q{i:02d}_ans", t + 0.4)
         ln = 0.4 + d + 0.3 + 1.3
+        if P["kind"] == "cross_long":       # 2026-12-04：答えでパネルを左へスライド（0.4秒）してから、右に横・縦の言葉
+            for k in range(1, 5):
+                seq.append((cross_frame(i, n, Q, 1, None, None, "smile", think=think, slide=k / 5), 0.1)); t += 0.1; ln -= 0.1
         seq.append((frame(i, n, Q, 1, None, V[f"q{i:02d}_ans"][2][0], "yay", think=think), ln)); t += ln
     # エンディング（汎用の案内・登録のお願いは最後だけ）
     ev["end_at"] = t
@@ -922,7 +998,11 @@ def build(folder):
     tmp.rmdir()
     write_description(P, folder, chapters, total)
     make_thumbnail(P, folder)
-    (folder / "timeline.json").write_text(json.dumps({"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tl = {"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
+          "ending_style": "2026-12-01", "ending_start": round(ENDING_AT[0], 2)}   # おつかれさまの画面なし・最後の答えのあとすぐ終了画面（preflight が確かめる）
+    if P["kind"] == "cross_long":       # 出題中のパネルの中心（preflight が画面の中心か確かめる。2026-12-04）
+        tl["cross_panel"] = sorted({(x["q"], tuple(x["center"])) for x in CROSS_LOG})
+    (folder / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     return round(total, 1)
 
 
@@ -1077,11 +1157,13 @@ def card_cross(d, im, P, Q):
         top, bot = 182, 566            # 上の帯（172）と下の段（574〜）のあいだ
     else:
         top, bot = y0 + 10, y1 - 10
-    cs = (bot - top) // 3
-    cx, cy = 640, (top + bot) / 2
+    ac, dn, ia, id_ = cross_shape(Q)       # 2026-12-04：横3〜6字・縦2〜3字の形（交わるマスが□）
+    cs = int(min((bot - top) / len(dn), 1180 / len(ac)))
+    cells, (bx0, by0, bx1, by1) = cross_geom(Q, cs)
+    cx, cy = 640 - (bx0 + bx1) / 2, (top + bot) / 2 - (by0 + by1) / 2
     fs = int(cs * 0.8)
-    for dx, dy, ch in [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]:
-        x, y = cx + dx * cs, cy + dy * cs
+    for dx, dy, ch in cells:
+        x, y = cx + dx, cy + dy
         d.rounded_rectangle((x - cs / 2 + 4, y - cs / 2 + 4, x + cs / 2 - 4, y + cs / 2 - 4), 18, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
         if ch == "□":
             r = cs * 0.36
