@@ -25,9 +25,11 @@ def gap_of(fish_gap, pause, prev_len=9.9):
     if MODE == "overlap": return 0.3 if pause else (0.15 if prev_len < 2.0 else -0.08)   # 短い文（「1911年、パリ。」など）のあとは重ねない
     return fish_gap + (0.5 if pause else 0)
 # フックは決めた形のまま（2026-12-03 Ichiroの決まり：フックは変えない・間も詰めない。12/03朝の作り替えは取り消し）
+# 2026-12-04 決定：カットを1枚足した7カット（絵→男が入る→盗む→新聞→群衆→トランク→黒）、曲はS1y3
+h.S["enter"] = h.load("cl_14.5.png")
 h.HIT = 6.5 * B; D = 0.75; HOOK = h.HIT + 0.75 + D
-h.CUTS = [(0, 2 * B, "mona"), (2 * B, 3 * B, "steal"), (3 * B, 4 * B, "paper"), (4 * B, 5 * B, "crowd"),
-          (5 * B, 6 * B, "trunk"), (6 * B, h.HIT, "black"), (h.HIT, HOOK, "mona2")]
+h.CUTS = [(0, 2 * B, "mona"), (2 * B, 3 * B, "enter"), (3 * B, 4 * B, "steal"), (4 * B, 5 * B, "paper"),
+          (5 * B, 5.5 * B, "crowd"), (5.5 * B, 6 * B, "trunk"), (6 * B, h.HIT, "black"), (h.HIT, HOOK, "mona2")]
 h.SUB = []; FREEZE = 4.3; BGM_DOWN = 0.7
 
 # (v3の文, 字幕の文＝声の原稿と同じ区切り, 後ろに（間）)
@@ -130,11 +132,11 @@ for k, (s0, s1) in enumerate(sents):
     seg = v[int(max(0, s0 - 0.04) * SR):int((s1 + 0.12) * SR)]
     h.put(hookv if k == 0 else body, seg, s0 - 0.04 + place[k])
 # フックのピアノ（2026-12-03 直し）：R2の3拍子だとカット（0.5秒ごと）と強拍がずれる。音の頭をカットの切り替わりにそろえた専用の短い曲にする
-cut_beats = [s0 / B for s0, _, kk in h.CUTS if kk in ("steal", "paper", "crowd", "trunk", "black")]
-hp = bgm.hook_piano(cut_beats, h.HIT / B, h.HIT)
-h.put(a, bgm.duck(norm(hp, 0.32 * BGM_DOWN), hookv[:int(h.HIT * SR)], 0.5), 0)
+cut_beats = [s0 / B for s0, _, kk in h.CUTS if kk not in ("mona", "mona2")]
+hp = bgm.hook_music("S1y3", cut_beats, h.HIT / B, h.HIT)
+h.put(a, bgm.duck(norm(hp, 0.30), hookv[:int(h.HIT * SR)], 0.3), 0)
 for s0, _, kk in h.CUTS:
-    if kk in ("steal", "paper", "crowd", "trunk"): h.put(a, bgm.hit(0.7, 0.45), s0)
+    if kk in ("enter", "steal", "paper", "crowd", "trunk"): h.put(a, bgm.hit(0.7, 0.45), s0)
 h.put(a, bgm.suckback(0.75), h.HIT - 0.75)
 h.put(a, bgm.stinger2("F2") * 0.6, h.HIT)
 # 本編の曲：文の始まりに拍が来るように、文と文のあいだで拍の長さを少しずつ伸び縮みさせる（基本は80BPM＝0.75秒）
