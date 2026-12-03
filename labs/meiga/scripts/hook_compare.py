@@ -26,7 +26,7 @@ n = int(T * SR); voice = np.zeros(n, np.float32)
 h.put(voice, v[int(max(0, sents[0][0] - 0.04) * SR):int((sents[0][1] + 0.12) * SR)], 0.01)
 raw = os.path.join(W, "hc.mp4"); h.render_video(raw, T)
 cut_beats = [s0 / B for s0, _, k in h.CUTS if k not in ("mona", "mona2")]
-NAMES = {"S1": "S1_ピアノ高音_今の形", "S2": "S2_ピアノの刻み_だんだん細かく", "S3": "S3_弦のピチカートとピアノ_クラシック風",
+NAMES = {"S1b": "S1b_和音を変えず上の音だけ半音ずつ上がる", "S1c": "S1c_同じ和音のまま強さだけ変える", "S1": "S1_ピアノ高音_今の形", "S2": "S2_ピアノの刻み_だんだん細かく", "S3": "S3_弦のピチカートとピアノ_クラシック風",
          "S4": "S4_ピアノ単音が半音ずつ上がる_不穏", "S5": "S5_チェンバロ_古風"}
 wav = os.path.join(W, "hc.wav")
 ONLY = sys.argv[3:]   # 例：S1 だけ作る

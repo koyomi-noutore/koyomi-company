@@ -276,6 +276,14 @@ def hook_music(style, cut_beats, hit_beat, sec):
             lo, hi = prog[i % 6]; v = 72 + 2 * i
             ev += [(b, lo, v, 0.9, 0), (b, hi, v, 0.9, 0), (b, lo - 12, v - 10, 0.9, 0)]
         run()
+    elif style in ("S1b", "S1c"):
+        # 2026-12-03：S1の和音の動き（レ→シ♭→ソ→ラ→ド♯）が違和感、の対案。音色と出だしはS1と同じ
+        ev += [(0, 81, 104, 2, 0), (0, 86, 98, 2, 0), (0, 69, 92, 2, 0), (1, 77, 100, 1, 0)]
+        tops = [81, 82, 83, 84, 85, 86] if style == "S1b" else [81] * 6   # b：上の音だけ半音ずつ上がる／c：同じ和音のまま
+        for i, b in enumerate(cut_beats):
+            v = 72 + 2 * i
+            ev += [(b, 74, v, 0.9, 0), (b, tops[i % 6], v, 0.9, 0), (b, 62, v - 10, 0.9, 0)]
+        run()
     elif style == "S2":
         ev += [(0, 50, 46, 2, 0), (0, 57, 40, 2, 0)]
         for i, b in enumerate(cut_beats):
