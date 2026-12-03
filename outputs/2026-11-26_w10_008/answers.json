@@ -189,40 +189,40 @@
    "answers": [
     {
      "id": 1,
-     "type": "なくなる",
-     "label": "ざるがない",
-     "line": "左上のざるが、なくなりました。",
+     "type": "大きさ",
+     "label": "土なべが大きい",
+     "line": "右下の土なべが、大きくなりました。",
      "box_px": [
-      215,
-      30,
-      645,
-      255
+      1090,
+      1570,
+      1740,
+      2075
      ],
      "box_screen": [
-      111,
-      16,
-      334,
-      132
+      564,
+      812,
+      900,
+      1073
      ],
      "circle_a_screen": [
-      111,
-      16,
-      334,
-      132
+      564,
+      812,
+      900,
+      1073
      ],
      "circle_b_screen": [
-      111,
-      16,
-      334,
-      132
+      564,
+      812,
+      900,
+      1073
      ],
-     "object_w_px": 400,
-     "object_picture_width_pct": 21.55,
-     "object_screen_width_pct": 10.78,
+     "object_w_px": 480,
+     "object_picture_width_pct": 25.86,
+     "object_screen_width_pct": 12.93,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
-     "made_by": "gemini",
+     "edit_version": "swap",
+     "made_by": "program",
      "note": ""
     },
     {

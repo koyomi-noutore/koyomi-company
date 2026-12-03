@@ -207,5 +207,21 @@
   "object_w": 110,
   "context": "雪の積もった軒の下につららが下がるのは自然",
   "prompt": "Edit this picture-book illustration: add ONE small icicle (a single translucent pale blue and white ice spike with thick dark outline) hanging straight down from the underside of the snow-covered roof edge, placed at the CENTER of this image, attached to the roof edge. It must be SMALL: about 90 percent as wide as a fence board and only about one fifth of the height of this image. Same thick dark outlines and watercolor picture-book style. Do not add anything else."
+ },
+ {
+  "q": 2,
+  "id": 1,
+  "type": "大きさ",
+  "label": "土なべが大きい",
+  "line": "右下の土なべが、大きくなりました。",
+  "voice": "みぎしたの、どなべが、おおきく、なりました。",
+  "box": [
+   1090,
+   1570,
+   1740,
+   2075
+  ],
+  "object_w": 480,
+  "prompt": "(プログラムで左の絵の右下の土なべを1.25倍に拡大して貼った。元のざるは左の絵に戻した)"
  }
 ]
