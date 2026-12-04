@@ -1,0 +1,81 @@
+{
+ "ep": "07_hiroshige",
+ "piece_cap": 320,
+ "tag": "E07大はし",
+ "style_ref": "src/ohashi_atake.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hiroshige_Atake_sous_une_averse_soudaine.jpg",
+ "style": "Make it look exactly like an Edo-period ukiyo-e woodblock print by Utagawa Hiroshige like the sample: flat areas of color, Prussian blue and indigo gradations, crisp black outlines, soft paper and woodgrain texture, simple stylized figures in straw hats and kimono. Every scene, even one in Paris, is drawn in this woodblock style. AVOID photorealism, 3D render, anime, oil-paint look. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a0",
+   "label": "橋の遠景",
+   "prompt": "Late Edo period, the long wooden Ohashi bridge over the wide Sumida river in Edo, seen from the riverbank: small figures crossing, a raft on the water, the far shore with trees, a clear afternoon sky."
+  },
+  {
+   "key": "a",
+   "label": "橋の上",
+   "prompt": "Standing on the same long wooden bridge, looking along the planks: a few townspeople walk across, the river and far shore beside the railing, dark clouds beginning to gather.",
+   "refs": [
+    "a0"
+   ]
+  },
+  {
+   "key": "a1",
+   "label": "夕立",
+   "prompt": "Now the sky has turned dark and a sudden heavy evening shower falls, drawn as countless fine straight black lines slanting down over the bridge and the river; the far shore fades into grey.",
+   "base": "a"
+  },
+  {
+   "key": "a2",
+   "label": "走る人々",
+   "prompt": "Close on the same bridge in the downpour: people in wide straw hats and straw raincoats, bodies bent forward, hurry across; one holds a hat with both hands. Rain as fine straight lines.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "h",
+   "label": "広重の仕事場",
+   "prompt": "A plain Edo-period room: an artist in a simple kimono kneels at a low desk and draws a design of a bridge in the rain with a fine brush on thin paper; sketches lie around."
+  },
+  {
+   "key": "h2",
+   "label": "雨の線を彫る",
+   "prompt": "Close view: a woodblock carver's hands cutting many very fine parallel straight lines into a cherry-wood block with a small knife; wood shavings on the desk.",
+   "refs": [
+    "h"
+   ]
+  },
+  {
+   "key": "e",
+   "label": "ヨーロッパの雨",
+   "prompt": "A 19th-century European painter's studio: on the easel, a landscape with rain shown only as soft grey haze and blur, with no lines at all; the painter looks at it."
+  },
+  {
+   "key": "s",
+   "label": "海を渡る",
+   "prompt": "A merchant sailing ship crosses a wide ocean under the sky; on deck, wooden crates of printed pictures, a few prints fluttering; Western sailors at work."
+  },
+  {
+   "key": "p",
+   "label": "パリの部屋",
+   "prompt": "Paris, about 1887: a small attic room whose walls are covered with hundreds of Japanese woodblock prints pinned edge to edge; a red-bearded Western painter in a felt hat stands looking at them."
+  },
+  {
+   "key": "p1",
+   "label": "描き写す",
+   "prompt": "Close over the same red-bearded painter's shoulder: he copies a print of a bridge in the rain onto a canvas with thick bright oil colors, the small print pinned beside the canvas.",
+   "refs": [
+    "p"
+   ]
+  },
+  {
+   "key": "p2",
+   "label": "漢字をまねる",
+   "prompt": "Close view of the canvas edge: the same painter's brush awkwardly copies big brush-written characters into a painted border, shapes copied without understanding; the characters are illegible marks, not real words.",
+   "refs": [
+    "p1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "ep": "08_gleaners",
+ "piece_cap": 320,
+ "tag": "E08落穂",
+ "style_ref": "src/gleaners.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-François_Millet_-_Gleaners_-_Google_Art_Project_2.jpg",
+ "style": "Paint exactly in Jean-François Millet's style like the sample: 19th-century French realist oil painting, solid heavy figures of peasants, muted earthy ochres, soft golden evening light, gentle haze over a wide flat field, visible brushwork. AVOID photorealism, smooth digital gradients, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "刈り入れ後の畑",
+   "prompt": "1857, a wide flat wheat field in a French village just after the harvest, evening: stubble on the ground, low golden sun, far away tall haystacks and a cart. No people close."
+  },
+  {
+   "key": "a1",
+   "label": "3人が入ってくる",
+   "prompt": "Three peasant women in coarse dresses and bonnets walk into the field and bend down to the ground, a few steps in front of the viewer.",
+   "base": "a"
+  },
+  {
+   "key": "a2",
+   "label": "穂を拾う手",
+   "prompt": "Close view: a rough, sunburnt hand of one of the same women picks up a single fallen ear of wheat from the stubble; her other hand holds a small bundle.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "a1b",
+   "label": "日暮れの3人",
+   "prompt": "The same three women seen from behind, bent low, with long shadows stretching across the stubble as the sun sinks to the horizon.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "a3",
+   "label": "遠くの豊かな収穫",
+   "prompt": "Looking up and far across the same field: huge stacks of wheat, a loaded cart pulled by horses, many workers, and a man on horseback watching over the field.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "b",
+   "label": "パリの展覧会",
+   "prompt": "1857, a crowded exhibition hall in Paris with paintings hung high: well-dressed gentlemen and ladies in front of a painting of three bent peasant women, their faces pale and stiff."
+  },
+  {
+   "key": "b1",
+   "label": "革命の記憶",
+   "prompt": "A Paris street during a revolution: a barricade of cobblestones and carts, crowds of poor workers with flags; in the distance a royal carriage hurries away."
+  },
+  {
+   "key": "c",
+   "label": "批評家",
+   "prompt": "A critic in a dark coat writes quickly with a pen at a desk by lamplight, a newspaper page in front of him, frowning."
+  },
+  {
+   "key": "b2",
+   "label": "あざ笑う人々",
+   "prompt": "In the same exhibition hall, the gentlemen now laugh and point mockingly at the painting of the three peasant women.",
+   "base": "b"
+  },
+  {
+   "key": "d",
+   "label": "安く手放す",
+   "prompt": "A humble peasant house: the painter, a bearded man in plain clothes, hands his large canvas to a buyer in a top hat; a few coins on the table; seen from behind the painter."
+  },
+  {
+   "key": "e",
+   "label": "競売",
+   "prompt": "1889, a grand auction room: the same painting of three gleaners on an easel on a stage, the auctioneer's hammer coming down, a crowd of bidders raising their hands."
+  },
+  {
+   "key": "f",
+   "label": "ポメリー夫人",
+   "prompt": "An elegant mansion with rows of champagne bottles on a sideboard: an elderly widow in a black dress stands looking up at the painting of the three gleaners on her wall."
+  },
+  {
+   "key": "g",
+   "label": "みんなのもの",
+   "prompt": "Today, a museum room: many ordinary visitors of all ages stand quietly in front of the painting of the three gleaners on the wall."
+  }
+ ]
+}

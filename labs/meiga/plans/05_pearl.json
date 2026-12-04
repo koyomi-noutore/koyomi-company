@@ -7,6 +7,11 @@
  "style": "Paint exactly in Johannes Vermeer's style like the sample: soft cool daylight from a window on the left, luminous pearly highlights made of small dots of light, smooth thin glazes, deep ultramarine blue and lead-tin yellow, calm quiet atmosphere, fine craquelure of an old Dutch oil painting. AVOID photorealism, 3D render, anime. The scene is seen in first person from the eye level of a person standing there, with real depth. Vertical 9:16 composition. No text, no letters, no signature, no watermark.",
  "shots": [
   {
+   "key": "t",
+   "label": "デルフトの町",
+   "prompt": "About 1665, the small Dutch town of Delft: a quiet canal lined with brick houses with stepped gables, a church tower, a few townspeople on the bridge, soft overcast daylight, seen at eye level from the canal side. No people close to the viewer."
+  },
+  {
    "key": "a0",
    "label": "画家",
    "prompt": "About 1665, a quiet painter's studio in Delft: a tall leaded window on the left, a black-and-white tiled floor; a painter in a dark doublet sits at his easel, seen from behind, a maulstick in hand."

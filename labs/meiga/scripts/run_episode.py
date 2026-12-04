@@ -1,0 +1,32 @@
+"""1回分を1コマンドで：絵を作る → 動画を作る。2026-12-04。
+使い方:  python3 scripts/run_episode.py 03_wave
+         python3 scripts/run_episode.py 03_wave --check   （絵と台本の対応だけ確かめる。費用なし）
+- 絵：plans/<回>.json（make_images.py。できている絵は作り直さない）
+- 動画：plans/<回>_edit.json（build_episode.py）→ out/episodes/<題>.mp4
+"""
+import os, sys, json, re, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ep = sys.argv[1].replace("plans/", "").replace(".json", "").replace("_edit", "")
+img_plan = os.path.join(ROOT, "plans", ep + ".json")
+edit_plan = os.path.join(ROOT, "plans", ep + "_edit.json")
+
+def check():
+    shots = {s["key"] for s in json.load(open(img_plan, encoding="utf-8"))["shots"]}
+    P = json.load(open(edit_plan, encoding="utf-8"))
+    used = set(P["hook"]["cuts"])
+    for item in P["body"]: used |= set(item if isinstance(item, list) else [item])
+    miss = sorted(used - shots - {"PAINT"})
+    doc = open(os.path.join(ROOT, "docs", P["script_doc"]), encoding="utf-8").read()
+    body = re.search(r"## " + P["script_no"] + r" .*?\n(.*?)(?=\n## |\Z)", doc, re.S).group(1)
+    n = len([l for l in body.split("\n") if l.strip()]) - 1
+    unused = sorted(shots - used)
+    ok = not miss and n == len(P["body"]) and os.path.exists(os.path.join(ROOT, "assets", "voice", P["voice"]))
+    print(f"{ep}: 絵{len(shots)}枚 本編{n}文/割り当て{len(P['body'])} 足りない絵{miss or 'なし'} 使わない絵{unused or 'なし'} → {'OK' if ok else 'NG'}")
+    return ok
+
+if not check(): sys.exit(1)
+if "--check" in sys.argv: sys.exit(0)
+py = [sys.executable]
+subprocess.run(py + [os.path.join(ROOT, "scripts", "make_images.py"), img_plan], check=True, cwd=ROOT)
+subprocess.run(py + ["-I", os.path.join(ROOT, "scripts", "build_episode.py"), edit_plan], check=True, cwd=ROOT)
