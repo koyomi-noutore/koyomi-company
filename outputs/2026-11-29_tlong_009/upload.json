@@ -1,7 +1,7 @@
 {
- "video_id": "yRo35rd1vak",
- "url": "https://youtu.be/yRo35rd1vak",
- "studio": "https://studio.youtube.com/video/yRo35rd1vak/edit",
+ "video_id": "CxNUmiQVi04",
+ "url": "https://youtu.be/CxNUmiQVi04",
+ "studio": "https://studio.youtube.com/video/CxNUmiQVi04/edit",
  "privacy": "private",
  "title": "【ひらがな十字】□に入る1字は？全20問｜高齢者のレク・認知症予防",
  "thumbnail": true,
@@ -10,5 +10,8 @@
  "playlists": [
   "文字の脳トレ｜毎日1分"
  ],
- "publishAt": null
+ "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
+ "publishAt": "2026-12-17T22:30:00Z",
+ "replaced": "yRo35rd1vak",
+ "ending_style": "2026-12-01"
 }
