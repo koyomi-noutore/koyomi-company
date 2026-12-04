@@ -1,6 +1,6 @@
 {
  "ep": "03_wave",
- "piece_cap": 320,
+ "piece_cap": 380,
  "tag": "E03神奈川沖浪裏",
  "style_ref": "src/wave.jpg",
  "style_url": "",
@@ -12,26 +12,12 @@
    "prompt": "Edo period, on the open sea. You sit inside a long narrow fast boat (oshiokuri-bune). In front of you, eight boatmen in headbands row hard with long oars; baskets of fresh fish lie in the boat. Choppy blue sea all around."
   },
   {
-   "key": "a1",
-   "label": "とれたての魚",
-   "refs": [
-    "a"
-   ],
-   "prompt": "Close view inside the same boat: wicker baskets full of fresh silver fish and bonito, a boatman's strong arms pulling an oar, sea spray."
-  },
-  {
    "key": "a2",
    "label": "大波",
    "refs": [
     "a"
    ],
    "prompt": "From the same boat, looking up: a gigantic wave rises like a mountain above the boat, its crest curling into claw-like white foam. Far away under the wave, Mount Fuji looks tiny with its white snowy top. The boatmen crouch low."
-  },
-  {
-   "key": "a3",
-   "label": "波がのしかかる",
-   "base": "a2",
-   "prompt": "The giant wave now curls directly over the boat, its claw-like foam reaching down; the boatmen cling to the boat. Mount Fuji stays tiny and calm in the distance."
   },
   {
    "key": "h",
@@ -57,23 +43,59 @@
    "prompt": "Inside the print workshop behind the same shop: close view of a printer's hands brushing vivid, brilliant Prussian blue ink onto a carved wooden block on a low workbench, a stack of freshly printed sheets beside it."
   },
   {
-   "key": "b2",
-   "label": "人だかり",
-   "base": "b",
-   "prompt": "The same shopfront is now packed with a crowd of townspeople pushing to buy the Fuji prints; the shopkeeper hands prints over quickly, some customers walk away holding prints."
-  },
-  {
-   "key": "e",
-   "label": "刷り増し",
-   "refs": [
-    "c"
-   ],
-   "prompt": "The same print workshop is now crowded: many printers working side by side, stacks of blue Fuji prints piling up, a manager bringing new carved blocks. Busy and prosperous."
-  },
-  {
    "key": "g",
    "label": "海を越えて",
    "prompt": "Paris in the 1880s rendered as an ukiyo-e print: a red-bearded Western man in a hat sits at a cafe table, holding up a Japanese print with a great blue wave and gazing at it in wonder."
+  },
+  {
+   "key": "fish",
+   "label": "とれたての魚（寄り）",
+   "prompt": "Extreme close-up at the bottom of the same fast boat: only wicker baskets overflowing with fresh silver fish and bonito fill the frame, sea spray falling on them. No sea horizon, no mountain, no people's faces.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "oars",
+   "label": "櫂をこぐ腕（寄り）",
+   "prompt": "Close-up from the side of the boat: the muscular arms and hands of two boatmen gripping long wooden oars, straining hard, water splashing up; only arms, shoulders and oars in the frame.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "over",
+   "label": "真下から見上げる大波",
+   "prompt": "Low angle from inside the boat looking straight up: the claw-like crest of a gigantic wave curls overhead and fills almost the whole frame, foam fingers reaching down toward the viewer; only a sliver of grey sky. No mountain.",
+   "refs": [
+    "a2"
+   ]
+  },
+  {
+   "key": "crowd",
+   "label": "押し寄せる客（別アングル）",
+   "prompt": "Seen from inside the print shop looking out toward the street: many townspeople crowd at the counter, hands reaching out with coins for blue Fuji prints; the shopkeeper's back in the foreground.",
+   "refs": [
+    "b"
+   ]
+  },
+  {
+   "key": "rows",
+   "label": "何十人もの摺師",
+   "prompt": "High-angle wide view of a large print workshop: dozens of printers kneel in long rows, each brushing blue onto woodblocks, towering stacks of finished blue wave prints between them.",
+   "refs": [
+    "c"
+   ]
+  },
+  {
+   "key": "d2",
+   "label": "新しい青の絵の具",
+   "prompt": "Close-up: a European glass jar of brilliant deep blue pigment powder being poured onto a white dish, next to a Dutch merchant's ledger and scale on a wooden table."
+  },
+  {
+   "key": "g2",
+   "label": "弟への手紙",
+   "prompt": "A small Paris room: a red-bearded Western painter writes a long letter at a table, a Japanese print of a great blue wave pinned on the wall in front of him."
   }
  ]
 }

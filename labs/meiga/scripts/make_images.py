@@ -40,6 +40,30 @@ CONT = ("The other reference image(s) after the first one show the same story a 
 
 def path(k): return os.path.join(WORK, k + ".png")
 
+DIFF = ("Composition (important): this shot must look clearly different from the other shots of the story: "
+        "use the camera distance and angle described in this prompt (wide, medium, close-up, from above, from below...), "
+        "do not copy the framing of the reference images. ")
+sys.path.insert(0, os.path.dirname(__file__))
+import check_visuals as CV
+
+def gen(s, p, extra=""):
+    k = s["key"]
+    if s.get("base"):           # 編集：時間・天気・状態を大きく変えるときだけ（構図は同じになるので、元の絵と隣に並べない）
+        V.image(KEEP + s["prompt"] + " " + extra + STYLE, p, refs=[path(s["base"])], size="2K", ref_side=2048,
+                what=f"{TAG} {k} 編集")
+    else:                       # 新しく描く（refs は人物・場所をそろえるための参考）
+        refs = [ref] + [path(r) for r in s.get("refs", [])]
+        V.image("STYLE (most important): the first reference image is the style sample. " + STYLE + " " + DIFF + extra
+                + s["prompt"] + (" " + CONT if s.get("refs") else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画")
+
+def too_similar(k, p):
+    """できた絵が、ほかの絵とほぼ同じ（0.85以上）なら、その相手の名前を返す"""
+    f = CV.feat(p)
+    for o in plan["shots"]:
+        q = path(o["key"])
+        if o["key"] != k and os.path.exists(q) and float((CV.feat(q) * f).mean()) >= CV.SAME: return o["key"]
+    return None
+
 for s in plan["shots"]:
     k = s["key"]; p = path(k)
     if os.path.exists(p):
@@ -51,13 +75,13 @@ for s in plan["shots"]:
         cw, ch = c.size; tw = int(ch * 9 / 16)
         if tw <= cw: c = c.crop(((cw - tw) // 2, 0, (cw - tw) // 2 + tw, ch))
         c.resize((1152, 2048), Image.LANCZOS).save(p); continue
-    if s.get("base"):           # 編集：マスター（など）を手本に、指示の所だけ変える
-        V.image(KEEP + s["prompt"] + " " + STYLE, p, refs=[path(s["base"])], size="2K", ref_side=2048,
-                what=f"{TAG} {k} 編集")
-    else:                       # 新しい場所のマスター
-        refs = [ref] + [path(r) for r in s.get("refs", [])]
-        V.image("STYLE (most important): the first reference image is the style sample. " + STYLE + " " + s["prompt"]
-                + (" " + CONT if s.get("refs") else ""), p, refs=refs, size="2K", what=f"{TAG} {k} 静止画")
+    gen(s, p)
+    twin = too_similar(k, p)
+    if twin:                    # ほぼ同じ絵ができた → 1回だけ作り直す（2026-12-04 の決まり）
+        print(f"{k} が {twin} とほぼ同じなので作り直します")
+        os.replace(p, p + ".same.png")
+        gen(s, p, f"The previous attempt looked almost the same as another shot ({twin}); change the camera distance, angle and framing strongly. ")
+        if too_similar(k, p): print(f"注意：{k} はまだ {twin} に似ています。一覧で確認してください")
 
 # リポジトリに入れる版（JPEG）と一覧
 font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 40)

@@ -1,6 +1,6 @@
 {
  "ep": "06_monet",
- "piece_cap": 320,
+ "piece_cap": 360,
  "tag": "E06印象日の出",
  "style_ref": "src/impression_sunrise.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression,_Sunrise.jpg?width=1600",
@@ -72,6 +72,19 @@
    "key": "d",
    "label": "印象派",
    "prompt": "A lively Paris cafe in the evening: a group of young painters in hats raise their glasses together around a table covered with sketches, smiling proudly."
+  },
+  {
+   "key": "a4",
+   "label": "港を見つめる画家",
+   "prompt": "Close-up profile of a young bearded painter in a hat at the open window, staring intently at the harbor, a small canvas on his knees.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "m",
+   "label": "今の美術館",
+   "prompt": "Today, a quiet museum room: visitors of all ages stand in front of a small framed painting of a misty harbor with an orange sun."
   }
  ]
 }

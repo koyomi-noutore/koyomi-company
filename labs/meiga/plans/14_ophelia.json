@@ -1,6 +1,6 @@
 {
  "ep": "14_ophelia",
- "piece_cap": 320,
+ "piece_cap": 440,
  "tag": "E14オフィーリア",
  "style_ref": "src/ophelia.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
@@ -80,6 +80,51 @@
    "label": "消えたランプ",
    "prompt": "The same studio later: the lamps under the bathtub have gone out, the room is cold and dim, and the young woman still lies in the water without moving, the painter absorbed in his work.",
    "base": "t"
+  },
+  {
+   "key": "l",
+   "label": "夏の郊外",
+   "prompt": "1851 summer, the English countryside outside London: green meadows, hedges and a small stream winding among trees, bright clear day. Wide view, no people."
+  },
+  {
+   "key": "a4",
+   "label": "髪と花",
+   "prompt": "Close-up of the water surface: her long hair spreads on the stream among floating flowers and leaves.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "f2",
+   "label": "折れた枝",
+   "prompt": "Close-up: a willow branch bends and snaps over the stream, a garland of flowers falling toward the water. No person visible.",
+   "refs": [
+    "f"
+   ]
+  },
+  {
+   "key": "fl",
+   "label": "流れる花々",
+   "prompt": "Close-up of the dark stream: many different flowers float together - red poppies, white daisies, pink roses, purple violets.",
+   "refs": [
+    "a2"
+   ]
+  },
+  {
+   "key": "m2",
+   "label": "一枚の葉を描く筆",
+   "prompt": "Extreme close-up: a very fine brush painting a single bright green leaf on the canvas with tiny precise strokes.",
+   "refs": [
+    "m"
+   ]
+  },
+  {
+   "key": "t2",
+   "label": "浴槽の下のランプ",
+   "prompt": "Close-up: small oil lamps burning under a metal bathtub on the studio floor, warm light on the floor boards.",
+   "refs": [
+    "t"
+   ]
   }
  ]
 }

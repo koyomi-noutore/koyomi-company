@@ -1,6 +1,6 @@
 {
  "ep": "13_meninas",
- "piece_cap": 320,
+ "piece_cap": 400,
  "tag": "E13メニーナス",
  "style_ref": "src/las_meninas.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
@@ -71,6 +71,43 @@
    "key": "e",
    "label": "ひとりの王",
    "prompt": "The old king, alone, stands in the dim palace room looking at the large painting of the princess on the wall, his back to the viewer."
+  },
+  {
+   "key": "cv",
+   "label": "大きなキャンバスの裏",
+   "prompt": "Close-up of the back of a huge canvas on a wooden easel in the dark palace room, its wooden stretcher bars, light from the right.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "m2",
+   "label": "鏡の中の王と王妃",
+   "prompt": "Extreme close-up of the small mirror: the faces of a king with a long moustache and a queen reflected softly in the dark glass.",
+   "refs": [
+    "m"
+   ]
+  },
+  {
+   "key": "y2",
+   "label": "年を重ねた二人",
+   "prompt": "Years later: the same painter, now grey and older, shows a canvas to the aging king in the palace; they stand side by side.",
+   "refs": [
+    "y"
+   ]
+  },
+  {
+   "key": "fn",
+   "label": "主のいないアトリエ",
+   "prompt": "The painter's studio in the palace, empty after his death: his palette and brushes left on a stool, a candle burning low.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "vis",
+   "label": "今の美術館",
+   "prompt": "Today, a museum hall: a visitor stands alone in front of the large painting of the princess and her ladies, seen from behind, in the king's place."
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "ep": "07_hiroshige",
- "piece_cap": 320,
+ "piece_cap": 400,
  "tag": "E07大はし",
  "style_ref": "src/ohashi_atake.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hiroshige_Atake_sous_une_averse_soudaine.jpg",
@@ -22,8 +22,10 @@
   {
    "key": "a1",
    "label": "夕立",
-   "prompt": "Now the sky has turned dark and a sudden heavy evening shower falls, drawn as countless fine straight black lines slanting down over the bridge and the river; the far shore fades into grey.",
-   "base": "a"
+   "prompt": "Seen from the far end of the same long wooden bridge, a sudden heavy evening shower: the sky has turned dark, the rain falls as countless fine straight black lines over the whole bridge and river, the far shore fades into grey. Wider view than before.",
+   "refs": [
+    "a"
+   ]
   },
   {
    "key": "a2",
@@ -75,6 +77,29 @@
    "prompt": "Close view of the canvas edge: the same painter's brush awkwardly copies big brush-written characters into a painted border, shapes copied without understanding; the characters are illegible marks, not real words.",
    "refs": [
     "p1"
+   ]
+  },
+  {
+   "key": "a3",
+   "label": "川面の雨",
+   "prompt": "Close-up of the river surface under the bridge: countless fine straight rain lines hit the water, small rings spreading, a wooden pillar of the bridge at the side."
+  },
+  {
+   "key": "e2",
+   "label": "霧のような雨の絵",
+   "prompt": "A 19th-century Paris gallery: visitors look at European paintings of rainy streets where the rain is shown only as soft grey mist, no lines."
+  },
+  {
+   "key": "s2",
+   "label": "パリの店先",
+   "prompt": "A small shop in Paris: wooden crates opened on the floor, Japanese woodblock prints spread across the counter, a shopkeeper showing them to customers."
+  },
+  {
+   "key": "p3",
+   "label": "見つめる目",
+   "prompt": "Close-up: the red-bearded painter's eyes and face lean toward a small print of a bridge in the rain pinned beside his canvas, studying the lines.",
+   "refs": [
+    "p"
    ]
   }
  ]

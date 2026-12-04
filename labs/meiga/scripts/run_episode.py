@@ -2,6 +2,7 @@
 使い方:  python3 scripts/run_episode.py 03_wave
          python3 scripts/run_episode.py 03_wave --check   （絵と台本の対応だけ確かめる。費用なし）
 - 絵：plans/<回>.json（make_images.py。できている絵は作り直さない）
+- 確認：check_visuals.py（同じ絵の繰り返し・似すぎ・長すぎを数字で調べ、合わなければ止める）
 - 動画：plans/<回>_edit.json（build_episode.py）→ out/episodes/<題>.mp4
 """
 import os, sys, json, re, subprocess
@@ -29,4 +30,7 @@ if not check(): sys.exit(1)
 if "--check" in sys.argv: sys.exit(0)
 py = [sys.executable]
 subprocess.run(py + [os.path.join(ROOT, "scripts", "make_images.py"), img_plan], check=True, cwd=ROOT)
+# 同じ絵・似た絵の繰り返しがあれば、動画を作る前に止める（production_rules 4-6）
+if subprocess.run(py + [os.path.join(ROOT, "scripts", "check_visuals.py"), ep], cwd=ROOT).returncode:
+    sys.exit("繰り返しの決まりに合わないので、動画は作りません。上の指摘を直してから、もう一度実行してください。")
 subprocess.run(py + ["-I", os.path.join(ROOT, "scripts", "build_episode.py"), edit_plan], check=True, cwd=ROOT)

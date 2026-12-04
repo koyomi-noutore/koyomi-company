@@ -1,6 +1,6 @@
 {
  "ep": "05_pearl",
- "piece_cap": 320,
+ "piece_cap": 400,
  "tag": "E05真珠の耳飾り",
  "style_ref": "src/pearl_earring.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/1665_Girl_with_a_Pearl_Earring.jpg?width=1200",
@@ -57,8 +57,10 @@
   {
    "key": "a7",
    "label": "忘れられる",
-   "base": "a3",
-   "prompt": "Years later, the studio is empty and dusty, cobwebs on the window, paintings stacked with their faces turned to the wall."
+   "prompt": "Years later, the studio is empty and dusty, cobwebs on the window, paintings stacked with their faces turned to the wall.",
+   "refs": [
+    "a3"
+   ]
   },
   {
    "key": "b",
@@ -77,6 +79,27 @@
    "key": "c",
    "label": "今",
    "prompt": "Today, a museum room with green silk walls: a crowd of visitors stands quietly in front of a small framed portrait of a girl with a blue and yellow turban. Painted in the same Vermeer style and light."
+  },
+  {
+   "key": "a8",
+   "label": "振り返る顔（寄り）",
+   "prompt": "Close-up of the girl's face turning over her shoulder toward the viewer, soft window light on her cheek, lips slightly parted, a blue and yellow turban. Only her face and shoulder.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "a6",
+   "label": "記憶から描く手",
+   "prompt": "Close-up from beside the easel: the painter's hand painting a girl's face on a small canvas with a fine brush; there is no model in front of him, only an empty stool in the light.",
+   "refs": [
+    "a0"
+   ]
+  },
+  {
+   "key": "c2",
+   "label": "厳重に守られる絵",
+   "prompt": "Night in a museum: a small painting of a girl behind thick glass under a single spotlight, two guards standing by, a velvet rope. Seen from a distance down a dark gallery."
   }
  ]
 }

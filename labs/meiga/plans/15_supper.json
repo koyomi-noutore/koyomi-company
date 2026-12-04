@@ -1,6 +1,6 @@
 {
  "ep": "15_supper",
- "piece_cap": 320,
+ "piece_cap": 400,
  "tag": "E15晩餐",
  "style_ref": "src/last_supper.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
@@ -75,6 +75,29 @@
    "prompt": "The next morning: the refectory lies in rubble open to the grey sky, but one wall wrapped in sandbags and scaffolding still stands upright.",
    "refs": [
     "x"
+   ]
+  },
+  {
+   "key": "ml",
+   "label": "ミラノの修道院",
+   "prompt": "1495, the outside of a brick monastery church in Milan with a round dome under construction, a cloister, monks walking; afternoon light. Wide view."
+  },
+  {
+   "key": "j1",
+   "label": "驚く弟子たち",
+   "prompt": "Medium shot of several bearded men in robes at a long supper table reacting in shock, hands raised, leaning toward each other, in Renaissance style."
+  },
+  {
+   "key": "j2",
+   "label": "静かな中心",
+   "prompt": "Close-up of a calm man in a red robe and blue mantle at the center of a supper table, eyes lowered, hands open on the table."
+  },
+  {
+   "key": "r2",
+   "label": "写しを描く画家",
+   "prompt": "A painter at an easel in the refectory makes a careful copy of the large wall painting onto canvas, the original wall behind him.",
+   "refs": [
+    "m"
    ]
   }
  ]

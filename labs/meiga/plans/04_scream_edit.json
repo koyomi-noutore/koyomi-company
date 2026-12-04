@@ -12,9 +12,9 @@
   "red": "誰？",
   "cuts": [
    "a2",
-   "a2c",
-   "a3",
-   "b1",
+   "s",
+   "vortex",
+   "ears",
    "c"
   ]
  },
@@ -31,20 +31,23 @@
   "ムンク本人"
  ],
  "body": [
-  "a",
+  "t",
   "a",
   "a1",
+  "s",
   "a2",
-  "a2c",
-  "a4",
-  "a3",
+  "friends",
+  "vortex",
   "b",
   "PAINT",
-  "a3",
-  "b1",
+  "ears",
+  "vortex",
   "c",
   "PAINT",
-  "c1",
+  [
+   "c1",
+   "c2"
+  ],
   [
    "f",
    "PAINT"

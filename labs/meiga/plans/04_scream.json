@@ -1,6 +1,6 @@
 {
  "ep": "04_scream",
- "piece_cap": 320,
+ "piece_cap": 360,
  "tag": "E04叫び",
  "style_ref": "src/the_scream.jpg",
  "style_url": "",
@@ -26,39 +26,9 @@
    "prompt": "The sky has turned blood red and fiery orange in long wavy bands. Of the three men, one has stopped close to the viewer and leans on the railing, exhausted, while the other two keep walking far ahead."
   },
   {
-   "key": "a2c",
-   "label": "柵にもたれる",
-   "refs": [
-    "a2"
-   ],
-   "prompt": "Close view: the thin pale man in a dark coat leans heavily with both hands on the wooden railing, head lowered, exhausted; the blood-red sky and dark fjord behind him."
-  },
-  {
-   "key": "a4",
-   "label": "去っていく二人",
-   "refs": [
-    "a2"
-   ],
-   "prompt": "Seen from the exhausted man's position: the road and railing stretch away, and his two friends in dark coats walk on far ahead without noticing, small against the fiery sky."
-  },
-  {
-   "key": "a3",
-   "label": "叫び",
-   "base": "a2",
-   "prompt": "The whole landscape, fjord and sky now ripple and bend in long undulating lines, as if the world itself is screaming. Keep the man leaning on the railing and the two distant figures."
-  },
-  {
    "key": "b",
    "label": "日記",
    "prompt": "Night in a small room: a pale man with a moustache writes in a diary at a desk by an oil lamp, his face tense. The writing is illegible."
-  },
-  {
-   "key": "b1",
-   "label": "耳をふさぐ",
-   "refs": [
-    "a3"
-   ],
-   "prompt": "On the same road under the screaming red sky, the man has pressed his hands over his ears, eyes wide, as the wavy lines of the landscape swirl around him. Simplified, not grotesque."
   },
   {
    "key": "c",
@@ -80,6 +50,48 @@
     "b"
    ],
    "prompt": "The same small room at night, the lamp almost out: the pale man sits alone, head in his hands. Deep blue shadows with a thin line of red in the window."
+  },
+  {
+   "key": "t",
+   "label": "夕暮れのオスロ",
+   "prompt": "1892, the city of Kristiania (Oslo) and its fjord seen from a hill at dusk under a calm blue-orange sky, houses, harbor and ships, no people. Wide view."
+  },
+  {
+   "key": "s",
+   "label": "赤く染まる空",
+   "prompt": "The sky alone above the fjord turning blood red and fiery orange in long wavy bands; only sky and a thin line of dark hills at the bottom. No road, no people."
+  },
+  {
+   "key": "friends",
+   "label": "去っていく二人",
+   "prompt": "Very low angle from the wooden planks of the road: the two friends in dark coats and hats walk away far down the long road, small, their backs to the viewer, the railing running beside them; no other figure.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "vortex",
+   "label": "うねる景色",
+   "prompt": "The fjord, the hills and the blood-red sky twist into one huge swirling vortex of wavy lines, as if the whole landscape were screaming; no road, no people.",
+   "refs": [
+    "s"
+   ]
+  },
+  {
+   "key": "ears",
+   "label": "耳をふさぐ男",
+   "prompt": "Close-up of the thin pale man in a dark coat (the same man as in the reference, a man with short hair) pressing both hands over his ears, face pale and tense, the wavy red sky behind him.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "c2",
+   "label": "ムンクの手帳",
+   "prompt": "Close-up: a page of an old handwritten notebook in pencil under a magnifying glass, the strokes of the handwriting compared with a tiny pencil scrawl; museum gloves at the edge.",
+   "refs": [
+    "c1"
+   ]
   }
  ]
 }

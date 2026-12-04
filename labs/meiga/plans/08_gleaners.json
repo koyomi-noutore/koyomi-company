@@ -1,6 +1,6 @@
 {
  "ep": "08_gleaners",
- "piece_cap": 320,
+ "piece_cap": 560,
  "tag": "E08落穂",
  "style_ref": "src/gleaners.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-François_Millet_-_Gleaners_-_Google_Art_Project_2.jpg",
@@ -14,8 +14,10 @@
   {
    "key": "a1",
    "label": "3人が入ってくる",
-   "prompt": "Three peasant women in coarse dresses and bonnets walk into the field and bend down to the ground, a few steps in front of the viewer.",
-   "base": "a"
+   "prompt": "Medium shot from the side: three peasant women in coarse dresses and bonnets walk into the stubble field and begin to bend down, the low evening sun behind them.",
+   "refs": [
+    "a"
+   ]
   },
   {
    "key": "a2",
@@ -81,6 +83,74 @@
    "key": "g",
    "label": "みんなのもの",
    "prompt": "Today, a museum room: many ordinary visitors of all ages stand quietly in front of the painting of the three gleaners on the wall."
+  },
+  {
+   "key": "v",
+   "label": "フランスの小さな村",
+   "prompt": "1857, a small French farming village at evening: stone houses with thatched roofs, a church tower, a dirt road leading out to wide flat fields."
+  },
+  {
+   "key": "sun",
+   "label": "沈む太陽",
+   "prompt": "The sun sinking low on the flat horizon of the stubble field, long golden light across the ground, a few birds; no people close."
+  },
+  {
+   "key": "a5",
+   "label": "積まれた麦と荷車",
+   "prompt": "Medium view across the field: huge stacks of wheat and a loaded wooden cart pulled by horses, workers lifting sheaves with pitchforks.",
+   "refs": [
+    "a3"
+   ]
+  },
+  {
+   "key": "a6",
+   "label": "馬上の見張り",
+   "prompt": "A man on horseback in a hat sits still at the edge of the field, watching over the harvest workers, seen from below.",
+   "refs": [
+    "a3"
+   ]
+  },
+  {
+   "key": "b3",
+   "label": "追われる王",
+   "prompt": "A royal carriage hurries away along a Paris road at dawn, guards on horseback beside it, crowds watching from a distance."
+  },
+  {
+   "key": "d1",
+   "label": "ひとり残る画家",
+   "prompt": "The bearded painter alone in his humble house after the buyer has left, sitting by an empty wall where the large canvas used to lean.",
+   "refs": [
+    "d"
+   ]
+  },
+  {
+   "key": "d2",
+   "label": "わずかなお金",
+   "prompt": "Close-up: a few coins and banknotes on a rough wooden table beside a painter's brushes."
+  },
+  {
+   "key": "e2",
+   "label": "どよめく会場",
+   "prompt": "Close-up of the bidders in the grand auction room: gentlemen leaning forward in surprise, one raising his hand high.",
+   "refs": [
+    "e"
+   ]
+  },
+  {
+   "key": "f2",
+   "label": "国への寄付",
+   "prompt": "The elderly widow in a black dress signs a letter with a quill at an elegant desk, the painting of the gleaners behind her.",
+   "refs": [
+    "f"
+   ]
+  },
+  {
+   "key": "g2",
+   "label": "絵を見上げる親子",
+   "prompt": "In the museum, a grandmother and a child look up together at the painting of the three gleaners.",
+   "refs": [
+    "g"
+   ]
   }
  ]
 }

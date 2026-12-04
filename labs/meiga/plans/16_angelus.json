@@ -1,6 +1,6 @@
 {
  "ep": "16_angelus",
- "piece_cap": 320,
+ "piece_cap": 440,
  "tag": "E16晩鐘",
  "style_ref": "src/angelus.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-François_Millet_(II)_001.jpg",
@@ -78,6 +78,45 @@
    "prompt": "Close view of a grey X-ray film held up to a light box: where the basket of the painting was, a pale rectangular box-like shape shows through.",
    "refs": [
     "x"
+   ]
+  },
+  {
+   "key": "vl",
+   "label": "バルビゾン村",
+   "prompt": "About 1857, the small village of Barbizon at dusk: low stone houses with thatched roofs along a dirt road, the forest at the edge, fields beyond. Wide view, a few villagers."
+  },
+  {
+   "key": "a4",
+   "label": "うつむく妻の顔",
+   "prompt": "Close-up of the peasant woman's face, head bowed low in prayer, eyes closed, in the dim dusk light.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "dl",
+   "label": "ダリ",
+   "prompt": "A man with a long upturned moustache and a cane, seen from behind, stands in a museum gallery looking at a painting of two praying peasants. His face is not visible."
+  },
+  {
+   "key": "x0",
+   "label": "調査の依頼",
+   "prompt": "Close-up: a hand writes a letter with a fountain pen, beside a small photograph of a painting of two praying peasants; the writing is illegible."
+  },
+  {
+   "key": "dl2",
+   "label": "指さす男",
+   "prompt": "Seen from behind, the same man with the cane points at the basket at the feet of the two peasants in the painting.",
+   "refs": [
+    "dl"
+   ]
+  },
+  {
+   "key": "a5",
+   "label": "残されたかご",
+   "prompt": "The same potato field at night after the couple has gone: only the basket remains on the dark ground under a faint moon.",
+   "refs": [
+    "a"
    ]
   }
  ]
