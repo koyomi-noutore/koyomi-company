@@ -12,6 +12,22 @@
    "prompt": "1888, Arles in southern France, blazing midday. A golden wheat field under a huge yellow sun. On the right, close to the viewer, a red-bearded Dutch painter in a straw hat and blue smock sets up a wooden easel, seen in three-quarter back view."
   },
   {
+   "key": "a0",
+   "label": "アルルの麦畑（人なし）",
+   "prompt": "1888, Arles in southern France, blazing midday, first-person view of someone standing at the edge of a vast golden wheat field. A huge blazing yellow sun with swirling rays fills the upper sky. Far away on the horizon, the small town of Arles: red-tiled roofs and a church bell tower. A dirt path runs into the field. No people at all."
+  },
+  {
+   "key": "a0s",
+   "label": "太陽（a0の切り出し）",
+   "base": "a0",
+   "crop": [
+    0.2,
+    0.0,
+    0.8,
+    0.6
+   ]
+  },
+  {
    "key": "a2",
    "label": "手元",
    "refs": [
