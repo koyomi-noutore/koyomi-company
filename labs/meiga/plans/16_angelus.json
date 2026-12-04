@@ -1,0 +1,84 @@
+{
+ "ep": "16_angelus",
+ "piece_cap": 320,
+ "tag": "E16晩鐘",
+ "style_ref": "src/angelus.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-François_Millet_(II)_001.jpg",
+ "style": "Paint exactly in Jean-François Millet's style like the sample: 19th-century French realist oil painting, solid simple peasant figures, muted browns and soft dusky light, hazy distant horizon, quiet melancholy mood, visible brushwork. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "夕暮れの畑",
+   "prompt": "About 1857, a flat potato field near the village of Barbizon at dusk: a pitchfork stuck in the earth, a wheelbarrow with sacks, a tiny church spire on the far horizon under a fading sky. No people."
+  },
+  {
+   "key": "c",
+   "label": "教会の鐘",
+   "prompt": "A small village church bell tower at dusk, the bell swinging, birds flying up, the field below."
+  },
+  {
+   "key": "a1",
+   "label": "祈る夫婦",
+   "prompt": "A peasant man and woman stand in the same field with heads bowed in prayer, the man holding his hat, the woman's hands joined, a basket at their feet.",
+   "base": "a"
+  },
+  {
+   "key": "a3",
+   "label": "広い畑の二人",
+   "prompt": "Wider: the same praying couple stands small and alone in the vast darkening field, the sky huge above them.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "h1",
+   "label": "固く組んだ手",
+   "prompt": "Close view: the peasant woman's hands clasped tightly together at her chest, knuckles tense.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "h2",
+   "label": "握りしめた帽子",
+   "prompt": "Close view: the peasant man's hands gripping his hat hard against his body.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "k",
+   "label": "足元のかご",
+   "prompt": "Close view of the ground between them: a woven basket of potatoes on the earth, a little apart from their feet, in the dusk.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "a2",
+   "label": "寂しげな二人",
+   "prompt": "Seen from behind in deep dusk: the same two figures stand with bowed heads, dark silhouettes against the last light, lonely and sad.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "d",
+   "label": "複製を見上げる少年",
+   "prompt": "A school classroom in the early 1900s: a boy seen from behind stares up at a framed print of two peasants praying in a field on the wall."
+  },
+  {
+   "key": "x",
+   "label": "美術館の調査室",
+   "prompt": "1960s, a museum laboratory: technicians in white coats position an old painting of two praying peasants in front of an X-ray machine."
+  },
+  {
+   "key": "x1",
+   "label": "浮かび上がった形",
+   "prompt": "Close view of a grey X-ray film held up to a light box: where the basket of the painting was, a pale rectangular box-like shape shows through.",
+   "refs": [
+    "x"
+   ]
+  }
+ ]
+}

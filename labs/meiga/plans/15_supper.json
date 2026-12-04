@@ -1,0 +1,81 @@
+{
+ "ep": "15_supper",
+ "piece_cap": 320,
+ "tag": "E15晩餐",
+ "style_ref": "src/last_supper.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+ "style": "Paint exactly in Leonardo da Vinci's style like the sample: Italian Renaissance wall painting, soft sfumato shading, muted earth tones and faded blues, calm balanced perspective, slightly chalky matte surface. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "修道院の食堂",
+   "prompt": "1495, the long refectory of a monastery in Milan: long wooden tables, plain whitewashed walls, high windows; the far end wall is large and still blank. Nobody present."
+  },
+  {
+   "key": "a1",
+   "label": "足場で描く画家",
+   "prompt": "In the same room, at the far wall: a bearded painter in a long robe stands on a wooden scaffold painting a large wall picture of a long supper table.",
+   "base": "a"
+  },
+  {
+   "key": "b",
+   "label": "パンとぶどう酒",
+   "prompt": "Close view of a Renaissance supper table: hands breaking a round loaf of bread beside a simple cup of red wine on a white cloth."
+  },
+  {
+   "key": "c",
+   "label": "世界中の教会",
+   "prompt": "Inside a church: a priest at the altar lifts up bread and a chalice while many people kneel in prayer, candles glowing."
+  },
+  {
+   "key": "m",
+   "label": "絵の下の修道士",
+   "prompt": "Monks in dark habits sit at the long tables eating quietly in the same refectory, under the large wall painting of the last supper.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "d",
+   "label": "はがれる絵の具",
+   "prompt": "Close view of the wall painting: paint flaking and peeling off in small pieces, cracks across the faces at the table."
+  },
+  {
+   "key": "r",
+   "label": "直す人々",
+   "prompt": "In the same refectory: a restorer on a ladder carefully touches up the damaged wall painting by candlelight, while another copies it onto a canvas below.",
+   "refs": [
+    "m"
+   ]
+  },
+  {
+   "key": "w",
+   "label": "爆撃の夜",
+   "prompt": "1943 summer night over Milan: searchlights cross the dark sky, distant planes, fires glowing on the rooftops of the old city."
+  },
+  {
+   "key": "s",
+   "label": "土のう",
+   "prompt": "Night, the same refectory: workers stack sandbags and wooden scaffolding high against the painted wall, covering it layer upon layer.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "x",
+   "label": "崩れる屋根",
+   "prompt": "The roof and side wall of the refectory collapse in a burst of dust and falling beams at night; no people visible.",
+   "refs": [
+    "s"
+   ]
+  },
+  {
+   "key": "y",
+   "label": "残った壁",
+   "prompt": "The next morning: the refectory lies in rubble open to the grey sky, but one wall wrapped in sandbags and scaffolding still stands upright.",
+   "refs": [
+    "x"
+   ]
+  }
+ ]
+}

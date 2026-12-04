@@ -1,0 +1,85 @@
+{
+ "ep": "14_ophelia",
+ "piece_cap": 320,
+ "tag": "E14オフィーリア",
+ "style_ref": "src/ophelia.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg",
+ "style": "Paint exactly in John Everett Millais's Pre-Raphaelite style like the sample: jewel-like bright greens, every leaf and flower painted in precise botanical detail, clear even light, smooth fine brushwork on white ground. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "a",
+   "label": "川のほとり",
+   "prompt": "1851 summer, the bank of a small quiet stream near London: overhanging willow branches, reeds, nettles and wild flowers, dark green water, seen from the bank. No people."
+  },
+  {
+   "key": "a1",
+   "label": "流れていく女性",
+   "prompt": "A young woman in an old-fashioned silver-embroidered dress floats on her back down the stream among scattered flowers, seen from a little distance under the willow.",
+   "base": "a"
+  },
+  {
+   "key": "s",
+   "label": "ハムレットの舞台",
+   "prompt": "An old wooden theatre stage lit by candles: actors in Renaissance costumes; a pale young woman holding flowers stands apart from a prince in black."
+  },
+  {
+   "key": "f",
+   "label": "花をつむ娘",
+   "prompt": "The same young woman in the silver dress leans out from a willow branch over the stream, picking flowers and holding a garland, unaware that the branch is bending.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "a2",
+   "label": "歌いながら浮かぶ",
+   "prompt": "Closer: the same young woman floats on the water, her face turned upward with lips slightly parted as if singing, palms open, flowers drifting around her.",
+   "refs": [
+    "a1"
+   ]
+  },
+  {
+   "key": "a3",
+   "label": "生と死のあいだ",
+   "prompt": "Close view of the same face and open hands on the water surface: eyes half open, calm and distant, a few petals on the dress. Peaceful, not frightening.",
+   "refs": [
+    "a2"
+   ]
+  },
+  {
+   "key": "p",
+   "label": "けしの花",
+   "prompt": "Close view of the dark water: a single bright red poppy floats near the white sleeve of the dress among green leaves.",
+   "refs": [
+    "a2"
+   ]
+  },
+  {
+   "key": "v",
+   "label": "スミレ",
+   "prompt": "Close view: a necklace of small purple violets lying on the silver-embroidered dress at the neck, on the water.",
+   "refs": [
+    "a2"
+   ]
+  },
+  {
+   "key": "m",
+   "label": "川辺で描く画家",
+   "prompt": "A young painter sits on a stool among the reeds by the same stream, painting the riverbank leaf by leaf on a small canvas, a white umbrella shading him.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "t",
+   "label": "浴槽のモデル",
+   "prompt": "A painter's studio in London: a young woman, fully clothed in a long embroidered dress, lies in a bathtub filled with water, hands open; small oil lamps glow under the tub; the painter works at an easel nearby."
+  },
+  {
+   "key": "t1",
+   "label": "消えたランプ",
+   "prompt": "The same studio later: the lamps under the bathtub have gone out, the room is cold and dim, and the young woman still lies in the water without moving, the painter absorbed in his work.",
+   "base": "t"
+  }
+ ]
+}

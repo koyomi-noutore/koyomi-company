@@ -1,0 +1,76 @@
+{
+ "ep": "13_meninas",
+ "piece_cap": 320,
+ "tag": "E13メニーナス",
+ "style_ref": "src/las_meninas.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
+ "style": "Paint exactly in Diego Velázquez's style like the sample: Spanish Baroque oil painting, loose confident brushstrokes, deep dark brown shadows, soft light from a side window, silvery greys and muted reds. AVOID photorealism, smooth digital gradients, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "t",
+   "label": "王宮",
+   "prompt": "1656, the old royal palace (Alcázar) of Madrid seen from its courtyard: tall plain walls, many windows, a tower, guards at the door, afternoon light."
+  },
+  {
+   "key": "a",
+   "label": "天井の高い部屋",
+   "prompt": "Inside a large dark palace room with a very high ceiling and tall walls hung with dark paintings; light falls from windows on the right; an open door at the far back with light behind it. Nobody in the room yet."
+  },
+  {
+   "key": "a1",
+   "label": "王女と女性たち",
+   "prompt": "In the same room, close in front of the viewer: a little blonde princess in a wide white-silver dress, with two young ladies-in-waiting kneeling and bending toward her, one offering a small red cup.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "a2",
+   "label": "画家とキャンバス",
+   "prompt": "In the same room on the left: the back of a huge canvas on an easel; in front of it a painter in black with a palette and brush has stopped painting and looks straight at the viewer.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "a3",
+   "label": "こちらを見る目",
+   "prompt": "Close view of the same painter's face: dark calm eyes looking straight out at the viewer, brush held still in the air.",
+   "refs": [
+    "a2"
+   ]
+  },
+  {
+   "key": "m",
+   "label": "奥の鏡",
+   "prompt": "Close view of the far wall of the same room: a small dark framed mirror in which a king and a queen standing side by side are faintly reflected.",
+   "refs": [
+    "a"
+   ]
+  },
+  {
+   "key": "k",
+   "label": "王と王妃の場所",
+   "prompt": "Seen from just behind a king and a queen standing side by side (backs of their heads and shoulders), we look past them into the same room where the little princess, her ladies and the painter all look back at them.",
+   "refs": [
+    "a1",
+    "a2"
+   ]
+  },
+  {
+   "key": "y",
+   "label": "若い画家と王",
+   "prompt": "About 1623, a young painter of 24 with a thin moustache paints a portrait of a young pale king in black who stands posing in the palace room."
+  },
+  {
+   "key": "d",
+   "label": "余白に書く王の手",
+   "prompt": "Close view: an old king's hand writes a short line with a quill in the margin of an official paper, by candlelight; the writing is illegible."
+  },
+  {
+   "key": "e",
+   "label": "ひとりの王",
+   "prompt": "The old king, alone, stands in the dim palace room looking at the large painting of the princess on the wall, his back to the viewer."
+  }
+ ]
+}

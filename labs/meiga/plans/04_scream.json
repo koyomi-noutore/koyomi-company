@@ -12,6 +12,14 @@
    "prompt": "1892, a road on a hillside above Kristiania (Oslo) at dusk. A long wooden railing runs along the right side of the road down into the distance; below lie the fjord, the town and small boats. A pale evening sky. Ahead of the viewer, three men in dark coats and hats walk away down the road."
   },
   {
+   "key": "a1",
+   "label": "前を行く3人",
+   "refs": [
+    "a"
+   ],
+   "prompt": "On the same hillside road at dusk, walking a few steps behind three men in dark coats and hats who stroll along the wooden railing; the thin pale man on the right turns his head slightly. Seen from behind at eye level, the fjord below."
+  },
+  {
    "key": "a2",
    "label": "赤い空",
    "base": "a",
