@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 14:00",
+ "updated": "2026-12-04 14:10",
  "budget": {
   "spent": 1860,
   "cap": 5000,
@@ -16,7 +16,7 @@
   {
    "id": "T2",
    "what": "本番側で画像と動画を作るコマンドを実行（10本）",
-   "detail": "python3 scripts/run_episode.py 回の名前 — 03_wave・04_scream・05_pearl・06_monet・07_hiroshige・08_gleaners・13_meninas・14_ophelia・15_supper・16_angelus",
+   "detail": "python3 scripts/run_episode.py 回の名前 — 04_scream・05_pearl・06_monet・07_hiroshige・08_gleaners・13_meninas・14_ophelia・15_supper・16_angelus（03は完了）",
    "due": "なるべく早く",
    "pri": "高"
   },
@@ -92,12 +92,12 @@
     "済",
     "済",
     "済",
-    "作業中",
-    "作業中",
-    "未",
+    "済",
+    "済",
+    "待ち",
     "未"
    ],
-   "note": "似た絵4枚を作り直し＋3枚追加 → 本番でコマンド実行待ち（T2）"
+   "note": "作り直し済み（決まりのチェックOK）。動画レビュー待ち（T4）"
   },
   {
    "no": "04",
@@ -361,6 +361,7 @@
  ],
  "review_doc": "docs/scripts_v16_review_pending.md",
  "log": [
+  "12-04 03 神奈川沖浪裏を作り直し（本番側）→ 決まりのチェックOK",
   "12-04 長尺 第1弾の方針と企画案を提出",
   "12-04 進行表を作成",
   "12-04 同じ絵の繰り返しの再発防止（RULEBOOK・ミス台帳・自動チェック）",
