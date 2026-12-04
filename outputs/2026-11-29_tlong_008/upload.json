@@ -1,7 +1,7 @@
 {
- "video_id": "2AjJuW9fd4U",
- "url": "https://youtu.be/2AjJuW9fd4U",
- "studio": "https://studio.youtube.com/video/2AjJuW9fd4U/edit",
+ "video_id": "g5Luv3rIbXA",
+ "url": "https://youtu.be/g5Luv3rIbXA",
+ "studio": "https://studio.youtube.com/video/g5Luv3rIbXA/edit",
  "privacy": "private",
  "title": "【漢字の間違い探し】何問わかる？食べ物と地名 全20問｜高齢者の認知症予防",
  "thumbnail": true,
@@ -10,5 +10,8 @@
  "playlists": [
   "文字の脳トレ｜毎日1分"
  ],
- "publishAt": null
+ "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
+ "publishAt": "2026-12-19T22:30:00Z",
+ "replaced": "2AjJuW9fd4U",
+ "ending_style": "2026-12-01"
 }
