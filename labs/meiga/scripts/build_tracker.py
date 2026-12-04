@@ -1,0 +1,87 @@
+"""進行表（Ichiroが見るだけのページ）を progress.json と レビュー待ち台本から作る。2026-12-04。
+更新はClaudeだけが行う：progress.json を直す → このスクリプト → out/tracker/index.html を同じアーティファクトへ再公開。
+使い方: python3 scripts/build_tracker.py
+"""
+import os, re, json, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = json.load(open(os.path.join(ROOT, "progress.json"), encoding="utf-8"))
+E = html.escape
+
+def scripts():
+    doc = open(os.path.join(ROOT, P["review_doc"]), encoding="utf-8").read()
+    out = []
+    for m in re.finditer(r"^## (\d+)[ 　]+(.*?)\n(.*?)(?=^---|^## |\Z)", doc, re.S | re.M):
+        no, title, body = m.groups()
+        disc = re.search(r"発見[：:]\s*\*\*(.*?)\*\*", body)
+        voice = re.search(r"### 声の原稿.*?```\n(.*?)```", body, re.S)
+        if not voice: continue
+        lines = [l for l in voice.group(1).split("\n")]
+        out.append((no, title, disc.group(1) if disc else "", lines))
+    return out
+
+CLS = {"済": "done", "作業中": "doing", "待ち": "you", "未": "todo"}
+LABEL = {"済": "済", "作業中": "作業中", "待ち": "あなたの番", "未": ""}
+
+tasks = "".join(f"""<li class="task"><span class="pri p{E(t['pri'])}">{E(t['pri'])}</span><div><b>{E(t['id'])}　{E(t['what'])}</b>
+<p>{E(t['detail'])}</p><p class="due">期限：{E(t['due'])}</p></div></li>""" for t in P["ichiro_tasks"])
+head_row = "".join(f"<th>{E(s)}</th>" for s in P["stages"])
+rows = "".join("<tr><td class='ep'><b>{}</b> {}</td>{}<td class='note'>{}</td></tr>".format(
+    E(e["no"]), E(e["title"]),
+    "".join(f"<td class='c {CLS[s]}' data-s='{E(st)}'><span>{LABEL[s]}</span></td>" for s, st in zip(e["s"], P["stages"])),
+    E(e["note"])) for e in P["episodes"])
+cnt = {CLS[k]: sum(e["s"].count(k) for e in P["episodes"]) for k in CLS}
+done_eps = sum(1 for e in P["episodes"] if e["s"][5] == "済")
+sc = scripts()
+reviews = "".join(f"""<details><summary><b>{E(no)}</b>　{E(t)}</summary>
+<p class="disc">発見：{E(d)}</p><div class="voice">{''.join('<p>' + E(l) + '</p>' if l.strip() else '<p class="gap"></p>' for l in ls)}</div></details>""" for no, t, d, ls in sc)
+longs = "".join(f"<li><b>{E(l['title'])}</b>　<span class='tag'>{E(l['state'])}</span><p>{E(l['note'])}</p></li>" for l in P["long"])
+ctasks = "".join(f"<li>{E(x)}</li>" for x in P["claude_tasks"])
+logs = "".join(f"<li>{E(x)}</li>" for x in P["log"])
+b = P["budget"]; pct = round(100 * b["spent"] / b["cap"])
+
+page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名画ショート 進行表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 仕事の掲示板：静かで、ひと目で「自分の番」が分かる
+   IDEA 美術館の展示準備の進行ボード（作品ごとの札と工程）
+   PICTURE 作品×工程の色の格子そのもの。あなたの番だけが朱色
+   COLOUR 白地／墨／深い緑（済）／朱（あなたの番） TYPE Zen Kaku Gothic New
+   LAYOUT 1画面目＝あなたのタスク。その下に格子、台本、長尺、費用 */
+:root{{color-scheme:light dark;--bg:light-dark(#fbfbf9,#121513);--ink:light-dark(#151816,#e9ece9);--mut:light-dark(#5d6661,#a3aca7);--line:light-dark(#dfe3df,#2a302c);--card:light-dark(#fff,#1a1e1b);--g:light-dark(#1f5a4c,#5fb39c);--gs:light-dark(#d9ebe5,#1f3a32);--r:#d2452b;--rs:light-dark(#fde6e1,#3d1f19)}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}}
+.band{{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}}h1{{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 6px;font-weight:900}}h2{{font-size:26px;margin:0 0 14px}}
+.scroll{{overflow-x:auto}}p{{margin:.2em 0}}.mut{{color:var(--mut);font-size:14px}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
+</style></head><body>
+<style>.top{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:start}}
+.big{{font-size:clamp(64px,10vw,120px);font-weight:900;line-height:1;color:var(--r)}}.tasks{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}
+.task{{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}}.task p{{font-size:15px;color:var(--mut)}}.task .due{{color:var(--ink);font-size:14px}}
+.pri{{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--gs);color:var(--g)}}.p高{{background:var(--r);color:#fff}}
+@media(max-width:760px){{.top{{grid-template-columns:1fr}}}}</style>
+<section class="band top"><div><h1>名画ショート 進行表</h1><p class="mut">更新：{E(P['updated'])}　Claudeが更新します（見るだけのページ）</p>
+<p style="margin-top:22px">あなたのタスク</p><div class="big">{len(P['ichiro_tasks'])}<span style="font-size:24px;color:var(--ink)"> 件</span></div>
+<p class="mut">工程で「あなたの番」：{cnt['you']}か所／完成 {done_eps} 本</p></div><ol class="tasks">{tasks}</ol></section>
+<style>table.g{{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}}.g th{{font-weight:500;color:var(--mut);text-align:left;padding:4px 6px;white-space:nowrap}}
+.g td.ep{{white-space:nowrap;padding-right:10px}}.g td.c{{height:34px;border-radius:5px;text-align:center;font-size:12px;white-space:nowrap;padding:0 4px}}
+.done{{background:var(--g);color:#fff}}.doing{{background:repeating-linear-gradient(135deg,var(--gs) 0 6px,transparent 6px 12px);color:var(--g);border:1px solid var(--g)}}
+.you{{background:var(--rs);color:var(--r);border:2px solid var(--r);font-weight:700}}.todo{{background:var(--line)}}.g td.note{{color:var(--mut);font-size:13px;min-width:220px}}
+.key{{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 12px}}.key i{{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px}}</style>
+<section class="band"><h2>ショートの進み具合</h2>
+<div class="key"><span><i class="done"></i>済</span><span><i class="doing"></i>Claude・本番側が作業中</span><span><i class="you"></i>あなたの番</span><span><i class="todo"></i>まだ</span></div>
+<div class="scroll"><table class="g"><thead><tr><th>回</th>{head_row}<th>メモ</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<style>details{{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}}summary{{cursor:pointer;padding:12px 14px;min-height:44px}}
+.disc{{margin:0 14px 8px;color:var(--g);font-weight:700}}.voice{{margin:0 14px 14px;padding:12px 14px;border-left:3px solid var(--g);font-size:16px;line-height:1.9}}.voice .gap{{height:.6em}}</style>
+<section class="band"><h2>レビュー待ちの台本（{len(sc)}本）</h2><p class="mut">声にする原稿そのものです（数字は読みやすいよう漢数字）。開いて読み、OK・直しをチャットで伝えてください。元の資料：{E(P['review_doc'])}</p>
+<div style="margin-top:12px">{reviews}</div></section>
+<style>.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,3vw,40px)}}ul.l{{padding-left:1.2em;margin:0}}ul.l li{{margin:0 0 8px}}.tag{{font-size:13px;color:var(--g);border:1px solid var(--g);border-radius:20px;padding:1px 10px}}
+.meter{{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:8px 0}}.meter b{{display:block;height:100%;background:var(--g)}}</style>
+<section class="band two"><div><h2>長尺</h2><ul class="l">{longs}</ul><h2 style="margin-top:28px">Claudeが進めていること</h2><ul class="l">{ctasks}</ul></div>
+<div><h2>費用</h2><p><b style="font-size:28px">{b['spent']:,}円</b> ／ 上限 {b['cap']:,}円</p><div class="meter"><b style="width:{pct}%"></b></div><p class="mut">{E(b['note'])}</p>
+<h2 style="margin-top:28px">更新の記録</h2><ul class="l mut">{logs}</ul></div></section>
+</body></html>"""
+os.makedirs(os.path.join(ROOT, "out", "tracker"), exist_ok=True)
+open(os.path.join(ROOT, "out", "tracker", "index.html"), "w", encoding="utf-8").write(page)
+print("進行表:", os.path.join(ROOT, "out", "tracker", "index.html"), "台本", len(sc), "本")
