@@ -9,12 +9,14 @@
   {
    "key": "t",
    "label": "王宮",
-   "prompt": "1656, the old royal palace (Alcázar) of Madrid seen from its courtyard: tall plain walls, many windows, a tower, guards at the door, afternoon light."
+   "prompt": "1656, the old royal palace (Alcázar) of Madrid seen from its courtyard: tall plain walls, many windows, a tower, guards at the door, afternoon light.",
+   "camera": "引き"
   },
   {
    "key": "a",
    "label": "天井の高い部屋",
-   "prompt": "Inside a large dark palace room with a very high ceiling and tall walls hung with dark paintings; light falls from windows on the right; an open door at the far back with light behind it. Nobody in the room yet."
+   "prompt": "Inside a large dark palace room with a very high ceiling and tall walls hung with dark paintings; light falls from windows on the right; an open door at the far back with light behind it. Nobody in the room yet.",
+   "camera": "中"
   },
   {
    "key": "a1",
@@ -22,7 +24,8 @@
    "prompt": "In the same room, close in front of the viewer: a little blonde princess in a wide white-silver dress, with two young ladies-in-waiting kneeling and bending toward her, one offering a small red cup.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "a2",
@@ -30,7 +33,8 @@
    "prompt": "In the same room on the left: the back of a huge canvas on an easel; in front of it a painter in black with a palette and brush has stopped painting and looks straight at the viewer.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a3",
@@ -38,15 +42,17 @@
    "prompt": "Close view of the same painter's face: dark calm eyes looking straight out at the viewer, brush held still in the air.",
    "refs": [
     "a2"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "m",
    "label": "奥の鏡",
-   "prompt": "Close view of the far wall of the same room: a small dark framed mirror in which a king and a queen standing side by side are faintly reflected.",
+   "prompt": "Medium view of the far wall, showing the small mirror among dark paintings and the open door beside it: Close view of the far wall of the same room: a small dark framed mirror in which a king and a queen standing side by side are faintly reflected.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "k",
@@ -55,22 +61,26 @@
    "refs": [
     "a1",
     "a2"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "y",
    "label": "若い画家と王",
-   "prompt": "About 1623, a young painter of 24 with a thin moustache paints a portrait of a young pale king in black who stands posing in the palace room."
+   "prompt": "About 1623, a young painter of 24 with a thin moustache paints a portrait of a young pale king in black who stands posing in the palace room.",
+   "camera": "中"
   },
   {
    "key": "d",
    "label": "余白に書く王の手",
-   "prompt": "Close view: an old king's hand writes a short line with a quill in the margin of an official paper, by candlelight; the writing is illegible."
+   "prompt": "Close view: an old king's hand writes a short line with a quill in the margin of an official paper, by candlelight; the writing is illegible.",
+   "camera": "寄り"
   },
   {
    "key": "e",
    "label": "ひとりの王",
-   "prompt": "The old king, alone, stands in the dim palace room looking at the large painting of the princess on the wall, his back to the viewer."
+   "prompt": "The old king, alone, stands in the dim palace room looking at the large painting of the princess on the wall, his back to the viewer.",
+   "camera": "中"
   },
   {
    "key": "cv",
@@ -78,7 +88,8 @@
    "prompt": "Close-up of the back of a huge canvas on a wooden easel in the dark palace room, its wooden stretcher bars, light from the right.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "m2",
@@ -86,15 +97,17 @@
    "prompt": "Extreme close-up of the small mirror: the faces of a king with a long moustache and a queen reflected softly in the dark glass.",
    "refs": [
     "m"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "y2",
    "label": "年を重ねた二人",
-   "prompt": "Years later: the same painter, now grey and older, shows a canvas to the aging king in the palace; they stand side by side.",
+   "prompt": "Wide view of the large palace hall, the two men small in it: Years later: the same painter, now grey and older, shows a canvas to the aging king in the palace; they stand side by side.",
    "refs": [
     "y"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "fn",
@@ -102,12 +115,14 @@
    "prompt": "The painter's studio in the palace, empty after his death: his palette and brushes left on a stool, a candle burning low.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "vis",
    "label": "今の美術館",
-   "prompt": "Today, a museum hall: a visitor stands alone in front of the large painting of the princess and her ladies, seen from behind, in the king's place."
+   "prompt": "Today, a museum hall: a visitor stands alone in front of the large painting of the princess and her ladies, seen from behind, in the king's place.",
+   "camera": "中"
   }
  ]
 }

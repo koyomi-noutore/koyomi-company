@@ -9,18 +9,23 @@
   {
    "key": "a",
    "label": "川のほとり",
-   "prompt": "1851 summer, the bank of a small quiet stream near London: overhanging willow branches, reeds, nettles and wild flowers, dark green water, seen from the bank. No people."
+   "prompt": "Wide view: 1851 summer, the bank of a small quiet stream near London: overhanging willow branches, reeds, nettles and wild flowers, dark green water, seen from the bank. No people.",
+   "camera": "引き"
   },
   {
    "key": "a1",
    "label": "流れていく女性",
    "prompt": "A young woman in an old-fashioned silver-embroidered dress floats on her back down the stream among scattered flowers, seen from a little distance under the willow.",
-   "base": "a"
+   "camera": "中",
+   "refs": [
+    "a"
+   ]
   },
   {
    "key": "s",
    "label": "ハムレットの舞台",
-   "prompt": "An old wooden theatre stage lit by candles: actors in Renaissance costumes; a pale young woman holding flowers stands apart from a prince in black."
+   "prompt": "An old wooden theatre stage lit by candles: actors in Renaissance costumes; a pale young woman holding flowers stands apart from a prince in black.",
+   "camera": "中"
   },
   {
    "key": "f",
@@ -28,15 +33,17 @@
    "prompt": "The same young woman in the silver dress leans out from a willow branch over the stream, picking flowers and holding a garland, unaware that the branch is bending.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a2",
    "label": "歌いながら浮かぶ",
-   "prompt": "Closer: the same young woman floats on the water, her face turned upward with lips slightly parted as if singing, palms open, flowers drifting around her.",
+   "prompt": "Medium shot showing her whole upper body on the water: Closer: the same young woman floats on the water, her face turned upward with lips slightly parted as if singing, palms open, flowers drifting around her.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a3",
@@ -44,7 +51,8 @@
    "prompt": "Close view of the same face and open hands on the water surface: eyes half open, calm and distant, a few petals on the dress. Peaceful, not frightening.",
    "refs": [
     "a2"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "p",
@@ -52,39 +60,45 @@
    "prompt": "Close view of the dark water: a single bright red poppy floats near the white sleeve of the dress among green leaves.",
    "refs": [
     "a2"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "v",
    "label": "スミレ",
-   "prompt": "Close view: a necklace of small purple violets lying on the silver-embroidered dress at the neck, on the water.",
+   "prompt": "Medium shot of her upper body on the water so the violet necklace is visible: Close view: a necklace of small purple violets lying on the silver-embroidered dress at the neck, on the water.",
    "refs": [
     "a2"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "m",
    "label": "川辺で描く画家",
-   "prompt": "A young painter sits on a stool among the reeds by the same stream, painting the riverbank leaf by leaf on a small canvas, a white umbrella shading him.",
+   "prompt": "Wide view of the riverbank, the painter small among the reeds: A young painter sits on a stool among the reeds by the same stream, painting the riverbank leaf by leaf on a small canvas, a white umbrella shading him.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "t",
    "label": "浴槽のモデル",
-   "prompt": "A painter's studio in London: a young woman, fully clothed in a long embroidered dress, lies in a bathtub filled with water, hands open; small oil lamps glow under the tub; the painter works at an easel nearby."
+   "prompt": "A painter's studio in London: a young woman, fully clothed in a long embroidered dress, lies in a bathtub filled with water, hands open; small oil lamps glow under the tub; the painter works at an easel nearby.",
+   "camera": "中"
   },
   {
    "key": "t1",
    "label": "消えたランプ",
    "prompt": "The same studio later: the lamps under the bathtub have gone out, the room is cold and dim, and the young woman still lies in the water without moving, the painter absorbed in his work.",
-   "base": "t"
+   "base": "t",
+   "camera": "中"
   },
   {
    "key": "l",
    "label": "夏の郊外",
-   "prompt": "1851 summer, the English countryside outside London: green meadows, hedges and a small stream winding among trees, bright clear day. Wide view, no people."
+   "prompt": "1851 summer, the English countryside outside London: green meadows, hedges and a small stream winding among trees, bright clear day. Wide view, no people.",
+   "camera": "引き"
   },
   {
    "key": "a4",
@@ -92,7 +106,8 @@
    "prompt": "Close-up of the water surface: her long hair spreads on the stream among floating flowers and leaves.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "f2",
@@ -100,15 +115,17 @@
    "prompt": "Close-up: a willow branch bends and snaps over the stream, a garland of flowers falling toward the water. No person visible.",
    "refs": [
     "f"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "fl",
    "label": "流れる花々",
-   "prompt": "Close-up of the dark stream: many different flowers float together - red poppies, white daisies, pink roses, purple violets.",
+   "prompt": "Seen from directly above the stream: Close-up of the dark stream: many different flowers float together - red poppies, white daisies, pink roses, purple violets.",
    "refs": [
     "a2"
-   ]
+   ],
+   "camera": "見下ろし"
   },
   {
    "key": "m2",
@@ -116,7 +133,8 @@
    "prompt": "Extreme close-up: a very fine brush painting a single bright green leaf on the canvas with tiny precise strokes.",
    "refs": [
     "m"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "t2",
@@ -124,7 +142,8 @@
    "prompt": "Close-up: small oil lamps burning under a metal bathtub on the studio floor, warm light on the floor boards.",
    "refs": [
     "t"
-   ]
+   ],
+   "camera": "寄り"
   }
  ]
 }

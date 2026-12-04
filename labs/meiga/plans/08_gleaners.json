@@ -9,7 +9,8 @@
   {
    "key": "a",
    "label": "刈り入れ後の畑",
-   "prompt": "1857, a wide flat wheat field in a French village just after the harvest, evening: stubble on the ground, low golden sun, far away tall haystacks and a cart. No people close."
+   "prompt": "1857, a wide flat wheat field in a French village just after the harvest, evening: stubble on the ground, low golden sun, far away tall haystacks and a cart. No people close.",
+   "camera": "引き"
   },
   {
    "key": "a1",
@@ -17,7 +18,8 @@
    "prompt": "Medium shot from the side: three peasant women in coarse dresses and bonnets walk into the stubble field and begin to bend down, the low evening sun behind them.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a2",
@@ -25,7 +27,8 @@
    "prompt": "Close view: a rough, sunburnt hand of one of the same women picks up a single fallen ear of wheat from the stubble; her other hand holds a small bundle.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "a1b",
@@ -33,7 +36,8 @@
    "prompt": "The same three women seen from behind, bent low, with long shadows stretching across the stubble as the sun sinks to the horizon.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a3",
@@ -41,58 +45,69 @@
    "prompt": "Looking up and far across the same field: huge stacks of wheat, a loaded cart pulled by horses, many workers, and a man on horseback watching over the field.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "見上げ"
   },
   {
    "key": "b",
    "label": "パリの展覧会",
-   "prompt": "1857, a crowded exhibition hall in Paris with paintings hung high: well-dressed gentlemen and ladies in front of a painting of three bent peasant women, their faces pale and stiff."
+   "prompt": "1857, a crowded exhibition hall in Paris with paintings hung high: well-dressed gentlemen and ladies in front of a painting of three bent peasant women, their faces pale and stiff.",
+   "camera": "中"
   },
   {
    "key": "b1",
    "label": "革命の記憶",
-   "prompt": "A Paris street during a revolution: a barricade of cobblestones and carts, crowds of poor workers with flags; in the distance a royal carriage hurries away."
+   "prompt": "A Paris street during a revolution: a barricade of cobblestones and carts, crowds of poor workers with flags; in the distance a royal carriage hurries away.",
+   "camera": "中"
   },
   {
    "key": "c",
    "label": "批評家",
-   "prompt": "A critic in a dark coat writes quickly with a pen at a desk by lamplight, a newspaper page in front of him, frowning."
+   "prompt": "A critic in a dark coat writes quickly with a pen at a desk by lamplight, a newspaper page in front of him, frowning.",
+   "camera": "中"
   },
   {
    "key": "b2",
    "label": "あざ笑う人々",
    "prompt": "In the same exhibition hall, the gentlemen now laugh and point mockingly at the painting of the three peasant women.",
-   "base": "b"
+   "base": "b",
+   "camera": "中"
   },
   {
    "key": "d",
    "label": "安く手放す",
-   "prompt": "A humble peasant house: the painter, a bearded man in plain clothes, hands his large canvas to a buyer in a top hat; a few coins on the table; seen from behind the painter."
+   "prompt": "A humble peasant house: the painter, a bearded man in plain clothes, hands his large canvas to a buyer in a top hat; a few coins on the table; seen from behind the painter.",
+   "camera": "中"
   },
   {
    "key": "e",
    "label": "競売",
-   "prompt": "1889, a grand auction room: the same painting of three gleaners on an easel on a stage, the auctioneer's hammer coming down, a crowd of bidders raising their hands."
+   "prompt": "1889, a grand auction room: the same painting of three gleaners on an easel on a stage, the auctioneer's hammer coming down, a crowd of bidders raising their hands.",
+   "camera": "中"
   },
   {
    "key": "f",
    "label": "ポメリー夫人",
-   "prompt": "An elegant mansion with rows of champagne bottles on a sideboard: an elderly widow in a black dress stands looking up at the painting of the three gleaners on her wall."
+   "prompt": "An elegant mansion with rows of champagne bottles on a sideboard: an elderly widow in a black dress stands looking up at the painting of the three gleaners on her wall.",
+   "camera": "見上げ"
   },
   {
    "key": "g",
    "label": "みんなのもの",
-   "prompt": "Today, a museum room: many ordinary visitors of all ages stand quietly in front of the painting of the three gleaners on the wall."
+   "prompt": "Today, a museum room: many ordinary visitors of all ages stand quietly in front of the painting of the three gleaners on the wall.",
+   "camera": "中"
   },
   {
    "key": "v",
    "label": "フランスの小さな村",
-   "prompt": "1857, a small French farming village at evening: stone houses with thatched roofs, a church tower, a dirt road leading out to wide flat fields."
+   "prompt": "1857, a small French farming village at evening: stone houses with thatched roofs, a church tower, a dirt road leading out to wide flat fields.",
+   "camera": "引き"
   },
   {
    "key": "sun",
    "label": "沈む太陽",
-   "prompt": "The sun sinking low on the flat horizon of the stubble field, long golden light across the ground, a few birds; no people close."
+   "prompt": "The sun sinking low on the flat horizon of the stubble field, long golden light across the ground, a few birds; no people close.",
+   "camera": "中"
   },
   {
    "key": "a5",
@@ -100,7 +115,8 @@
    "prompt": "Medium view across the field: huge stacks of wheat and a loaded wooden cart pulled by horses, workers lifting sheaves with pitchforks.",
    "refs": [
     "a3"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a6",
@@ -108,25 +124,29 @@
    "prompt": "A man on horseback in a hat sits still at the edge of the field, watching over the harvest workers, seen from below.",
    "refs": [
     "a3"
-   ]
+   ],
+   "camera": "見上げ"
   },
   {
    "key": "b3",
    "label": "追われる王",
-   "prompt": "A royal carriage hurries away along a Paris road at dawn, guards on horseback beside it, crowds watching from a distance."
+   "prompt": "A royal carriage hurries away along a Paris road at dawn, guards on horseback beside it, crowds watching from a distance.",
+   "camera": "中"
   },
   {
    "key": "d1",
    "label": "ひとり残る画家",
-   "prompt": "The bearded painter alone in his humble house after the buyer has left, sitting by an empty wall where the large canvas used to lean.",
+   "prompt": "Wide view of the whole humble room, the painter small in it: The bearded painter alone in his humble house after the buyer has left, sitting by an empty wall where the large canvas used to lean.",
    "refs": [
     "d"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "d2",
    "label": "わずかなお金",
-   "prompt": "Close-up: a few coins and banknotes on a rough wooden table beside a painter's brushes."
+   "prompt": "Close-up: a few coins and banknotes on a rough wooden table beside a painter's brushes.",
+   "camera": "寄り"
   },
   {
    "key": "e2",
@@ -134,7 +154,8 @@
    "prompt": "Close-up of the bidders in the grand auction room: gentlemen leaning forward in surprise, one raising his hand high.",
    "refs": [
     "e"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "f2",
@@ -142,15 +163,17 @@
    "prompt": "The elderly widow in a black dress signs a letter with a quill at an elegant desk, the painting of the gleaners behind her.",
    "refs": [
     "f"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "g2",
    "label": "絵を見上げる親子",
-   "prompt": "In the museum, a grandmother and a child look up together at the painting of the three gleaners.",
+   "prompt": "Close-up of their two faces only: In the museum, a grandmother and a child look up together at the painting of the three gleaners.",
    "refs": [
     "g"
-   ]
+   ],
+   "camera": "寄り"
   }
  ]
 }

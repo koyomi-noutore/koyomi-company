@@ -9,23 +9,29 @@
   {
    "key": "a",
    "label": "修道院の食堂",
-   "prompt": "1495, the long refectory of a monastery in Milan: long wooden tables, plain whitewashed walls, high windows; the far end wall is large and still blank. Nobody present."
+   "prompt": "Wide view: 1495, the long refectory of a monastery in Milan: long wooden tables, plain whitewashed walls, high windows; the far end wall is large and still blank. Nobody present.",
+   "camera": "引き"
   },
   {
    "key": "a1",
    "label": "足場で描く画家",
    "prompt": "In the same room, at the far wall: a bearded painter in a long robe stands on a wooden scaffold painting a large wall picture of a long supper table.",
-   "base": "a"
+   "camera": "中",
+   "refs": [
+    "a"
+   ]
   },
   {
    "key": "b",
    "label": "パンとぶどう酒",
-   "prompt": "Close view of a Renaissance supper table: hands breaking a round loaf of bread beside a simple cup of red wine on a white cloth."
+   "prompt": "Close view of a Renaissance supper table: hands breaking a round loaf of bread beside a simple cup of red wine on a white cloth.",
+   "camera": "寄り"
   },
   {
    "key": "c",
    "label": "世界中の教会",
-   "prompt": "Inside a church: a priest at the altar lifts up bread and a chalice while many people kneel in prayer, candles glowing."
+   "prompt": "Inside a church: a priest at the altar lifts up bread and a chalice while many people kneel in prayer, candles glowing.",
+   "camera": "中"
   },
   {
    "key": "m",
@@ -33,12 +39,14 @@
    "prompt": "Monks in dark habits sit at the long tables eating quietly in the same refectory, under the large wall painting of the last supper.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "d",
    "label": "はがれる絵の具",
-   "prompt": "Close view of the wall painting: paint flaking and peeling off in small pieces, cracks across the faces at the table."
+   "prompt": "Close view of the wall painting: paint flaking and peeling off in small pieces, cracks across the faces at the table.",
+   "camera": "寄り"
   },
   {
    "key": "r",
@@ -46,12 +54,14 @@
    "prompt": "In the same refectory: a restorer on a ladder carefully touches up the damaged wall painting by candlelight, while another copies it onto a canvas below.",
    "refs": [
     "m"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "w",
    "label": "爆撃の夜",
-   "prompt": "1943 summer night over Milan: searchlights cross the dark sky, distant planes, fires glowing on the rooftops of the old city."
+   "prompt": "1943 summer night over Milan: searchlights cross the dark sky, distant planes, fires glowing on the rooftops of the old city.",
+   "camera": "引き"
   },
   {
    "key": "s",
@@ -59,15 +69,17 @@
    "prompt": "Night, the same refectory: workers stack sandbags and wooden scaffolding high against the painted wall, covering it layer upon layer.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "x",
    "label": "崩れる屋根",
-   "prompt": "The roof and side wall of the refectory collapse in a burst of dust and falling beams at night; no people visible.",
+   "prompt": "Looking up from the floor: The roof and side wall of the refectory collapse in a burst of dust and falling beams at night; no people visible.",
    "refs": [
     "s"
-   ]
+   ],
+   "camera": "見上げ"
   },
   {
    "key": "y",
@@ -75,30 +87,35 @@
    "prompt": "The next morning: the refectory lies in rubble open to the grey sky, but one wall wrapped in sandbags and scaffolding still stands upright.",
    "refs": [
     "x"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "ml",
    "label": "ミラノの修道院",
-   "prompt": "1495, the outside of a brick monastery church in Milan with a round dome under construction, a cloister, monks walking; afternoon light. Wide view."
+   "prompt": "1495, the outside of a brick monastery church in Milan with a round dome under construction, a cloister, monks walking; afternoon light. Wide view.",
+   "camera": "引き"
   },
   {
    "key": "j1",
    "label": "驚く弟子たち",
-   "prompt": "Medium shot of several bearded men in robes at a long supper table reacting in shock, hands raised, leaning toward each other, in Renaissance style."
+   "prompt": "Medium shot of several bearded men in robes at a long supper table reacting in shock, hands raised, leaning toward each other, in Renaissance style.",
+   "camera": "中"
   },
   {
    "key": "j2",
    "label": "静かな中心",
-   "prompt": "Close-up of a calm man in a red robe and blue mantle at the center of a supper table, eyes lowered, hands open on the table."
+   "prompt": "Close-up of a calm man in a red robe and blue mantle at the center of a supper table, eyes lowered, hands open on the table.",
+   "camera": "寄り"
   },
   {
    "key": "r2",
    "label": "写しを描く画家",
-   "prompt": "A painter at an easel in the refectory makes a careful copy of the large wall painting onto canvas, the original wall behind him.",
+   "prompt": "Close-up of the copyist's brush and the canvas only: A painter at an easel in the refectory makes a careful copy of the large wall painting onto canvas, the original wall behind him.",
    "refs": [
     "m"
-   ]
+   ],
+   "camera": "寄り"
   }
  ]
 }

@@ -9,7 +9,8 @@
   {
    "key": "a",
    "label": "押送船",
-   "prompt": "Edo period, on the open sea. You sit inside a long narrow fast boat (oshiokuri-bune). In front of you, eight boatmen in headbands row hard with long oars; baskets of fresh fish lie in the boat. Choppy blue sea all around."
+   "prompt": "Edo period, on the open sea. You sit inside a long narrow fast boat (oshiokuri-bune). In front of you, eight boatmen in headbands row hard with long oars; baskets of fresh fish lie in the boat. Choppy blue sea all around.",
+   "camera": "中"
   },
   {
    "key": "a2",
@@ -17,22 +18,26 @@
    "refs": [
     "a"
    ],
-   "prompt": "From the same boat, looking up: a gigantic wave rises like a mountain above the boat, its crest curling into claw-like white foam. Far away under the wave, Mount Fuji looks tiny with its white snowy top. The boatmen crouch low."
+   "prompt": "From the same boat, looking up: a gigantic wave rises like a mountain above the boat, its crest curling into claw-like white foam. Far away under the wave, Mount Fuji looks tiny with its white snowy top. The boatmen crouch low.",
+   "camera": "見上げ"
   },
   {
    "key": "h",
    "label": "北斎のアトリエ",
-   "prompt": "A cramped, messy Edo-period room: a very old thin artist over seventy, in a plain kimono, kneels on the floor drawing Mount Fuji designs with a brush; dozens of sketches of Fuji seen from different places are scattered around him."
+   "prompt": "A cramped, messy Edo-period room: a very old thin artist over seventy, in a plain kimono, kneels on the floor drawing Mount Fuji designs with a brush; dozens of sketches of Fuji seen from different places are scattered around him.",
+   "camera": "中"
   },
   {
    "key": "b",
    "label": "版元の店先",
-   "prompt": "An Edo street in front of a print publisher's shop: an open shopfront with a noren curtain, rows of colorful woodblock prints of Mount Fuji hung and laid out for sale, a shopkeeper in kimono, a few townspeople looking."
+   "prompt": "An Edo street in front of a print publisher's shop: an open shopfront with a noren curtain, rows of colorful woodblock prints of Mount Fuji hung and laid out for sale, a shopkeeper in kimono, a few townspeople looking.",
+   "camera": "中"
   },
   {
    "key": "d",
    "label": "長崎の船",
-   "prompt": "The harbor of Nagasaki in the Edo period: a Dutch sailing ship at anchor; workers carry wooden crates ashore; one crate is opened to show a lump of brilliant deep blue pigment."
+   "prompt": "The harbor of Nagasaki in the Edo period: a Dutch sailing ship at anchor; workers carry wooden crates ashore; one crate is opened to show a lump of brilliant deep blue pigment.",
+   "camera": "中"
   },
   {
    "key": "c",
@@ -40,12 +45,14 @@
    "refs": [
     "b"
    ],
-   "prompt": "Inside the print workshop behind the same shop: close view of a printer's hands brushing vivid, brilliant Prussian blue ink onto a carved wooden block on a low workbench, a stack of freshly printed sheets beside it."
+   "prompt": "Inside the print workshop behind the same shop: close view of a printer's hands brushing vivid, brilliant Prussian blue ink onto a carved wooden block on a low workbench, a stack of freshly printed sheets beside it.",
+   "camera": "寄り"
   },
   {
    "key": "g",
    "label": "海を越えて",
-   "prompt": "Paris in the 1880s rendered as an ukiyo-e print: a red-bearded Western man in a hat sits at a cafe table, holding up a Japanese print with a great blue wave and gazing at it in wonder."
+   "prompt": "Paris in the 1880s rendered as an ukiyo-e print: a red-bearded Western man in a hat sits at a cafe table, holding up a Japanese print with a great blue wave and gazing at it in wonder.",
+   "camera": "中"
   },
   {
    "key": "fish",
@@ -53,23 +60,26 @@
    "prompt": "Extreme close-up at the bottom of the same fast boat: only wicker baskets overflowing with fresh silver fish and bonito fill the frame, sea spray falling on them. No sea horizon, no mountain, no people's faces.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "oars",
    "label": "櫂をこぐ腕（寄り）",
-   "prompt": "Close-up from the side of the boat: the muscular arms and hands of two boatmen gripping long wooden oars, straining hard, water splashing up; only arms, shoulders and oars in the frame.",
+   "prompt": "Seen from directly above the boat, looking down: Close-up from the side of the boat: the muscular arms and hands of two boatmen gripping long wooden oars, straining hard, water splashing up; only arms, shoulders and oars in the frame.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "見下ろし"
   },
   {
    "key": "over",
    "label": "真下から見上げる大波",
-   "prompt": "Low angle from inside the boat looking straight up: the claw-like crest of a gigantic wave curls overhead and fills almost the whole frame, foam fingers reaching down toward the viewer; only a sliver of grey sky. No mountain.",
+   "prompt": "Close-up of the wave crest only: Low angle from inside the boat looking straight up: the claw-like crest of a gigantic wave curls overhead and fills almost the whole frame, foam fingers reaching down toward the viewer; only a sliver of grey sky. No mountain.",
    "refs": [
     "a2"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "crowd",
@@ -77,7 +87,8 @@
    "prompt": "Seen from inside the print shop looking out toward the street: many townspeople crowd at the counter, hands reaching out with coins for blue Fuji prints; the shopkeeper's back in the foreground.",
    "refs": [
     "b"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "rows",
@@ -85,17 +96,20 @@
    "prompt": "High-angle wide view of a large print workshop: dozens of printers kneel in long rows, each brushing blue onto woodblocks, towering stacks of finished blue wave prints between them.",
    "refs": [
     "c"
-   ]
+   ],
+   "camera": "見下ろし"
   },
   {
    "key": "d2",
    "label": "新しい青の絵の具",
-   "prompt": "Close-up: a European glass jar of brilliant deep blue pigment powder being poured onto a white dish, next to a Dutch merchant's ledger and scale on a wooden table."
+   "prompt": "Close-up: a European glass jar of brilliant deep blue pigment powder being poured onto a white dish, next to a Dutch merchant's ledger and scale on a wooden table.",
+   "camera": "寄り"
   },
   {
    "key": "g2",
    "label": "弟への手紙",
-   "prompt": "A small Paris room: a red-bearded Western painter writes a long letter at a table, a Japanese print of a great blue wave pinned on the wall in front of him."
+   "prompt": "A small Paris room: a red-bearded Western painter writes a long letter at a table, a Japanese print of a great blue wave pinned on the wall in front of him.",
+   "camera": "中"
   }
  ]
 }

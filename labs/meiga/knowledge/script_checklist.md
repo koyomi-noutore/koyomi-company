@@ -1,5 +1,7 @@
 # 台本チェックリスト（ルールブック）— 台本を出す前に必ず全部確かめる
 
+**2026-12-04 から、決まりの正本は `RULEBOOK.md`（S系）。この表はその元になった記録。** 確認は `python3 scripts/check_script.py` と RULEBOOK の目視の欄で行う。
+
 台本を書いたら、Ichiroに出す前にこの表を上から確認する。1つでも外れていたら直してから出す。
 細かい説明は `narration_style.md`（書き方）、`production_rules.md`（映像・音）、`shorts_theory.md`（ショートの考え方）。
 

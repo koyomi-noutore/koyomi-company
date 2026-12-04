@@ -9,7 +9,8 @@
   {
    "key": "a",
    "label": "窓辺",
-   "prompt": "1872, early morning at a hotel window above the harbor of Le Havre: through the open window, a misty port with ship masts, chimneys and cranes, small rowing boats on the water. Beside the viewer at the window, a bearded painter stands at a small easel, seen from behind and the side."
+   "prompt": "1872, early morning at a hotel window above the harbor of Le Havre: through the open window, a misty port with ship masts, chimneys and cranes, small rowing boats on the water. Beside the viewer at the window, a bearded painter stands at a small easel, seen from behind and the side.",
+   "camera": "中"
   },
   {
    "key": "a1",
@@ -17,13 +18,15 @@
    "refs": [
     "a"
    ],
-   "prompt": "The view from the same window only: the misty harbor of Le Havre at dawn, ship masts and chimneys dissolving in blue-grey fog, a few small rowing boats."
+   "prompt": "Wide view: The view from the same window only: the misty harbor of Le Havre at dawn, ship masts and chimneys dissolving in blue-grey fog, a few small rowing boats.",
+   "camera": "引き"
   },
   {
    "key": "a2",
    "label": "日の出",
    "base": "a",
-   "prompt": "An orange sun has risen through the mist with a bright orange reflection on the water; the painter's brush moves fast across his canvas."
+   "prompt": "An orange sun has risen through the mist with a bright orange reflection on the water; the painter's brush moves fast across his canvas.",
+   "camera": "中"
   },
   {
    "key": "a3",
@@ -31,12 +34,14 @@
    "refs": [
     "a2"
    ],
-   "prompt": "Close view of the painter's hand and canvas: quick loose strokes of blue and a dab of bright orange for the sun, the real sunrise blurred behind."
+   "prompt": "Close view of the painter's hand and canvas: quick loose strokes of blue and a dab of bright orange for the sun, the real sunrise blurred behind.",
+   "camera": "寄り"
   },
   {
    "key": "b",
    "label": "展覧会",
-   "prompt": "1874, a small exhibition in a photographer's former studio in Paris: plain walls hung densely with framed paintings; at eye level in the center hangs a small misty harbor picture with an orange sun. A few visitors."
+   "prompt": "1874, a small exhibition in a photographer's former studio in Paris: plain walls hung densely with framed paintings; at eye level in the center hangs a small misty harbor picture with an orange sun. A few visitors.",
+   "camera": "中"
   },
   {
    "key": "b1",
@@ -44,34 +49,40 @@
    "refs": [
     "b"
    ],
-   "prompt": "Close view of the small misty harbor painting with an orange sun hanging on the exhibition wall; a small handwritten label below it (illegible)."
+   "prompt": "Close view of the small misty harbor painting with an orange sun hanging on the exhibition wall; a small handwritten label below it (illegible).",
+   "camera": "寄り"
   },
   {
    "key": "b2",
    "label": "しかめ面",
    "base": "b",
-   "prompt": "Gentlemen in top hats and frock coats crowd in front of the small harbor picture, frowning, pointing and laughing at it mockingly."
+   "prompt": "Gentlemen in top hats and frock coats crowd in front of the small harbor picture, frowning, pointing and laughing at it mockingly.",
+   "camera": "中"
   },
   {
    "key": "c",
    "label": "批評家",
-   "prompt": "A Paris newspaper office at night: a mustached critic in a waistcoat writes quickly at a desk under a lamp, smirking; printed newspaper pages pile up. All text illegible."
+   "prompt": "A Paris newspaper office at night: a mustached critic in a waistcoat writes quickly at a desk under a lamp, smirking; printed newspaper pages pile up. All text illegible.",
+   "camera": "中"
   },
   {
    "key": "c1",
    "label": "壁紙",
-   "prompt": "A roll of plain patterned wallpaper half unrolled on a table next to a small misty painting with an orange sun; a hand in a gentleman's glove points mockingly between them."
+   "prompt": "A roll of plain patterned wallpaper half unrolled on a table next to a small misty painting with an orange sun; a hand in a gentleman's glove points mockingly between them.",
+   "camera": "中"
   },
   {
    "key": "b3",
    "label": "画家たち",
    "base": "b",
-   "prompt": "Evening after closing: a group of young painters in casual clothes gather around a table in the same room, holding up a newspaper page and laughing together, defiant and cheerful. The newspaper text is illegible."
+   "prompt": "Evening after closing: a group of young painters in casual clothes gather around a table in the same room, holding up a newspaper page and laughing together, defiant and cheerful. The newspaper text is illegible.",
+   "camera": "中"
   },
   {
    "key": "d",
    "label": "印象派",
-   "prompt": "A lively Paris cafe in the evening: a group of young painters in hats raise their glasses together around a table covered with sketches, smiling proudly."
+   "prompt": "A lively Paris cafe in the evening: a group of young painters in hats raise their glasses together around a table covered with sketches, smiling proudly.",
+   "camera": "中"
   },
   {
    "key": "a4",
@@ -79,12 +90,14 @@
    "prompt": "Close-up profile of a young bearded painter in a hat at the open window, staring intently at the harbor, a small canvas on his knees.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "m",
    "label": "今の美術館",
-   "prompt": "Today, a quiet museum room: visitors of all ages stand in front of a small framed painting of a misty harbor with an orange sun."
+   "prompt": "Today, a quiet museum room: visitors of all ages stand in front of a small framed painting of a misty harbor with an orange sun.",
+   "camera": "中"
   }
  ]
 }
