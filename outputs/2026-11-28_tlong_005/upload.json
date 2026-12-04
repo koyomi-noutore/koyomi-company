@@ -1,7 +1,7 @@
 {
- "video_id": "hCTepN-rRT8",
- "url": "https://youtu.be/hCTepN-rRT8",
- "studio": "https://studio.youtube.com/video/hCTepN-rRT8/edit",
+ "video_id": "SXTqRDHaZrM",
+ "url": "https://youtu.be/SXTqRDHaZrM",
+ "studio": "https://studio.youtube.com/video/SXTqRDHaZrM/edit",
  "privacy": "private",
  "title": "【漢字の間違い探し】何問わかる？冬の言葉 全20問｜高齢者の認知症予防",
  "thumbnail": true,
@@ -10,5 +10,8 @@
  "playlists": [
   "文字の脳トレ｜毎日1分"
  ],
- "publishAt": null
+ "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
+ "publishAt": "2026-12-11T22:30:00Z",
+ "replaced": "hCTepN-rRT8",
+ "ending_style": "2026-12-01"
 }
