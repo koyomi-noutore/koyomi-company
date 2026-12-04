@@ -21,6 +21,16 @@ ASSET = os.path.join(ROOT, "assets", EP); os.makedirs(ASSET, exist_ok=True)
 os.makedirs(os.path.join(ROOT, "out", "images"), exist_ok=True)
 V.PIECE = (TAG, plan.get("piece_cap", 300))
 
+# 関所：計画が決まり（production_rules / RULEBOOK の V 系）に合わなければ、お金を使う前に止める
+_edit = os.path.join(ROOT, "plans", EP + "_edit.json")
+if os.path.exists(_edit):
+    sys.path.insert(0, os.path.dirname(__file__)); import check_visuals as _CV
+    if not _CV.check(EP, plan_only=True):
+        raise SystemExit("計画が決まりに合わないので、画像は作りません（費用0円）。上の指摘を直してください。")
+else:
+    raise SystemExit(f"plans/{EP}_edit.json（どの文にどの絵を使うか）がありません。先に書いて、check_visuals.py --plan を通してください。")
+
+
 # 画風の手本（本物の絵）。なければウィキメディアから取る
 ref = os.path.join(ROOT, plan["style_ref"])
 if not os.path.exists(ref):
@@ -46,8 +56,12 @@ DIFF = ("Composition (important): this shot must look clearly different from the
 sys.path.insert(0, os.path.dirname(__file__))
 import check_visuals as CV
 
+CAM_EN = {"引き": "Camera: wide shot, the whole place visible.", "中": "Camera: medium shot.",
+          "寄り": "Camera: close-up, the subject fills the frame.", "見上げ": "Camera: low angle looking up.",
+          "見下ろし": "Camera: high angle looking down."}
+
 def gen(s, p, extra=""):
-    k = s["key"]
+    k = s["key"]; extra = CAM_EN.get(s.get("camera"), "") + " " + extra
     if s.get("base"):           # 編集：時間・天気・状態を大きく変えるときだけ（構図は同じになるので、元の絵と隣に並べない）
         V.image(KEEP + s["prompt"] + " " + extra + STYLE, p, refs=[path(s["base"])], size="2K", ref_side=2048,
                 what=f"{TAG} {k} 編集")

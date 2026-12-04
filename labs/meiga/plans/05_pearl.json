@@ -9,23 +9,27 @@
   {
    "key": "t",
    "label": "デルフトの町",
-   "prompt": "About 1665, the small Dutch town of Delft: a quiet canal lined with brick houses with stepped gables, a church tower, a few townspeople on the bridge, soft overcast daylight, seen at eye level from the canal side. No people close to the viewer."
+   "prompt": "About 1665, the small Dutch town of Delft: a quiet canal lined with brick houses with stepped gables, a church tower, a few townspeople on the bridge, soft overcast daylight, seen at eye level from the canal side. No people close to the viewer.",
+   "camera": "引き"
   },
   {
    "key": "a0",
    "label": "画家",
-   "prompt": "About 1665, a quiet painter's studio in Delft: a tall leaded window on the left, a black-and-white tiled floor; a painter in a dark doublet sits at his easel, seen from behind, a maulstick in hand."
+   "prompt": "About 1665, a quiet painter's studio in Delft: a tall leaded window on the left, a black-and-white tiled floor; a painter in a dark doublet sits at his easel, seen from behind, a maulstick in hand.",
+   "camera": "中"
   },
   {
    "key": "a",
    "label": "アトリエ",
-   "prompt": "About 1665, a painter's studio in Delft: a tall leaded window on the left lets in soft light; an easel and a table with brushes. In the light, a young girl wearing a blue and yellow turban and a pearl earring turns her head over her shoulder toward the viewer, lips slightly parted."
+   "prompt": "About 1665, a painter's studio in Delft: a tall leaded window on the left lets in soft light; an easel and a table with brushes. In the light, a young girl wearing a blue and yellow turban and a pearl earring turns her head over her shoulder toward the viewer, lips slightly parted.",
+   "camera": "中"
   },
   {
    "key": "a1",
    "label": "想像の顔",
    "base": "a",
-   "prompt": "The girl is gone: only the empty stool remains in the window light, while the painting on the easel shows her face appearing, painted from imagination."
+   "prompt": "The girl is gone: only the empty stool remains in the window light, while the painting on the easel shows her face appearing, painted from imagination.",
+   "camera": "中"
   },
   {
    "key": "a2",
@@ -33,12 +37,14 @@
    "refs": [
     "a"
    ],
-   "prompt": "Close view of the same studio table: hands grinding a deep blue lapis lazuli stone into powder on a stone slab with a glass muller, a small pile of brilliant ultramarine pigment, and on the easel behind, a turban being painted in that deep blue."
+   "prompt": "Close view of the same studio table: hands grinding a deep blue lapis lazuli stone into powder on a stone slab with a glass muller, a small pile of brilliant ultramarine pigment, and on the easel behind, a turban being painted in that deep blue.",
+   "camera": "寄り"
   },
   {
    "key": "a4",
    "label": "山の道",
-   "prompt": "A caravan of camels and traders crossing high barren mountains of Afghanistan, carrying sacks; one sack is open, showing raw deep blue lapis lazuli stones. Soft Vermeer-like light."
+   "prompt": "A caravan of camels and traders crossing high barren mountains of Afghanistan, carrying sacks; one sack is open, showing raw deep blue lapis lazuli stones. Soft Vermeer-like light.",
+   "camera": "中"
   },
   {
    "key": "a5",
@@ -46,26 +52,30 @@
    "refs": [
     "a2"
    ],
-   "prompt": "On the same studio table: a brass balance scale weighs a small heap of brilliant ultramarine powder against a pile of gold coins; the blue side is heavier."
+   "prompt": "On the same studio table: a brass balance scale weighs a small heap of brilliant ultramarine powder against a pile of gold coins; the blue side is heavier.",
+   "camera": "寄り"
   },
   {
    "key": "a3",
    "label": "借金",
    "base": "a",
-   "prompt": "The same studio at dusk, dim and cold. The girl is gone. On the table lie piles of unpaid bills and letters; the easel stands empty."
+   "prompt": "The same studio at dusk, dim and cold. The girl is gone. On the table lie piles of unpaid bills and letters; the easel stands empty.",
+   "camera": "中"
   },
   {
    "key": "a7",
    "label": "忘れられる",
-   "prompt": "Years later, the studio is empty and dusty, cobwebs on the window, paintings stacked with their faces turned to the wall.",
+   "prompt": "Wide view of the whole room: Years later, the studio is empty and dusty, cobwebs on the window, paintings stacked with their faces turned to the wall.",
    "refs": [
     "a3"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "b",
    "label": "競り",
-   "prompt": "1881, a small auction room in The Hague: an auctioneer raises his wooden gavel; an assistant holds up a small, dirty, darkened painting of a girl's head; a few bidders in dark coats sit on chairs. Dim gaslight."
+   "prompt": "1881, a small auction room in The Hague: an auctioneer raises his wooden gavel; an assistant holds up a small, dirty, darkened painting of a girl's head; a few bidders in dark coats sit on chairs. Dim gaslight.",
+   "camera": "中"
   },
   {
    "key": "b1",
@@ -73,12 +83,14 @@
    "refs": [
     "b"
    ],
-   "prompt": "Close view: the auction assistant's hands hold up the small dirty painting; under the grime, a girl's face and a faint pearl are barely visible."
+   "prompt": "Close view: the auction assistant's hands hold up the small dirty painting; under the grime, a girl's face and a faint pearl are barely visible.",
+   "camera": "寄り"
   },
   {
    "key": "c",
    "label": "今",
-   "prompt": "Today, a museum room with green silk walls: a crowd of visitors stands quietly in front of a small framed portrait of a girl with a blue and yellow turban. Painted in the same Vermeer style and light."
+   "prompt": "Today, a museum room with green silk walls: a crowd of visitors stands quietly in front of a small framed portrait of a girl with a blue and yellow turban. Painted in the same Vermeer style and light.",
+   "camera": "中"
   },
   {
    "key": "a8",
@@ -86,7 +98,8 @@
    "prompt": "Close-up of the girl's face turning over her shoulder toward the viewer, soft window light on her cheek, lips slightly parted, a blue and yellow turban. Only her face and shoulder.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "a6",
@@ -94,12 +107,14 @@
    "prompt": "Close-up from beside the easel: the painter's hand painting a girl's face on a small canvas with a fine brush; there is no model in front of him, only an empty stool in the light.",
    "refs": [
     "a0"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "c2",
    "label": "厳重に守られる絵",
-   "prompt": "Night in a museum: a small painting of a girl behind thick glass under a single spotlight, two guards standing by, a velvet rope. Seen from a distance down a dark gallery."
+   "prompt": "Night in a museum: a small painting of a girl behind thick glass under a single spotlight, two guards standing by, a velvet rope. Seen from a distance down a dark gallery.",
+   "camera": "引き"
   }
  ]
 }

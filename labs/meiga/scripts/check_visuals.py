@@ -5,7 +5,10 @@
   3. 本編で同じ絵を使うのは2回まで。本物の絵（PAINT）は本編で3回まで。
   4. 絵どうしの似ている度合い（0〜1）：0.85以上は「同じ絵」→ どこにも使えない（作り直し）。
      隣り合う区間は 0.70 未満にする。
-使い方: python3 scripts/check_visuals.py 03_wave   （声がある回は秒数も、絵がある回は似ている度合いも調べる）
+  5. 絵ごとに camera（引き・中・寄り・見上げ・見下ろし）を必ず書く。同じ場面（同じマスターから続く絵）が
+     同じカメラで続いたら止める。編集（base）で作った絵を、元の絵と隣に並べない。
+使い方: python3 scripts/check_visuals.py 03_wave          （絵ができた後：全部調べる）
+        python3 scripts/check_visuals.py 03_wave --plan   （お金を使う前：計画だけ調べる。make_images.py が最初に呼ぶ）
 """
 import os, sys, re, json, itertools
 import numpy as np, cv2
@@ -29,7 +32,27 @@ def similarity(ep):
         S[(a, b)] = S[(b, a)] = float((F[a] * F[b]).mean())
     return F, S
 
-def check(ep, quiet=False):
+CAMERAS = {"引き", "中", "寄り", "見上げ", "見下ろし"}
+
+def plan_rules(ep, seg):
+    """お金を使う前に分かる決まり（カメラ・系統）"""
+    ng = []
+    shots = {s["key"]: s for s in json.load(open(os.path.join(ROOT, "plans", ep + ".json"), encoding="utf-8"))["shots"]}
+    def root(k, n=0):
+        s = shots.get(k, {}); up = s.get("base") or (s.get("refs") or [None])[0]
+        return root(up, n + 1) if up and n < 10 else k
+    for k, s in shots.items():
+        if s.get("camera") not in CAMERAS: ng.append(f"絵 {k} に camera（{'・'.join(sorted(CAMERAS))}）が書かれていない")
+    for i in range(1, len(seg)):
+        a, b = seg[i - 1][1], seg[i][1]
+        if "PAINT" in (a, b) or a not in shots or b not in shots: continue
+        if shots[b].get("base") == a or shots[a].get("base") == b:
+            ng.append(f"文{seg[i][0]}: 編集で作った {b if shots[b].get('base') == a else a} が元の絵と隣り合っている（構図が同じになる）")
+        elif root(a) == root(b) and shots[a].get("camera") == shots[b].get("camera"):
+            ng.append(f"文{seg[i][0]}: 同じ場面の {a} と {b} が同じカメラ（{shots[a].get('camera')}）で続く")
+    return ng
+
+def check(ep, quiet=False, plan_only=False):
     P = json.load(open(os.path.join(ROOT, "plans", ep + "_edit.json"), encoding="utf-8"))
     doc = open(os.path.join(ROOT, "docs", P["script_doc"]), encoding="utf-8").read()
     body = re.search(r"## " + P["script_no"] + r" .*?\n(.*?)(?=\n## |\Z)", doc, re.S).group(1)
@@ -44,8 +67,8 @@ def check(ep, quiet=False):
     for j, item in enumerate(P["body"], start=1):
         ks = item if isinstance(item, list) else [item]
         for k in ks: seg.append((j, k, dur[j] / len(ks)))
-    F, S = similarity(ep)
-    ng = []
+    F, S = ({}, {}) if plan_only else similarity(ep)
+    ng = plan_rules(ep, seg)
     for i, (j, k, s) in enumerate(seg):
         if s > MAX_SEC: ng.append(f"文{j}「{SENT[j][:14]}」の絵 {k} が {s:.1f}秒続く（{MAX_SEC}秒まで。絵を足して分ける）")
         for back in range(1, GAP + 1):
@@ -69,5 +92,6 @@ def check(ep, quiet=False):
     return not ng
 
 if __name__ == "__main__":
-    ok = all([check(e) for e in sys.argv[1:]])
+    plan_only = "--plan" in sys.argv
+    ok = all([check(e, plan_only=plan_only) for e in sys.argv[1:] if not e.startswith("--")])
     sys.exit(0 if ok else 1)

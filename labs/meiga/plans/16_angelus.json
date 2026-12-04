@@ -9,18 +9,21 @@
   {
    "key": "a",
    "label": "夕暮れの畑",
-   "prompt": "About 1857, a flat potato field near the village of Barbizon at dusk: a pitchfork stuck in the earth, a wheelbarrow with sacks, a tiny church spire on the far horizon under a fading sky. No people."
+   "prompt": "About 1857, a flat potato field near the village of Barbizon at dusk: a pitchfork stuck in the earth, a wheelbarrow with sacks, a tiny church spire on the far horizon under a fading sky. No people.",
+   "camera": "引き"
   },
   {
    "key": "c",
    "label": "教会の鐘",
-   "prompt": "A small village church bell tower at dusk, the bell swinging, birds flying up, the field below."
+   "prompt": "A small village church bell tower at dusk, the bell swinging, birds flying up, the field below.",
+   "camera": "引き"
   },
   {
    "key": "a1",
    "label": "祈る夫婦",
    "prompt": "A peasant man and woman stand in the same field with heads bowed in prayer, the man holding his hat, the woman's hands joined, a basket at their feet.",
-   "base": "a"
+   "base": "a",
+   "camera": "中"
   },
   {
    "key": "a3",
@@ -28,7 +31,8 @@
    "prompt": "Wider: the same praying couple stands small and alone in the vast darkening field, the sky huge above them.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "引き"
   },
   {
    "key": "h1",
@@ -36,15 +40,17 @@
    "prompt": "Close view: the peasant woman's hands clasped tightly together at her chest, knuckles tense.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "h2",
    "label": "握りしめた帽子",
-   "prompt": "Close view: the peasant man's hands gripping his hat hard against his body.",
+   "prompt": "Medium shot of the man from the waist up: Close view: the peasant man's hands gripping his hat hard against his body.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "k",
@@ -52,7 +58,8 @@
    "prompt": "Close view of the ground between them: a woven basket of potatoes on the earth, a little apart from their feet, in the dusk.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "a2",
@@ -60,17 +67,20 @@
    "prompt": "Seen from behind in deep dusk: the same two figures stand with bowed heads, dark silhouettes against the last light, lonely and sad.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "d",
    "label": "複製を見上げる少年",
-   "prompt": "A school classroom in the early 1900s: a boy seen from behind stares up at a framed print of two peasants praying in a field on the wall."
+   "prompt": "A school classroom in the early 1900s: a boy seen from behind stares up at a framed print of two peasants praying in a field on the wall.",
+   "camera": "中"
   },
   {
    "key": "x",
    "label": "美術館の調査室",
-   "prompt": "1960s, a museum laboratory: technicians in white coats position an old painting of two praying peasants in front of an X-ray machine."
+   "prompt": "1960s, a museum laboratory: technicians in white coats position an old painting of two praying peasants in front of an X-ray machine.",
+   "camera": "中"
   },
   {
    "key": "x1",
@@ -78,12 +88,14 @@
    "prompt": "Close view of a grey X-ray film held up to a light box: where the basket of the painting was, a pale rectangular box-like shape shows through.",
    "refs": [
     "x"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "vl",
    "label": "バルビゾン村",
-   "prompt": "About 1857, the small village of Barbizon at dusk: low stone houses with thatched roofs along a dirt road, the forest at the edge, fields beyond. Wide view, a few villagers."
+   "prompt": "About 1857, the small village of Barbizon at dusk: low stone houses with thatched roofs along a dirt road, the forest at the edge, fields beyond. Wide view, a few villagers.",
+   "camera": "引き"
   },
   {
    "key": "a4",
@@ -91,17 +103,20 @@
    "prompt": "Close-up of the peasant woman's face, head bowed low in prayer, eyes closed, in the dim dusk light.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "dl",
    "label": "ダリ",
-   "prompt": "A man with a long upturned moustache and a cane, seen from behind, stands in a museum gallery looking at a painting of two praying peasants. His face is not visible."
+   "prompt": "A man with a long upturned moustache and a cane, seen from behind, stands in a museum gallery looking at a painting of two praying peasants. His face is not visible.",
+   "camera": "中"
   },
   {
    "key": "x0",
    "label": "調査の依頼",
-   "prompt": "Close-up: a hand writes a letter with a fountain pen, beside a small photograph of a painting of two praying peasants; the writing is illegible."
+   "prompt": "Close-up: a hand writes a letter with a fountain pen, beside a small photograph of a painting of two praying peasants; the writing is illegible.",
+   "camera": "寄り"
   },
   {
    "key": "dl2",
@@ -109,15 +124,17 @@
    "prompt": "Seen from behind, the same man with the cane points at the basket at the feet of the two peasants in the painting.",
    "refs": [
     "dl"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "a5",
    "label": "残されたかご",
-   "prompt": "The same potato field at night after the couple has gone: only the basket remains on the dark ground under a faint moon.",
+   "prompt": "Wide view: The same potato field at night after the couple has gone: only the basket remains on the dark ground under a faint moon.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "引き"
   }
  ]
 }

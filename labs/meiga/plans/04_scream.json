@@ -9,7 +9,8 @@
   {
    "key": "a",
    "label": "坂道",
-   "prompt": "1892, a road on a hillside above Kristiania (Oslo) at dusk. A long wooden railing runs along the right side of the road down into the distance; below lie the fjord, the town and small boats. A pale evening sky. Ahead of the viewer, three men in dark coats and hats walk away down the road."
+   "prompt": "1892, a road on a hillside above Kristiania (Oslo) at dusk. A long wooden railing runs along the right side of the road down into the distance; below lie the fjord, the town and small boats. A pale evening sky. Ahead of the viewer, three men in dark coats and hats walk away down the road.",
+   "camera": "中"
   },
   {
    "key": "a1",
@@ -17,23 +18,27 @@
    "refs": [
     "a"
    ],
-   "prompt": "On the same hillside road at dusk, walking a few steps behind three men in dark coats and hats who stroll along the wooden railing; the thin pale man on the right turns his head slightly. Seen from behind at eye level, the fjord below."
+   "prompt": "On the same hillside road at dusk, walking a few steps behind three men in dark coats and hats who stroll along the wooden railing; the thin pale man on the right turns his head slightly. Seen from behind at eye level, the fjord below.",
+   "camera": "寄り"
   },
   {
    "key": "a2",
    "label": "赤い空",
    "base": "a",
-   "prompt": "The sky has turned blood red and fiery orange in long wavy bands. Of the three men, one has stopped close to the viewer and leans on the railing, exhausted, while the other two keep walking far ahead."
+   "prompt": "The sky has turned blood red and fiery orange in long wavy bands. Of the three men, one has stopped close to the viewer and leans on the railing, exhausted, while the other two keep walking far ahead.",
+   "camera": "中"
   },
   {
    "key": "b",
    "label": "日記",
-   "prompt": "Night in a small room: a pale man with a moustache writes in a diary at a desk by an oil lamp, his face tense. The writing is illegible."
+   "prompt": "Night in a small room: a pale man with a moustache writes in a diary at a desk by an oil lamp, his face tense. The writing is illegible.",
+   "camera": "中"
   },
   {
    "key": "c",
    "label": "隅の鉛筆",
-   "prompt": "A museum conservation studio: a magnifying lamp over the upper corner of an old painting on cardboard with a red sky; faint, tiny pencil handwriting is barely visible (illegible)."
+   "prompt": "A museum conservation studio: a magnifying lamp over the upper corner of an old painting on cardboard with a red sky; faint, tiny pencil handwriting is barely visible (illegible).",
+   "camera": "中"
   },
   {
    "key": "c1",
@@ -41,7 +46,8 @@
    "refs": [
     "c"
    ],
-   "prompt": "In the same studio, two researchers in white gloves compare a page of an old handwritten notebook with an enlarged photo of the pencil writing on a light table. All writing illegible."
+   "prompt": "In the same studio, two researchers in white gloves compare a page of an old handwritten notebook with an enlarged photo of the pencil writing on a light table. All writing illegible.",
+   "camera": "中"
   },
   {
    "key": "f",
@@ -49,17 +55,20 @@
    "refs": [
     "b"
    ],
-   "prompt": "The same small room at night, the lamp almost out: the pale man sits alone, head in his hands. Deep blue shadows with a thin line of red in the window."
+   "prompt": "The same small room at night, the lamp almost out: the pale man sits alone, head in his hands. Deep blue shadows with a thin line of red in the window.",
+   "camera": "中"
   },
   {
    "key": "t",
    "label": "夕暮れのオスロ",
-   "prompt": "1892, the city of Kristiania (Oslo) and its fjord seen from a hill at dusk under a calm blue-orange sky, houses, harbor and ships, no people. Wide view."
+   "prompt": "1892, the city of Kristiania (Oslo) and its fjord seen from a hill at dusk under a calm blue-orange sky, houses, harbor and ships, no people. Wide view.",
+   "camera": "引き"
   },
   {
    "key": "s",
    "label": "赤く染まる空",
-   "prompt": "The sky alone above the fjord turning blood red and fiery orange in long wavy bands; only sky and a thin line of dark hills at the bottom. No road, no people."
+   "prompt": "The sky alone above the fjord turning blood red and fiery orange in long wavy bands; only sky and a thin line of dark hills at the bottom. No road, no people.",
+   "camera": "中"
   },
   {
    "key": "friends",
@@ -67,7 +76,8 @@
    "prompt": "Very low angle from the wooden planks of the road: the two friends in dark coats and hats walk away far down the long road, small, their backs to the viewer, the railing running beside them; no other figure.",
    "refs": [
     "a"
-   ]
+   ],
+   "camera": "見上げ"
   },
   {
    "key": "vortex",
@@ -75,7 +85,8 @@
    "prompt": "The fjord, the hills and the blood-red sky twist into one huge swirling vortex of wavy lines, as if the whole landscape were screaming; no road, no people.",
    "refs": [
     "s"
-   ]
+   ],
+   "camera": "中"
   },
   {
    "key": "ears",
@@ -83,7 +94,8 @@
    "prompt": "Close-up of the thin pale man in a dark coat (the same man as in the reference, a man with short hair) pressing both hands over his ears, face pale and tense, the wavy red sky behind him.",
    "refs": [
     "a1"
-   ]
+   ],
+   "camera": "寄り"
   },
   {
    "key": "c2",
@@ -91,7 +103,8 @@
    "prompt": "Close-up: a page of an old handwritten notebook in pencil under a magnifying glass, the strokes of the handwriting compared with a tiny pencil scrawl; museum gloves at the edge.",
    "refs": [
     "c1"
-   ]
+   ],
+   "camera": "寄り"
   }
  ]
 }

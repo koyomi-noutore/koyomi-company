@@ -1,13 +1,22 @@
 # 名画プロジェクト（試作ラボ）
 
-こよみ先生のリポジトリを一時的に借りた、名画ショートの試作置き場。**こよみ先生の社則・定例・NGリスト・knowledge/ とは別扱い。** 名画専用のリポジトリは、プロジェクトが本格的に動き出してから作る。
+こよみ先生のリポジトリを一時的に借りた、名画ショートの試作置き場。**こよみ先生の社則・定例・NGリスト・knowledge/ とは別扱い。**
 
-- `docs/handoff_2026-11-27.md`：引き継ぎメモ（方針・レビュー・次にやること）。**最初に読むこと。**
+## まず読むもの（2026-12-04 更新）
+- `CLAUDE.md`（このフォルダの作業の決まり）→ `knowledge/RULEBOOK.md`（**決まりの正本**）→ `knowledge/mistake_log.md`（ミス台帳）
+- 1本の作り方：`python3 scripts/run_episode.py <回>`（計画の検査 → 画像 → 完成後の検査 → 動画）。台本は `scripts/check_script.py` を通す。
+- 最新の台本：声にした版 `docs/scripts_v11_voiced.md`（02〜07）・`docs/scripts_v14_voiced.md`（08・13〜16）、在庫 `docs/scripts_v9_stock3.md`（09〜11）・`docs/scripts_v10_stock5.md`（12）・`docs/scripts_v15_new5.md`（17〜21）。
+- 費用の上限：合計5,000円（2026-12-04 Ichiro承認）。記録は `cost_log.md`。
+
+---
+以下は、これまでの経緯の記録（古い記述を含む。決まりは RULEBOOK が正しい）。
+
+- `docs/handoff_2026-11-27.md`：11-27 時点の引き継ぎメモ（古い。経緯の参考）。
 - `scripts/`：前の環境で作った試作スクリプト（コードだけで作るもの）。
   - `animate_painting.py`：最初の動きの試作（筆の流れに沿って絵の具を揺らす）。
   - `proto.py`：第1弾（フック→飛び込み→切り替え→絵の中）。共通部品（揺らす、ズーム、渦、タッチがほどける、額縁、白／黒、まばたき、字幕、Open JTalkの声、効果音）。
   - `hooks2.py`：フック第2版（絵があふれる、波が飛び出す、いきなり落ちる＝H4）。`proto.py` を読み込む。
-  - `vertex.py`：Vertex AI（Gemini 3 Pro Image・Veo 3.1 Fast 720p）の共通部品。費用を `cost_log.md` に自動で書き、上限3,000円を超える前に止める。鍵は環境変数 `VERTEX_SA_KEY_B64` からメモリ上でだけ読む。
+  - `vertex.py`：Vertex AI（Gemini 3 Pro Image・Veo 3.1 Fast 720p）の共通部品。費用を `cost_log.md` に自動で書き、上限（現在5,000円）を超える前に止める。鍵は環境変数 `VERTEX_SA_KEY_B64` からメモリ上でだけ読む。
   - `world_starry.py`：試作W1（星月夜：H4のフック→白→目を開く→ゴッホの画風の一人称の世界）。`img`→`vid`→`build` の順に実行。作ったものは作り直さない。
   - `monalisa.py`：試作M1（モナ・リザ・台本v7、縦1080×1920）。`img`→`still`（静止画版）→ Ichiro OK のあと `vid`→`build`。制作メモは `docs/m1_monalisa_notes.md`。
   - `monalisa_v3.py`：M1の静止画v3（Veoなし。展示室はマスター1枚から作ったカット a〜e を同じ構図で重ねて切り替える）。前に `monalisa.py gallery` を実行する。
