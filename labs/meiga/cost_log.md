@@ -80,3 +80,10 @@
 | 2026-12-04 12:21 | E03神奈川沖浪裏 rows 静止画 | gemini-3-pro-image | 1枚 | 20円 |
 | 2026-12-04 12:22 | E03神奈川沖浪裏 d2 静止画 | gemini-3-pro-image | 1枚 | 20円 |
 | 2026-12-04 12:23 | E03神奈川沖浪裏 g2 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:51 | E04叫び t 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:51 | E04叫び s 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:52 | E04叫び friends 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:52 | E04叫び vortex 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:53 | E04叫び ears 静止画（画像が返らず） | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:54 | E04叫び ears 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-06 08:54 | E04叫び c2 静止画 | gemini-3-pro-image | 1枚 | 20円 |
