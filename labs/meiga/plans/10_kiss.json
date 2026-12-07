@@ -1,0 +1,118 @@
+{
+ "ep": "10_kiss",
+ "piece_cap": 400,
+ "tag": "E10接吻",
+ "style_ref": "src/the_kiss.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+ "style": "Paint exactly in Gustav Klimt's style like the sample: flat ornamental patterns, real gold leaf look, rich mosaic-like decoration, elegant figures, Vienna Secession. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "vienna",
+   "label": "1908年のウィーン",
+   "camera": "引き",
+   "prompt": "1908, Vienna: a grand boulevard with an elegant exhibition pavilion, banners, people in hats walking in."
+  },
+  {
+   "key": "hall",
+   "label": "展覧会の会場",
+   "camera": "中",
+   "prompt": "Inside a bright modern exhibition hall: visitors in long coats and hats crowd toward a large golden painting on the far wall.",
+   "refs": [
+    "vienna"
+   ]
+  },
+  {
+   "key": "crowd",
+   "label": "見とれる人々",
+   "camera": "寄り",
+   "prompt": "Close-up of the visitors' faces lit by golden reflected light, eyes wide in wonder.",
+   "refs": [
+    "hall"
+   ]
+  },
+  {
+   "key": "leaf",
+   "label": "金箔を貼る",
+   "camera": "寄り",
+   "prompt": "Close-up of hands laying an ultra-thin sheet of gold leaf onto a canvas with a soft brush, gold flakes in the air."
+  },
+  {
+   "key": "painter",
+   "label": "描いた画家",
+   "camera": "中",
+   "prompt": "A painter in a long blue working smock, seen from behind, stands before a large square golden canvas in his studio."
+  },
+  {
+   "key": "father",
+   "label": "父の工房",
+   "camera": "中",
+   "prompt": "A goldsmith's engraving workshop in the 1870s: a father engraves patterns into gold while a small boy watches from the bench."
+  },
+  {
+   "key": "ceiling",
+   "label": "大学の天井画",
+   "camera": "見上げ",
+   "prompt": "Looking up at grand ceiling paintings in a university hall while gentlemen below point at them angrily."
+  },
+  {
+   "key": "news",
+   "label": "批判に沈む画家",
+   "camera": "中",
+   "prompt": "The painter sits alone in his studio, head in his hands, crumpled newspapers scattered on the floor.",
+   "refs": [
+    "painter"
+   ]
+  },
+  {
+   "key": "ravenna",
+   "label": "古い教会",
+   "camera": "見上げ",
+   "prompt": "Looking up inside an ancient Italian church: walls and vaults covered with glittering golden mosaics, light from small windows."
+  },
+  {
+   "key": "mosaic",
+   "label": "金のモザイク",
+   "camera": "寄り",
+   "prompt": "Extreme close-up of golden mosaic tiles catching the light, tiny uneven glass pieces.",
+   "refs": [
+    "ravenna"
+   ]
+  },
+  {
+   "key": "studio",
+   "label": "金の絵を描く",
+   "camera": "中",
+   "prompt": "The painter works on a large square golden canvas of two lovers embracing, gold leaf and patterns spreading across it.",
+   "refs": [
+    "painter"
+   ]
+  },
+  {
+   "key": "gold",
+   "label": "金の輝き",
+   "camera": "寄り",
+   "prompt": "Extreme close-up of a golden surface with engraved spirals and rectangles shimmering."
+  },
+  {
+   "key": "officials",
+   "label": "買い上げを決める",
+   "camera": "中",
+   "prompt": "Two government officials in dark suits sign a document at a small table in front of the large golden painting in the exhibition hall.",
+   "refs": [
+    "hall"
+   ]
+  },
+  {
+   "key": "museum",
+   "label": "今の美術館",
+   "camera": "引き",
+   "prompt": "Today, a baroque palace museum hall where many visitors gather in front of a large golden painting."
+  },
+  {
+   "key": "lovers",
+   "label": "恋人たち",
+   "camera": "寄り",
+   "prompt": "Close-up of a couple embracing, wrapped in golden patterned robes, her eyes closed, flowers at their feet."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "ep": "17_nightwatch",
+ "title": "17_夜警",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "17",
+ "voice": "17.mp3",
+ "painting": "src/night_watch.jpg",
+ "hook": {
+  "text": [
+   "この絵は"
+  ],
+  "red": "夜の絵ではない",
+  "cuts": [
+   "hall",
+   "light",
+   "varnish",
+   "knife",
+   "swab"
+  ]
+ },
+ "keys": [
+  "夜の絵ではありません",
+  "レンブラント",
+  "記念写真",
+  "動き出そう",
+  "まぶしい光",
+  "夜警",
+  "ニス",
+  "黒ずみ",
+  "ナイフ",
+  "届かなかった",
+  "昼の光",
+  "呼ばれ続けて"
+ ],
+ "body": [
+  "city",
+  "hall",
+  [
+   "members",
+   "coins"
+  ],
+  "painter",
+  [
+   "rowpaint",
+   "hall"
+  ],
+  [
+   "PAINT",
+   "captain"
+  ],
+  "light",
+  "smoke",
+  [
+   "varnish",
+   "dark"
+  ],
+  "museum1911",
+  "knife",
+  "blade",
+  "restorer",
+  "swab",
+  "museum",
+  "PAINT"
+ ]
+}

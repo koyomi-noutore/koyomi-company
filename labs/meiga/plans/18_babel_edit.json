@@ -1,0 +1,62 @@
+{
+ "ep": "18_babel",
+ "title": "18_バベルの塔",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "18",
+ "voice": "18.mp3",
+ "painting": "src/tower_of_babel.jpg",
+ "hook": {
+  "text": [
+   "この小さな絵に"
+  ],
+  "red": "約1400人",
+  "cuts": [
+   "panel",
+   "tower",
+   "tiny",
+   "crane",
+   "bricks"
+  ]
+ },
+ "keys": [
+  "約1400人",
+  "ブリューゲル",
+  "小さな板の絵",
+  "バベルの塔",
+  "完成しませんでした",
+  "米粒ほど",
+  "およそ1400人",
+  "灰色",
+  "赤いまま",
+  "悲しみは見えません",
+  "人間の姿"
+ ],
+ "body": [
+  "brussels",
+  "studio",
+  "panel",
+  "tower",
+  [
+   "anger",
+   "abandon"
+  ],
+  "closer",
+  "tiny",
+  [
+   "crane",
+   "rest"
+  ],
+  "PAINT",
+  [
+   "bricks",
+   "years"
+  ],
+  "harbor",
+  "sunset",
+  [
+   "workers",
+   "painter"
+  ],
+  "PAINT"
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "ep": "18_babel",
+ "piece_cap": 420,
+ "tag": "E18バベル",
+ "style_ref": "src/tower_of_babel.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Rotterdam)_-_Google_Art_Project.jpg",
+ "style": "Paint exactly in Pieter Bruegel the Elder's style like the sample: Flemish Renaissance oil on panel, crowded tiny busy figures, earthy browns and soft blues, minute detail, wide landscape. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "brussels",
+   "label": "1568年のブリュッセル",
+   "camera": "引き",
+   "prompt": "About 1568, Brussels: a cobbled street with stepped-gable houses, market stalls, a church spire."
+  },
+  {
+   "key": "studio",
+   "label": "画家のアトリエ",
+   "camera": "中",
+   "prompt": "A painter's studio with a wooden desk by a window, brushes, small panels, a magnifying lens."
+  },
+  {
+   "key": "panel",
+   "label": "小さな板の絵",
+   "camera": "寄り",
+   "prompt": "Close-up of a small wooden panel painting lying on the desk, a towering spiral building on it, brushes beside it.",
+   "refs": [
+    "studio"
+   ]
+  },
+  {
+   "key": "tower",
+   "label": "雲を突き抜ける塔",
+   "camera": "引き",
+   "prompt": "A colossal spiral tower rising through the clouds above a harbor town, wide landscape."
+  },
+  {
+   "key": "anger",
+   "label": "ばらばらの言葉",
+   "camera": "中",
+   "prompt": "Workers on a scaffold look at each other in confusion, gesturing, unable to understand one another; tools dropped."
+  },
+  {
+   "key": "abandon",
+   "label": "止まった工事",
+   "camera": "引き",
+   "prompt": "The unfinished top of the giant tower in the clouds, empty scaffolding and cranes standing still, abandoned.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "closer",
+   "label": "顔を近づける",
+   "camera": "寄り",
+   "prompt": "Close-up of a magnifying lens held over a painted panel, enlarging tiny figures on a ramp."
+  },
+  {
+   "key": "tiny",
+   "label": "米粒ほどの人",
+   "camera": "寄り",
+   "prompt": "Close view of tiny workers carrying stones up a spiral ramp of the tower, each the size of a grain of rice.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "crane",
+   "label": "クレーン",
+   "camera": "見上げ",
+   "prompt": "Low angle looking up at the treadwheel: Close view of a wooden treadwheel crane on the tower, men walking inside the wheel to lift a stone block.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "rest",
+   "label": "ひと休み",
+   "camera": "中",
+   "prompt": "Workers resting on a ledge of the tower, eating bread and talking, the sea far below.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "bricks",
+   "label": "古いレンガと新しいレンガ",
+   "camera": "寄り",
+   "prompt": "Close-up of a tower wall: lower bricks weathered grey, upper new bricks bright red.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "years",
+   "label": "何年もの工事",
+   "camera": "引き",
+   "prompt": "The tower through the seasons: snow on lower floors while new red floors rise at the top, the town growing around it.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "harbor",
+   "label": "石を運ぶ船",
+   "camera": "中",
+   "prompt": "At the harbor at the foot of the tower, ships unload stone blocks onto the quay, workers pulling ropes.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "sunset",
+   "label": "働き続ける人々",
+   "camera": "引き",
+   "prompt": "Sunset over the tower, tiny workers still busy on every level, warm light.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "workers",
+   "label": "笑顔の職人",
+   "camera": "中",
+   "prompt": "A group of masons on the tower lift a new stone together, smiling and cheering.",
+   "refs": [
+    "tower"
+   ]
+  },
+  {
+   "key": "painter",
+   "label": "画家",
+   "camera": "中",
+   "prompt": "The painter at his desk at night by candlelight, bending over the small panel with a fine brush.",
+   "refs": [
+    "studio"
+   ]
+  }
+ ]
+}

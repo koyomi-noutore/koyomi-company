@@ -1,0 +1,52 @@
+{
+ "ep": "12_ambassadors",
+ "title": "12_大使たち",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "12",
+ "voice": "12.mp3",
+ "painting": "src/the_ambassadors.jpg",
+ "hook": {
+  "text": [
+   "この絵には"
+  ],
+  "red": "隠された死",
+  "cuts": [
+   "men",
+   "shelf",
+   "canvas",
+   "skull",
+   "curtain"
+  ]
+ },
+ "keys": [
+  "二人の若い男",
+  "地球儀",
+  "学問",
+  "ホルバイン",
+  "ゆがんだ灰色の形",
+  "どくろ",
+  "十字架",
+  "死を忘れるな",
+  "必ず死が待っている",
+  "大使たち"
+ ],
+ "body": [
+  "london",
+  "room",
+  "men",
+  "shelf",
+  "lute",
+  "painter",
+  [
+   "PAINT",
+   "canvas"
+  ],
+  "side",
+  "skull",
+  "curtain",
+  "motto",
+  "glory",
+  "gallery",
+  "PAINT"
+ ]
+}

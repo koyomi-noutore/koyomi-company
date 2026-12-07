@@ -1,0 +1,124 @@
+{
+ "ep": "17_nightwatch",
+ "piece_cap": 440,
+ "tag": "E17夜警",
+ "style_ref": "src/night_watch.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg",
+ "style": "Paint exactly in Rembrandt's style like the sample: Dutch Golden Age oil painting, deep warm browns and blacks, dramatic chiaroscuro with golden light, loose rich brushwork. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "city",
+   "label": "1642年のアムステルダム",
+   "camera": "引き",
+   "prompt": "1642, Amsterdam: a canal lined with tall brick gabled houses, boats, a church tower, overcast light."
+  },
+  {
+   "key": "hall",
+   "label": "自警団の集会所",
+   "camera": "引き",
+   "prompt": "The great hall of a city militia guild house: long tables, tall windows, weapons on the walls, a huge painting on the far wall."
+  },
+  {
+   "key": "members",
+   "label": "見上げる団員",
+   "camera": "見上げ",
+   "prompt": "Militiamen in hats and sashes look up at a huge painting on the wall, seen from below among them.",
+   "refs": [
+    "hall"
+   ]
+  },
+  {
+   "key": "coins",
+   "label": "出し合ったお金",
+   "camera": "寄り",
+   "prompt": "Close-up of hands placing silver coins onto a pile on a wooden table, a ledger beside them.",
+   "refs": [
+    "hall"
+   ]
+  },
+  {
+   "key": "painter",
+   "label": "人気の画家",
+   "camera": "中",
+   "prompt": "A painter in a beret, seen from behind on a ladder, works on an enormous canvas full of figures in a large studio."
+  },
+  {
+   "key": "rowpaint",
+   "label": "並んだ肖像画",
+   "camera": "中",
+   "prompt": "An old-fashioned stiff group portrait of men in black standing in two neat rows, hanging on a wall."
+  },
+  {
+   "key": "captain",
+   "label": "隊長の合図",
+   "camera": "寄り",
+   "prompt": "Close-up of a captain in black with a red sash raising his hand to give an order, his lieutenant in pale yellow beside him."
+  },
+  {
+   "key": "light",
+   "label": "差し込む光",
+   "camera": "寄り",
+   "prompt": "Close-up of a beam of golden light falling on a small girl in a bright gold dress among dark figures."
+  },
+  {
+   "key": "smoke",
+   "label": "煙と年月",
+   "camera": "中",
+   "prompt": "The guild hall over the years: candle smoke and pipe smoke drifting up across the huge painting, which grows darker.",
+   "refs": [
+    "hall"
+   ]
+  },
+  {
+   "key": "varnish",
+   "label": "黒ずむニス",
+   "camera": "寄り",
+   "prompt": "Extreme close-up of a painting's surface covered with thick yellow-brown varnish, fine cracks, figures barely visible."
+  },
+  {
+   "key": "dark",
+   "label": "夜に見える絵",
+   "camera": "引き",
+   "prompt": "A dim room where the huge painting now looks almost black, like a night scene; visitors squint at it."
+  },
+  {
+   "key": "museum1911",
+   "label": "1911年の美術館",
+   "camera": "引き",
+   "prompt": "An early 1900s museum gallery with the huge dark painting on the wall, a few visitors in hats."
+  },
+  {
+   "key": "knife",
+   "label": "ナイフを持つ男",
+   "camera": "中",
+   "prompt": "Seen from behind, a man in a coat stands before the huge painting holding a small knife low at his side. Tense, not graphic."
+  },
+  {
+   "key": "blade",
+   "label": "止まった刃",
+   "camera": "寄り",
+   "prompt": "Extreme close-up of a shallow scratch in a thick layer of dark varnish; the paint beneath is untouched."
+  },
+  {
+   "key": "restorer",
+   "label": "ニスを落とす",
+   "camera": "中",
+   "prompt": "1940s restorers in white coats on a scaffold carefully clean the surface of the huge painting with cotton swabs."
+  },
+  {
+   "key": "swab",
+   "label": "現れた昼の光",
+   "camera": "寄り",
+   "prompt": "Close-up of a cotton swab wiping away dark varnish to reveal bright warm daylight colors underneath.",
+   "refs": [
+    "restorer"
+   ]
+  },
+  {
+   "key": "museum",
+   "label": "今の美術館",
+   "camera": "引き",
+   "prompt": "Today, a great museum gallery where crowds stand before a huge bright militia group painting."
+  }
+ ]
+}

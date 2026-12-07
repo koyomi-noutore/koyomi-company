@@ -1,0 +1,115 @@
+{
+ "ep": "19_fujin",
+ "piece_cap": 420,
+ "tag": "E19風神雷神",
+ "style_ref": "src/fujin_raijin.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fujin_Raijin-zu_by_Tawaraya_Sotatsu_(Kenninji_Kyoto).jpg",
+ "style": "Paint exactly in the Rinpa style of Tawaraya Sotatsu like the sample: Japanese folding-screen painting, flat gold-leaf grounds, bold simplified forms, ink outlines, mineral greens and whites, tarashikomi pooling. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "kyoto",
+   "label": "江戸初めの京都",
+   "camera": "引き",
+   "prompt": "Early Edo period Kyoto: temple roofs and pagoda among trees, mountains behind, morning mist."
+  },
+  {
+   "key": "hall",
+   "label": "金の屏風の前",
+   "camera": "中",
+   "prompt": "A quiet temple room with tatami mats; a pair of golden folding screens stands at the far end, seen from a sitting position."
+  },
+  {
+   "key": "fujin",
+   "label": "風神",
+   "camera": "寄り",
+   "prompt": "Close-up of a green-skinned wind god with a wild grin, holding a billowing white wind bag over his head, on gold."
+  },
+  {
+   "key": "raijin",
+   "label": "雷神",
+   "camera": "寄り",
+   "prompt": "Close-up of a white-skinned thunder god beating a ring of drums on his back, on gold."
+  },
+  {
+   "key": "sotatsu",
+   "label": "描く絵師",
+   "camera": "中",
+   "prompt": "An Edo-period painter in a dark kimono, seen from behind, paints with a large brush on a golden folding screen laid on the floor."
+  },
+  {
+   "key": "gold",
+   "label": "金色の空",
+   "camera": "引き",
+   "prompt": "Wide view of a golden screen glowing in candlelight, two small dark figures far apart at its edges, empty gold between them.",
+   "refs": [
+    "hall"
+   ]
+  },
+  {
+   "key": "korin",
+   "label": "若い天才",
+   "camera": "中",
+   "prompt": "A young painter in an elegant patterned kimono kneels before an old golden screen, studying it intently."
+  },
+  {
+   "key": "trace",
+   "label": "線を写す",
+   "camera": "寄り",
+   "prompt": "Close-up of a brush carefully tracing ink outlines of a wind god's figure on thin paper laid over the golden screen.",
+   "refs": [
+    "korin"
+   ]
+  },
+  {
+   "key": "two",
+   "label": "並べた二つの屏風",
+   "camera": "引き",
+   "prompt": "Two nearly identical golden screens of wind and thunder gods stand side by side in a hall."
+  },
+  {
+   "key": "edo",
+   "label": "江戸の町",
+   "camera": "引き",
+   "prompt": "Late Edo period, the town of Edo along the river with bridges and boats, Mount Fuji in the distance."
+  },
+  {
+   "key": "hoitsu",
+   "label": "江戸の絵師",
+   "camera": "中",
+   "prompt": "An older painter in a monk's robe paints a copy of the wind and thunder gods on a golden screen."
+  },
+  {
+   "key": "back",
+   "label": "屏風の裏",
+   "camera": "見下ろし",
+   "prompt": "Seen from above, the screen laid flat on the floor: The same painter paints on the back of a golden screen, a silver ground, with green grasses.",
+   "refs": [
+    "hoitsu"
+   ]
+  },
+  {
+   "key": "summer",
+   "label": "夏の草",
+   "camera": "寄り",
+   "prompt": "Close-up on silver ground: summer grasses and lilies bent by a passing shower, a stream of water."
+  },
+  {
+   "key": "autumn",
+   "label": "秋の草",
+   "camera": "寄り",
+   "prompt": "Close-up on silver ground: autumn grasses and red ivy leaves blown by the wind."
+  },
+  {
+   "key": "frontback",
+   "label": "金と銀",
+   "camera": "引き",
+   "prompt": "A folding screen standing half open, gold gods on the front and silver grasses visible on the back."
+  },
+  {
+   "key": "museum",
+   "label": "今の美術館",
+   "camera": "中",
+   "prompt": "Today, museum visitors sit quietly before the golden screen of wind and thunder gods in a dim gallery."
+  }
+ ]
+}

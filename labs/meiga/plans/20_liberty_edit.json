@@ -1,0 +1,66 @@
+{
+ "ep": "20_liberty",
+ "title": "20_民衆を導く自由の女神",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "20",
+ "voice": "20.mp3",
+ "painting": "src/liberty.jpg",
+ "hook": {
+  "text": [
+   "この絵は"
+  ],
+  "red": "買った王に隠された",
+  "cuts": [
+   "barricade",
+   "flag",
+   "liberty",
+   "cover",
+   "storage"
+  ]
+ },
+ "keys": [
+  "買った王様",
+  "自由の女神",
+  "自由という考え",
+  "3日間",
+  "ドラクロワ",
+  "3,000フラン",
+  "200万円",
+  "新しく王になった",
+  "人目につかない",
+  "40年以上",
+  "王のいない国",
+  "フランスという国の姿"
+ ],
+ "body": [
+  "paris",
+  "street",
+  [
+   "barricade",
+   "flag"
+  ],
+  "liberty",
+  "idea",
+  "victory",
+  "studio",
+  "salon",
+  "coins",
+  "officials",
+  [
+   "king",
+   "palace"
+  ],
+  [
+   "cover",
+   "storage"
+  ],
+  [
+   "PAINT",
+   "king"
+  ],
+  "return",
+  "louvre",
+  "today",
+  "PAINT"
+ ]
+}

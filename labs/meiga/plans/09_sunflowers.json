@@ -1,0 +1,133 @@
+{
+ "ep": "09_sunflowers",
+ "piece_cap": 440,
+ "tag": "E09ひまわり",
+ "style_ref": "src/sunflowers.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_Willem_van_Gogh_127.jpg",
+ "style": "Paint exactly in Vincent van Gogh's style like the sample: thick impasto oil paint, bold swirling directional brushstrokes, vivid yellows and blues, visible canvas texture. AVOID photorealism, smooth digital gradients, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "arles",
+   "label": "アルルの黄色い家",
+   "camera": "引き",
+   "prompt": "1888, a small two-storey house painted yellow on a sunny square in Arles, southern France, green shutters, blue sky, a café on the corner."
+  },
+  {
+   "key": "room",
+   "label": "黄色い家の部屋",
+   "camera": "中",
+   "prompt": "Inside a small sunlit room of the yellow house: whitewashed walls, a rustic table with a vase of fresh sunflowers, two empty wooden chairs waiting for a guest.",
+   "refs": [
+    "arles"
+   ]
+  },
+  {
+   "key": "vase",
+   "label": "花瓶のひまわり",
+   "camera": "寄り",
+   "prompt": "Close-up of a simple earthenware vase crammed with freshly cut sunflowers, some petals curling, yellow on yellow.",
+   "refs": [
+    "room"
+   ]
+  },
+  {
+   "key": "painter",
+   "label": "描く画家",
+   "camera": "中",
+   "prompt": "A red-bearded painter in a blue smock, seen from behind and the side, paints the vase of sunflowers on a canvas by the window.",
+   "refs": [
+    "room"
+   ]
+  },
+  {
+   "key": "walls",
+   "label": "ひまわりで飾った壁",
+   "camera": "引き",
+   "prompt": "Wide view of the same room, its walls now hung with several canvases of sunflowers in vases, ready to welcome a friend.",
+   "refs": [
+    "room"
+   ]
+  },
+  {
+   "key": "seven",
+   "label": "7枚のひまわり",
+   "camera": "見下ろし",
+   "prompt": "Seen from above: seven canvases of sunflowers in vases laid side by side on a wooden floor, each slightly different."
+  },
+  {
+   "key": "ship",
+   "label": "海を渡る",
+   "camera": "引き",
+   "prompt": "A 1920s ocean steamer crossing a wide blue sea toward Japan, smoke from its funnel, a big swell."
+  },
+  {
+   "key": "ashiya",
+   "label": "芦屋の洋館",
+   "camera": "中",
+   "prompt": "1920, a Western-style drawing room in a mansion in Ashiya, Japan: a Japanese businessman in a suit stands proudly before a framed painting of sunflowers on the wall."
+  },
+  {
+   "key": "ashiya2",
+   "label": "飾られたひまわり",
+   "camera": "寄り",
+   "prompt": "Close-up of the framed sunflower painting hanging above a marble fireplace in the drawing room, a clock beside it.",
+   "refs": [
+    "ashiya"
+   ]
+  },
+  {
+   "key": "fire",
+   "label": "空襲の夜",
+   "camera": "引き",
+   "prompt": "1945, a summer night: the roofs of a Japanese town glow red under an air raid, flames and smoke rising into the dark sky, seen from a distance. No people hurt shown."
+  },
+  {
+   "key": "burned",
+   "label": "燃え落ちた部屋",
+   "camera": "寄り",
+   "prompt": "Close-up of charred ashes and a blackened empty picture frame lying in the ruins at dawn."
+  },
+  {
+   "key": "auction",
+   "label": "ロンドンの競売",
+   "camera": "中",
+   "prompt": "1987, a grand auction room in London: rows of bidders in suits, a painting of sunflowers on an easel beside the auctioneer's rostrum."
+  },
+  {
+   "key": "lot",
+   "label": "競りにかかる絵",
+   "camera": "寄り",
+   "prompt": "Close-up of the sunflower painting on the easel, bidders' raised paddles blurred in front of it.",
+   "refs": [
+    "auction"
+   ]
+  },
+  {
+   "key": "hammer",
+   "label": "落札の木槌",
+   "camera": "見上げ",
+   "prompt": "Low angle from below the rostrum: Extreme close-up of an auctioneer's wooden gavel striking the rostrum, the room behind out of focus.",
+   "refs": [
+    "auction"
+   ]
+  },
+  {
+   "key": "crate",
+   "label": "ふたたび日本へ",
+   "camera": "中",
+   "prompt": "A wooden art crate being carefully unloaded from a cargo plane at an airport by workers in gloves."
+  },
+  {
+   "key": "shinjuku",
+   "label": "新宿の高層ビル",
+   "camera": "引き",
+   "prompt": "Today, the skyscrapers of Shinjuku, Tokyo, under a clear blue sky, seen from the street."
+  },
+  {
+   "key": "museum",
+   "label": "今の美術館",
+   "camera": "中",
+   "prompt": "Today, a quiet museum room where visitors stand in front of a painting of sunflowers in a vase behind glass."
+  }
+ ]
+}

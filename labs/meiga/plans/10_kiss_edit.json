@@ -1,0 +1,60 @@
+{
+ "ep": "10_kiss",
+ "title": "10_接吻",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "10",
+ "voice": "10.mp3",
+ "painting": "src/the_kiss.jpg",
+ "hook": {
+  "text": [
+   "この絵には"
+  ],
+  "red": "本物の金",
+  "cuts": [
+   "hall",
+   "leaf",
+   "ceiling",
+   "mosaic",
+   "studio"
+  ]
+ },
+ "keys": [
+  "本物の金",
+  "金箔",
+  "クリムト",
+  "金に模様を彫る職人",
+  "傷ついて",
+  "モザイク",
+  "金の輝き",
+  "買い上げ",
+  "ウィーンの宝",
+  "接吻"
+ ],
+ "body": [
+  "vienna",
+  "hall",
+  "crowd",
+  "PAINT",
+  "leaf",
+  "painter",
+  "father",
+  [
+   "ceiling",
+   "news"
+  ],
+  [
+   "ravenna",
+   "mosaic"
+  ],
+  [
+   "studio",
+   "gold"
+  ],
+  "officials",
+  [
+   "museum",
+   "lovers"
+  ],
+  "PAINT"
+ ]
+}

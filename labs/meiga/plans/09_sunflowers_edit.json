@@ -1,0 +1,62 @@
+{
+ "ep": "09_sunflowers",
+ "title": "09_ひまわり",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "09",
+ "voice": "09.mp3",
+ "painting": "src/sunflowers.jpg",
+ "hook": {
+  "text": [
+   "この絵を買ったのは"
+  ],
+  "red": "日本の会社",
+  "cuts": [
+   "room",
+   "painter",
+   "fire",
+   "auction",
+   "hammer"
+  ]
+ },
+ "keys": [
+  "53億円",
+  "7枚",
+  "芦屋",
+  "空襲",
+  "燃えて",
+  "ロンドン",
+  "保険会社",
+  "新宿",
+  "ひまわり"
+ ],
+ "body": [
+  "arles",
+  "room",
+  "vase",
+  [
+   "painter",
+   "walls"
+  ],
+  "seven",
+  "ship",
+  [
+   "ashiya",
+   "ashiya2"
+  ],
+  [
+   "fire",
+   "burned"
+  ],
+  [
+   "auction",
+   "lot"
+  ],
+  "hammer",
+  "crate",
+  [
+   "shinjuku",
+   "museum"
+  ],
+  "PAINT"
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "ep": "20_liberty",
+ "piece_cap": 460,
+ "tag": "E20自由の女神",
+ "style_ref": "src/liberty.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eugène_Delacroix_-_Le_28_Juillet._La_Liberté_guidant_le_peuple.jpg",
+ "style": "Paint exactly in Eugène Delacroix's style like the sample: French Romantic oil painting, energetic brushwork, smoky atmosphere, strong reds whites and blues, dramatic light. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "paris",
+   "label": "1830年7月のパリ",
+   "camera": "引き",
+   "prompt": "July 1830, Paris: smoke rising over the rooftops and the towers of Notre-Dame, a hot summer sky."
+  },
+  {
+   "key": "street",
+   "label": "煙の通り",
+   "camera": "中",
+   "prompt": "A narrow Paris street filled with gun smoke, citizens running, cobblestones torn up."
+  },
+  {
+   "key": "barricade",
+   "label": "バリケード",
+   "camera": "引き",
+   "prompt": "Wide view of the whole street: Citizens in shirtsleeves and top hats pile paving stones, carts and furniture into a barricade across a street.",
+   "refs": [
+    "street"
+   ]
+  },
+  {
+   "key": "flag",
+   "label": "掲げられた旗",
+   "camera": "見上げ",
+   "prompt": "Looking up at a red, white and blue flag raised high on a pole through the smoke."
+  },
+  {
+   "key": "liberty",
+   "label": "自由の女神",
+   "camera": "中",
+   "prompt": "An allegorical woman in a long flowing dress, fully clothed, wearing a red Phrygian cap, strides forward holding a tricolor flag high, citizens following. Not a real person."
+  },
+  {
+   "key": "idea",
+   "label": "赤い帽子と旗",
+   "camera": "寄り",
+   "prompt": "Close-up of a red Phrygian cap and the folds of a tricolor flag against the smoke.",
+   "refs": [
+    "liberty"
+   ]
+  },
+  {
+   "key": "victory",
+   "label": "勝利の朝",
+   "camera": "引き",
+   "prompt": "The morning after: crowds cheer in a sunlit square, flags waving from windows."
+  },
+  {
+   "key": "studio",
+   "label": "描く画家",
+   "camera": "中",
+   "prompt": "A painter in a dark coat paints a huge canvas of a street battle in his studio, sketches pinned around."
+  },
+  {
+   "key": "salon",
+   "label": "1831年の展覧会",
+   "camera": "引き",
+   "prompt": "1831, a crowded Paris exhibition hall with paintings hung to the ceiling, a large battle painting at the center."
+  },
+  {
+   "key": "coins",
+   "label": "3,000フラン",
+   "camera": "寄り",
+   "prompt": "Close-up of gold coins counted onto a desk beside a sealed official document."
+  },
+  {
+   "key": "officials",
+   "label": "買い上げる役人",
+   "camera": "中",
+   "prompt": "Government officials in tailcoats inspect the large battle painting and nod, one signing a paper.",
+   "refs": [
+    "salon"
+   ]
+  },
+  {
+   "key": "king",
+   "label": "新しい王",
+   "camera": "中",
+   "prompt": "A new king in a dark frock coat stands in a palace room with his back half turned, gazing out of a tall window."
+  },
+  {
+   "key": "palace",
+   "label": "王の宮殿",
+   "camera": "引き",
+   "prompt": "A royal palace in Paris with long facades and gardens, guards at the gate."
+  },
+  {
+   "key": "cover",
+   "label": "布をかけられる絵",
+   "camera": "中",
+   "prompt": "Workers drape a large cloth over the battle painting and carry it away through a corridor."
+  },
+  {
+   "key": "storage",
+   "label": "しまい込まれた絵",
+   "camera": "引き",
+   "prompt": "A dark storeroom where a large canvas covered with a cloth leans against the wall among crates."
+  },
+  {
+   "key": "return",
+   "label": "画家のもとへ",
+   "camera": "中",
+   "prompt": "The rolled-up canvas delivered back to the painter's studio, leaning against the wall in daylight.",
+   "refs": [
+    "studio"
+   ]
+  },
+  {
+   "key": "louvre",
+   "label": "美術館へ",
+   "camera": "引き",
+   "prompt": "1874, a grand Paris museum gallery where visitors stand before the large painting of the woman with the flag."
+  },
+  {
+   "key": "today",
+   "label": "今のフランス",
+   "camera": "中",
+   "prompt": "Today, people in a Paris square wave French flags at a celebration, the sky blue."
+  }
+ ]
+}

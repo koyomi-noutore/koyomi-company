@@ -1,0 +1,56 @@
+{
+ "ep": "11_venus",
+ "title": "11_ヴィーナスの誕生",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "11",
+ "voice": "11.mp3",
+ "painting": "src/birth_of_venus.jpg",
+ "hook": {
+  "text": [
+   "この女神には"
+  ],
+  "red": "モデルがいた",
+  "cuts": [
+   "banner",
+   "simonetta",
+   "funeral",
+   "sea",
+   "tomb"
+  ]
+ },
+ "keys": [
+  "実在のモデル",
+  "比類なき人",
+  "ボッティチェリ",
+  "シモネッタ",
+  "20代の若さ",
+  "深い悲しみ",
+  "海から生まれた女神",
+  "よく似ている",
+  "生涯結婚せず",
+  "確かな記録",
+  "描き続けた",
+  "ヴィーナスの誕生"
+ ],
+ "body": [
+  "city",
+  "joust",
+  [
+   "knight",
+   "banner"
+  ],
+  "painter",
+  "simonetta",
+  "funeral",
+  "mourn",
+  "sea",
+  "PAINT",
+  [
+   "church",
+   "tomb"
+  ],
+  "record",
+  "older",
+  "PAINT"
+ ]
+}

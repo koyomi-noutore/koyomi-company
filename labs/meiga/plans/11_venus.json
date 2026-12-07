@@ -1,0 +1,100 @@
+{
+ "ep": "11_venus",
+ "piece_cap": 360,
+ "tag": "E11ヴィーナス",
+ "style_ref": "src/birth_of_venus.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+ "style": "Paint exactly in Sandro Botticelli's style like the sample: Italian Renaissance tempera, graceful flowing lines, pale luminous skin, soft pastel colors, gold highlights. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "city",
+   "label": "1475年のフィレンツェ",
+   "camera": "引き",
+   "prompt": "1475, Florence: the red dome of the cathedral above terracotta rooftops and towers, the river in the morning light."
+  },
+  {
+   "key": "joust",
+   "label": "槍試合の広場",
+   "camera": "引き",
+   "prompt": "A crowded city square during a jousting tournament: knights on horses, banners, spectators on wooden stands."
+  },
+  {
+   "key": "knight",
+   "label": "旗を掲げる若者",
+   "camera": "見上げ",
+   "prompt": "Looking up at a handsome young knight on a white horse raising a large banner high.",
+   "refs": [
+    "joust"
+   ]
+  },
+  {
+   "key": "banner",
+   "label": "旗の女性",
+   "camera": "寄り",
+   "prompt": "Close-up of the painted banner: the figure of a graceful young woman, pale blue and gold.",
+   "refs": [
+    "knight"
+   ]
+  },
+  {
+   "key": "painter",
+   "label": "旗を描く画家",
+   "camera": "中",
+   "prompt": "A young painter in a workshop paints a woman's figure on a large silk banner stretched on a frame."
+  },
+  {
+   "key": "simonetta",
+   "label": "町一番の美女",
+   "camera": "寄り",
+   "prompt": "Close-up profile of a beautiful young woman with long braided golden hair woven with pearls, soft light."
+  },
+  {
+   "key": "funeral",
+   "label": "葬列",
+   "camera": "中",
+   "prompt": "A funeral procession through a narrow Florentine street at dusk, an open bier covered in white flowers carried by mourners; faces calm, nothing graphic."
+  },
+  {
+   "key": "mourn",
+   "label": "悲しむ町",
+   "camera": "引き",
+   "prompt": "The city at dusk, people standing still in the square with heads bowed, church bells ringing."
+  },
+  {
+   "key": "sea",
+   "label": "海の夜明け",
+   "camera": "引き",
+   "prompt": "Dawn over a calm sea, soft waves, a large scallop shell floating near a quiet shore, roses drifting in the air."
+  },
+  {
+   "key": "church",
+   "label": "画家の眠る教会",
+   "camera": "中",
+   "prompt": "Inside an old Florentine church: a plain stone floor, side chapels and candles, quiet."
+  },
+  {
+   "key": "tomb",
+   "label": "床の墓",
+   "camera": "寄り",
+   "prompt": "Close-up of an old engraved stone tomb slab set in the church floor, a single rose laid on it.",
+   "refs": [
+    "church"
+   ]
+  },
+  {
+   "key": "record",
+   "label": "記録のない謎",
+   "camera": "寄り",
+   "prompt": "Close-up of a desk with old parchment documents and an unfinished drawing of a woman's face, a candle burning low."
+  },
+  {
+   "key": "older",
+   "label": "描き続ける画家",
+   "camera": "中",
+   "prompt": "An older painter alone in his workshop paints a woman's serene face again on a new panel.",
+   "refs": [
+    "painter"
+   ]
+  }
+ ]
+}

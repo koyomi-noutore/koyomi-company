@@ -1,0 +1,64 @@
+{
+ "ep": "21_gachet",
+ "title": "21_医師ガシェの肖像",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "21",
+ "voice": "21.mp3",
+ "painting": "src/dr_gachet.jpg",
+ "hook": {
+  "text": [
+   "この絵が今どこにあるか"
+  ],
+  "red": "誰も知らない",
+  "cuts": [
+   "doctor",
+   "auction",
+   "paddle",
+   "crate",
+   "vault"
+  ]
+ },
+ "keys": [
+  "医師のガシェ",
+  "打ちひしがれた表情",
+  "6週間後",
+  "売れませんでした",
+  "100年後",
+  "8,250万ドル",
+  "140億円",
+  "世界最高額",
+  "棺おけ",
+  "姿を消しました",
+  "行方不明"
+ ],
+ "body": [
+  "auvers",
+  "garden",
+  "doctor",
+  "foxglove",
+  [
+   "letter",
+   "PAINT"
+  ],
+  "field",
+  "unsold",
+  "auction",
+  "paddle",
+  "screen",
+  "chairman",
+  [
+   "uproar",
+   "papers"
+  ],
+  [
+   "crate",
+   "vault"
+  ],
+  "empty",
+  [
+   "mystery",
+   "unsold"
+  ],
+  "PAINT"
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "ep": "21_gachet",
+ "piece_cap": 440,
+ "tag": "E21ガシェ",
+ "style_ref": "src/dr_gachet.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Dr._Gachet.jpg",
+ "style": "Paint exactly in Vincent van Gogh's style like the sample: thick impasto oil paint, bold swirling directional brushstrokes, vivid yellows and blues, visible canvas texture. AVOID photorealism, smooth digital gradients, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "auvers",
+   "label": "オーヴェルの村",
+   "camera": "引き",
+   "prompt": "June 1890, the village of Auvers near Paris: thatched cottages, a church, green fields, swirling clouds."
+  },
+  {
+   "key": "garden",
+   "label": "庭先",
+   "camera": "中",
+   "prompt": "A small garden in front of a house with a red-topped table and two chairs under a tree.",
+   "refs": [
+    "auvers"
+   ]
+  },
+  {
+   "key": "doctor",
+   "label": "ほおづえの男",
+   "camera": "寄り",
+   "prompt": "Close-up of the face and hand: A melancholy man in a white cap and blue coat leans on a red table, resting his cheek on his hand.",
+   "refs": [
+    "garden"
+   ]
+  },
+  {
+   "key": "foxglove",
+   "label": "机の上の花",
+   "camera": "寄り",
+   "prompt": "Close-up of a sprig of purple foxglove and two yellow books on a red table."
+  },
+  {
+   "key": "letter",
+   "label": "手紙",
+   "camera": "寄り",
+   "prompt": "Close-up of a hand writing a letter with a pen by lamplight, sketches in the margins."
+  },
+  {
+   "key": "field",
+   "label": "麦畑の空",
+   "camera": "引き",
+   "prompt": "A wheat field under a dark stormy sky with crows, at the end of summer. No people."
+  },
+  {
+   "key": "unsold",
+   "label": "売れない絵",
+   "camera": "中",
+   "prompt": "A small attic room crowded with unsold canvases stacked against the walls."
+  },
+  {
+   "key": "auction",
+   "label": "1990年の競売",
+   "camera": "引き",
+   "prompt": "1990, a large New York auction room packed with bidders, a portrait of a melancholy man on the stage."
+  },
+  {
+   "key": "paddle",
+   "label": "上がる札",
+   "camera": "寄り",
+   "prompt": "Close-up of numbered bidding paddles raised in the air, the numbers illegible."
+  },
+  {
+   "key": "screen",
+   "label": "世界最高額",
+   "camera": "寄り",
+   "prompt": "Close-up of a glowing electronic price board in an auction room, digits blurred and illegible, gasping faces reflected."
+  },
+  {
+   "key": "chairman",
+   "label": "日本の会長",
+   "camera": "中",
+   "prompt": "An elderly Japanese businessman in a suit, seen from behind, faces a crowd of photographers with flashing cameras."
+  },
+  {
+   "key": "uproar",
+   "label": "世界の非難",
+   "camera": "中",
+   "prompt": "A press room abroad: reporters on telephones, newspapers spread on desks, angry faces."
+  },
+  {
+   "key": "papers",
+   "label": "積まれた新聞",
+   "camera": "寄り",
+   "prompt": "Close-up of stacks of newspapers from many countries, headlines illegible."
+  },
+  {
+   "key": "crate",
+   "label": "運び出される絵",
+   "camera": "中",
+   "prompt": "Night: a wooden art crate carried into a dark unmarked truck by two men."
+  },
+  {
+   "key": "vault",
+   "label": "閉じた扉",
+   "camera": "寄り",
+   "prompt": "Close-up of a heavy steel vault door closing in a dim room."
+  },
+  {
+   "key": "empty",
+   "label": "空っぽの壁",
+   "camera": "中",
+   "prompt": "An empty museum wall with a pale rectangle where a painting once hung, a single nail."
+  },
+  {
+   "key": "mystery",
+   "label": "どこにあるのか",
+   "camera": "引き",
+   "prompt": "A city skyline at night with countless lit windows, one of which might hide a painting."
+  }
+ ]
+}

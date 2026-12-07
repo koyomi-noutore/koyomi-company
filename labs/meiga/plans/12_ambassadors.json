@@ -1,0 +1,115 @@
+{
+ "ep": "12_ambassadors",
+ "piece_cap": 360,
+ "tag": "E12大使たち",
+ "style_ref": "src/the_ambassadors.jpg",
+ "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+ "style": "Paint exactly in Hans Holbein the Younger's style like the sample: precise Northern Renaissance oil painting, crisp detail, rich deep greens and fur textures, cool even light. AVOID photorealism, 3D render, anime. Vertical 9:16 composition. The scene is seen in first person from the eye level of a person standing there. No text, no letters, no signature, no watermark.",
+ "shots": [
+  {
+   "key": "london",
+   "label": "1533年のロンドン",
+   "camera": "引き",
+   "prompt": "1533, London: the Thames with old London Bridge lined with houses, ships, a grey sky."
+  },
+  {
+   "key": "room",
+   "label": "大使の部屋",
+   "camera": "引き",
+   "prompt": "A wood-panelled room with a heavy green damask curtain and a patterned floor, seen from the doorway; two men stand far inside."
+  },
+  {
+   "key": "men",
+   "label": "並ぶ二人",
+   "camera": "中",
+   "prompt": "Two young men stand side by side posing: one in a fur-lined coat with a gold chain, one in a long dark robe; a painter's easel seen from behind in the foreground.",
+   "refs": [
+    "room"
+   ]
+  },
+  {
+   "key": "shelf",
+   "label": "棚の品々",
+   "camera": "寄り",
+   "prompt": "Close-up of a two-tier shelf: a celestial globe, brass sundials and astronomical instruments, open books.",
+   "refs": [
+    "room"
+   ]
+  },
+  {
+   "key": "lute",
+   "label": "学問の道具",
+   "camera": "見下ろし",
+   "prompt": "Seen from above, looking down at the lower shelf and rug: Close-up of a lute with one broken string, a terrestrial globe and an open hymn book on a rug.",
+   "refs": [
+    "shelf"
+   ]
+  },
+  {
+   "key": "painter",
+   "label": "宮廷画家",
+   "camera": "中",
+   "prompt": "A court painter in a black cap, seen from behind, works at a large oak panel on an easel."
+  },
+  {
+   "key": "canvas",
+   "label": "足元の灰色の形",
+   "camera": "寄り",
+   "prompt": "Close-up of the bottom of the panel: a long, stretched, grey diagonal shape floating above the patterned floor, impossible to read.",
+   "refs": [
+    "painter"
+   ]
+  },
+  {
+   "key": "side",
+   "label": "右から斜めに",
+   "camera": "中",
+   "prompt": "Seen from the far right side at a sharp angle, a viewer's head leans close to a large painting on a wall.",
+   "refs": [
+    "painter"
+   ]
+  },
+  {
+   "key": "skull",
+   "label": "現れるどくろ",
+   "camera": "寄り",
+   "prompt": "Extreme close-up: from the sharp angle, the stretched grey shape resolves into a human skull. Not gory, painted like a still life.",
+   "refs": [
+    "canvas"
+   ]
+  },
+  {
+   "key": "curtain",
+   "label": "カーテンの十字架",
+   "camera": "寄り",
+   "prompt": "Close-up of the top left corner of a green damask curtain, a small silver crucifix half hidden behind it.",
+   "refs": [
+    "room"
+   ]
+  },
+  {
+   "key": "motto",
+   "label": "帽子の飾り",
+   "camera": "中",
+   "prompt": "Medium shot of the man in the fur coat from the chest up, his black cap with a tiny silver skull badge: Close-up of a black velvet cap with a tiny silver skull badge pinned to it.",
+   "refs": [
+    "men"
+   ]
+  },
+  {
+   "key": "glory",
+   "label": "若さと富",
+   "camera": "見下ろし",
+   "prompt": "Seen from above: Close-up of rich fabrics: fur collar, pink satin sleeve, a heavy gold chain with a medal.",
+   "refs": [
+    "men"
+   ]
+  },
+  {
+   "key": "gallery",
+   "label": "立つ場所を変える",
+   "camera": "引き",
+   "prompt": "Today, a museum gallery: a single visitor steps to the right side of a large double portrait and leans in to look."
+  }
+ ]
+}

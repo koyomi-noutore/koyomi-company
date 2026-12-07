@@ -1,0 +1,61 @@
+{
+ "ep": "19_fujin",
+ "title": "19_風神雷神図屏風",
+ "script_doc": "scripts_v17_captions.md",
+ "script_no": "19",
+ "voice": "19.mp3",
+ "painting": "src/fujin_raijin.jpg",
+ "hook": {
+  "text": [
+   "この絵は"
+  ],
+  "red": "100年ごとに描き写された",
+  "cuts": [
+   "fujin",
+   "trace",
+   "hoitsu",
+   "summer",
+   "autumn"
+  ]
+ },
+ "keys": [
+  "100年ごと",
+  "風神",
+  "雷神",
+  "俵屋宗達",
+  "金一色",
+  "尾形光琳",
+  "ほとんど同じ",
+  "一度も会ったこと",
+  "酒井抱一",
+  "裏側",
+  "夏の草",
+  "秋の草",
+  "銀色",
+  "200年"
+ ],
+ "body": [
+  "kyoto",
+  "hall",
+  [
+   "fujin",
+   "raijin"
+  ],
+  "sotatsu",
+  "PAINT",
+  "gold",
+  "korin",
+  "trace",
+  "two",
+  [
+   "edo",
+   "hoitsu"
+  ],
+  "back",
+  "summer",
+  "autumn",
+  "frontback",
+  "museum",
+  "PAINT"
+ ]
+}
