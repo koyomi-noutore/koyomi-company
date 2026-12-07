@@ -8,7 +8,7 @@ import google.auth.transport.requests as gar
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COST_LOG = os.path.join(ROOT, "cost_log.md")
-BUDGET_JPY = 5000          # Ichiro承認：2026-11-27 に3,000円、2026-12-04 に5,000円へ引き上げ
+BUDGET_JPY = 8500          # Ichiro承認：2026-11-27 に3,000円、12-04 に5,000円、12-07 に8,500円へ引き上げ
 USD_JPY = 150
 PRICE = {                  # 2026-11 時点の調べ（USD）
     "gemini-3-pro-image": 0.134,        # 1K/2K 1枚
