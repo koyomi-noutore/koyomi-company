@@ -35,9 +35,12 @@ else:
 ref = os.path.join(ROOT, plan["style_ref"])
 if not os.path.exists(ref):
     try:
-        req = urllib.request.Request(plan["style_url"], headers={"User-Agent": "meiga-lab/1.0"})
-        open(ref, "wb").write(urllib.request.urlopen(req, timeout=60).read())
-        Image.open(ref).verify()
+        import io, urllib.parse   # 名前に é などがあるURLも通るようにする。取れたときだけ保存する（空のファイルを残さない）
+        url = urllib.parse.quote(plan["style_url"], safe=":/?=&,()%")
+        req = urllib.request.Request(url, headers={"User-Agent": "meiga-lab/1.0"})
+        data = urllib.request.urlopen(req, timeout=60).read()
+        Image.open(io.BytesIO(data)).verify()
+        open(ref, "wb").write(data)
     except Exception as e:
         raise SystemExit(f"画風の手本 {plan['style_ref']} を取れませんでした（{e}）。Ichiroに本物の絵の画像を添付してもらい、"
                          f"そのパスに置いてから、もう一度実行してください。")
