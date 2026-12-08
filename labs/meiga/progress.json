@@ -7,39 +7,82 @@
  },
  "ichiro_tasks": [
   {
-   "id": "T7",
-   "what": "Fish Audio の API キーとクレジットを用意",
-   "detail": "環境変数 FISH_AUDIO_API_KEY を設定（こよみ先生で設定済みなら不要）。API はサブスクと別の前払いクレジット。9本で約27円",
-   "due": "次の制作の前",
-   "pri": "高"
-  },
-  {
    "id": "T4",
    "what": "本番側で制作コマンドを実行（1本＝1コマンド）",
    "detail": "python3 scripts/run_episode.py 回の名前。声（API・約3円）→本物の絵の取得→画像→チェック→動画まで自動。先に 09_sunflowers・10_kiss・11_venus・12_ambassadors。続けて 17〜21。作り直し待ちの 05・06・13〜16 は指示のあとで",
    "due": "なるべく早く",
-   "pri": "高"
+   "pri": "高",
+   "links": [
+    [
+     "本番の制作トークを開く",
+     "https://claude.ai/code/session_01RF3BnkKbQzioTEPT428LWg"
+    ]
+   ],
+   "copy": [
+    "python3 scripts/run_episode.py 09_sunflowers",
+    "python3 scripts/run_episode.py 10_kiss",
+    "python3 scripts/run_episode.py 11_venus",
+    "python3 scripts/run_episode.py 12_ambassadors"
+   ]
   },
   {
    "id": "T2",
    "what": "台本レビュー（新しい10本）",
    "detail": "22〜31。下の「レビュー待ちの台本」で読めます",
    "due": "なるべく早く",
-   "pri": "中"
+   "pri": "中",
+   "links": [
+    [
+     "台本を読む（このページの下）",
+     "#reviews"
+    ],
+    [
+     "感想を伝える：企画のトーク",
+     "https://claude.ai/code/session_01RF3Bnh8e26E634DqBnDrpY"
+    ]
+   ]
   },
   {
    "id": "T5",
    "what": "動画レビュー（03・04）と声の撮り直しの判断（05・07・08・15・16）",
    "detail": "03 神奈川沖浪裏・04 叫びは作り直し済み。撮り直しの候補はミス台帳の残件",
    "due": "12/08",
-   "pri": "中"
+   "pri": "中",
+   "links": [
+    [
+     "03 神奈川沖浪裏の動画",
+     "https://github.com/koyomi-noutore/koyomi-company/blob/claude/sharp-franklin-0h3fvz/labs/meiga/out/episodes/03_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F.mp4"
+    ],
+    [
+     "04 叫びの動画",
+     "https://github.com/koyomi-noutore/koyomi-company/blob/claude/sharp-franklin-0h3fvz/labs/meiga/out/episodes/04_%E5%8F%AB%E3%81%B3.mp4"
+    ],
+    [
+     "撮り直し候補（ミス台帳）",
+     "https://github.com/koyomi-noutore/koyomi-company/blob/claude/sharp-franklin-0h3fvz/labs/meiga/knowledge/mistake_log.md"
+    ],
+    [
+     "判断を伝える：企画のトーク",
+     "https://claude.ai/code/session_01RF3Bnh8e26E634DqBnDrpY"
+    ]
+   ]
   },
   {
    "id": "T6",
    "what": "長尺 第1弾：3案から1つ選ぶ＋4つの判断",
    "detail": "資料「名画チャンネル 長尺 第1弾 方針と企画案」に3案（北斎・フェルメール・ゴッホ）の章ごとの中身を追加",
    "due": "12/08",
-   "pri": "中"
+   "pri": "中",
+   "links": [
+    [
+     "資料：長尺 第1弾 方針と企画案",
+     "https://claude.ai/artifact/RDyt7Wj7NPSaERVdP6nQea"
+    ],
+    [
+     "判断を伝える：企画のトーク",
+     "https://claude.ai/code/session_01RF3Bnh8e26E634DqBnDrpY"
+    ]
+   ]
   }
  ],
  "claude_tasks": [
@@ -438,6 +481,7 @@
  ],
  "review_doc": "docs/scripts_v18_new10.md",
  "log": [
+  "12-09 進行表：あなたのタスクから、使う資料・動画・トークへ飛べるようにした。キーは設定済みなので T7 を外した",
   "12-09 進行表を変更：声はAPIで自動になったので「声・画像・動画」を「制作（1コマンド）」にまとめた",
   "12-08 05〜08・13〜16を一括実行。07は動画まで完成。05・06・13〜16は似た絵の検査で止め、08は1本の上限で止め（計2,900円）",
   "12-08 Fish Audio をサブスクから API に切り替え。声は make_voice.py で自動（1本約3円、上限500円）",
@@ -456,5 +500,9 @@
  "artifact": {
   "slug": "e2a7a233-8808-4c41-8adc-1fc504f3c7db",
   "url": "https://claude.ai/artifact/UzKeqLpFkrAsap6onAGFbg"
+ },
+ "talks": {
+  "plan": "https://claude.ai/code/session_01RF3Bnh8e26E634DqBnDrpY",
+  "prod": "https://claude.ai/code/session_01RF3BnkKbQzioTEPT428LWg"
  }
 }
