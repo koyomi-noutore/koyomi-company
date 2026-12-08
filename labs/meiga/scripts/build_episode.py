@@ -10,7 +10,7 @@ import os, sys, json, re
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import bgm, karaoke as K, fishvoice as F
+import bgm, karaoke as K, fishvoice as F, hook_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -74,10 +74,12 @@ def grade(im, i):   # フックの予告編カットだけ：事件ものの色
 
 def big_text(im, pop=1.0):
     im = im.convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    f = ImageFont.truetype(SANS, 96); fk = ImageFont.truetype(SANS, int(170 * pop)); y = 110
-    for t in P["hook"]["text"]:
-        d.text((W // 2, y + 60), t, font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0, 255)); y += 120
-    d.text((W // 2, y + 100), P["hook"]["red"], font=fk, fill=(255, 45, 40, 255), anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0, 255))
+    y = 110   # 文字の大きさは hook_text.py（画面の幅に収める。12-08）
+    for t, size, red in hook_text.layout(P["hook"]):
+        if not red:
+            d.text((W // 2, y + 60), t, font=ImageFont.truetype(SANS, size), fill=(255, 255, 255, 255), anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0, 255)); y += 120
+        else:
+            d.text((W // 2, y + 100), t, font=ImageFont.truetype(SANS, hook_text.fit(t, int(size * pop))), fill=(255, 45, 40, 255), anchor="mm", stroke_width=14, stroke_fill=(0, 0, 0, 255)); y += size + 20
     im.alpha_composite(lay); return im.convert("RGB")
 
 # ---- 声を切り分ける ----

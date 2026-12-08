@@ -6,7 +6,7 @@
   4. 絵どうしの似ている度合い（0〜1）：0.85以上は「同じ絵」→ どこにも使えない（作り直し）。
      隣り合う区間は 0.70 未満にする。
   5. 絵ごとに camera（引き・中・寄り・見上げ・見下ろし）を必ず書く。同じ場面（同じマスターから続く絵）が
-     同じカメラで続いたら止める。編集（base）で作った絵を、元の絵と隣に並べない。
+     編集（base）は使わない（12-08 V-13：編集した絵は必ず0.85以上になり、4で使えなくなる）。
 使い方: python3 scripts/check_visuals.py 03_wave          （絵ができた後：全部調べる）
         python3 scripts/check_visuals.py 03_wave --plan   （お金を使う前：計画だけ調べる。make_images.py が最初に呼ぶ）
 """
@@ -43,6 +43,9 @@ def plan_rules(ep, seg):
         return root(up, n + 1) if up and n < 10 else k
     for k, s in shots.items():
         if s.get("camera") not in CAMERAS: ng.append(f"絵 {k} に camera（{'・'.join(sorted(CAMERAS))}）が書かれていない")
+        # V-13（12-08）：編集（base）は構図をそのまま残すので、必ず「ほぼ同じ絵（0.85以上）」になり V-5 で使えない
+        if s.get("base") and not s.get("crop"):
+            ng.append(f"絵 {k} が編集（base: {s['base']}）で作る計画 → 編集は使わない。refs にして新しく描く（場面の説明も prompt に書く）")
     for i in range(1, len(seg)):
         a, b = seg[i - 1][1], seg[i][1]
         if "PAINT" in (a, b) or a not in shots or b not in shots: continue

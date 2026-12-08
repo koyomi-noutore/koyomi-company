@@ -63,9 +63,16 @@ CAM_EN = {"引き": "Camera: wide shot, the whole place visible.", "中": "Camer
           "寄り": "Camera: close-up, the subject fills the frame.", "見上げ": "Camera: low angle looking up.",
           "見下ろし": "Camera: high angle looking down."}
 
-def gen(s, p, extra=""):
+SHOTS = {x["key"]: x for x in plan["shots"]}
+
+def gen(s, p, extra="", fresh=False):
     k = s["key"]; extra = CAM_EN.get(s.get("camera"), "") + " " + extra
-    if s.get("base"):           # 編集：時間・天気・状態を大きく変えるときだけ（構図は同じになるので、元の絵と隣に並べない）
+    if fresh:                   # 作り直し（12-08 V-13）：元の絵・参考の絵を渡さず、画風の手本だけで新しく描く。
+        # 渡した絵の構図がそのまま写るのが「似すぎ」の原因。同じ絵を渡したままでは何度やっても似る。
+        scene = SHOTS[s["base"]]["prompt"] + " Now: " if s.get("base") else ""
+        V.image("STYLE (most important): the reference image is only the style sample; do not copy its composition. " + STYLE
+                + " " + DIFF + extra + scene + s["prompt"], p, refs=[ref], size="2K", what=f"{TAG} {k} 作り直し")
+    elif s.get("base"):           # 編集：時間・天気・状態を大きく変えるときだけ（構図は同じになるので、元の絵と隣に並べない）
         V.image(KEEP + s["prompt"] + " " + extra + STYLE, p, refs=[path(s["base"])], size="2K", ref_side=2048,
                 what=f"{TAG} {k} 編集")
     else:                       # 新しく描く（refs は人物・場所をそろえるための参考）
@@ -97,7 +104,7 @@ for s in plan["shots"]:
     if twin:                    # ほぼ同じ絵ができた → 1回だけ作り直す（2026-12-04 の決まり）
         print(f"{k} が {twin} とほぼ同じなので作り直します")
         os.replace(p, p + ".same.png")
-        gen(s, p, f"The previous attempt looked almost the same as another shot ({twin}); change the camera distance, angle and framing strongly. ")
+        gen(s, p, "Draw a completely new composition with a different viewpoint, distance and arrangement. ", fresh=True)
         if too_similar(k, p): print(f"注意：{k} はまだ {twin} に似ています。一覧で確認してください")
 
 # リポジトリに入れる版（JPEG）と一覧

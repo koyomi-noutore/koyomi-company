@@ -7,6 +7,8 @@
 - 動画：plans/<回>_edit.json（build_episode.py）→ out/episodes/<題>.mp4
 """
 import os, sys, json, re, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hook_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ep = sys.argv[1].replace("plans/", "").replace(".json", "").replace("_edit", "")
@@ -24,6 +26,7 @@ def check():
     n = len([l for l in body.split("\n") if l.strip()]) - 1
     unused = sorted(shots - used)
     ok = not miss and n == len(P["body"])
+    for m in hook_text.problems(P["hook"]): print(f"{ep}: {m}"); ok = False   # V-12
     if not os.path.exists(os.path.join(ROOT, "assets", "voice", P["voice"])):
         if "--check" in sys.argv: print(f"{ep}: 声がまだ無い（本番で make_voice.py が作る）")
         else: subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make_voice.py"), ep], check=True, cwd=ROOT)
