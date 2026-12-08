@@ -1,6 +1,7 @@
 """1回分を1コマンドで：絵を作る → 動画を作る。2026-12-04。
 使い方:  python3 scripts/run_episode.py 03_wave
          python3 scripts/run_episode.py 03_wave --check   （絵と台本の対応だけ確かめる。費用なし）
+- 声：assets/voice/<番号>.mp3 が無ければ make_voice.py で作る（Fish Audio API・約3円）
 - 絵：plans/<回>.json（make_images.py。できている絵は作り直さない）
 - 確認：check_visuals.py（同じ絵の繰り返し・似すぎ・長すぎを数字で調べ、合わなければ止める）
 - 動画：plans/<回>_edit.json（build_episode.py）→ out/episodes/<題>.mp4
@@ -22,7 +23,10 @@ def check():
     body = re.search(r"## " + P["script_no"] + r" .*?\n(.*?)(?=\n## |\Z)", doc, re.S).group(1)
     n = len([l for l in body.split("\n") if l.strip()]) - 1
     unused = sorted(shots - used)
-    ok = not miss and n == len(P["body"]) and os.path.exists(os.path.join(ROOT, "assets", "voice", P["voice"]))
+    ok = not miss and n == len(P["body"])
+    if not os.path.exists(os.path.join(ROOT, "assets", "voice", P["voice"])):
+        if "--check" in sys.argv: print(f"{ep}: 声がまだ無い（本番で make_voice.py が作る）")
+        else: subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make_voice.py"), ep], check=True, cwd=ROOT)
     print(f"{ep}: 絵{len(shots)}枚 本編{n}文/割り当て{len(P['body'])} 足りない絵{miss or 'なし'} 使わない絵{unused or 'なし'} → {'OK' if ok else 'NG'}")
     return ok
 
