@@ -23,15 +23,21 @@ def scripts():
 CLS = {"済": "done", "作業中": "doing", "待ち": "you", "未": "todo"}
 LABEL = {"済": "済", "作業中": "作業中", "待ち": "あなたの番", "未": ""}
 
+def links(t):
+    """タスクに使う資料・動画・トークへのボタンと、コピーできるコマンド。"""
+    a = "".join(f'<a class="go" href="{E(u)}"' + ('' if u.startswith('#') else ' target="_blank" rel="noopener"') + f'>{E(l)} →</a>' for l, u in t.get("links", []))
+    c = "".join(f'<button class="cp" data-c="{E(x)}"><code>{E(x)}</code><span>コピー</span></button>' for x in t.get("copy", []))
+    return (f'<div class="gos">{a}</div>' if a else "") + (f'<div class="cps">{c}</div>' if c else "")
+
 tasks = "".join(f"""<li class="task"><span class="pri p{E(t['pri'])}">{E(t['pri'])}</span><div><b>{E(t['id'])}　{E(t['what'])}</b>
-<p>{E(t['detail'])}</p><p class="due">期限：{E(t['due'])}</p></div></li>""" for t in P["ichiro_tasks"])
+<p>{E(t['detail'])}</p><p class="due">期限：{E(t['due'])}</p>{links(t)}</div></li>""" for t in P["ichiro_tasks"])
 head_row = "".join(f"<th>{E(s)}</th>" for s in P["stages"])
 rows = "".join("<tr><td class='ep'><b>{}</b> {}</td>{}<td class='note'>{}</td></tr>".format(
     E(e["no"]), E(e["title"]),
     "".join(f"<td class='c {CLS[s]}' data-s='{E(st)}'><span>{LABEL[s]}</span></td>" for s, st in zip(e["s"], P["stages"])),
     E(e["note"])) for e in P["episodes"])
 cnt = {CLS[k]: sum(e["s"].count(k) for e in P["episodes"]) for k in CLS}
-done_eps = sum(1 for e in P["episodes"] if e["s"][5] == "済")
+done_eps = sum(1 for e in P["episodes"] if e["s"][3] == "済")
 sc = scripts()
 reviews = "".join(f"""<details><summary><b>{E(no)}</b>　{E(t)}</summary>
 <p class="disc">発見：{E(d)}</p><div class="voice">{''.join('<p>' + E(l) + '</p>' if l.strip() else '<p class="gap"></p>' for l in ls)}</div></details>""" for no, t, d, ls in sc)
@@ -61,6 +67,9 @@ page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name
 .task{{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}}.task p{{font-size:15px;color:var(--mut)}}.task .due{{color:var(--ink);font-size:14px}}
 .pri{{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--gs);color:var(--g)}}.p高{{background:var(--r);color:#fff}}
 @media(max-width:760px){{.top{{grid-template-columns:1fr}}}}</style>
+<style>.gos{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}.go{{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--g);color:var(--g);text-decoration:none;font-size:14px;font-weight:700}}.go:hover{{background:var(--gs)}}
+.cps{{display:grid;gap:4px;margin-top:8px}}.cp{{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:36px}}.cp code{{font-size:13px;overflow-wrap:anywhere}}.cp span{{flex:none;font-size:12px;color:var(--g)}}</style>
+<script>document.addEventListener("click",async e=>{{const b=e.target.closest(".cp");if(!b)return;try{{await navigator.clipboard.writeText(b.dataset.c);b.querySelector("span").textContent="コピーしました"}}catch(_){{const r=document.createRange();r.selectNodeContents(b.querySelector("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.querySelector("span").textContent="選択しました"}}}});</script>
 <section class="band top"><div><h1>名画ショート 進行表</h1><p class="mut">更新：{E(P['updated'])}　Claudeが更新します（見るだけのページ）</p>
 <p style="margin-top:22px">あなたのタスク</p><div class="big">{len(P['ichiro_tasks'])}<span style="font-size:24px;color:var(--ink)"> 件</span></div>
 <p class="mut">工程で「あなたの番」：{cnt['you']}か所／完成 {done_eps} 本</p></div><ol class="tasks">{tasks}</ol></section>
@@ -74,7 +83,7 @@ page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name
 <div class="scroll"><table class="g"><thead><tr><th>回</th>{head_row}<th>メモ</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <style>details{{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}}summary{{cursor:pointer;padding:12px 14px;min-height:44px}}
 .disc{{margin:0 14px 8px;color:var(--g);font-weight:700}}.voice{{margin:0 14px 14px;padding:12px 14px;border-left:3px solid var(--g);font-size:16px;line-height:1.9}}.voice .gap{{height:.6em}}</style>
-<section class="band"><h2>レビュー待ちの台本（{len(sc)}本）</h2><p class="mut">声にする原稿そのものです（数字は読みやすいよう漢数字）。開いて読み、OK・直しをチャットで伝えてください。元の資料：{E(P['review_doc'])}</p>
+<section class="band" id="reviews"><h2>レビュー待ちの台本（{len(sc)}本）</h2><p class="mut">声にする原稿そのものです（数字は読みやすいよう漢数字）。開いて読み、OK・直しをチャットで伝えてください。元の資料：{E(P['review_doc'])}</p>
 <div style="margin-top:12px">{reviews}</div></section>
 <style>.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,3vw,40px)}}ul.l{{padding-left:1.2em;margin:0}}ul.l li{{margin:0 0 8px}}.tag{{font-size:13px;color:var(--g);border:1px solid var(--g);border-radius:20px;padding:1px 10px}}
 .meter{{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:8px 0}}.meter b{{display:block;height:100%;background:var(--g)}}</style>
