@@ -31,7 +31,7 @@ rows = "".join("<tr><td class='ep'><b>{}</b> {}</td>{}<td class='note'>{}</td></
     "".join(f"<td class='c {CLS[s]}' data-s='{E(st)}'><span>{LABEL[s]}</span></td>" for s, st in zip(e["s"], P["stages"])),
     E(e["note"])) for e in P["episodes"])
 cnt = {CLS[k]: sum(e["s"].count(k) for e in P["episodes"]) for k in CLS}
-done_eps = sum(1 for e in P["episodes"] if e["s"][5] == "済")
+done_eps = sum(1 for e in P["episodes"] if e["s"][3] == "済")
 sc = scripts()
 reviews = "".join(f"""<details><summary><b>{E(no)}</b>　{E(t)}</summary>
 <p class="disc">発見：{E(d)}</p><div class="voice">{''.join('<p>' + E(l) + '</p>' if l.strip() else '<p class="gap"></p>' for l in ls)}</div></details>""" for no, t, d, ls in sc)
