@@ -28,7 +28,15 @@ def check():
     unused = sorted(shots - used)
     ok = not miss and n == len(P["body"])
     for m in hook_text.problems(P["hook"]): print(f"{ep}: {m}"); ok = False   # V-12
+    hn = P.get("hook_new")
+    if hn and not os.path.exists(os.path.join(ROOT, "assets", "voice", hn["voice"])):
+        if "--check" in sys.argv: print(f"{ep}: フックの声がまだ無い（本番で make_voice.py --hook が作る）")
+        else: subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make_voice.py"), ep, "--hook"], check=True, cwd=ROOT)
     if not os.path.exists(os.path.join(ROOT, "assets", "voice", P["voice"])):
+        sys.path.insert(0, os.path.join(ROOT, "scripts")); from check_script import hook_mora, HOOK_MORA
+        hm = hook_mora((hn or {}).get("text") or [l for l in body.split("\n") if l.strip()][0])
+        if hm > HOOK_MORA:
+            sys.exit(f"{ep}: フックが{hm}拍で長すぎます（{HOOK_MORA}拍まで）。声を作る前に台本のフックを直してください。")
         if "--check" in sys.argv: print(f"{ep}: 声がまだ無い（本番で make_voice.py が作る）")
         else: subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make_voice.py"), ep], check=True, cwd=ROOT)
     print(f"{ep}: 絵{len(shots)}枚 本編{n}文/割り当て{len(P['body'])} 足りない絵{miss or 'なし'} 使わない絵{unused or 'なし'} → {'OK' if ok else 'NG'}")

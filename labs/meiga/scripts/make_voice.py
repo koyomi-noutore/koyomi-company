@@ -3,6 +3,7 @@
   python3 scripts/make_voice.py 09_sunflowers 10_kiss ...   （回のコード。plans/<回>_edit.json の voice に書き出す）
   python3 scripts/make_voice.py --all                       （声がまだ無い回を全部）
   python3 scripts/make_voice.py 09_sunflowers --dry          （費用の見積もりだけ。API は呼ばない）
+  python3 scripts/make_voice.py 03_wave --hook               （フックの声だけ：plans/<回>_edit.json の hook_new.text → assets/voice/<番号>_hook.mp3）
 決まり:
   - キーは環境変数 FISH_AUDIO_API_KEY からだけ読む。ログにも画面にも出さない。
   - 原稿は out/voice_scripts/<番号>_*.txt（Ichiroのレビューを通った「声の原稿」）。読み辞書 yomi.tsv を通してから渡す。
@@ -59,8 +60,37 @@ def secs(path):
     return float(r.stdout.strip() or 0)
 
 
+def speech_secs(path):
+    """前後の無音を除いた、声そのものの長さ（フックは3.05秒まで）。"""
+    sys.path.insert(0, os.path.join(ROOT, "scripts")); import numpy as np, fishvoice as F
+    x = F.load(path, 16000); on = np.where(np.abs(x) > 0.02 * np.abs(x).max())[0]
+    return (on[-1] - on[0]) / 16000
+
+
+def hook(ep, dry, force):
+    P = json.load(open(os.path.join(ROOT, "plans", ep + "_edit.json"), encoding="utf-8"))
+    hn = P.get("hook_new")
+    if not hn:
+        raise SystemExit(f"{ep}: plans/{ep}_edit.json に hook_new（新しいフックの文と声のファイル名）がありません")
+    out = os.path.join(ROOT, "assets", "voice", hn["voice"])
+    if os.path.exists(out) and not force:
+        print(f"{ep}: フックの声はもうあります（{hn['voice']}）"); return
+    text = to_tts(hn["text"]); jpy = len(text.encode()) * USD_PER_BYTE * JPY_PER_USD
+    if dry:
+        print(f"{ep}: フック「{hn['text']}」約{jpy:.2f}円（見積もり）"); return
+    tts(text, out)
+    with open(LEDGER, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"time": datetime.datetime.now().isoformat(timespec="seconds"), "ep": ep + ":hook",
+                            "chars": len(text), "bytes": len(text.encode()), "jpy": round(jpy, 2), "model": MODEL}, ensure_ascii=False) + "\n")
+    d = speech_secs(out)
+    print(f"{ep}: {hn['voice']} 声 {d:.2f}秒 {'OK' if d <= 3.05 else 'NG（3.05秒まで。文をさらに短くする）'}")
+
+
 def main(args):
     dry, force = "--dry" in args, "--force" in args
+    if "--hook" in args:
+        for ep in [a for a in args if not a.startswith("--")]: hook(ep, dry, force)
+        return
     eps = [a for a in args if not a.startswith("--")]
     if "--all" in args:
         eps = sorted(os.path.basename(p)[:-10] for p in glob.glob(os.path.join(ROOT, "plans", "*_edit.json")))

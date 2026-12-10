@@ -1,7 +1,7 @@
 """名画ショート1本を、場面画像＋本番の声から組み立てる（2026-12-04、モナ・リザ完成版の決まりをそのまま使う）。
 編集の計画は plans/<回>_edit.json に書く（このファイルは書き直さない）。
 - フック：本物の絵1.0秒 → 場面0.5秒×3 → 0.25秒×2 → 黒0.25秒 → 締め（3.25秒）→ 間 → 本編。曲S1y3、打撃音、吸い込み音、締めF2。
-  フックの声が長い回だけ、フック全体を同じ比率で少しのばす（形は変えない）。
+  フックはどの回もモナ・リザと完全に同じ長さ・曲（12-11）。声が3.05秒を超える回は止める（フックの声だけ作り直す）。
 - 本編：声は「一瞬重ねる」つなぎ（短い文のあとは0.15秒、（間）は0.3秒）。文ごとに画像を割り当て、ゆっくり寄る・引く。
 - 字幕B（白・強調は赤・案4の区切り）。本編のピアノR1は文の始まりに拍をそろえる。最後は本物の絵で止めてループ。
 使い方: python3 -I scripts/build_episode.py plans/02_starry_edit.json
@@ -85,9 +85,22 @@ def big_text(im, pop=1.0):
 # ---- 声を切り分ける ----
 v = F.load(os.path.join(ROOT, "assets", "voice", P["voice"]), SR)
 res, sents = F.align(v, SR, SENT)
+hn = P.get("hook_new")   # フックの声だけ録り直した回（12-11）：新しいフックの声＋もとの声の本編をつなぎ、切り分け直す
+if hn:
+    hv = F.load(os.path.join(ROOT, "assets", "voice", hn["voice"]), SR)
+    on = np.where(np.abs(hv) > 0.02 * np.abs(hv).max())[0]
+    hv = hv[max(0, on[0] - int(0.03 * SR)):on[-1] + int(0.08 * SR)]
+    v = np.concatenate([hv, np.zeros(int(0.5 * SR), np.float32), v[int(max(0, sents[1][0] - 0.05) * SR):]])
+    SENT[0] = hn["text"]
+    res, sents = F.align(v, SR, SENT)
 sp = np.concatenate([v[int(a * SR):int(b * SR)] for a, b in sents]); v = v * (0.11 / (np.sqrt((sp ** 2).mean()) + 1e-9))
 hook_end = 0.05 + (sents[0][1] - sents[0][0])
-k = max(1.0, (hook_end + 0.15) / 3.25)          # フックの声が長いときだけ、フック全体をのばす
+# 12-11 Ichiroの決定：フックの曲・テンポ・リズムは全回モナ・リザと完全に同じ（音のブランディング）。フックはのばさない。
+# 声が入りきらない回は止める → フックの声だけ短く作り直す（plans の hook_new）。RULEBOOK A-5
+if hook_end + 0.15 > 3.25 + 0.02:
+    sys.exit(f"{EP}: フックの声が {hook_end - 0.05:.2f}秒 で長すぎます（3.05秒まで）。フックの曲はのばせないので、"
+             "フックの文を20拍以内に短くし、フックの声だけ作り直してください（make_voice.py --hook）。")
+k = 1.0
 HIT = 6.5 * B * k; D = 0.75; HOOK = HIT + 0.75 + D
 hc = P["hook"]["cuts"]
 CUTS = [(0, 2 * B * k, "PAINT"), (2 * B * k, 3 * B * k, hc[0]), (3 * B * k, 4 * B * k, hc[1]), (4 * B * k, 5 * B * k, hc[2]),
@@ -161,8 +174,6 @@ n = int(T * SR); a = np.zeros(n, np.float32); hookv = np.zeros(n, np.float32); b
 for j, (s0, s1) in enumerate(sents):
     put(hookv if j == 0 else bodyv, v[int(max(0, s0 - 0.04) * SR):int((s1 + 0.12) * SR)], s0 - 0.04 + place[j])
 cut_beats = [c[0] / (B * k) for c in CUTS if c[2] not in ("PAINT", "PAINT2")]
-# 12-11 直し：以前は曲の音そのものを引きのばしていたため、テンポと一緒に音の高さも下がり、締めの「ジャン」と調がずれていた。
-# 今はテンポだけを遅くして鳴らし直す（音の高さはモナ・リザと同じ）
 hm = bgm.hook_music("S1y3", cut_beats, HIT / (B * k), HIT, stretch=k)
 put(a, bgm.duck(norm(hm[:int(HIT * SR)], 0.30), hookv[:int(HIT * SR)], 0.3), 0)
 for s0, _, key in CUTS[1:6]: put(a, bgm.hit(0.7, 0.45), s0)

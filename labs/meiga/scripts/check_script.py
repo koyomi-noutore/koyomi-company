@@ -4,6 +4,14 @@
 各回の「### 声の原稿」の ``` の中（なければその回の本文）を調べる。NG が1つでもあれば終了コード1。
 目で見る決まり（発見を1つに絞る・起伏・直訳しない など）は、このあと RULEBOOK の目視の欄で確かめる。
 """
+HOOK_MORA = 20   # 12-11：モナ・リザのフック「モナ・リザを有名にしたのは、泥棒です。」と同じ20拍まで
+
+def hook_mora(t):
+    import pyopenjtalk
+    k = pyopenjtalk.g2p(t, kana=True)
+    for ch in "、。？！ャュョァィゥェォ": k = k.replace(ch, "")
+    return len(k)
+
 import re, sys
 
 CURRENCY = r"フラン(?!ス)|ポンド|ドル|ギルダー|クローネ|リラ|ユーロ|マルク|両(?!手|方|親|足|側|国)"
@@ -42,7 +50,8 @@ def check(no, title, lines, body):
         if plain not in re.sub(r"[・、　 ]", "", s_all) and not re.search(r"それが.*?です。?$", lines[-1]):
             ng.append(f"{no}: 作品名《{title}》を声で言っていない")
     if len(s_all) > 480: ng.append(f"{no}: 声の原稿が{len(s_all)}字（約450字・80秒まで）")
-    if len(hook) > 26: warn.append(f"{no}: フックが{len(hook)}字（目安15〜20字、26字まで）")
+    hm = hook_mora(hook)
+    if hm > HOOK_MORA: ng.append(f"{no}: フックが{hm}拍（{HOOK_MORA}拍まで。フックの曲はモナ・リザと同じ3.25秒で、声は3.05秒までしか入らない）")
     if "### 声の原稿" in body and "発見" not in body: warn.append(f"{no}: 「視聴者が持ち帰る発見」が書かれていない")
     return ng, warn
 
