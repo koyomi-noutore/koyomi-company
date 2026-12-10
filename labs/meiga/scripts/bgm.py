@@ -177,11 +177,11 @@ def piano(sec, start=0.0, seed=0, style="P1", bpm=120, grid=None):
     return x[s:s + int(sec * SR)].astype(np.float32)
 
 
-def _render(ev, program=0, gain="0.8", room="0.8", level="0.7"):
-    """(拍, ノート, 強さ, 長さ拍) の並びを、GMの音色で鳴らす。"""
+def _render(ev, program=0, gain="0.8", room="0.8", level="0.7", stretch=1.0):
+    """(拍, ノート, 強さ, 長さ拍) の並びを、GMの音色で鳴らす。stretch：テンポだけを遅くする倍率（音の高さは変えない。12-11）"""
     import mido, subprocess, tempfile, os, wave as _w
     tpb = 480; mid = mido.MidiFile(ticks_per_beat=tpb); tr = mido.MidiTrack(); mid.tracks.append(tr)
-    tr.append(mido.MetaMessage("set_tempo", tempo=500000))
+    tr.append(mido.MetaMessage("set_tempo", tempo=int(500000 * stretch)))
     progs = sorted({e[4] if len(e) > 4 else program for e in ev})
     for c, pg in enumerate(progs): tr.append(mido.Message("program_change", program=pg, channel=c))
     msgs = []
@@ -259,7 +259,7 @@ def hook_piano(cut_beats, hit_beat, sec):
     x = x[:int(sec * SR)]
     return np.pad(x, (0, max(0, int(sec * SR) - len(x)))).astype(np.float32)
 
-def hook_music(style, cut_beats, hit_beat, sec):
+def hook_music(style, cut_beats, hit_beat, sec, stretch=1.0):
     """フックの曲を5通り（2026-12-03）。どれも音の頭をカットの切り替わり（拍＝0.5秒）にそろえ、締め（hit_beat）へ向かう。
     S1 ピアノ高音（今の形）／S2 ピアノの刻み（R1の音色・だんだん細かく）／S3 弦のピチカート＋ピアノ（クラシック風）
     S4 ピアノ単音が半音ずつ上がる（不穏・静か）／S5 チェンバロ（ダ・ヴィンチの時代の古風な響き）"""
@@ -340,6 +340,6 @@ def hook_music(style, cut_beats, hit_beat, sec):
             ev.append((t, [lo - 12, lo, hi - 12 + 5, hi][k] if i else arp[k], 50 + 5 * i if k == 0 else 38 + 4 * i, 0.45, 6))
             t += 0.5 if t < cut_beats[-2] - 1e-6 else 0.25
         for b in cut_beats: ev.append((b, prog[cut_beats.index(b) % 6][0] - 24, 62, 0.8, 6))
-    x = _render(ev, room="0.6", level="0.5")
+    x = _render(ev, room="0.6", level="0.5", stretch=stretch)
     x = x[:int(sec * SR)]
     return np.pad(x, (0, max(0, int(sec * SR) - len(x)))).astype(np.float32)

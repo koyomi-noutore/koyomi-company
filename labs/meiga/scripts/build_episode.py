@@ -161,8 +161,9 @@ n = int(T * SR); a = np.zeros(n, np.float32); hookv = np.zeros(n, np.float32); b
 for j, (s0, s1) in enumerate(sents):
     put(hookv if j == 0 else bodyv, v[int(max(0, s0 - 0.04) * SR):int((s1 + 0.12) * SR)], s0 - 0.04 + place[j])
 cut_beats = [c[0] / (B * k) for c in CUTS if c[2] not in ("PAINT", "PAINT2")]
-hm = bgm.hook_music("S1y3", cut_beats, HIT / (B * k), 6.5 * B)
-if k > 1: hm = np.interp(np.linspace(0, len(hm) - 1, int(len(hm) * k)), np.arange(len(hm)), hm).astype(np.float32)
+# 12-11 直し：以前は曲の音そのものを引きのばしていたため、テンポと一緒に音の高さも下がり、締めの「ジャン」と調がずれていた。
+# 今はテンポだけを遅くして鳴らし直す（音の高さはモナ・リザと同じ）
+hm = bgm.hook_music("S1y3", cut_beats, HIT / (B * k), HIT, stretch=k)
 put(a, bgm.duck(norm(hm[:int(HIT * SR)], 0.30), hookv[:int(HIT * SR)], 0.3), 0)
 for s0, _, key in CUTS[1:6]: put(a, bgm.hit(0.7, 0.45), s0)
 put(a, bgm.suckback(0.75), HIT - 0.75)
