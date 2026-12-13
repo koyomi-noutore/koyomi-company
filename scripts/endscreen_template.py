@@ -43,6 +43,22 @@ SPEC = {
 }
 
 
+# 2026-12-13 CEO（週次定例）：登録の要素を入れる案。Studio の登録ボタンの最小（1920×1080 で直径約300px）が枠と重ならないように、
+# 2つの枠を少し小さく上へ（それでも動画の要素の最小＝画面の幅の3分の1 の 640px）、下の中央に登録の丸。CEO の確認の後に SPEC と入れ替える。
+SPEC_SUBSCRIBE = {
+ "frame": [1920, 1080],
+ "heading": {"box": [160, 24, 1760, 120], "text": "つづけて 頭の体操しませんか？", "size": 78},
+ "video_left": {"box": [200, 160, 840, 520], "studio": "動画（視聴者に最適）"},
+ "video_right": {"box": [1080, 160, 1720, 520], "studio": "再生リスト「間違い探し｜毎日の脳トレ」"},
+ "label_left": {"box": [200, 540, 840, 600], "text": "次のおすすめ"},
+ "label_right": {"box": [1080, 540, 1720, 600], "text": "ぜんぶまとめて"},
+ "subscribe": {"center": [960, 772], "diameter": 300, "studio": "チャンネル登録"},
+ "subscribe_label": {"box": [1140, 740, 1760, 810], "text": "← チャンネル登録はここ"},
+ "subtitle_zone": {"box": [120, 950, 1800, 1066], "note": "こよみ先生の声の字幕だけを置く。ほかの文字は置かない"},
+ "duration_sec": 20
+}
+
+
 def font_path():
     for p in FONTS:
         if Path(p).exists():
@@ -64,7 +80,7 @@ def theme_colors(season=None, theme=None):
     return pick(season=season, theme=theme)
 
 
-def draw(guide=False, bg=(236, 242, 248), ink=(30, 40, 60), dot=WHITE):
+def draw(guide=False, bg=(236, 242, 248), ink=(30, 40, 60), dot=WHITE, spec=None):
     """背景の絵（季節の色 bg・文字の色 ink・つぶの色 dot）。冬（winter_A）の既定値は assets/endscreen/endscreen_template.png と同じ。"""
     im = Image.new('RGB', (W, H), tuple(bg)); d = ImageDraw.Draw(im)
     random.seed(7)
@@ -72,24 +88,35 @@ def draw(guide=False, bg=(236, 242, 248), ink=(30, 40, 60), dot=WHITE):
         x, y = random.randint(0, W), random.randint(0, H); r = random.randint(2, 6)
         d.ellipse((x - r, y - r, x + r, y + r), fill=tuple(dot))
 
+    SP = spec or SPEC
+
     def tw(t, ft): b = d.textbbox((0, 0), t, font=ft); return b[2] - b[0], b
     # heading
-    t = SPEC['heading']['text']; ft = f(96); w, b = tw(t, ft)
-    x = (W - w) // 2 - b[0]; y = 60 - b[1]
+    t = SP['heading']['text']; ft = f(SP['heading'].get('size', 96)); w, b = tw(t, ft)
+    x = (W - w) // 2 - b[0]; y = SP['heading']['box'][1] + 10 - b[1]
     d.text((x, y), t, font=ft, fill=tuple(ink), stroke_width=8, stroke_fill=WHITE)
     # frames: slightly larger than element so element covers interior
     for k in ['video_left', 'video_right']:
-        x0, y0, x1, y1 = SPEC[k]['box']
+        x0, y0, x1, y1 = SP[k]['box']
         d.rounded_rectangle((x0 - 14, y0 - 14, x1 + 14, y1 + 14), radius=26, fill=YELLOW)
         d.rounded_rectangle((x0, y0, x1, y1), radius=10, fill=NAVY)
         if guide:
-            g = SPEC[k]['studio']; ft2 = f(34); w2, b2 = tw(g, ft2)
+            g = SP[k]['studio']; ft2 = f(34); w2, b2 = tw(g, ft2)
             d.text(((x0 + x1) // 2 - w2 // 2 - b2[0], (y0 + y1) // 2 - 20), g, font=ft2, fill=WHITE)
     for k in ['label_left', 'label_right']:
-        x0, y0, x1, y1 = SPEC[k]['box']; t = SPEC[k]['text']; ft = f(54); w, b = tw(t, ft)
+        x0, y0, x1, y1 = SP[k]['box']; t = SP[k]['text']; ft = f(54); w, b = tw(t, ft)
         d.text(((x0 + x1) // 2 - w // 2 - b[0], y0 + 8 - b[1]), t, font=ft, fill=tuple(ink))
-    if guide:   # 2026-12-01 CEO：登録の丸はなくした（Studio の登録ボタンが枠に重なるため）
-        x0, y0, x1, y1 = SPEC['subtitle_zone']['box']
+    if "subscribe" in SP:      # 2026-12-13 案：登録の丸（Studio の登録の要素がここを覆う）
+        (cx, cy), r = SP['subscribe']['center'], SP['subscribe']['diameter'] // 2
+        d.ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=(220, 20, 30))
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHITE)
+        if "subscribe_label" in SP:
+            x0, y0, x1, y1 = SP['subscribe_label']['box']; t = SP['subscribe_label']['text']; ft = f(48); w, b = tw(t, ft)
+            d.text((x0 - b[0], (y0 + y1) // 2 - (b[3] - b[1]) // 2 - b[1]), t, font=ft, fill=tuple(ink))
+        if guide:
+            ft2 = f(36); t = '登録（直径300）'; w2, b2 = tw(t, ft2); d.text((cx - w2 // 2 - b2[0], cy - 22), t, font=ft2, fill=(220, 20, 30))
+    if guide:   # 2026-12-01 CEO：登録の丸はなくした（Studio の登録ボタンが枠に重なるため）。2026-12-13 の案では下の中央に戻す
+        x0, y0, x1, y1 = SP['subtitle_zone']['box']
         for xx in range(x0, x1, 30): d.line((xx, y0, xx + 15, y0), fill=(120, 120, 120), width=3); d.line((xx, y1, xx + 15, y1), fill=(120, 120, 120), width=3)
         ft2 = f(40); t = '字幕のスペース（こよみ先生の声）'; w2, b2 = tw(t, ft2); d.text(((x0 + x1) // 2 - w2 // 2, y0 + 45), t, font=ft2, fill=(120, 120, 120))
     return im
