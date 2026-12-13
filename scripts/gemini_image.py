@@ -19,15 +19,18 @@ USAGE_LOG = os.environ.get("KOYOMI_IMAGE_USAGE_LOG")  # 例：outputs/<回>/imag
 
 
 def _log_usage(model, size, usage, batch=False, key=None):
-    """1回の呼び出しごとに、モデル・サイズ・トークン数を記録する（キーは書かない）。バッチは batch: true（約半額）。"""
-    if not USAGE_LOG:
-        return
+    """1回の呼び出しごとに、モデル・サイズ・トークン数を記録する（キーは書かない）。バッチは batch: true（約半額）。
+    2026-12-13：予算の計算のため、全部の呼び出しを logs/image_usage.jsonl にも書く（scripts/image_budget.py）。"""
     import datetime
     rec = {"time": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "model": model, "size": size,
            "prompt_tokens": usage.get("promptTokenCount"), "output_tokens": usage.get("candidatesTokenCount"),
            "total_tokens": usage.get("totalTokenCount")}
     if batch:
         rec.update(batch=True, key=key)
+    import image_budget
+    image_budget.log_central(rec)
+    if not USAGE_LOG:
+        return
     with open(USAGE_LOG, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
 
@@ -77,6 +80,8 @@ def generate_batch(jobs, model=DEFAULT_MODEL, poll=30, max_wait=6 * 3600, name="
     """急がない生成をまとめてバッチ（約半額）で頼む。jobs = {key: {"prompt", "images", "aspect", "size"}}。
     結果が出るまで待ち、{key: Image} を返す（失敗した key は入らない）。入力の絵は容量を抑えるため JPEG（品質95）で送る。
     Vertex のときは、同時4件ずつ Vertex で作る（無料クレジットを使うため）。"""
+    import image_budget
+    image_budget.check()   # 2026-12-13 CEO：画像の予算は月1万円（IMAGE_BUDGET_JPY）
     import time
     if use_vertex():
         from concurrent.futures import ThreadPoolExecutor
@@ -155,6 +160,8 @@ def _vertex_token(info):
 
 
 def generate_vertex(prompt, images=(), model=DEFAULT_MODEL, aspect="16:9", size="2K"):
+    import image_budget
+    image_budget.check()   # 2026-12-13 CEO：画像の予算は月1万円（IMAGE_BUDGET_JPY）。上限なら止める
     info = vertex_service_account()
     vmodel = VERTEX_MODEL_ALIAS.get(model, model)
     body = _request(prompt, images, aspect, size)
@@ -174,6 +181,8 @@ def generate_vertex(prompt, images=(), model=DEFAULT_MODEL, aspect="16:9", size=
 
 
 def generate(prompt, images=(), model=DEFAULT_MODEL, aspect="16:9", size="2K"):
+    import image_budget
+    image_budget.check()   # 2026-12-13 CEO：画像の予算は月1万円（IMAGE_BUDGET_JPY）
     if use_vertex():
         return generate_vertex(prompt, images, model, aspect, size)
     key = gemini_key()
