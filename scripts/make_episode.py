@@ -18,7 +18,7 @@
                               plan.json の images.batch が true なら、pictures（引数なし）も元の絵と描き直し(版1)をバッチで先に作る
   pictures retry <問> <版>      予備の描き直し（plan.json の retries）
   pictures compose|answers    貼り戻しだけ／answers.json だけ
-  voice [id ...]              声（Fish Audio）。声に渡す文が変わったセリフだけ作り直す。id を書くとそのセリフを作り直す
+  voice [id ...]              声（Fish Audio）。前に fix_ending・add_cta（5問目の答えのあとの登録の呼びかけ。2026-12-13）を自動で当てる。声に渡す文が変わったセリフだけ作り直す。id を書くとそのセリフを作り直す
   audio                       声・BGM・効果音を1本の WAV に（BGMと効果音はプログラムで合成したオリジナル）
   video                       動画（1920×1080, 30fps）を <回>/video.mp4 に書き出す。timeline.json も書く
   thumbnail                   サムネ（1280×720, 2MB未満）を <回>/thumbnail.jpg に
@@ -302,6 +302,10 @@ def run_step(ep, work, step, args):
         if _pl.get("screens", {}).get("ending_style") != "2026-12-01" and {"e1", "e2"} <= {x["id"] for x in _pl.get("lines", {}).get("ending", [])}:
             fix_ending.fix(ep)
             raise SystemExit("plan.json のエンディングを 2026-12-01 の形に直しました。もう一度 voice を実行してください（timeline を読み直すため）")
+        import add_cta      # 2026-12-13 CEO：5問目の答えのあとに登録の呼びかけ（約9.6秒）。まだなら plan.json（と description.md の目次）を直してから声を作る
+        if not add_cta.done(_pl):
+            add_cta.fix(ep)
+            raise SystemExit("plan.json に登録の呼びかけ（timeline.cta）を入れました（後ろをずらした）。もう一度 voice を実行してください（timeline を読み直すため）")
         voice(work, args)
     elif step == "audio":
         audio(work)
@@ -320,6 +324,8 @@ def run_step(ep, work, step, args):
         import ep_voice as V
         print(json.dumps(V.balance(), ensure_ascii=False))
     elif step == "all":
+        import add_cta      # 2026-12-13 CEO：登録の呼びかけ（timeline を読む前に入れる）
+        add_cta.fix(ep)
         font = setup(work)
         pictures(ep, work, [])
         voice(work, [])

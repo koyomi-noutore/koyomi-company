@@ -16,6 +16,9 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
   ⑥ 長尺のアップロードのときは、最後の20秒が終了画面の標準（endscreen_check.py：枠と丸の中が空・字幕は subtitle_zone の中・25秒以上。
      knowledge/endscreen.md、2026-11-30 CEO）。⑥もアップロードのときだけ（終了画面の標準より前に作った在庫の動画を、
      サムネの差し替え・タイトルの変更・予約（thumbnail・title・schedule）では止めない）
+  ⑩ 長尺のアップロードのときは、5問目の答えのあとの登録の呼びかけ（2026-12-13 CEO決定・scripts/cta.py）が入っている記録がある。
+     間違い探し＝plan.json の timeline.cta と screens.cta_style（scripts/add_cta.py）、文字クイズ・虫めがね＝timeline.json の cta_at と cta_style
+     （text_long.py・mushi_long.py の build が書く）。⑩もアップロードのときだけ（在庫のサムネ・タイトル・予約では止めない）
 ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
 
 使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
@@ -124,7 +127,35 @@ def check(folder, action="upload", thumb=None, short=False):
             P += diff_type_problems(folder)
             P += ending_problems(folder)
             P += cross_problems(folder)
+            P += cta_problems(folder)
     return P
+
+
+def cta_problems(folder):
+    """⑩ 登録の呼びかけ（2026-12-13 CEO決定）：長尺は5問目の答えのあとに約9秒、こよみ先生の声と字幕で入れる。作った仕組みが書く記録で確かめる。"""
+    import cta as C
+    folder = Path(folder)
+    tl = folder / "timeline.json"
+    if (folder / "plan.json").exists() and not (folder / "problem.json").exists():      # 間違い探し（make_episode）
+        P = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
+        cta = P.get("timeline", {}).get("cta")
+        if not cta or P.get("screens", {}).get("cta_style") != C.STYLE:
+            return ["⑩登録の呼びかけ：plan.json に timeline.cta（2026-12-13 の形）が無い（scripts/add_cta.py で入れて voice→audio→video を作り直す）"]
+        if not any(x.get("id", "").startswith("cta") for x in P.get("lines", {}).get("cta", [])):
+            return ["⑩登録の呼びかけ：plan.json の lines.cta に台詞が無い"]
+        if tl.exists():          # 動画を書き出した時の記録（ep_timeline.export）にも入っているか
+            T = json.loads(tl.read_text(encoding="utf-8"))
+            if not T.get("cta"):
+                return ["⑩登録の呼びかけ：timeline.json（書き出した動画の記録）に cta が無い（plan.json を直したあと video を作り直していない）"]
+        return []
+    if not tl.exists():
+        return ["⑩登録の呼びかけ：timeline.json が無い（呼びかけを確かめられない）"]
+    T = json.loads(tl.read_text(encoding="utf-8"))
+    if T.get("cta_at") is None or T.get("cta_style") != C.STYLE:
+        return ["⑩登録の呼びかけ：timeline.json に cta_at（2026-12-13 の形）が無い（text_long.py／mushi_long.py の build で作り直す）"]
+    if T.get("cta_sec", 0) < C.LONG_MIN - 0.05:
+        return [f"⑩登録の呼びかけ：{T.get('cta_sec')} 秒（{C.LONG_MIN} 秒以上）"]
+    return []
 
 
 def ending_problems(folder):
@@ -188,8 +219,10 @@ def diff_type_problems(folder):
 def endscreen_problems(folder):
     """⑥ 長尺の最後の20秒が終了画面の標準か（scripts/endscreen_check.py）。"""
     import endscreen_check as EC
+    import endscreen_template as ES
     ok, probs, _ = EC.check(folder)
-    return [] if ok else ["⑥" + x for x in probs]
+    probs = ([] if ok else probs) + ES.spec_problems()   # 2026-12-13 CEO：Studio の要素の配置（重ならない・範囲内・絵との差10px以内）
+    return ["⑥" + x for x in probs]
 
 
 def gate(folder, action="upload", thumb=None, short=False):

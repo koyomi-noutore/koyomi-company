@@ -570,15 +570,10 @@ def render_ending(t):
 
 
 def render_cta(t):
-    """登録のお願い（2026-11-14 CEO指示）：理由つき。画面に大きく「毎朝8時半に新しい問題が届きます」。先生は左下・字幕の横。"""
+    """登録の呼びかけ（2026-12-13 CEO決定：5問目の答えのあと・約9.6秒。scripts/cta.py・add_cta.py）。
+    画面は、うんちくと同じ通常の背景＋こよみ先生＋字幕だけ。字幕の位置のほかに大きな文字は出さない（古い「毎朝8時半…」の画面はやめた）。"""
     im = Image.new("RGB", (W, H), BG2)
-    d = ImageDraw.Draw(im)
-    leaves(d, t, n=10, seed=5)
-    for text, x, y, size, col, stroke in plan()["screens"].get("cta_texts", [
-            ["チャンネル登録 と ベル", 960, 260, 110, [180, 70, 40], 6],
-            ["毎朝8時半に 新しい問題が届きます", 960, 450, 84, [59, 47, 37], 0],
-            ["毎日の 頭の体操の習慣に", 960, 590, 72, [110, 84, 60], 0]]):
-        text_center(d, (x, y), text, size, fill=tc(col), stroke=stroke, stroke_fill=PANEL if stroke else None)
+    leaves(ImageDraw.Draw(im), t)
     draw_owl_and_sub(im, t, (W - OWL_SIZE - 40, H - OWL_SIZE - 30), (20, 1400, H - 24))
     return im
 

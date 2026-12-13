@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
+import cta as C                          # 登録の呼びかけ（2026-12-13 CEO決定。5問目の答えのあと）
 import endscreen_template as ES
 import mushimegane_shorts as M          # 先に読む（M が T.WORK を書きかえるので、あとで直す）
 import text_long as TL
@@ -68,6 +69,7 @@ def lines_of(P):
         L[f"break{int(k):02d}"] = tuple(br["line"])
     for j, ln in enumerate(P["ending"]["lines"]):
         L[f"end{j + 1}"] = tuple(ln)
+    L["cta"] = C.LONG       # 登録の呼びかけ（2026-12-13 CEO決定）
     return L
 
 
@@ -266,6 +268,19 @@ def build(folder):
         voices.append((w, at + 0.3, key, line))
         return dur
 
+    cta_after, cta_at = min(C.AFTER_Q, n), []
+
+    def add_cta():
+        """登録の呼びかけ（2026-12-13 CEO決定）：5問目の答えのあと。その回の背景＋こよみ先生＋字幕（吹き出し）だけ。ほかに大きな文字は出さない。"""
+        nonlocal t
+        d = say("cta", t)
+        ln = max(C.LONG_MIN, 0.3 + d + 0.7)
+        cta_at.append((round(t, 2), round(ln, 2)))
+        (s1, s2), sw = C.long_subs(), 0.3 + d * C.long_split()      # 字幕は1文ずつ（言葉の途中で改行しない）
+        for k in range(int(round(ln * 10))):
+            seq.append((TL.card_frame([], "smile", s1 if k / 10 < sw else s2, k / 10), 0.1))
+        t += int(round(ln * 10)) / 10
+
     d = say("open", 0.0)
     o_len = d + 0.9
     op = P["opening"]
@@ -274,6 +289,8 @@ def build(folder):
     t += int(o_len * 10) / 10
     chapters.append((0.0, "オープニング"))
     for i, Q in enumerate(Qs, 1):
+        if i == cta_after + 1:             # 5問目の答えのあと（ひと言のカードより前）に登録の呼びかけ
+            add_cta()
         pic = load_pic(folder, i)
         key = f"break{i:02d}"
         if key in V:
@@ -305,6 +322,8 @@ def build(folder):
         d = say(f"q{i:02d}_ans", t + 0.2)
         ln = 0.2 + d + 0.3 + 1.4
         seq.append((frame(i, n, Q, pic, "answer", sub=V[f"q{i:02d}_ans"][2][0], face="yay"), ln)); t += ln
+    if n == cta_after:                     # 問が5問以下の回は、最後の答えのあと
+        add_cta()
     ev["end_at"] = t
     TL.ENDING_AT[0] = t
     e0, at, texts = t, t, []
@@ -351,7 +370,8 @@ def build(folder):
     write_description(P, folder, chapters, total)
     make_thumbnail(P, folder)
     (folder / "timeline.json").write_text(json.dumps({"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
-                                                      "ending_style": "2026-12-01", "ending_start": round(e0, 2)},   # preflight ⑧
+                                                      "ending_style": "2026-12-01", "ending_start": round(e0, 2),   # preflight ⑧
+                                                      "cta_at": cta_at[0][0], "cta_sec": cta_at[0][1], "cta_after_q": cta_after, "cta_style": C.STYLE},   # preflight ⑩（2026-12-13）
                                                      ensure_ascii=False, indent=1), encoding="utf-8")
     return round(total, 1)
 

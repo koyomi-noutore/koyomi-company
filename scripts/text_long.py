@@ -8,7 +8,7 @@ scripts/text_shorts.py の声の手順（voice）・こよみ先生（owl）・�
 回のフォルダは outputs/YYYY-MM-DD_tlong_NNN。定義は <フォルダ>/problem.json（例：outputs/2026-11-25_tlong_001/problem.json）。
 
 画面（横1920×1080・30fps・季節の背景 scripts/season_theme.json）：
-  オープニング（5秒以内に1問目を予告・10秒以内に1問目）→ 各問「問題（声で出題）→ 考える時間（15秒前後。カウントダウンと効果音）→ 答え」→ エンディング（汎用の案内・登録のお願いは最後だけ）
+  オープニング（5秒以内に1問目を予告・10秒以内に1問目）→ 各問「問題（声で出題）→ 考える時間（15秒前後。カウントダウンと効果音）→ 答え」→（5問目の答えのあとに登録の呼びかけ。2026-12-13 CEO・scripts/cta.py）→ エンディング（汎用の案内）
   こよみ先生は左下の隅。声の字幕は先生の横の吹き出し（画面の高さの6%以上）。
 音：間違い探しと同じ BGM・効果音（ep_audio の部品。text_shorts.mix_audio と同じ鳴らし方）。
 """
@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
 import endscreen_template as ES
+import cta as C                                 # 登録の呼びかけ（2026-12-13 CEO決定。5問目の答えのあと）
 import text_shorts as T
 from season_pick import pick
 
@@ -95,11 +96,12 @@ def speaker(im, face, sub=None, one_line=False):
         sz = 68
         if one_line:      # 1行に収まる大きさがあれば、そちらにする（2行目に「に。」だけ残るのを避ける。漢字の回で使う）
             for z in range(68, 55, -4):
-                if d.textlength(sub, font=f(z)) <= x1 - x0 - 70:
+                if "\n" not in sub and d.textlength(sub, font=f(z)) <= x1 - x0 - 70:
                     sz = z; break
-        ls = T.wrap(d, sub, sz, x1 - x0 - 70)
+        wr = lambda z: [x for part in sub.split("\n") for x in T.wrap(d, part, z, x1 - x0 - 70)]   # 「\n」は改行の位置の指定（登録の呼びかけ。2026-12-13）
+        ls = wr(sz)
         while len(ls) > 2 and sz > 54:
-            sz -= 4; ls = T.wrap(d, sub, sz, x1 - x0 - 70)
+            sz -= 4; ls = wr(sz)
         y = (y0 + y1) / 2 - (len(ls) - 1) * sz * 0.62
         for l in ls:
             d.text((x0 + 35, y), l, font=f(sz), fill=TH["ink"], anchor="lm"); y += sz * 1.24
@@ -584,6 +586,7 @@ def lines_of(P):
         L[f"break{int(k):02d}"] = tuple(br["line"])
     for j, ln in enumerate(P["ending"]["lines"]):
         L[f"end{j + 1}"] = tuple(ln)
+    L["cta"] = C.LONG       # 登録の呼びかけ（2026-12-13 CEO決定）
     return L
 
 
@@ -902,6 +905,19 @@ def build(folder):
         voices.append((w, at + 0.3, key, line))
         return dur
 
+    cta_after, cta_at = min(C.AFTER_Q, n), []
+
+    def add_cta():
+        """登録の呼びかけ（2026-12-13 CEO決定）：5問目の答えのあと。その回の背景＋こよみ先生＋字幕（吹き出し）だけ。ほかに大きな文字は出さない。"""
+        nonlocal t
+        d = say("cta", t)
+        ln = max(C.LONG_MIN, 0.3 + d + 0.7)
+        cta_at.append((round(t, 2), round(ln, 2)))
+        (s1, s2), sw = C.long_subs(), 0.3 + d * C.long_split()      # 字幕は1文ずつ（言葉の途中で改行しない）
+        for k in range(int(round(ln * 10))):
+            seq.append((card_frame([], "smile", s1 if k / 10 < sw else s2, k / 10), 0.1))
+        t += int(round(ln * 10)) / 10
+
     # オープニング（5秒以内に1問目を予告）
     d = say("open", 0.0)
     o_len = d + 0.3 + 0.6
@@ -912,6 +928,8 @@ def build(folder):
     t += int(o_len * 10) / 10
     chapters.append((0.0, "オープニング"))
     for i, Q in enumerate(Qs, 1):
+        if i == cta_after + 1:             # 5問目の答えのあと（ひと言のカードより前）に登録の呼びかけ
+            add_cta()
         key = f"break{i:02d}"
         if key in V:                       # ひと言のカード（例：ここからは ふつう）
             d = say(key, t)
@@ -944,7 +962,9 @@ def build(folder):
             for k in range(1, 5):
                 seq.append((cross_frame(i, n, Q, 1, None, None, "smile", think=think, slide=k / 5), 0.1)); t += 0.1; ln -= 0.1
         seq.append((frame(i, n, Q, 1, None, V[f"q{i:02d}_ans"][2][0], "yay", think=think), ln)); t += ln
-    # エンディング（汎用の案内・登録のお願いは最後だけ）
+    if n == cta_after:                     # 問が5問以下の回は、最後の答えのあと
+        add_cta()
+    # エンディング（汎用の案内）
     ev["end_at"] = t
     ENDING_AT[0] = t
     e0, at = t, t
@@ -999,7 +1019,8 @@ def build(folder):
     write_description(P, folder, chapters, total)
     make_thumbnail(P, folder)
     tl = {"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
-          "ending_style": "2026-12-01", "ending_start": round(ENDING_AT[0], 2)}   # おつかれさまの画面なし・最後の答えのあとすぐ終了画面（preflight が確かめる）
+          "ending_style": "2026-12-01", "ending_start": round(ENDING_AT[0], 2),   # おつかれさまの画面なし・最後の答えのあとすぐ終了画面（preflight が確かめる）
+          "cta_at": cta_at[0][0], "cta_sec": cta_at[0][1], "cta_after_q": cta_after, "cta_style": C.STYLE}   # 登録の呼びかけ（preflight が確かめる。2026-12-13）
     if P["kind"] == "cross_long":       # 出題中のパネルの中心（preflight が画面の中心か確かめる。2026-12-04）
         tl["cross_panel"] = sorted({(x["q"], tuple(x["center"])) for x in CROSS_LOG})
     (folder / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")

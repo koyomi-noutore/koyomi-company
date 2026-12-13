@@ -7,6 +7,7 @@
 
 
 ## 【終了画面と予約 2026-12-13】CEO承認
+- **登録の呼びかけ（長尺）：5問目の答えのあと約8〜9秒、こよみ先生の声（scripts/cta.py の文。台詞に時刻を入れない）。字幕は字幕の位置だけ（ほかに大きな文字を出さない）。** text_long.py・mushi_long.py は build で入れて timeline.json に cta_at・cta_sec・cta_style を書く。間違い探しは scripts/add_cta.py で plan.json に入れる。preflight ⑩が確かめる。
 - **終了画面は登録の丸つき（knowledge/endscreen.md の「2026-12-13 確定」）。** これから作る長尺と、まだ公開していない長尺に入れる（公開済みは作り直さない）。preflight ⑥が Studio の要素の配置（重ならない・y141〜916・絵との差10px以内）と最後の20秒を確かめる。
 - **予約：予定表のとおりなら publishAt を API で入れてよい（その都度の許可は不要）。** 予定表と違う予約は事業部長を通して CEO の許可。入れた予約は logs/video_changes.md に1行ずつ。公開済みを非公開・限定公開・削除にするのは CEO の許可が必要。
 

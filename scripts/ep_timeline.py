@@ -17,7 +17,7 @@ CARD, SOLVE, ANSWER = _T["card"], _T["solve"], _T["answer"]
 GO_DELAY = _T.get("go_delay", 0.8)   # 札の読み上げのあと「どうぞ」までの秒（出題の頭から）。間を0.4秒以上とるため 1.3 にする（2026-11-18）
 HINT_AT, TEN_AT = _T.get("hint_at"), _T["ten_at"]      # 出題の頭からの秒。hint_at が null ならヒントなし（2026-11-07 CEO決定で標準はヒントなし）
 ANS_FIRST, ANS_STEP = _T["ans_first"], _T["ans_step"]
-CTA = tuple(_T["cta"]) if _T.get("cta") else None     # 登録のお願いの区切り（2026-11-14 CEO指示：1問目の答え合わせの直後）
+CTA = tuple(_T["cta"]) if _T.get("cta") else None     # 登録の呼びかけの区切り（2026-12-13 CEO決定：5問目の答えの直後・約9.6秒。scripts/add_cta.py が入れる）
 QUESTIONS = {q: {"scene": Q["scene"], "level": Q["level"], "go": Q["go"], "hint": Q.get("hint"),
                  "answers": [d["line"] for d in Q["diffs"]], "answers_intro": Q.get("answers_intro", "答えです。")}
              for q, Q in questions().items()}
@@ -139,7 +139,7 @@ def voice_problems():
             P.append(f"{lid}：1つのセリフに{n}文（1〜2文まで）")
         chars = len(re.sub(r"[\s、。！？!?「」・…ー]", "", vt))
         slot = t_end - t0
-        lim = MAX_CPS_CARD if lid.endswith("_card") else MAX_CPS
+        lim = MAX_CPS_CARD if lid.endswith("_card") or lid.startswith("cta") else MAX_CPS   # 登録の呼びかけも決まった文（声 8.6秒の実測。2026-12-13）
         if slot > 0 and chars / slot > lim:
             P.append(f"{lid}：枠 {slot:.1f}秒に{chars}字（{chars / slot:.1f}字/秒、上限{lim}）。枠を延ばすか文を減らす")
     return P
@@ -159,7 +159,7 @@ def readings_check(path):
 
 def export(path):
     """編集の設計（タイムライン）を JSON で書き出す（リポジトリに残す素材）。"""
-    data = {"total_sec": TOTAL, "fps": 30, "opening": OPENING, "rule": RULE, "unchiku": UNCHIKU, "ending": ENDING, "cta": CTA,
+    data = {"total_sec": TOTAL, "fps": 30, "opening": OPENING, "rule": RULE, "unchiku": UNCHIKU, "ending": ENDING, "cta": CTA, "cta_at": CTA[0] if CTA else None,
             "questions": {q: {"start": Q_START[q], "card": [Q_START[q], Q_START[q] + CARD],
                               "solve": [Q_START[q] + CARD, Q_START[q] + CARD + SOLVE],
                               "hint_at": None if HINT_AT is None else Q_START[q] + CARD + HINT_AT, "ten_sec_at": Q_START[q] + CARD + TEN_AT,

@@ -285,8 +285,12 @@ def numeric(out_dir, work):
     vj = work / "voice" / "voice.json"
     import ep_timeline as T
     problems += [f"読み・間：{p}" for p in T.readings_check(out / "readings_check.md")]
-    if T.CTA:
-        problems.append("timeline.cta がある（登録のお願いはエンディングだけ。2026-11-15）")
+    import add_cta as _AC   # 2026-12-13 CEO決定：5問目の答えのあとに登録の呼びかけ（timeline.cta・scripts/add_cta.py）
+    _pl = json.loads((Path(out) / "plan.json").read_text(encoding="utf-8"))
+    if not _AC.done(_pl):
+        problems.append("登録の呼びかけ（timeline.cta）が無い（2026-12-13 CEO決定。make_episode の voice が scripts/add_cta.py で入れる。preflight の upload が止める）")
+    elif abs(T.CTA[0] - _AC.cta_start(_pl["timeline"])) > 0.05:   # 5問目（または最後の問）の出題はずらしていないので、そのまま計算できる
+        problems.append(f"登録の呼びかけ {T.CTA} が5問目の答えの直後でない（2026-12-13 CEO決定）")
     if vj.exists():
         import ep_voice as V
         res = json.loads(vj.read_text(encoding="utf-8"))
@@ -324,6 +328,8 @@ def contact_sheet(out_dir, work, path, fontp=None):
     out, work = Path(out_dir), Path(work)
     times = [("オープニング", 8)] + [(f"第{q}問 答え", s + T.CARD + T.SOLVE + T.ANSWER - 0.5) for q, s in T.Q_START.items()]
     times += [("うんちく", T.UNCHIKU[0] + 20), ("エンディング", T.ENDING[0] + 10)]
+    if T.CTA:
+        times.append(("登録の呼びかけ", T.CTA[0] + 4))
     tiles = []
     for label, t in times:
         f = work / f"sheet_{t:.1f}.png"
