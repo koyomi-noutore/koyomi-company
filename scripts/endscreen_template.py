@@ -31,7 +31,29 @@ NAVY = (40, 52, 75)             # 枠の中（要素で隠れる）
 YELLOW = (255, 214, 0)
 RED = (220, 20, 30)
 WHITE = (255, 255, 255)
+# 2026-12-13 CEO承認：登録の丸つきの終了画面（全種類の長尺で共通）。事業部長が Studio で実測した要素の位置（studio_elements）も持つ。
 SPEC = {
+ "frame": [1920, 1080],
+ "version": "2026-12-13",
+ "heading": {"box": [160, 24, 1760, 120], "text": "つづけて 頭の体操しませんか？", "size": 78},
+ "video_left": {"box": [200, 160, 840, 520], "studio": "動画（視聴者に最適）"},
+ "video_right": {"box": [1080, 160, 1720, 520], "studio": "再生リスト「間違い探し｜毎日の脳トレ」"},
+ "label_left": {"box": [200, 540, 840, 600], "text": "次のおすすめ"},
+ "label_right": {"box": [1080, 540, 1720, 600], "text": "ぜんぶまとめて"},
+ "subscribe": {"center": [960, 762], "diameter": 300, "ring": 14, "studio": "チャンネル登録"},
+ "subscribe_label": {"box": [1140, 730, 1760, 800], "text": "← チャンネル登録はここ"},
+ "subtitle_zone": {"box": [120, 940, 1800, 1066], "note": "こよみ先生の声の字幕だけを置く。ほかの文字は置かない"},
+ "duration_sec": 20,
+ "studio_area": {"box": [45, 141, 1875, 916], "note": "Studio で要素を置ける範囲（1080p で実測）"},
+ "studio_min": {"video": [619, 349], "playlist": [619, 349], "subscribe": 296},
+ "studio_elements": {
+  "video_left": {"kind": "video", "x": 210, "y": 166, "w": 619, "h": 349, "studio": "動画（視聴者に最適）"},
+  "video_right": {"kind": "playlist", "x": 1090, "y": 166, "w": 619, "h": 349, "studio": "再生リスト「間違い探し｜毎日の脳トレ」"},
+  "subscribe": {"kind": "subscribe", "x": 812, "y": 614, "w": 296, "h": 296, "studio": "チャンネル登録"}
+ }
+}
+SPEC_SUBSCRIBE = SPEC     # 12/13 の案（確定）と同じ
+SPEC_OLD_20261201 = {      # 12/1 改定の形（登録の丸なし。公開済みの動画の確認用に残す）
  "frame": [1920, 1080],
  "heading": {"box": [160, 50, 1760, 190], "text": "つづけて 頭の体操しませんか？"},
  "video_left": {"box": [150, 230, 870, 635], "studio": "動画（視聴者に最適）"},
@@ -43,20 +65,42 @@ SPEC = {
 }
 
 
-# 2026-12-13 CEO（週次定例）：登録の要素を入れる案。Studio の登録ボタンの最小（1920×1080 で直径約300px）が枠と重ならないように、
-# 2つの枠を少し小さく上へ（それでも動画の要素の最小＝画面の幅の3分の1 の 640px）、下の中央に登録の丸。CEO の確認の後に SPEC と入れ替える。
-SPEC_SUBSCRIBE = {
- "frame": [1920, 1080],
- "heading": {"box": [160, 24, 1760, 120], "text": "つづけて 頭の体操しませんか？", "size": 78},
- "video_left": {"box": [200, 160, 840, 520], "studio": "動画（視聴者に最適）"},
- "video_right": {"box": [1080, 160, 1720, 520], "studio": "再生リスト「間違い探し｜毎日の脳トレ」"},
- "label_left": {"box": [200, 540, 840, 600], "text": "次のおすすめ"},
- "label_right": {"box": [1080, 540, 1720, 600], "text": "ぜんぶまとめて"},
- "subscribe": {"center": [960, 772], "diameter": 300, "studio": "チャンネル登録"},
- "subscribe_label": {"box": [1140, 740, 1760, 810], "text": "← チャンネル登録はここ"},
- "subtitle_zone": {"box": [120, 950, 1800, 1066], "note": "こよみ先生の声の字幕だけを置く。ほかの文字は置かない"},
- "duration_sec": 20
-}
+def spec_problems(spec=None):
+    """Studio の要素の配置の確認（2026-12-13 CEO）：①要素どうしが重ならない ②置ける範囲（縦141〜916）からはみ出さない
+    ③最小の大きさ以上 ④絵（枠・赤い輪）と要素の位置（中心）の差が10px以内。問題のリストを返す。"""
+    S = spec or SPEC
+    out = []
+    el = S.get("studio_elements")
+    if not el:
+        return ["終了画面：studio_elements（Studio の要素の位置）が無い"]
+    ax0, ay0, ax1, ay1 = S["studio_area"]["box"]
+    boxes = {k: (e["x"], e["y"], e["x"] + e["w"], e["y"] + e["h"]) for k, e in el.items()}
+    for k, (x0, y0, x1, y1) in boxes.items():
+        if x0 < ax0 or y0 < ay0 or x1 > ax1 or y1 > ay1:
+            out.append(f"終了画面：{k} の要素 {boxes[k]} が置ける範囲 {S['studio_area']['box']} からはみ出す")
+        mn = S["studio_min"][el[k]["kind"]]
+        mw, mh = (mn, mn) if isinstance(mn, (int, float)) else mn
+        if el[k]["w"] < mw or el[k]["h"] < mh:
+            out.append(f"終了画面：{k} の要素が最小の大きさ（{mw}×{mh}）より小さい")
+    ks = list(boxes)
+    for i in range(len(ks)):
+        for j in range(i + 1, len(ks)):
+            a, b = boxes[ks[i]], boxes[ks[j]]
+            if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                out.append(f"終了画面：{ks[i]} と {ks[j]} の要素が重なる")
+    for k in ("video_left", "video_right"):
+        x0, y0, x1, y1 = S[k]["box"]; b = boxes[k]
+        dx, dy = abs((x0 + x1) / 2 - (b[0] + b[2]) / 2), abs((y0 + y1) / 2 - (b[1] + b[3]) / 2)
+        if dx > 10 or dy > 10:
+            out.append(f"終了画面：{k} の枠の絵と要素の中心が {dx:.0f}, {dy:.0f}px ずれる（10px以内）")
+    (cx, cy), b = S["subscribe"]["center"], boxes["subscribe"]
+    dx, dy = abs(cx - (b[0] + b[2]) / 2), abs(cy - (b[1] + b[3]) / 2)
+    if dx > 10 or dy > 10:
+        out.append(f"終了画面：赤い輪と登録の要素の中心が {dx:.0f}, {dy:.0f}px ずれる（10px以内）")
+    r_out = S["subscribe"]["diameter"] / 2 + S["subscribe"].get("ring", 14)
+    if cy + r_out > 1080 or cy - r_out < 0:
+        out.append("終了画面：赤い輪が画面からはみ出す")
+    return out
 
 
 def font_path():
@@ -108,7 +152,8 @@ def draw(guide=False, bg=(236, 242, 248), ink=(30, 40, 60), dot=WHITE, spec=None
         d.text(((x0 + x1) // 2 - w // 2 - b[0], y0 + 8 - b[1]), t, font=ft, fill=tuple(ink))
     if "subscribe" in SP:      # 2026-12-13 案：登録の丸（Studio の登録の要素がここを覆う）
         (cx, cy), r = SP['subscribe']['center'], SP['subscribe']['diameter'] // 2
-        d.ellipse((cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14), fill=(220, 20, 30))
+        rw = SP['subscribe'].get('ring', 14)
+        d.ellipse((cx - r - rw, cy - r - rw, cx + r + rw, cy + r + rw), fill=(220, 20, 30))
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHITE)
         if "subscribe_label" in SP:
             x0, y0, x1, y1 = SP['subscribe_label']['box']; t = SP['subscribe_label']['text']; ft = f(48); w, b = tw(t, ft)
@@ -214,3 +259,5 @@ if __name__ == "__main__":
     draw(**kw).save('endscreen_template.png')
     draw(True, **kw).save('endscreen_guide.png')
     json.dump(SPEC, open('endscreen_spec.json', 'w'), ensure_ascii=False, indent=1)
+    pr = spec_problems()
+    print("配置の確認：" + ("合格" if not pr else "不合格\n  " + "\n  ".join(pr)))

@@ -1,4 +1,4 @@
-"""終了画面の確認（knowledge/endscreen.md。2026-11-30 CEO：長尺の最後の20秒は終了画面の標準）。数値だけで確かめる（画像は見ない）。
+"""終了画面の確認（knowledge/endscreen.md。2026-11-30 CEO：長尺の最後の20秒は終了画面の標準。2026-12-13 CEO承認：登録の丸つきの形）。数値だけで確かめる（画像は見ない）。
 
 video.mp4 の最後の20秒から数コマ取り（ffmpeg -loglevel error）、季節の背景（scripts/endscreen_template.py で作り直したもの）と比べる：
   ① 動画が25秒以上（YouTube の終了画面の条件）
@@ -61,6 +61,9 @@ def masks():
     for k in ("video_left", "video_right"):
         x0, y0, x1, y1 = ES.SPEC[k]["box"]
         inside[k] = (xx >= x0 + 12) & (xx < x1 - 12) & (yy >= y0 + 12) & (yy < y1 - 12)
+    if "subscribe" in ES.SPEC:    # 2026-12-13：登録の丸（白い円の中）も背景のまま
+        (cx, cy), r = ES.SPEC["subscribe"]["center"], ES.SPEC["subscribe"]["diameter"] / 2
+        inside["subscribe"] = (xx - cx) ** 2 + (yy - cy) ** 2 <= (r - 10) ** 2
     x0, y0, x1, y1 = ES.SPEC["subtitle_zone"]["box"]
     zone = (xx >= x0 - 4) & (xx < x1 + 4) & (yy >= y0 - 4) & (yy < y1 + 4)
     return inside, ~zone
