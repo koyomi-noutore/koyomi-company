@@ -3,7 +3,14 @@
   python3 scripts/youtube_playlists.py create     … 再生リストを公開で作る（あるものは作らない）
   python3 scripts/youtube_playlists.py backfill   … これまでの動画（outputs/*/upload.json）を、新しい回が上になるよう入れる
   python3 scripts/youtube_playlists.py category   … チャンネルの全動画のカテゴリを「教育」(27) にそろえる（違うものだけ変える）
-アップロード時は youtube_upload.upload() が add_for_upload() を呼び、該当するリストの一番上に自動で入れる。
+  python3 scripts/youtube_playlists.py tidy [--dry-run] … 整理：削除された動画を外し、公開済みの動画を新しい順に一番上へ並べる（毎朝の数字で自動実行）
+アップロード時は youtube_upload.upload() が add_for_upload() を呼び、該当するリストの**一番下**に入れる（非公開・予約のうち）。
+公開されたら tidy が一番上へ上げる。
+
+【2026-12-01 再発防止】再生リストの表紙（サムネ）は一番上の動画。一番上が非公開・予約・削除済みの動画だと、
+表紙が灰色の「…」になる（2026-12-01 CEO指摘：冬・間違い探し・文字・虫めがね・1分の5つ）。
+原因：①アップロード（非公開）のたびに一番上へ入れていた ②動画を削除しても再生リストに「Deleted video」が残っていた。
+→ 非公開の動画は一番下に入れ、公開済みだけを上に並べる（tidy）。動画を削除したら tidy を実行する。
 """
 import json, re, sys, urllib.request
 from pathlib import Path
@@ -71,8 +78,8 @@ def items(pid, tok):
             return out
 
 
-def add(pid, vid, tok, top=True):
-    """入っていなければ入れる。top=True は一番上（新しい順）。"""
+def add(pid, vid, tok, top=False):
+    """入っていなければ入れる。既定は一番下（非公開のうちは表紙にしない。2026-12-01）。top=True は一番上（公開済みの動画だけに使う）。"""
     if vid in items(pid, tok):
         return False
     sn = {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}
@@ -121,6 +128,55 @@ def add_for_upload(folder, vid, short, tok):
     return done
 
 
+def all_items(pid, tok):
+    out, page = [], ""
+    while True:
+        r = _req("GET", f"playlistItems?part=snippet,status,contentDetails&maxResults=50&playlistId={pid}" + (f"&pageToken={page}" if page else ""), tok)
+        out += r["items"]
+        page = r.get("nextPageToken")
+        if not page:
+            return out
+
+
+def tidy(tok, dry=False):
+    """各再生リストを整える（2026-12-01）。
+    ①削除された動画（videos.list で見つからない）を再生リストから外す（動画そのものは消さない）
+    ②公開済みの動画を、公開日の新しい順に一番上から並べる（非公開・予約はその下。表紙が公開済みの動画になる）
+    変えたものを返す。"""
+    pl = ids()
+    log = []
+    for key, p in pl.items():
+        its = all_items(p["id"], tok)
+        vids = list(dict.fromkeys(i["contentDetails"]["videoId"] for i in its))
+        live = {}
+        for k in range(0, len(vids), 50):
+            for v in _req("GET", "videos?part=status,snippet&id=" + ",".join(vids[k:k + 50]), tok)["items"]:
+                live[v["id"]] = v
+        for i in its:
+            if i["contentDetails"]["videoId"] not in live:
+                log.append((p["title"], "削除された動画を外す", i["contentDetails"]["videoId"]))
+                if not dry:
+                    urllib.request.urlopen(urllib.request.Request(
+                        API + f"playlistItems?id={i['id']}", method="DELETE", headers={"Authorization": "Bearer " + tok}), timeout=60)
+        its = [i for i in its if i["contentDetails"]["videoId"] in live]
+        pub = [i for i in its if live[i["contentDetails"]["videoId"]]["status"]["privacyStatus"] == "public"]
+        pub.sort(key=lambda i: live[i["contentDetails"]["videoId"]]["snippet"]["publishedAt"], reverse=True)
+        order = [i["id"] for i in its]
+        for want, i in enumerate(pub):
+            if order.index(i["id"]) == want:
+                continue
+            log.append((p["title"], f"公開済みを{want + 1}番目へ", i["contentDetails"]["videoId"]))
+            if not dry:
+                sn = {"playlistId": p["id"], "resourceId": i["snippet"]["resourceId"], "position": want}
+                _req("PUT", "playlistItems?part=snippet", tok, {"id": i["id"], "snippet": sn})
+            order.remove(i["id"])
+            order.insert(want, i["id"])
+        top = live[pub[0]["contentDetails"]["videoId"]]["snippet"]["title"][:30] if pub else "（公開済みなし）"
+        print(f"{p['title']}：外す {sum(1 for l in log if l[0] == p['title'] and l[1].startswith('削除'))}本・並べ替え "
+              f"{sum(1 for l in log if l[0] == p['title'] and l[1].startswith('公開'))}本・表紙＝{top}")
+    return log
+
+
 def backfill(tok):
     pl = ids()
     ups = []
@@ -132,7 +188,7 @@ def backfill(tok):
     count = {k: 0 for k in pl}
     for folder, vid, short in ups:
         for k in targets(folder, short):
-            if add(pl[k]["id"], vid, tok):
+            if add(pl[k]["id"], vid, tok, top=True):
                 count[k] += 1
     for k, v in pl.items():
         print(v["title"], "追加", count.get(k, 0), "本／合計", len(items(v["id"], tok)), "本", v["url"])
@@ -157,4 +213,7 @@ def category(tok):
 if __name__ == "__main__":
     import youtube_upload as U
     t = U.access_token()
-    {"create": create, "backfill": backfill, "category": category}[sys.argv[1]](t)
+    if sys.argv[1] == "tidy":
+        tidy(t, dry="--dry-run" in sys.argv)
+    else:
+        {"create": create, "backfill": backfill, "category": category}[sys.argv[1]](t)
