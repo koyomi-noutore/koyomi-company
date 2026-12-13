@@ -6,6 +6,10 @@
 
 
 
+## 【終了画面と予約 2026-12-13】CEO承認
+- **終了画面は登録の丸つき（knowledge/endscreen.md の「2026-12-13 確定」）。** これから作る長尺と、まだ公開していない長尺に入れる（公開済みは作り直さない）。preflight ⑥が Studio の要素の配置（重ならない・y141〜916・絵との差10px以内）と最後の20秒を確かめる。
+- **予約：予定表のとおりなら publishAt を API で入れてよい（その都度の許可は不要）。** 予定表と違う予約は事業部長を通して CEO の許可。入れた予約は logs/video_changes.md に1行ずつ。公開済みを非公開・限定公開・削除にするのは CEO の許可が必要。
+
 ## 【画像の予算 2026-12-13】CEO決定
 - 画像の予算は**月1万円**（環境変数 IMAGE_BUDGET_JPY。無いときは 10000）。scripts/gemini_image.py が画像を作る前に scripts/image_budget.py で今月の使用額を数え、**8割（8,000円）を超えたら logs/image_budget.md に書いて報告**、**上限に来たら画像づくりを止める**。
 - 費用は呼び出しごとの記録（logs/image_usage.jsonl と各回の image_usage.jsonl）から概算（2K の画像1枚 約21円）。`python3 scripts/image_budget.py` で今月の使用額と1本あたりの目安を出し、週次の報告に入れる。
