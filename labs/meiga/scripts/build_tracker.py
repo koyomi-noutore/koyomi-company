@@ -29,7 +29,7 @@ def links(t):
     c = "".join(f'<button class="cp" data-c="{E(x)}"><code>{E(x)}</code><span>コピー</span></button>' for x in t.get("copy", []))
     return (f'<div class="gos">{a}</div>' if a else "") + (f'<div class="cps">{c}</div>' if c else "")
 
-tasks = "".join(f"""<li class="task"><span class="pri p{E(t['pri'])}">{E(t['pri'])}</span><div><b>{E(t['id'])}　{E(t['what'])}</b>
+tasks = "".join(f"""<li class="task" data-task="{E(t['id'])}"><span class="pri p{E(t['pri'])}">{E(t['pri'])}</span><div><b>{E(t['id'])}　{E(t['what'])}</b>
 <p>{E(t['detail'])}</p><p class="due">期限：{E(t['due'])}</p>{links(t)}</div></li>""" for t in P["ichiro_tasks"])
 head_row = "".join(f"<th>{E(s)}</th>" for s in P["stages"])
 rows = "".join("<tr><td class='ep'><b>{}</b> {}</td>{}<td class='note'>{}</td></tr>".format(
@@ -46,6 +46,8 @@ ctasks = "".join(f"<li>{E(x)}</li>" for x in P["claude_tasks"])
 logs = "".join(f"<li>{E(x)}</li>" for x in P["log"])
 b = P["budget"]; pct = round(100 * b["spent"] / b["cap"])
 
+CARDS_CSS = "<style>" + open(os.path.join(ROOT, "scripts", "tracker_live.css"), encoding="utf-8").read() + "</style>"
+LIVE_JS = "<script>" + open(os.path.join(ROOT, "scripts", "tracker_live.js"), encoding="utf-8").read().replace("</", "<\\/") + "</script>"
 page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>名画ショート 進行表</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -70,9 +72,18 @@ page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name
 <style>.gos{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}.go{{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--g);color:var(--g);text-decoration:none;font-size:14px;font-weight:700}}.go:hover{{background:var(--gs)}}
 .cps{{display:grid;gap:4px;margin-top:8px}}.cp{{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:36px}}.cp code{{font-size:13px;overflow-wrap:anywhere}}.cp span{{flex:none;font-size:12px;color:var(--g)}}</style>
 <script>document.addEventListener("click",async e=>{{const b=e.target.closest(".cp");if(!b)return;try{{await navigator.clipboard.writeText(b.dataset.c);b.querySelector("span").textContent="コピーしました"}}catch(_){{const r=document.createRange();r.selectNodeContents(b.querySelector("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.querySelector("span").textContent="選択しました"}}}});</script>
-<section class="band top"><div><h1>名画ショート 進行表</h1><p class="mut">更新：{E(P['updated'])}　Claudeが更新します（見るだけのページ）</p>
+<section class="band top"><div><h1>名画ショート 進行表</h1><p class="mut">更新：{E(P['updated'])}　Claudeが更新します。企画カードのレビューと、タスクの「済」はここで入力できます（スマホ可）</p>
 <p style="margin-top:22px">あなたのタスク</p><div class="big">{len(P['ichiro_tasks'])}<span style="font-size:24px;color:var(--ink)"> 件</span></div>
-<p class="mut">工程で「あなたの番」：{cnt['you']}か所／完成 {done_eps} 本</p></div><ol class="tasks">{tasks}</ol></section>
+<p class="mut">あなたのタスク 残り <b id="task-left">{len(P['ichiro_tasks'])}</b> 件 <span id="task-status"></span></p><p class="mut">工程で「あなたの番」：{cnt['you']}か所／完成 {done_eps} 本</p></div><ol class="tasks">{tasks}</ol></section>
+{CARDS_CSS}<section class="band" id="cards"><h2>長尺の企画カード</h2>
+<p class="mut">1枚ずつ読んで、◎見たい／○見てもいい／✕見ない を押すだけ。スマホは右にスワイプで○、左で✕。一言メモは自由に（自動で保存）。</p>
+<div class="lc-head"><b id="lc-count">読み込み中…</b><div class="meter"><b id="lc-meter" style="width:0"></b></div>
+<div class="lc-tabs" role="group" aria-label="表示"><button class="lc-tab" data-f="todo" type="button">未レビュー <i>0</i></button><button class="lc-tab" data-f="w" type="button">◎ <i>0</i></button><button class="lc-tab" data-f="o" type="button">○ <i>0</i></button><button class="lc-tab" data-f="x" type="button">✕ <i>0</i></button><button class="lc-tab" data-f="all" type="button">すべて <i>0</i></button></div></div>
+<div id="lc-deck" aria-live="polite"></div>
+<div id="lc-bar" class="lc-bar" hidden><div class="lc-rates" id="lc-rates"></div>
+<textarea id="lc-note" rows="2" placeholder="一言メモ（例：題材は好き、タイトルが弱い）"></textarea>
+<div class="lc-nav"><button id="lc-prev" type="button">← 前</button><span id="lc-status" class="mut" role="status"></span><button id="lc-next" type="button">次 →</button></div></div></section>
+
 <style>table.g{{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}}.g th{{font-weight:500;color:var(--mut);text-align:left;padding:4px 6px;white-space:nowrap}}
 .g td.ep{{white-space:nowrap;padding-right:10px}}.g td.c{{height:34px;border-radius:5px;text-align:center;font-size:12px;white-space:nowrap;padding:0 4px}}
 .done{{background:var(--g);color:#fff}}.doing{{background:repeating-linear-gradient(135deg,var(--gs) 0 6px,transparent 6px 12px);color:var(--g);border:1px solid var(--g)}}
@@ -90,7 +101,7 @@ page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name
 <section class="band two"><div><h2>長尺</h2><ul class="l">{longs}</ul><h2 style="margin-top:28px">Claudeが進めていること</h2><ul class="l">{ctasks}</ul></div>
 <div><h2>費用</h2><p><b style="font-size:28px">{b['spent']:,}円</b> ／ 上限 {b['cap']:,}円</p><div class="meter"><b style="width:{pct}%"></b></div><p class="mut">{E(b['note'])}</p>
 <h2 style="margin-top:28px">更新の記録</h2><ul class="l mut">{logs}</ul></div></section>
-</body></html>"""
+{LIVE_JS}</body></html>"""
 os.makedirs(os.path.join(ROOT, "out", "tracker"), exist_ok=True)
 open(os.path.join(ROOT, "out", "tracker", "index.html"), "w", encoding="utf-8").write(page)
 print("進行表:", os.path.join(ROOT, "out", "tracker", "index.html"), "台本", len(sc), "本")
