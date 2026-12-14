@@ -1,6 +1,6 @@
 # 年の瀬の大そうじ 3問ショート1 投稿用メタデータ（元の長尺の第2問）
 
-- 長尺：https://youtu.be/LONGID_TBD（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/UuRjIDdwujQ（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 全10問はこちら ↙（左下の関連動画、または下のリンク）
 年の瀬の大そうじ 全10問
-https://youtu.be/LONGID_TBD
+https://youtu.be/UuRjIDdwujQ
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 
