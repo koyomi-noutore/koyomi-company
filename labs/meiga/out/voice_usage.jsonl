@@ -9,3 +9,7 @@
 {"time": "2026-12-14T22:56:32", "ep": "13_meninas:hook", "chars": 17, "bytes": 51, "jpy": 0.12, "model": "s1"}
 {"time": "2026-12-14T22:56:47", "ep": "18_babel", "chars": 423, "bytes": 1237, "jpy": 2.97, "model": "s1"}
 {"time": "2026-12-14T22:56:47", "ep": "12_ambassadors", "chars": 437, "bytes": 1279, "jpy": 3.07, "model": "s1"}
+{"time": "2026-12-14T23:01:16", "ep": "09_sunflowers:hook", "chars": 16, "bytes": 44, "jpy": 0.11, "model": "s1"}
+{"time": "2026-12-14T23:21:15", "ep": "14_ophelia:hook", "chars": 15, "bytes": 45, "jpy": 0.11, "model": "s1"}
+{"time": "2026-12-14T23:25:49", "ep": "15_supper:hook", "chars": 19, "bytes": 57, "jpy": 0.14, "model": "s1"}
+{"time": "2026-12-14T23:31:17", "ep": "10_kiss", "chars": 392, "bytes": 1146, "jpy": 2.75, "model": "s1"}
