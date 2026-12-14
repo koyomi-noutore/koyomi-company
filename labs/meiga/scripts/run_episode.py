@@ -68,6 +68,8 @@ fetch_painting()
 py = [sys.executable]
 subprocess.run(py + [os.path.join(ROOT, "scripts", "make_images.py"), img_plan], check=True, cwd=ROOT)
 # 同じ絵・似た絵の繰り返しがあれば、動画を作る前に止める（production_rules 4-6）
+_ok = json.load(open(edit_plan, encoding="utf-8")).get("similar_ok")   # Ichiroが例外で許した回（その回の絵だけ。新しい回には書かない）
 if subprocess.run(py + [os.path.join(ROOT, "scripts", "check_visuals.py"), ep], cwd=ROOT).returncode:
-    sys.exit("繰り返しの決まりに合わないので、動画は作りません。上の指摘を直してから、もう一度実行してください。")
+    if _ok: print(f"{ep}: 似すぎの不合格は例外で許可済み（{_ok}）→ 動画を作ります")
+    else: sys.exit("繰り返しの決まりに合わないので、動画は作りません。上の指摘を直してから、もう一度実行してください。")
 subprocess.run(py + ["-I", os.path.join(ROOT, "scripts", "build_episode.py"), edit_plan], check=True, cwd=ROOT)

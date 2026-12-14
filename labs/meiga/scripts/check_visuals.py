@@ -44,7 +44,9 @@ def plan_rules(ep, seg):
     for k, s in shots.items():
         if s.get("camera") not in CAMERAS: ng.append(f"絵 {k} に camera（{'・'.join(sorted(CAMERAS))}）が書かれていない")
         # V-13（12-08）：編集（base）は構図をそのまま残すので、必ず「ほぼ同じ絵（0.85以上）」になり V-5 で使えない
-        if s.get("base") and not s.get("crop"):
+        # できている絵は作り直さない（C-4）ので、まだ無い絵だけを止める（12-14：05で既存の絵まで止めた反省）
+        done = os.path.exists(os.path.join(ROOT, "work", ep, k + ".png")) or os.path.exists(os.path.join(ROOT, "assets", ep, k + ".jpg"))
+        if s.get("base") and not s.get("crop") and not done:
             ng.append(f"絵 {k} が編集（base: {s['base']}）で作る計画 → 編集は使わない。refs にして新しく描く（場面の説明も prompt に書く）")
     for i in range(1, len(seg)):
         a, b = seg[i - 1][1], seg[i][1]
