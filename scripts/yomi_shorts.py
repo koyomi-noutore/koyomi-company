@@ -79,7 +79,7 @@ def build(folder):
         t += THINK
         ev.setdefault("chime", []).append(t)
         ev["pon"].append(t + 0.3)
-        line = (f"答えは「{q['yomi']}」です。", q.get("ans_voice") or f"こたえは、{q['yomi']}、です。")
+        line = (q.get("ans_sub") or f"答えは「{q['yomi']}」です。", q.get("ans_voice") or f"こたえは、{q['yomi']}、です。")
         dk = say(f"ans{qi + 1}", line, t)
         n = max(2.6, dk + 0.8)
         seq.append((T.speaker(frame(P, qi, 1), "yay" if qi == 2 else "smile", line[0]), n))
