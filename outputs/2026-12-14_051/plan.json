@@ -1,0 +1,1397 @@
+{
+ "season": "冬",
+ "screens": {
+  "opening_title": "雪の朝の神社の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "参道の 真ん中は",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "誰の 通り道でしょう？",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "神様の 通り道",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "「正中」と 呼ばれます",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "参拝は 少し端を",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "歩くのが ならわし",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "雪の朝の名人"
+   ],
+   [
+    "22〜29個",
+    "参拝の達人"
+   ],
+   [
+    "11〜21個",
+    "境内の人気者"
+   ],
+   [
+    "0〜10個",
+    "まずは一歩から"
+   ]
+  ],
+  "ending_note": "ゆっくりでも 立派な名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  },
+  "ending_style": "2026-12-01",
+  "cta_style": "2026-12-13"
+ },
+ "timeline": {
+  "total": 1179.2,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 598.6,
+   "7": 708.6,
+   "8": 818.6,
+   "9": 928.6,
+   "10": 1038.6
+  },
+  "unchiku": [
+   566.6,
+   598.6
+  ],
+  "ending": [
+   1148.6,
+   1179.2
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8,
+  "cta": [
+   557.0,
+   566.6
+  ]
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "雪の朝の神社の間違い探し。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [
+   {
+    "id": "u1",
+    "at": 0.0,
+    "text": "ここでひと休み。こよみ先生の季節のお話です。",
+    "face": "smile",
+    "until": 7.0
+   },
+   {
+    "id": "u2",
+    "at": 7.0,
+    "text": "神社の参道の真ん中は、誰の通り道か、ご存じですか？",
+    "face": "think",
+    "until": 15.0
+   },
+   {
+    "id": "u3",
+    "at": 15.0,
+    "text": "神様の通り道と言われ、「正中」と呼ばれます。",
+    "face": "surprise",
+    "until": 25.0
+   },
+   {
+    "id": "u4",
+    "at": 25.0,
+    "text": "お参りのときは、少し端を歩くのが、ならわしです。",
+    "face": "wink",
+    "until": 32.0
+   }
+  ],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 11.1,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。",
+    "face": "smile",
+    "until": 20.6
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "つぎの問題は、画面の左から。ぜんぶまとめて見るなら、右からどうぞ。",
+    "face": "wink",
+    "until": 30.3
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ],
+  "cta": [
+   {
+    "id": "cta1",
+    "at": 0.2,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。毎朝、新しい問題が届きます。",
+    "face": "smile",
+    "until": 9.4
+   }
+  ]
+ },
+ "readings": [],
+ "voice_override": {
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "e1": "これで、じゅうもん、おしまいです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e4": "つぎのもんだいは、がめんのひだりから。ぜんぶまとめてみるなら、みぎからどうぞ。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q2_go": "つぎは、2問目です。どうぞ。",
+  "q3_go": "さあ、3問目。どうぞ。",
+  "q4_go": "ゆっくり、4問目。どうぞ。",
+  "q5_go": "では、5問目です。どうぞ。",
+  "q6_go": "さあ、6問目。どうぞ。",
+  "q7_go": "つぎは、7問目です。どうぞ。",
+  "q8_go": "もうすこしです。8問目、どうぞ。",
+  "q9_go": "では、9問目。どうぞ。",
+  "q10_go": "さいごの、10問目です。どうぞ。",
+  "e3": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。",
+  "cta1": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。まいあさ、あたらしいもんだいがとどきます。",
+  "op": "ゆきのあさの、じんじゃの、まちがいさがし。",
+  "op2": "だんだん、むずかしくなります。",
+  "u2": "じんじゃの、さんどうの、まんなかは、だれの、とおりみちか、ごぞんじですか？",
+  "u3": "かみさまの、とおりみちと、いわれ、せいちゅうと、よばれます。",
+  "u4": "おまいりのときは、すこし、はしを、あるくのが、ならわしです。",
+  "q1_card": "1問目、やさしい。とりいの、ゆきかきです。",
+  "q1_ans0": "こたえです。",
+  "q2_card": "2問目、やさしい。ちょうずやの、おていれです。",
+  "q2_ans0": "こたえです。",
+  "q3_card": "3問目、しょきゅう。いしだんの、はきそうじです。",
+  "q3_ans0": "こたえです。",
+  "q4_card": "4問目、しょきゅう。しゃむしょの、ひばちです。",
+  "q4_ans0": "こたえです。",
+  "q5_card": "5問目、しょきゅう。あまざけの、ふるまいです。",
+  "q5_ans0": "こたえです。",
+  "q6_card": "6問目、ちゅうきゅう。はいでんの、すずみがきです。",
+  "q6_ans0": "こたえです。",
+  "q7_card": "7問目、ちゅうきゅう。かぐらでんの、ふきそうじです。",
+  "q7_ans0": "こたえです。",
+  "q8_card": "8問目、ちゅうきゅう。けいだいの、おちばたきです。",
+  "q8_ans0": "こたえです。",
+  "q9_card": "9問目、ちゅうきゅう。まつの、ゆきつりです。",
+  "q9_ans0": "こたえです。",
+  "q10_card": "10問目、じょうきゅう。ちいさな、ほこらの、おそなえです。",
+  "q10_ans0": "こたえです。",
+  "q1_ans1": "はしらの、なわが、ながく、なりました。",
+  "q1_ans2": "バケツが、あおく、なりました。",
+  "q1_ans3": "こしかけが、ちいさく、なりました。",
+  "q2_ans1": "だいの、タオルが、なくなりました。",
+  "q2_ans2": "おばあさんの、スカーフが、あおく、なりました。",
+  "q2_ans3": "ひしゃくの、もつところが、ふとく、なりました。",
+  "q3_ans1": "ちりとりが、なくなりました。",
+  "q3_ans2": "まほうびんが、ふとく、なりました。",
+  "q3_ans3": "ずきんが、みずたまに、なりました。",
+  "q4_ans1": "せんべいの、おさらが、なくなりました。",
+  "q4_ans2": "マフラーが、チェックの、がらに、なりました。",
+  "q4_ans3": "ひばちが、しかくく、なりました。",
+  "q5_ans1": "ゆげが、おおく、なりました。",
+  "q5_ans2": "かごが、あおく、なりました。",
+  "q5_ans3": "おたまの、むきが、はんたいに、なりました。",
+  "q6_ans1": "おさいせんばこの、ぬのが、なくなりました。",
+  "q6_ans2": "すずが、ほそながく、なりました。",
+  "q6_ans3": "シャベルが、あおく、なりました。",
+  "q7_ans1": "ちょうちんに、なみの、もようが、つきました。",
+  "q7_ans2": "ざぶとんが、きいろく、なりました。",
+  "q7_ans3": "ちいさな、だいの、やかんが、おおきく、なりました。",
+  "q8_ans1": "いしどうろうが、おおきく、なりました。",
+  "q8_ans2": "ゆのみに、とってが、つきました。",
+  "q8_ans3": "ぼうしが、あかく、なりました。",
+  "q9_ans1": "きりかぶの、ぐんてが、あおく、なりました。",
+  "q9_ans2": "さぎょうぎが、しましまの、もように、なりました。",
+  "q9_ans3": "たけの、たばが、ふとく、なりました。",
+  "q10_ans1": "おさけの、とっくりが、こうしの、もように、なりました。",
+  "q10_ans2": "はなびんが、ほそながく、なりました。",
+  "q10_ans3": "おもちの、かずが、おおく、なりました。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "thumbnail": {
+  "style": "band",
+  "question": 1,
+  "band": "yellow",
+  "hook": [
+   "全部",
+   "見つかる？"
+  ],
+  "std": "2026-11-30"
+ },
+ "episode": "2026-12-14_051",
+ "topics": [
+  "雪の朝の神社"
+ ],
+ "note": "第51回（冬：雪の朝の神社・全10問・新規）。在庫づくり3本目（12/14）。サムネは黄帯・フック「全部見つかる？」、タイトルは型C（効能・数字）。",
+ "youtube": {
+  "title": "【間違い探し】20分で認知症予防｜雪の朝の神社 全10問",
+  "description_file": "description.md",
+  "publish_plan": "未定（CEOが決める）"
+ },
+ "questions": [
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 1,
+   "scene": "鳥居の雪かき",
+   "level": "やさしい",
+   "prompt": "Scene: the entrance of a small Japanese shrine on a snowy morning: a gray stone torii gate (plain gray stone, no paint) at the top of a stone-paved path, with a gray stone lantern beside the path and snowy pine trees behind. An elderly Japanese man in a navy padded jacket and gray wool cap pushes snow off the stone path with a wide wooden snow shovel in the foreground. Beside him: a round wooden bucket, a bamboo broom leaning against the stone lantern, a small wooden stool, and a straw rope coil hanging on a wooden post. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "縄が長い",
+     "line": "柱の、縄が、長くなりました。",
+     "box": [
+      0,
+      816,
+      269,
+      1351
+     ],
+     "object_w": 237,
+     "src": "v",
+     "circle": [
+      8,
+      840,
+      245,
+      1327
+     ]
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "バケツが青",
+     "line": "バケツが、青くなりました。",
+     "box": [
+      1000,
+      1339,
+      1281,
+      1756
+     ],
+     "object_w": 233,
+     "src": "1",
+     "circle": [
+      1024,
+      1363,
+      1257,
+      1732
+     ]
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "腰かけが小さい",
+     "line": "腰かけが、小さくなりました。",
+     "box": [
+      1474,
+      1471,
+      1778,
+      1713
+     ],
+     "object_w": 256,
+     "src": "r",
+     "circle": [
+      1498,
+      1495,
+      1754,
+      1689
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the coil of straw rope hanging on the wooden post at the far left is removed completely, and the bare wooden post continues naturally; (b) the round wooden bucket standing on the path in front of the stone lantern becomes bright blue; (c) the small wooden stool at the right becomes much smaller (about 60 percent of its size), still standing on the ground in the same place.",
+   "retries": {
+    "r": {
+     "crop": [
+      1380,
+      1380,
+      1840,
+      1840
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the small wooden stool standing on the snowy paving stones becomes much smaller, about half of its present size (a small low stool of the same wood color), still standing on the ground in the same place; the snow and paving stones where the bigger stool stood are filled in naturally. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    },
+    "v": {
+     "crop": [
+      0,
+      700,
+      700,
+      1400
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the coil of straw rope hanging on the wooden post at the left becomes a much longer rope, hung from the same hook and hanging loosely straight down almost twice as long, ending in the same tassel, same straw color. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 2,
+   "scene": "手水舎のお手入れ",
+   "level": "やさしい",
+   "prompt": "Scene: the wooden water pavilion (chozuya) of a shrine on a winter morning, with a wooden roof, a large stone water basin on a stone base, and two bamboo ladles laid across the basin. An elderly Japanese woman in a green padded coat and white scarf wipes the stone rim of the basin with a cloth. Beside her: a wooden bucket of steaming water on the stone floor, a folded white towel on a small wooden stand, a potted green pine bonsai on a stone step, and snowy shrine trees behind the pavilion. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "消える",
+     "label": "タオルがない",
+     "line": "台の、タオルが、なくなりました。",
+     "box": [
+      581,
+      1612,
+      921,
+      1870
+     ],
+     "object_w": 292,
+     "src": "1",
+     "circle": [
+      605,
+      1636,
+      897,
+      1846
+     ]
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "スカーフが青",
+     "line": "おばあさんの、スカーフが、青くなりました。",
+     "box": [
+      941,
+      652,
+      1347,
+      920
+     ],
+     "object_w": 358,
+     "src": "1",
+     "circle": [
+      965,
+      676,
+      1323,
+      896
+     ]
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "ひしゃくの柄が太い",
+     "line": "ひしゃくの、持つところが、太くなりました。",
+     "box": [
+      292,
+      1097,
+      784,
+      1325
+     ],
+     "object_w": 444,
+     "src": "v",
+     "circle": [
+      316,
+      1121,
+      760,
+      1301
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the folded white towel lying on the small wooden stand at the bottom left is removed completely, leaving the bare wooden stand top; (b) the white scarf around the woman's neck becomes bright blue; (c) the wooden bucket of steaming water on the stone floor becomes taller and narrower (a slim tall round bucket, same place, same wood color).",
+   "retries": {
+    "v": {
+     "crop": [
+      200,
+      950,
+      900,
+      1650
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the wooden ladle lying on the bamboo at the left becomes clearly thicker, with a much thicker round handle (about twice as thick) and a larger bowl, same wood color, lying in the same place; the other ladle and everything else stay the same. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 3,
+   "scene": "石段の掃き掃除",
+   "level": "初級",
+   "prompt": "Scene: the wide stone steps leading up to a shrine hall on a snowy morning, with a stone lantern at the side of the steps and a wooden handrail rope. An elderly Japanese woman in a gray coat and blue headscarf sweeps snow off the steps with a bamboo broom. Beside her on the steps and at the landing: a dustpan, a wooden bucket, a small wooden stool with a thermos jug on it, and a snow shovel leaning on the wall. Bare trees and a snowy roof behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "消える",
+     "label": "ちりとりがない",
+     "line": "ちりとりが、なくなりました。",
+     "box": [
+      388,
+      1155,
+      729,
+      1630
+     ],
+     "object_w": 293,
+     "src": "1",
+     "circle": [
+      412,
+      1179,
+      705,
+      1606
+     ]
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "魔法瓶が太い",
+     "line": "魔法瓶が、太くなりました。",
+     "box": [
+      1275,
+      1116,
+      1470,
+      1349
+     ],
+     "object_w": 147,
+     "src": "1",
+     "circle": [
+      1299,
+      1140,
+      1446,
+      1325
+     ]
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "頭巾が水玉",
+     "line": "頭巾が、水玉になりました。",
+     "box": [
+      758,
+      566,
+      1016,
+      886
+     ],
+     "object_w": 210,
+     "src": "1",
+     "circle": [
+      782,
+      590,
+      992,
+      862
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden dustpan lying on the snowy ground at the left of the woman is removed completely, and the snowy ground continues naturally; (b) the silver thermos jug standing on the small wooden stool becomes short and fat (a wide round jug, clearly wider than before); (c) the woman's blue headscarf gets a clear white polka-dot pattern.",
+   "retries": {}
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 4,
+   "scene": "社務所の火鉢",
+   "level": "初級",
+   "prompt": "Scene: a warm tatami room of a shrine office in winter, seen from the front, with a big window onto a snowy garden. An elderly Japanese man in a dark blue work jacket sits on a cushion by a ceramic charcoal brazier (hibachi) with an iron kettle on it, pouring tea into a cup. Beside him on a low wooden table: a teapot, a plate of rice crackers, two cups; a wooden shelf behind with plain cardboard boxes and a green potted plant; a folded blanket on a cushion; a wooden wall hook with a gray scarf hanging. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "消える",
+     "label": "せんべい皿がない",
+     "line": "せんべいの、お皿が、なくなりました。",
+     "box": [
+      1394,
+      1440,
+      1681,
+      1617
+     ],
+     "object_w": 239,
+     "src": "1",
+     "circle": [
+      1418,
+      1464,
+      1657,
+      1593
+     ]
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "マフラーがチェック",
+     "line": "マフラーが、チェックの柄になりました。",
+     "box": [
+      622,
+      97,
+      839,
+      575
+     ],
+     "object_w": 169,
+     "src": "r",
+     "circle": [
+      646,
+      121,
+      815,
+      551
+     ]
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "火鉢が四角い",
+     "line": "火鉢が、四角くなりました。",
+     "box": [
+      440,
+      1453,
+      1065,
+      1936
+     ],
+     "object_w": 577,
+     "src": "1",
+     "circle": [
+      464,
+      1477,
+      1041,
+      1912
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small plate of rice crackers on the low wooden table is removed completely, leaving the bare table top beside the teapot; (b) the folded plaid blanket on the left becomes a plain solid beige blanket with no checks or stripes; (c) the round charcoal brazier (hibachi) in the middle becomes a square box-shaped brazier of the same wood and ceramic colors, same size and place.",
+   "retries": {
+    "r": {
+     "crop": [
+      540,
+      60,
+      1040,
+      560
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the gray knitted scarf hanging from the wooden wall hook becomes a bold black-and-white checkered (check pattern) scarf, same shape and same place. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 5,
+   "scene": "甘酒のふるまい",
+   "level": "初級",
+   "prompt": "Scene: a small open-sided white canopy tent in a shrine courtyard on a snowy morning, where warm sweet sake is served. An elderly Japanese woman in a white apron and blue headscarf ladles steaming drink from a large iron pot on a charcoal stove into a paper cup. In front on a wooden table: a stack of plain paper cups, a tray with several filled cups, a wooden ladle rest, a bamboo basket; a folding wooden stool beside the table; a snowy stone path and pine trees behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "湯気が多い",
+     "line": "湯気が、多くなりました。",
+     "box": [
+      216,
+      586,
+      724,
+      1219
+     ],
+     "object_w": 460,
+     "src": "v",
+     "circle": [
+      240,
+      610,
+      700,
+      1195
+     ]
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "かごが青",
+     "line": "かごが、青くなりました。",
+     "box": [
+      1371,
+      1235,
+      1768,
+      1464
+     ],
+     "object_w": 349,
+     "src": "1",
+     "circle": [
+      1395,
+      1259,
+      1744,
+      1440
+     ]
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "おたまの向きが反対",
+     "line": "おたまの、向きが、反対になりました。",
+     "box": [
+      901,
+      1540,
+      1261,
+      1697
+     ],
+     "object_w": 312,
+     "src": "s",
+     "circle": [
+      925,
+      1564,
+      1237,
+      1673
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tray on the table holds one more paper cup of the warm drink, so there are four cups instead of three; (b) the woven bamboo basket on the right side of the table becomes bright blue; (c) the wooden ladle lying on the front of the table is mirrored left to right, so its bowl is on the right and the handle points to the left (same size, same place).",
+   "retries": {
+    "s": {
+     "crop": [
+      900,
+      1450,
+      1400,
+      1950
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the wooden ladle lying on the table is mirrored left to right: its round bowl is now on the RIGHT side and its long handle points to the LEFT (same size, same place, same colors). Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    },
+    "v": {
+     "crop": [
+      150,
+      620,
+      850,
+      1320
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the white steam rising from the pouring amazake becomes much bigger and thicker, a large billowing plume of steam rising well up past the lantern post, about twice as wide and tall as now. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 6,
+   "scene": "拝殿の鈴みがき",
+   "level": "中級",
+   "prompt": "Scene: the front of a small shrine main hall on a snowy morning: a wooden hall with a wide porch, a big round brass bell hanging from a thick white-and-brown twisted rope, and a wooden offering box on the floor. An elderly Japanese woman in a navy coat stands on a small wooden stepladder and polishes the bell with a cloth. Beside her: a wooden bucket, a folded cloth on the offering box, a snow shovel leaning against a post, and a small stone lantern on the snowy ground. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "消える",
+     "label": "布がない",
+     "line": "お賽銭箱の、布が、なくなりました。",
+     "box": [
+      402,
+      1378,
+      752,
+      1645
+     ],
+     "object_w": 302,
+     "src": "1",
+     "circle": [
+      426,
+      1402,
+      728,
+      1621
+     ]
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "鈴が細長い",
+     "line": "鈴が、細長くなりました。",
+     "box": [
+      527,
+      428,
+      835,
+      906
+     ],
+     "object_w": 260,
+     "src": "1",
+     "circle": [
+      551,
+      452,
+      811,
+      882
+     ]
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "シャベルが青",
+     "line": "シャベルが、青くなりました。",
+     "box": [
+      1369,
+      1234,
+      1653,
+      1933
+     ],
+     "object_w": 236,
+     "src": "t",
+     "circle": [
+      1393,
+      1258,
+      1629,
+      1909
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the folded beige cloth lying on top of the wooden offering box is removed completely, leaving the bare wooden box lid; (b) the big round brass bell becomes tall and narrow (a long oval bell, clearly narrower and taller), still hanging from the same rope; (c) the woman's pinkish-brown headscarf becomes bright blue.",
+   "retries": {
+    "t": {
+     "crop": [
+      1100,
+      1250,
+      1800,
+      1950
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the whole yellow snow shovel leaning against the wooden post, its long handle and its whole blade down to the very tip, becomes bright blue (one even blue color, no yellow left on it), same shape and same place. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 7,
+   "scene": "神楽殿の拭き掃除",
+   "level": "中級",
+   "prompt": "Scene: the polished wooden stage floor of a shrine dance hall (kagura-den) in winter, with an open front facing a snowy courtyard, wooden pillars and a white paper lantern hanging from the ceiling beam. An elderly Japanese man in a gray work jacket kneels and wipes the floor boards with a rag. Beside him: a wooden bucket with a cloth over its edge, two folded cushions, a bamboo broom leaning on a pillar, a small wooden stool with a teapot and cup, and a stack of folding stools at the back. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "ちょうちんに波模様",
+     "line": "ちょうちんに、波の模様が、つきました。",
+     "box": [
+      1081,
+      310,
+      1328,
+      678
+     ],
+     "object_w": 199,
+     "src": "y",
+     "circle": [
+      1105,
+      334,
+      1304,
+      654
+     ]
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "座布団が黄色",
+     "line": "座布団が、黄色くなりました。",
+     "box": [
+      45,
+      1405,
+      524,
+      1667
+     ],
+     "object_w": 431,
+     "src": "1",
+     "circle": [
+      69,
+      1429,
+      500,
+      1643
+     ]
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "やかんが大きい",
+     "line": "小さな台の、やかんが、大きくなりました。",
+     "box": [
+      453,
+      957,
+      659,
+      1186
+     ],
+     "object_w": 158,
+     "src": "w",
+     "circle": [
+      477,
+      981,
+      635,
+      1162
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the hanging paper lantern becomes a square box-shaped lantern (a rectangular lantern instead of the oval one), hanging from the same place; (b) the top cushion of the stack of three folded cushions at the bottom left becomes bright yellow; (c) the white cloth hanging over the edge of the wooden bucket is removed completely.",
+   "retries": {
+    "w": {
+     "crop": [
+      200,
+      850,
+      800,
+      1450
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the copper kettle on the small wooden stool becomes clearly bigger, about 40 percent larger, still standing on the same stool; the small cup beside it and the stool stay the same. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    },
+    "y": {
+     "crop": [
+      900,
+      150,
+      1600,
+      850
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the paper lantern hanging from the hook now has a clearly visible pattern of blue wavy lines (seigaiha wave pattern) printed all over the paper, the same lantern shape, size, ribs and warm glow as before. The pattern must be obvious at a glance. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 8,
+   "scene": "境内の落ち葉たき",
+   "level": "中級",
+   "prompt": "Scene: a shrine courtyard on a cold morning with a little snow, where an elderly Japanese man in a dark green jacket and wool cap tends a small bonfire of fallen leaves in a round metal drum with a bamboo rake. Beside him: a wooden wheelbarrow full of dry leaves, a bamboo basket, a wooden bench with a thermos and a cup, a stone lantern, and tall bare ginkgo-style trees with snowy ground; the stone wall of the shrine behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "石灯籠が大きい",
+     "line": "石灯籠が、大きくなりました。",
+     "box": [
+      1248,
+      513,
+      1556,
+      1161
+     ],
+     "object_w": 260,
+     "src": "y",
+     "circle": [
+      1272,
+      537,
+      1532,
+      1137
+     ]
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "湯のみが取っ手つき",
+     "line": "湯のみに、取っ手が、つきました。",
+     "box": [
+      1611,
+      1340,
+      1789,
+      1514
+     ],
+     "object_w": 130,
+     "src": "t",
+     "circle": [
+      1635,
+      1364,
+      1765,
+      1490
+     ]
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "帽子が赤",
+     "line": "帽子が、赤くなりました。",
+     "box": [
+      543,
+      552,
+      808,
+      777
+     ],
+     "object_w": 217,
+     "src": "x",
+     "circle": [
+      567,
+      576,
+      784,
+      753
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small stone lantern standing by the wall in the background at the center-left is removed completely, and the wall and snowy ground continue naturally; (b) the silver thermos jug on the wooden bench gets clear black horizontal stripes; (c) the wooden wheelbarrow body on the left becomes bright blue (the dry leaves in it stay the same).",
+   "retries": {
+    "t": {
+     "crop": [
+      1450,
+      1250,
+      1850,
+      1650
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the small ceramic cup standing on the bench beside the thermos becomes much bigger, about 1.8 times larger (a large mug), standing on the same spot of the bench. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    },
+    "x": {
+     "crop": [
+      430,
+      450,
+      930,
+      950
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the knit cap on the old man's head becomes bright red, same shape and knit texture. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    },
+    "y": {
+     "crop": [
+      1000,
+      450,
+      1700,
+      1150
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the stone lantern becomes MUCH bigger, about 70 percent larger in width and height (a big tall stone lantern), its base standing at the same spot on the ground, with snow on its roof, not touching the tree trunk. The size difference must be obvious at a glance. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 9,
+   "scene": "松の雪つり",
+   "level": "中級",
+   "prompt": "Scene: a shrine garden on a snowy morning where a big pine tree is being supported for winter with ropes (yukitsuri): thick straw ropes fan out from a tall central bamboo pole to the branches. An elderly Japanese man in a navy jacket stands on a wooden stepladder tying a rope. Beside the ladder: a coil of straw rope, a bundle of bamboo poles, a wooden bucket, a pair of work gloves on a stump, a small stone lantern, and a woven bamboo fence behind. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "軍手が青",
+     "line": "切り株の、軍手が、青くなりました。",
+     "box": [
+      247,
+      1664,
+      482,
+      1847
+     ],
+     "object_w": 187,
+     "src": "v",
+     "circle": [
+      271,
+      1688,
+      458,
+      1823
+     ]
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "作業着がしま",
+     "line": "作業着が、しましま模様になりました。",
+     "box": [
+      1028,
+      608,
+      1399,
+      976
+     ],
+     "object_w": 323,
+     "src": "u",
+     "circle": [
+      1052,
+      632,
+      1375,
+      952
+     ]
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "竹の束が太い",
+     "line": "竹の束が、太くなりました。",
+     "box": [
+      896,
+      1736,
+      1856,
+      2088
+     ],
+     "object_w": 936,
+     "src": "s",
+     "circle": [
+      920,
+      1760,
+      1856,
+      2088
+     ],
+     "keep": [
+      [
+       880,
+       1780,
+       1215,
+       2000
+      ]
+     ]
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the pair of work gloves lying on the tree stump at the bottom left is removed completely, leaving the bare stump top; (b) the bundle of bamboo poles lying on the ground at the bottom is mirrored left to right, so it lies diagonally the other way (same size, same place); (c) the coil of straw rope on the snowy ground becomes much bigger (about 50 percent larger), still lying on the ground in the same place.",
+   "retries": {
+    "s": {
+     "crop": [
+      900,
+      1370,
+      1856,
+      2088
+     ],
+     "aspect": "4:3",
+     "prompt": "Edit this close-up illustration: the bundle of bamboo poles lying on the snowy ground becomes much thicker, with about twice as many poles tied together (a fat bundle about 1.7 times as thick), same place and same direction. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    },
+    "u": {
+     "crop": [
+      980,
+      560,
+      1480,
+      1060
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the man's indigo work jacket gets bold white and indigo vertical stripes all over it (a clearly striped jacket), same shape; his face, hands and the rope stay the same. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    },
+    "v": {
+     "crop": [
+      100,
+      1500,
+      600,
+      2000
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the work glove lying on the tree stump becomes bright blue, same shape and position. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 10,
+   "scene": "小さなほこらのお供え",
+   "level": "上級",
+   "prompt": "Scene: a small stone shrine (hokora) with a little tiled roof under a snowy pine tree beside a stone path, with a bamboo fence behind and a low stone torii in front. An elderly Japanese woman in a brown coat and white scarf places a small white dish of rice cakes on the wooden offering shelf of the hokora. On the shelf and nearby: two small white sake bottles (plain, no label), a small vase with a green sakaki branch, a small brass bell with a rope, a wooden bucket and a bamboo broom at the side, a small round stone basin, and stepping stones. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook or rail. No letters, labels, numbers or writing anywhere (boxes, bags, papers, bottles and signs are plain blank; no clocks, no calendars). Do not use much red or orange: keep the light natural daylight-white; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "とっくりが格子",
+     "line": "お酒の、とっくりが、格子の模様になりました。",
+     "box": [
+      1025,
+      1541,
+      1156,
+      1715
+     ],
+     "object_w": 83,
+     "src": "x",
+     "circle": [
+      1049,
+      1565,
+      1132,
+      1691
+     ]
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "花びんが細長い",
+     "line": "花びんが、細長くなりました。",
+     "box": [
+      1474,
+      1073,
+      1607,
+      1285
+     ],
+     "object_w": 100,
+     "src": "1",
+     "circle": [
+      1498,
+      1097,
+      1583,
+      1261
+     ]
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "お餅の数が多い",
+     "line": "お餅の数が、多くなりました。",
+     "box": [
+      1103,
+      959,
+      1313,
+      1128
+     ],
+     "object_w": 140,
+     "src": "s",
+     "circle": [
+      1127,
+      983,
+      1289,
+      1104
+     ],
+     "context": "お供えの皿に、お餅が積まれている"
+    }
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white sake bottle standing on the stone step in front of the hokora (the lower one near the bucket, not the one on the wooden shelf) is removed completely, and the stone step continues naturally; (b) the small brown vase holding the green sakaki branch on the wooden shelf becomes tall and slim (a tall slender vase of the same color, the branch stays); (c) one more flat gray stepping stone lies on the snowy ground at the lower left corner of the picture, beside the existing stepping stones, matching them in style.",
+   "retries": {
+    "s": {
+     "crop": [
+      980,
+      880,
+      1480,
+      1380
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the white plate in the woman's hands holds clearly more round white rice cakes, a taller heap of about nine rice cakes instead of about five, sitting naturally on the plate. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+    },
+    "x": {
+     "crop": [
+      900,
+      1350,
+      1500,
+      1950
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: the white sake bottle standing on the stone now has a clearly visible dark blue grid (checkered lattice) pattern covering the whole bottle body, the same bottle shape, size and position as before. The pattern must be obvious at a glance. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    }
+   }
+  }
+ ],
+ "unchiku_source": "神社本庁などの一般的な説明：参道の中央は神様の通り道（正中）とされ、参拝は端を歩くのがならわしとされる（諸説あり）。"
+}
