@@ -371,7 +371,7 @@
   "q8_ans3": "ぼうしが、あかく、なりました。",
   "q9_ans1": "きりかぶの、ぐんてが、あおく、なりました。",
   "q9_ans2": "さぎょうぎが、しましまの、もように、なりました。",
-  "q9_ans3": "たけの、たばが、ふとく、なりました。",
+  "q9_ans3": "たけの、かずが、すくなく、なりました。",
   "q10_ans1": "おさけの、とっくりが、こうしの、もように、なりました。",
   "q10_ans2": "はなびんが、ほそながく、なりました。",
   "q10_ans3": "おもちの、かずが、おおく、なりました。"
@@ -1230,29 +1230,35 @@
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "竹の束が太い",
-     "line": "竹の束が、太くなりました。",
+     "type": "数",
+     "label": "竹の数が少ない",
+     "line": "竹の数が、少なくなりました。",
      "box": [
-      896,
-      1736,
-      1856,
-      2088
-     ],
-     "object_w": 936,
-     "src": "s",
-     "circle": [
-      920,
+      900,
       1760,
       1856,
       2088
      ],
+     "object_w": 900,
+     "src": "z",
+     "circle": [
+      960,
+      1770,
+      1840,
+      2088
+     ],
      "keep": [
       [
-       880,
-       1780,
+       840,
+       1800,
        1215,
-       2000
+       2010
+      ],
+      [
+       900,
+       1760,
+       1540,
+       1835
       ]
      ]
     }
@@ -1288,6 +1294,16 @@
      ],
      "aspect": "1:1",
      "prompt": "Edit this close-up illustration: the work glove lying on the tree stump becomes bright blue, same shape and position. Keep everything else exactly the same, the same style and colors, and leave no ghost, smudge or leftover of the old state. No text."
+    },
+    "z": {
+     "crop": [
+      900,
+      1370,
+      1856,
+      2088
+     ],
+     "aspect": "4:3",
+     "prompt": "Edit this close-up illustration: replace the large bundle of many bamboo poles lying on the snow with just TWO single bamboo poles lying side by side, tied with one rope knot, so the bundle is obviously much thinner (only two poles instead of about six). Same place, same direction, same length, same bamboo color. The coil of rope, the ladder and the fence must stay exactly the same. Leave no leftover poles, ghost or smudge. No text."
     }
    }
   },

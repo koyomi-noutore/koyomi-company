@@ -1129,8 +1129,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 3106,
-   "outside_box_max_distance_px": 13.0,
+   "outside_box_pixels_diff_gt15": 1672,
+   "outside_box_max_distance_px": 12.0,
    "answers": [
     {
      "id": 1,
@@ -1210,39 +1210,39 @@
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "竹の束が太い",
-     "line": "竹の束が、太くなりました。",
+     "type": "数",
+     "label": "竹の数が少ない",
+     "line": "竹の数が、少なくなりました。",
      "box_px": [
-      896,
-      1736,
+      900,
+      1760,
       1856,
       2088
      ],
      "box_screen": [
-      463,
-      898,
+      466,
+      910,
       960,
       1080
      ],
      "circle_a_screen": [
-      476,
-      910,
-      960,
+      497,
+      916,
+      952,
       1080
      ],
      "circle_b_screen": [
-      476,
-      910,
-      960,
+      497,
+      916,
+      952,
       1080
      ],
-     "object_w_px": 936,
-     "object_picture_width_pct": 50.43,
-     "object_screen_width_pct": 25.22,
+     "object_w_px": 900,
+     "object_picture_width_pct": 48.49,
+     "object_screen_width_pct": 24.25,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "s",
+     "edit_version": "z",
      "made_by": "gemini",
      "note": ""
     }

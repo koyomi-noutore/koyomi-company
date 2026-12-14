@@ -132,3 +132,5 @@
 {"time": "2026-12-14T05:00:12+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 653, "output_tokens": 1120, "total_tokens": 1998}
 {"time": "2026-12-14T05:00:53+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 645, "output_tokens": 1120, "total_tokens": 2001}
 {"time": "2026-12-14T05:02:38+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 644, "output_tokens": 1120, "total_tokens": 1987}
+{"time": "2026-12-14T05:34:18+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 654, "output_tokens": 1120, "total_tokens": 2008}
+{"time": "2026-12-14T05:35:08+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 653, "output_tokens": 1120, "total_tokens": 2022}
