@@ -1,6 +1,6 @@
 # 雪の朝の神社 3問ショート3 投稿用メタデータ（元の長尺の第7問）
 
-- 長尺：https://youtu.be/LONGID_TBD（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/l2xcuQXD7Bs（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 全10問はこちら ↙（左下の関連動画、または下のリンク）
 雪の朝の神社 全10問
-https://youtu.be/LONGID_TBD
+https://youtu.be/l2xcuQXD7Bs
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 
