@@ -1,6 +1,6 @@
 # 冬の花屋さん 3問ショート3 投稿用メタデータ（元の長尺の第7問）
 
-- 長尺：https://youtu.be/LONGID_TBD（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/9Q5R3t0G81U（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 全10問はこちら ↙（左下の関連動画、または下のリンク）
 冬の花屋さん 全10問
-https://youtu.be/LONGID_TBD
+https://youtu.be/9Q5R3t0G81U
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 
