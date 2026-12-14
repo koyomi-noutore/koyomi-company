@@ -20,6 +20,9 @@ import text_shorts as T
 W, H, FPS = T.W, T.H, T.FPS
 THINK = 3
 LEVEL_COL = {"初級": (60, 150, 90), "中級": (215, 140, 30), "上級": (200, 60, 50)}
+import short_outro as _O
+# 2026-12-14 監査R-1：既存の登録の声が「こやみ」と聞こえたため、読点を入れた文にする（この文は「こよみ」と聞こえた実績あり）。cta.py・short_outro.py は変えない
+_O.SUBSCRIBE = ("『こよみ先生』で探して、チャンネル登録してね。", "こよみせんせいで、さがして、チャンネルとうろくしてね。")
 COMMENT = {"line": ("いくつ読めたか、コメントで教えてくださいね。", "いくつよめたか、コメントで、おしえてくださいね。"),
            "veil": [("いくつ", 130), ("読めたか", 130), ("コメントで", 120)]}
 
@@ -76,7 +79,7 @@ def build(folder):
         t += THINK
         ev.setdefault("chime", []).append(t)
         ev["pon"].append(t + 0.3)
-        line = (f"答えは「{q['yomi']}」です。", f"こたえは、{q['yomi']}、です。")
+        line = (f"答えは「{q['yomi']}」です。", q.get("ans_voice") or f"こたえは、{q['yomi']}、です。")
         dk = say(f"ans{qi + 1}", line, t)
         n = max(2.6, dk + 0.8)
         seq.append((T.speaker(frame(P, qi, 1), "yay" if qi == 2 else "smile", line[0]), n))
