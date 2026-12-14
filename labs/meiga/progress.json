@@ -7,26 +7,9 @@
  },
  "ichiro_tasks": [
   {
-   "id": "T8",
-   "what": "フックの書き換え案をチェック（24本分）",
-   "detail": "フックの曲は全回モナ・リザと同じに統一。声が3.05秒（20拍）に入らない回のフックを短くした案。A：声あり9本（フックの声だけ作り直し）／B：声なし5本／C：レビュー待ち22〜31",
-   "due": "なるべく早く",
-   "pri": "高",
-   "links": [
-    [
-     "書き換え案の一覧",
-     "https://github.com/koyomi-noutore/koyomi-company/blob/claude/sharp-franklin-0h3fvz/labs/meiga/docs/hooks_v1_review.md"
-    ],
-    [
-     "OK・直しを伝える：企画のトーク",
-     "https://claude.ai/code/session_01RF3Bnh8e26E634DqBnDrpY"
-    ]
-   ]
-  },
-  {
    "id": "T4",
    "what": "本番側で制作コマンドを実行（1本＝1コマンド）",
-   "detail": "python3 scripts/run_episode.py 回の名前。声（API・約3円）→本物の絵の取得→画像→チェック→動画まで自動。先に 09_sunflowers・10_kiss・11_venus・12_ambassadors。続けて 17〜21",
+   "detail": "python3 scripts/run_episode.py 回の名前。フックの声・声（API）→本物の絵→画像→チェック→動画まで自動。12-15 フックOK：まず作り直しの9本（フックの声だけ・画像は今のまま）、次に声のない8本",
    "due": "なるべく早く",
    "pri": "高",
    "links": [
@@ -36,10 +19,23 @@
     ]
    ],
    "copy": [
+    "python3 scripts/run_episode.py 03_wave",
+    "python3 scripts/run_episode.py 05_pearl",
+    "python3 scripts/run_episode.py 06_monet",
+    "python3 scripts/run_episode.py 07_hiroshige",
+    "python3 scripts/run_episode.py 08_gleaners",
     "python3 scripts/run_episode.py 09_sunflowers",
+    "python3 scripts/run_episode.py 13_meninas",
+    "python3 scripts/run_episode.py 14_ophelia",
+    "python3 scripts/run_episode.py 15_supper",
     "python3 scripts/run_episode.py 10_kiss",
     "python3 scripts/run_episode.py 11_venus",
-    "python3 scripts/run_episode.py 12_ambassadors"
+    "python3 scripts/run_episode.py 12_ambassadors",
+    "python3 scripts/run_episode.py 17_nightwatch",
+    "python3 scripts/run_episode.py 18_babel",
+    "python3 scripts/run_episode.py 19_fujin",
+    "python3 scripts/run_episode.py 20_liberty",
+    "python3 scripts/run_episode.py 21_gachet"
    ]
   },
   {
@@ -150,7 +146,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "04",
@@ -174,7 +170,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "06",
@@ -186,7 +182,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "07",
@@ -198,7 +194,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "08",
@@ -210,7 +206,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "09",
@@ -222,31 +218,31 @@
     "未",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "10",
    "title": "接吻",
    "s": [
     "済",
-    "待ち",
+    "済",
     "待ち",
     "未",
     "未"
    ],
-   "note": "台本のフックを20拍以内に（案のチェック待ち T8）。そのあと声→画像→動画"
+   "note": "フック案OK（12-15）。台本を直した。run_episode で声→画像→動画"
   },
   {
    "no": "11",
    "title": "ヴィーナスの誕生",
    "s": [
     "済",
-    "待ち",
+    "済",
     "待ち",
     "未",
     "未"
    ],
-   "note": "台本のフックを20拍以内に（案のチェック待ち T8）。そのあと声→画像→動画"
+   "note": "フック案OK（12-15）。台本を直した。run_episode で声→画像→動画"
   },
   {
    "no": "12",
@@ -270,7 +266,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "14",
@@ -282,7 +278,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "15",
@@ -294,7 +290,7 @@
     "待ち",
     "未"
    ],
-   "note": "フックの声が長くモナ・リザと同じ曲に入らない → フックの声だけ作り直し（案のチェック待ち T8）"
+   "note": "フック案OK（12-15）。run_episode でフックの声だけ作り直し→動画を作り直し（画像はそのまま）"
   },
   {
    "no": "16",
@@ -325,24 +321,24 @@
    "title": "バベルの塔",
    "s": [
     "済",
-    "待ち",
+    "済",
     "待ち",
     "未",
     "未"
    ],
-   "note": "台本のフックを20拍以内に（案のチェック待ち T8）。そのあと声→画像→動画"
+   "note": "フック案OK（12-15）。台本を直した。run_episode で声→画像→動画"
   },
   {
    "no": "19",
    "title": "風神雷神図屏風",
    "s": [
     "済",
-    "待ち",
+    "済",
     "待ち",
     "未",
     "未"
    ],
-   "note": "台本のフックを20拍以内に（案のチェック待ち T8）。そのあと声→画像→動画"
+   "note": "フック案OK（12-15）。台本を直した。run_episode で声→画像→動画"
   },
   {
    "no": "20",
@@ -361,12 +357,12 @@
    "title": "医師ガシェの肖像",
    "s": [
     "済",
-    "待ち",
+    "済",
     "待ち",
     "未",
     "未"
    ],
-   "note": "台本のフックを20拍以内に（案のチェック待ち T8）。そのあと声→画像→動画"
+   "note": "フック案OK（12-15）。台本を直した。run_episode で声→画像→動画"
   },
   {
    "no": "22",
@@ -498,6 +494,7 @@
  ],
  "review_doc": "docs/scripts_v18_new10.md",
  "log": [
+  "12-15 フック書き換え案24本 Ichiro全部OK。計画・台本・声の原稿に反映",
   "12-11 フックの曲・テンポを全回モナ・リザと同じに統一（Ichiro決定）。のばす仕組みを廃止し、長いフックは声を作り直す。書き換え案24本",
   "12-11 フックの曲の高さがずれていた不具合を直し、03・05・06・07・08・13・14・15を書き出し直し（費用なし）",
   "12-09 05・06・08・13〜16を動画化（似すぎは例外で許可）。似すぎの原因を直す（編集をやめ、作り直しは手本だけで描く）。フックの文字を画面に収める（V-12）",

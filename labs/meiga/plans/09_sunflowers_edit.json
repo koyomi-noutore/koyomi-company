@@ -59,5 +59,11 @@
   ],
   "PAINT"
  ],
- "painting_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_Vase_with_Fifteen_Sunflowers.jpg"
+ "painting_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_Vase_with_Fifteen_Sunflowers.jpg",
+ "hook_new": {
+  "text": "53億円で、日本に来た絵です。",
+  "voice": "09_hook.mp3",
+  "old": "この絵を約53億円で買ったのは、日本の会社です。",
+  "approved": "2026-12-15 Ichiro"
+ }
 }
