@@ -18,6 +18,7 @@ GO_DELAY = _T.get("go_delay", 0.8)   # 札の読み上げのあと「どうぞ�
 HINT_AT, TEN_AT = _T.get("hint_at"), _T["ten_at"]      # 出題の頭からの秒。hint_at が null ならヒントなし（2026-11-07 CEO決定で標準はヒントなし）
 ANS_FIRST, ANS_STEP = _T["ans_first"], _T["ans_step"]
 CTA = tuple(_T["cta"]) if _T.get("cta") else None     # 登録の呼びかけの区切り（2026-12-13 CEO決定：5問目の答えの直後・約9.6秒。scripts/add_cta.py が入れる）
+CTAS = [tuple(x) for x in _T.get("cta_more", [])]     # 超長尺（scripts/long_spot.py）：2回目以降の呼びかけの区切り（台詞は lines.extra の cta2, cta3 ...）
 QUESTIONS = {q: {"scene": Q["scene"], "level": Q["level"], "go": Q["go"], "hint": Q.get("hint"),
                  "answers": [d["line"] for d in Q["diffs"]], "answers_intro": Q.get("answers_intro", "答えです。")}
              for q, Q in questions().items()}
@@ -159,7 +160,7 @@ def readings_check(path):
 
 def export(path):
     """編集の設計（タイムライン）を JSON で書き出す（リポジトリに残す素材）。"""
-    data = {"total_sec": TOTAL, "fps": 30, "opening": OPENING, "rule": RULE, "unchiku": UNCHIKU, "ending": ENDING, "cta": CTA, "cta_at": CTA[0] if CTA else None,
+    data = {"total_sec": TOTAL, "fps": 30, "opening": OPENING, "rule": RULE, "unchiku": UNCHIKU, "ending": ENDING, "cta": CTA, "cta_more": CTAS, "cta_at": CTA[0] if CTA else None,
             "questions": {q: {"start": Q_START[q], "card": [Q_START[q], Q_START[q] + CARD],
                               "solve": [Q_START[q] + CARD, Q_START[q] + CARD + SOLVE],
                               "hint_at": None if HINT_AT is None else Q_START[q] + CARD + HINT_AT, "ten_sec_at": Q_START[q] + CARD + TEN_AT,

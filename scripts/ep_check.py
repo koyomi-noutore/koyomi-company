@@ -330,6 +330,7 @@ def contact_sheet(out_dir, work, path, fontp=None):
     times += [("うんちく", T.UNCHIKU[0] + 20), ("エンディング", T.ENDING[0] + 10)]
     if T.CTA:
         times.append(("登録の呼びかけ", T.CTA[0] + 4))
+    times += [(f"登録の呼びかけ{k}", a + 4) for k, (a, b) in enumerate(T.CTAS, 2)]
     tiles = []
     for label, t in times:
         f = work / f"sheet_{t:.1f}.png"

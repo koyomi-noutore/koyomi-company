@@ -306,15 +306,23 @@ def question_base(q):
     return im
 
 
+def q_label(q):
+    """上の帯の問題番号。plan.json の screens.show_total（全何問か）があれば「第◯問／全N問」（2026-12-15 CEO：超長尺）。"""
+    n = plan()["screens"].get("show_total")
+    return f"第{q}問／全{n}問" if n else f"{q}問目"
+
+
 def draw_band(im, q, t, mode):
     """上の端の細い帯（高さ54px＝5%）。半透明で、絵をなるべく隠さない。"""
     Q = T.QUESTIONS[q]
     layer = Image.new("RGBA", (W, BAND_H), DARK + (165,))
     d = ImageDraw.Draw(layer)
     col = LEVEL_COLOR[Q["level"]]
-    d.rounded_rectangle((10, 7, 150, BAND_H - 7), 18, fill=col + (255,))
-    d.text((80, BAND_H // 2), f"{q}問目", font=font(34), fill=(255, 255, 255), anchor="mm")
-    d.text((168, BAND_H // 2), f"{Q['level']}　{Q['scene']}", font=font(34), fill=(255, 255, 255), anchor="lm")
+    lab = q_label(q)      # 超長尺は「第12問／全30問」（screens.show_total）。ふつうは「12問目」
+    bw = 150 if lab == f"{q}問目" else int(font(34).getlength(lab)) + 40
+    d.rounded_rectangle((10, 7, bw, BAND_H - 7), 18, fill=col + (255,))
+    d.text(((10 + bw) // 2, BAND_H // 2), lab, font=font(34), fill=(255, 255, 255), anchor="mm")
+    d.text((bw + 18, BAND_H // 2), f"{Q['level']}　{Q['scene']}", font=font(34), fill=(255, 255, 255), anchor="lm")
     if mode == "solve":
         rem = max(0.0, T.SOLVE - (t - T.Q_START[q] - T.CARD))
         bx0, bx1, by0, by1 = 1100, 1790, 15, BAND_H - 15
@@ -440,7 +448,14 @@ def card_img(q):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((340, 170, 1580, 850), 60, fill=PANEL, outline=col, width=16)
-    text_center(d, (960, 340), f"{q}問目", 190, fill=col)
+    n_all = plan()["screens"].get("show_total")
+    if n_all:      # 超長尺：「第12問／全30問」（第12問を大きく・全30問を小さく）
+        w1, w2 = font(190).getlength(f"第{q}問"), font(96).getlength(f"／全{n_all}問")
+        x0 = 960 - (w1 + w2) / 2
+        d.text((x0, 340), f"第{q}問", font=font(190), fill=col, anchor="lm")
+        d.text((x0 + w1, 372), f"／全{n_all}問", font=font(96), fill=INK, anchor="lm")
+    else:
+        text_center(d, (960, 340), f"{q}問目", 190, fill=col)
     text_center(d, (960, 550), f"{Q['level']}　{LEVEL_STARS[Q['level']]}", 120)
     text_center(d, (960, 730), Q["scene"], 120)
     return im
@@ -599,7 +614,7 @@ def render_endscreen_std(t):
 
 
 def segment_of(t):
-    if T.CTA and T.CTA[0] <= t < T.CTA[1]:
+    if (T.CTA and T.CTA[0] <= t < T.CTA[1]) or any(a <= t < b for a, b in T.CTAS):
         return ("cta",)
     if t < T.OPENING[1]:
         return ("op",)

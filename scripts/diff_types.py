@@ -2,6 +2,7 @@
 種類：消える／増える／大きさ／向き・回転／形／色／模様／数／位置。
   - 1問（3つの違い）のうち色は1つまで。3つは別の種類。
   - 1本（全10問・30の違い）のうち色は4分の1（7つ）まで。種類は6つ以上。同じ種類が1本の半分を超えない。
+  - 超長尺（全30問・90の違い。2026-12-15）：10問ごとの区切りでも色は7つまで。1本の色は30の違いあたり7つ（30問で21つ）まで。
   - plan.json の各違いに type を必ず書く（無いものは label から判定して「推定」と出す。作る前の確認では type 無しは止める）。
 使い方：python3 scripts/diff_types.py <回のフォルダ または plan.json> [--strict]   （--strict＝type の無い違いも止める）
 preflight の upload（間違い探し）と make_episode の pictures・check の前で呼ぶ。
@@ -87,7 +88,12 @@ def problems(P, strict=False):
         if dup:
             probs.append(f"第{q}問：同じ種類が2つ以上（{dup}。3つは別の種類にする）")
     n = sum(allt.values())
-    lim = 7 if n >= 28 else max(1, n // 4)
+    lim = 7 * max(1, round(n / 30)) if n >= 28 else max(1, n // 4)      # 30の違い（10問）あたり色7つまで。超長尺（30問＝90の違い）は21つまで
+    if len(rows) > 10:        # 超長尺（2026-12-15）：10問ごとの区切りでも、色は7つまで（10問の決まりをそのまま各区切りに当てる）
+        for b in range(0, len(rows), 10):
+            nc = sum(1 for _q, ds in rows[b:b + 10] for _l, t, _g in ds if t == "色")
+            if nc > 7:
+                probs.append(f"第{rows[b][0]}問〜第{rows[min(b + 9, len(rows) - 1)][0]}問：色の違いが {nc} つ（10問あたり7つまで）")
     if allt["色"] > lim:
         probs.append(f"1本：色の違いが {allt['色']}／{n}（{lim}つまで）")
     kinds = [t for t in allt if t in TYPES]

@@ -143,6 +143,11 @@ def cta_problems(folder):
             return ["⑩登録の呼びかけ：plan.json に timeline.cta（2026-12-13 の形）が無い（scripts/add_cta.py で入れて voice→audio→video を作り直す）"]
         if not any(x.get("id", "").startswith("cta") for x in P.get("lines", {}).get("cta", [])):
             return ["⑩登録の呼びかけ：plan.json の lines.cta に台詞が無い"]
+        more = P.get("timeline", {}).get("cta_more", [])      # 超長尺（scripts/long_spot.py）：2回目以降の呼びかけにも台詞（lines.extra の cta2...）が要る
+        have = {x.get("id") for x in P.get("lines", {}).get("extra", [])}
+        miss = [f"cta{k}" for k in range(2, 2 + len(more)) if f"cta{k}" not in have]
+        if miss:
+            return [f"⑩登録の呼びかけ：2回目以降の呼びかけの台詞が無い {miss}（lines.extra）"]
         if tl.exists():          # 動画を書き出した時の記録（ep_timeline.export）にも入っているか
             T = json.loads(tl.read_text(encoding="utf-8"))
             if not T.get("cta"):

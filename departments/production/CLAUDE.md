@@ -5,4 +5,5 @@
 - 字幕は大きく（画面の高さの6%以上）、背景との差をはっきりさせる。
 - アップロードは必ず非公開。タイトル・説明・タグは plan.md の確定版を使う。
 - 動画は `scripts/make_episode.py` で作る（社則7章）。回ごとに変えるのは `outputs/<回>/plan.json`（場面・違い・セリフ・読み・画面の文字・サムネ）と `description.md` だけ。書き方の見本は `outputs/2026-11-03_001/plan.json`。手順の一覧は `python3 scripts/make_episode.py` の説明を見る。
+- **超長尺（間違い探し全30問・約1時間など）は `python3 scripts/long_spot.py make <フォルダ> --n 30` で作る**（在庫の絵の使い回し。使った絵は knowledge/xlong-used.md に記録される）。決まりは knowledge/episode-checklist.md の【超長尺 2026-12-15】。
 - 毎回コードを書き直さない。その回だけの特別な加工（例：プログラムで向きを変える）は `scripts/custom/` に置き、plan.json の `program_edits` から呼ぶ。
