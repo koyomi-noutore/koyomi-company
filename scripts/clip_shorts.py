@@ -4,6 +4,7 @@ ep_short.py（1問のショート）の部品（画面の作り・幕・矢印�
   最後：約3秒の登録の呼びかけ（「こよみ先生」で探して、チャンネル登録してね）→ 「全10問はこちら」＋左下を指す矢印（関連動画のリンクの位置）
   0秒目の画面（サムネ）は ep_short と同じ暗い幕と大きな文字（knowledge/shorts.md）。
 
+1問だけ（--clip名=3 のように問を1つ）なら、60秒以内の形（最後の2〜3秒が登録のお願い。2026-12-14）。
 使い方：
   python3 scripts/clip_shorts.py build <ソース> <出力の親フォルダ> <クリップ名>=<問,問,問> ... --long-id ID --long-title 題 --theme 題材 [--only クリップ名]
      ソース：回のフォルダ、または git:<コミット>:<回のフォルダ>（その版の plan.json・answers.json・q*_a/b.png を ~/.cache/koyomi/clip_src/ に取り出す。今のフォルダは書き換えない）
@@ -114,10 +115,19 @@ class Clip:
             seg["end"] = round(cur - 0.8 + ANS_HOLD, 2)
             self.tl.append(seg)
             t = seg["end"]
-        dA = self.say("reg", REG_VOICE, t + 0.2, "「こよみ先生」で探して、チャンネル登録してね。")
-        a_len = max(3.0, dA + 0.4)
-        dB = self.say("all", ALL_VOICE, t + a_len + 0.2, "全10問は、左下からどうぞ。")
-        b_len = max(3.6, dB + 1.0)
+        # 1問だけのショート（60秒以内。2026-12-14）は、最後の2〜3秒が登録のお願い（先に「全10問は左下」）。3問の形は今までどおり（登録→全10問）
+        self.outro_kinds = ("all", "reg") if len(self.qs) == 1 else ("reg", "all")
+        LINE = {"reg": ("reg", REG_VOICE, "「こよみ先生」で探して、チャンネル登録してね。", 3.0, 0.4),
+                "all": ("all", ALL_VOICE, "全10問は、左下からどうぞ。", 3.6, 1.0)}
+        ids = []
+        tt = t
+        for kind in self.outro_kinds:
+            lid, vt, sub, mn, pad = LINE[kind]
+            d_ = self.say(lid, vt, tt + 0.2, sub)
+            ln = max(mn, d_ + pad)
+            ids.append(ln)
+            tt += ln
+        a_len, b_len = ids
         self.outro_a, self.outro_b, self.total = t, round(t + a_len, 2), round(t + a_len + b_len, 2)
         return self.total
 
@@ -224,11 +234,13 @@ class Clip:
         if t >= self.outro_a:
             seg = self.tl[-1]
             base = self.circles(self.pairs[seg["q"]].copy(), seg["q"], range(3))
-            if t < self.outro_b:
-                k = min(1.0, (t - self.outro_a) / 0.5)
+            kind = self.outro_kinds[0] if t < self.outro_b else self.outro_kinds[1]
+            t0 = self.outro_a if t < self.outro_b else self.outro_b
+            if kind == "reg":
+                k = min(1.0, (t - t0) / 0.5)
                 return S.veil(base, [("こよみ先生で探して", 88, WHITE), ("チャンネル登録", 120, YELLOW), ("してね！", 130, WHITE)], k), None
-            k = min(1.0, (t - self.outro_b) / 0.3)
-            return S.veil(base, [("全10問はこちら", 100, WHITE), ("左下をクリック", 120, YELLOW)], max(k, 0.95), arrow_t=t - self.outro_b), None
+            k = min(1.0, (t - t0) / 0.3)
+            return S.veil(base, [("全10問はこちら", 100, WHITE), ("左下をクリック", 120, YELLOW)], max(k, 0.95), arrow_t=t - t0), None
         seg = next(s for s in self.tl if s["start"] <= t < s["end"])
         q = seg["q"]
         shown = tuple(i for i, a in enumerate(seg["ans"]) if t >= a)
@@ -238,7 +250,7 @@ class Clip:
             fout = max(0.0, (seg["veil"] - lt) / 0.5) if lt >= seg["veil"] - 0.5 else 1.0
             base = self.circles(self.pairs[q].copy(), q, ())
             if seg["k"] == 0:
-                lines = [("違いは3つ", 170, YELLOW), ("見つけられますか？", 104, WHITE), (HOOK, 110, ORANGE)]
+                lines = [("違いは3つ", 170, YELLOW), ("見つけられますか？", 104, WHITE), (HOOK if len(self.qs) > 1 else "1問で脳トレ", 110, ORANGE)]
             else:
                 lines = [(f"{seg['k'] + 1}問目", 170, YELLOW), ("違いは3つ", 130, WHITE)]
             return S.veil(base, lines, min(fin, fout)), None
@@ -280,8 +292,9 @@ class Clip:
         dur = float(pr["format"]["duration"])
         if (v["width"], v["height"]) != (S.W, S.H):
             problems.append(f"大きさ {v['width']}x{v['height']}")
-        if dur > 180:
-            problems.append(f"長さ {dur:.1f}秒 が3分を超える")
+        limit = 60 if len(self.qs) == 1 else 180      # 1問のショートは60秒以内（2026-12-14）
+        if dur > limit:
+            problems.append(f"長さ {dur:.1f}秒 が{limit}秒を超える")
         vs = sorted(self.voices, key=lambda x: x["start"])
         for a, b in zip(vs, vs[1:]):
             if a["start"] + a["dur"] > b["start"] - 0.3:
@@ -297,7 +310,7 @@ class Clip:
         if max(lv) - min(lv) > 6:
             problems.append("セリフごとの声の大きさの差が6dBを超える")
         S.CTX["drawn"] = []
-        for t in (0.5, self.tl[1]["start"] + 0.5, self.tl[2]["start"] + 0.5, self.outro_a + 1.0, self.outro_b + 1.0):
+        for t in [0.5] + [s_["start"] + 0.5 for s_ in self.tl[1:3]] + [self.outro_a + 1.0, self.outro_b + 1.0]:
             self.render(t)
         for name, (x0, y0, x1, y1) in S.CTX["drawn"]:
             if x0 < S.EDGE_X or x1 > S.W - S.EDGE_X or y0 < S.TOP_UI:
@@ -311,9 +324,12 @@ class Clip:
         info = self.info
         n = int(self.name[-1])
         circ = "①②③"[n - 1]
-        title = f"シニアの間違い探し｜{info['theme']}の3問{circ} #脳トレ #頭の体操"
+        one = len(self.qs) == 1
+        title = (f"シニアの間違い探し｜{self.PQ[self.qs[0]]['scene']}の1問 #脳トレ #頭の体操" if one
+                 else f"シニアの間違い探し｜{info['theme']}の3問{circ} #脳トレ #頭の体操")
         lv = "・".join(dict.fromkeys(s["level"] for s in self.tl))
-        desc = (f"上と下の絵で、違いを3つずつ探してください。3問つづけてどうぞ（{lv}）。\n\n"
+        desc = ((f"上と下の絵で、違いを3つ探してください（{lv}）。\n\n" if one else
+                 f"上と下の絵で、違いを3つずつ探してください。3問つづけてどうぞ（{lv}）。\n\n") +
                 f"全10問はこちら ↙（左下の関連動画、または下のリンク）\n{info['long_title']}\nhttps://youtu.be/{info['long_id']}\n\n"
                 "こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。\n\n"
                 "【クレジット】\n音声：Fish Audio\n\n#Shorts #間違い探し #脳トレ #頭の体操")
