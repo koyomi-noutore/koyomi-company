@@ -9,7 +9,7 @@ youtube_upload.upload() がアップロードの直後に book() を呼ぶ。手
   - 長尺：いちばん後ろの長尺の次の日の 7:30（あいだに空きがあればそこ）。明日より前には入れない。
   - ショート：空いている 13:00・17:00 のうち一番早い枠。ただし
       ・間違い探しのショートは、元の長尺（と、その回を使った10問版）の公開日か、それより後
-      ・前後の枠と同じ種類にならない枠を先に選ぶ（無ければ一番早い空き）
+      ・種類で枠を決めない（2026-12-15 CEO決定。隣に同じ種類を並べない決まりは廃止）
   - 予約は YouTube の status.publishAt（非公開のまま。時刻になると公開）。予定表の E・F 列は schedule_sync が YouTube の時刻で埋める。
   - 環境変数 KOYOMI_NO_SCHEDULE=1 のときは予約しない（作り直しの差し替え用など）。
 """
@@ -88,12 +88,9 @@ def choose(vid, short, folder, videos, now=None):
     free = [t for t in seq if t not in busy]
     if not free:
         raise SystemExit("ショートの空き枠が見つからない")
-
-    def neighbors(t):
-        i = seq.index(t)
-        return [busy.get(seq[j]) for j in (i - 1, i + 1) if 0 <= j < len(seq)]
-    good = [t for t in free if me not in neighbors(t)]
-    return (good or free)[0]
+    # 2026-12-15 CEO決定：種類で枠を決めない（隣に同じ種類を並べない決まりは廃止）。空いている枠の早い順だけ。
+    # 切り出し元の長尺の公開日以降という決まり（earliest_for_short）は残す。
+    return free[0]
 
 
 def book(vid, short, folder, dry=False):
