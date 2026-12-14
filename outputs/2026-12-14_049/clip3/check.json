@@ -1,5 +1,5 @@
 {
- "duration": 49.3,
+ "duration": 49.77,
  "size": [
   1080,
   1920
@@ -33,7 +33,7 @@
   },
   "q7_ans3": {
    "clipped": 0,
-   "rms_db": -16.0
+   "rms_db": -16.4
   },
   "all": {
    "clipped": 0,

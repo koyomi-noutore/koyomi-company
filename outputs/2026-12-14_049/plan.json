@@ -352,7 +352,7 @@
   "q7_ans0": "こたえです。",
   "q7_ans1": "かさたてが、あおく、なりました。",
   "q7_ans2": "ながぐつの、むきが、はんたいに、なりました。",
-  "q7_ans3": "まるい、マットが、しかくく、なりました。",
+  "q7_ans3": "みぎしたの、かめが、ほそながく、なりました。",
   "q8_card": "8問目、ちゅうきゅう。ラッピングだいです。",
   "q8_ans0": "こたえです。",
   "q8_ans1": "つつんでいる、ぬのが、みずたまもように、なりました。",
@@ -945,43 +945,47 @@
      "label": "長ぐつの向きが反対",
      "line": "長ぐつの、向きが、反対になりました。",
      "box": [
-      370,
-      1690,
-      753,
+      420,
+      1735,
+      735,
       2088
      ],
      "object_w": 330,
-     "src": "2",
+     "src": "3",
      "circle": [
-      378,
-      1698,
-      745,
-      2088
+      430,
+      1745,
+      725,
+      2085
      ]
     },
     {
      "id": 3,
      "type": "形",
-     "label": "マットが四角い",
-     "line": "丸い、マットが、四角くなりました。",
+     "label": "かめが細長い",
+     "line": "右下の、かめが、細長くなりました。",
      "box": [
-      550,
-      1574,
-      1447,
-      2069
+      1705,
+      1540,
+      1856,
+      1729
      ],
-     "object_w": 800,
-     "src": "1",
+     "object_w": 132,
+     "src": "4",
      "circle": [
-      558,
-      1582,
-      1439,
-      2061
+      1713,
+      1548,
+      1856,
+      1721
      ]
     }
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tall round metal umbrella stand becomes bright blue (same shape, the umbrellas stay); (b) the pair of green rubber boots is turned around so that the toes now point in the opposite direction (same boots, same place, same color)."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: the tall round metal umbrella stand becomes bright blue (same shape, the umbrellas stay).",
+    "4": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: the gray clay jar standing on the lower shelf at the right (below the metal bucket) becomes a tall slim vase with a narrow neck (same gray color, same place, standing on the same shelf)."
+   },
+   "program_edits": {
+    "3": "scripts/custom/ep049_q7_boots.py"
    }
   },
   {

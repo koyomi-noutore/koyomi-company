@@ -330,7 +330,8 @@ class Clip:
         lv = "・".join(dict.fromkeys(s["level"] for s in self.tl))
         desc = ((f"上と下の絵で、違いを3つ探してください（{lv}）。\n\n" if one else
                  f"上と下の絵で、違いを3つずつ探してください。3問つづけてどうぞ（{lv}）。\n\n") +
-                f"全10問はこちら ↙（左下の関連動画、または下のリンク）\n{info['long_title']}\nhttps://youtu.be/{info['long_id']}\n\n"
+                f"全10問はこちら ↙（左下の関連動画、または下のリンク）\n{info['theme']} 全10問\nhttps://youtu.be/{info['long_id']}\n\n"   # 説明欄では効果をうたわない：長尺のタイトル（認知症予防）をそのまま書かない（2026-12-14 監査）
+                
                 "こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。\n\n"
                 "【クレジット】\n音声：Fish Audio\n\n#Shorts #間違い探し #脳トレ #頭の体操")
         tags = "脳トレ, 間違い探し, 頭の体操, 冬の間違い探し, シニア 脳トレ, ショート, こよみ先生"

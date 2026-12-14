@@ -859,8 +859,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 408,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 769,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
@@ -906,73 +906,73 @@
      "label": "長ぐつの向きが反対",
      "line": "長ぐつの、向きが、反対になりました。",
      "box_px": [
-      370,
-      1690,
-      753,
+      420,
+      1735,
+      735,
       2088
      ],
      "box_screen": [
-      191,
-      874,
-      389,
+      217,
+      897,
+      380,
       1080
      ],
      "circle_a_screen": [
-      196,
-      878,
-      385,
-      1080
+      222,
+      903,
+      375,
+      1078
      ],
      "circle_b_screen": [
-      196,
-      878,
-      385,
-      1080
+      222,
+      903,
+      375,
+      1078
      ],
      "object_w_px": 330,
      "object_picture_width_pct": 17.78,
      "object_screen_width_pct": 8.89,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "2",
+     "edit_version": "3",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
      "type": "形",
-     "label": "マットが四角い",
-     "line": "丸い、マットが、四角くなりました。",
+     "label": "かめが細長い",
+     "line": "右下の、かめが、細長くなりました。",
      "box_px": [
-      550,
-      1574,
-      1447,
-      2069
+      1705,
+      1540,
+      1856,
+      1729
      ],
      "box_screen": [
-      284,
-      814,
-      748,
-      1070
+      882,
+      797,
+      960,
+      894
      ],
      "circle_a_screen": [
-      289,
-      818,
-      744,
-      1066
+      886,
+      801,
+      960,
+      890
      ],
      "circle_b_screen": [
-      289,
-      818,
-      744,
-      1066
+      886,
+      801,
+      960,
+      890
      ],
-     "object_w_px": 800,
-     "object_picture_width_pct": 43.1,
-     "object_screen_width_pct": 21.55,
+     "object_w_px": 132,
+     "object_picture_width_pct": 7.11,
+     "object_screen_width_pct": 3.56,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "4",
      "made_by": "gemini",
      "note": ""
     }
