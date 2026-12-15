@@ -3005,6 +3005,141 @@
   },
   {
    "q": 23,
+   "scene": "手紙の仕分け",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 1917,
+   "outside_box_max_distance_px": 11.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "封筒の束がない",
+     "line": "左下の、封筒の束が、なくなりました。",
+     "box_px": [
+      15,
+      1695,
+      410,
+      2030
+     ],
+     "box_screen": [
+      8,
+      877,
+      212,
+      1050
+     ],
+     "circle_a_screen": [
+      8,
+      877,
+      212,
+      1050
+     ],
+     "circle_b_screen": [
+      8,
+      877,
+      212,
+      1050
+     ],
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "コートが青",
+     "line": "上の、コートが、青く、なりました。",
+     "box_px": [
+      1050,
+      150,
+      1330,
+      870
+     ],
+     "box_screen": [
+      543,
+      78,
+      688,
+      450
+     ],
+     "circle_a_screen": [
+      543,
+      78,
+      688,
+      450
+     ],
+     "circle_b_screen": [
+      543,
+      78,
+      688,
+      450
+     ],
+     "object_w_px": 250,
+     "object_picture_width_pct": 13.47,
+     "object_screen_width_pct": 6.73,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "ヒーターが大きい",
+     "line": "右の、ヒーターが、大きく、なりました。",
+     "box_px": [
+      1560,
+      1140,
+      1856,
+      1660
+     ],
+     "box_screen": [
+      807,
+      590,
+      960,
+      859
+     ],
+     "circle_a_screen": [
+      807,
+      590,
+      960,
+      859
+     ],
+     "circle_b_screen": [
+      807,
+      590,
+      960,
+      859
+     ],
+     "object_w_px": 220,
+     "object_picture_width_pct": 11.85,
+     "object_screen_width_pct": 5.93,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 24,
    "scene": "バナナの収穫",
    "level": "初級",
    "hint_diff": null,
@@ -3133,141 +3268,6 @@
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
-     "made_by": "gemini",
-     "note": ""
-    }
-   ]
-  },
-  {
-   "q": 24,
-   "scene": "小包のはかり",
-   "level": "初級",
-   "hint_diff": null,
-   "image_size": [
-    1856,
-    2088
-   ],
-   "content_px": [
-    0,
-    0,
-    1856,
-    2088
-   ],
-   "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 653,
-   "outside_box_max_distance_px": 11.0,
-   "answers": [
-    {
-     "id": 1,
-     "type": "色",
-     "label": "ガムテープが緑",
-     "line": "左下の、ガムテープが、緑に、なりました。",
-     "box_px": [
-      310,
-      1620,
-      650,
-      1940
-     ],
-     "box_screen": [
-      160,
-      838,
-      336,
-      1003
-     ],
-     "circle_a_screen": [
-      160,
-      838,
-      336,
-      1003
-     ],
-     "circle_b_screen": [
-      160,
-      838,
-      336,
-      1003
-     ],
-     "object_w_px": 220,
-     "object_picture_width_pct": 11.85,
-     "object_screen_width_pct": 5.93,
-     "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "1",
-     "made_by": "gemini",
-     "note": ""
-    },
-    {
-     "id": 2,
-     "type": "なくなる",
-     "label": "麻袋がない",
-     "line": "左の、麻袋が、なくなりました。",
-     "box_px": [
-      0,
-      950,
-      200,
-      1210
-     ],
-     "box_screen": [
-      0,
-      491,
-      103,
-      626
-     ],
-     "circle_a_screen": [
-      0,
-      491,
-      103,
-      626
-     ],
-     "circle_b_screen": [
-      0,
-      491,
-      103,
-      626
-     ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "swap",
-     "made_by": "gemini",
-     "note": ""
-    },
-    {
-     "id": 3,
-     "type": "形",
-     "label": "輪ゴム入れが丸い",
-     "line": "右の、輪ゴム入れが、丸く、なりました。",
-     "box_px": [
-      1480,
-      1490,
-      1800,
-      1660
-     ],
-     "box_screen": [
-      766,
-      771,
-      931,
-      859
-     ],
-     "circle_a_screen": [
-      766,
-      771,
-      931,
-      859
-     ],
-     "circle_b_screen": [
-      766,
-      771,
-      931,
-      859
-     ],
-     "object_w_px": 250,
-     "object_picture_width_pct": 13.47,
-     "object_screen_width_pct": 6.73,
-     "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     }

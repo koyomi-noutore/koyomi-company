@@ -281,6 +281,9 @@ def build(folder, spec):
         keep = {k: json.loads(json.dumps(v)) for k, v in Q.items() if k in ("scene", "level", "answers_intro", "hint_diff", "content_box", "diffs")}
         for d in keep["diffs"]:
             d["type"] = OLD_NAME.get(d.get("type"), d.get("type"))
+        so = spec.get("scene_override", {}).get(str(newq))      # 字幕・声で崩れやすい場面名の言い換え（例：碁→囲碁）
+        if so:
+            keep["scene"] = so
         questions.append({"q": newq, **keep, "go": go, "_go_voice": go_v, "src": {"episode": s["dir"].name, "q": oq}})
         order_note.append(f"{newq}問目＝{s['dir'].name} の元の{oq}問目 {Q['level']}「{Q['scene']}」")
         meta.append((s["dir"].name, oq, Q["scene"], newq))
