@@ -618,7 +618,7 @@ def lines_of(P):
         Q["_i"] = i
         if P["kind"] == "yomi_long":
             L[f"q{i:02d}_intro"] = (f"{i}問目です。この漢字、なんと読むでしょう？", f"{NUM[i]}もんめ、です。このかんじ、なんと、よむでしょう？")
-            L[f"q{i:02d}_ans"] = (f"答えは「{Q['yomi']}」です。", f"こたえは、{Q['yomi']}、です。")   # 声には読みをひらがなで渡す（漢字のまま渡さない）
+            L[f"q{i:02d}_ans"] = (f"答えは「{Q['yomi']}」です。", Q.get("ans_voice_full") or f"こたえは、{Q['yomi']}、です。")   # 声には読みをひらがなで渡す（漢字のまま渡さない）。ans_voice_full：声が別の語に聞こえる問だけ言い換える（2026-12-14 監査 R-1・R-2）
             if Q.get("trivia"):
                 L[f"q{i:02d}_tri"] = tuple(Q["trivia"])
             continue
@@ -1285,6 +1285,7 @@ def build(folder):
         tl["cta_ats"] = [[a, b] for a, b in cta_at]; tl["cta_after_qs"] = cta_qs
     if P.get("header_style"):
         tl["header_style"] = P["header_style"]
+    tl["answer_at"] = [round(x, 2) for x in ev["solve_end"]]      # 各問の答えが始まる時刻（声の確かめで動画の音を切り出すため）
     if P["kind"] == "cross_long":       # 出題中のパネルの中心（preflight が画面の中心か確かめる。2026-12-04）
         tl["cross_panel"] = sorted({(x["q"], tuple(x["center"])) for x in CROSS_LOG})
     (folder / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1308,9 +1309,9 @@ def write_description(P, folder, chapters, total):
     desc = f"""# {P['id']} YouTube 投稿用メタデータ（文字の脳トレ 長尺）
 
 - 作り方：python3 scripts/text_long.py build {Path(folder).name}（定義は problem.json）。長さ {mmss(total)}（{total:.0f}秒）。
-- タイトル {len(D['title'])}文字（42字以内）。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN で自動）。
-- サムネ：thumbnail.jpg。{'新しい標準（上の帯＋十字のカード＋下の段。帯の色・フックは problem.json の thumbnail）。' if 'hook' in P['thumbnail'] else '左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。'}
-- 終了画面（2026-12-01 改定）：最後の20秒。左＝動画（視聴者に最適）・右＝再生リスト「間違い探し｜毎日の脳トレ」。登録の丸なし。「おつかれさまでした」の画面なし（エンディングの声は終了画面の上で流す。公開の時刻は言わない）。
+- タイトル {len(D['title'])}文字。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない（「認知症予防」はタイトルとサムネだけ）。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN／_xlong_<種類>_NNN で自動。scripts/youtube_playlists.py）。
+- サムネ：thumbnail.jpg。{'新しい標準（上の帯＋カード＋下の段。型 ' + str(P['thumbnail'].get('type', '-')) + '。帯の色・フックは problem.json の thumbnail）。答え（読み・違う字）は載せていない。' if 'hook' in P['thumbnail'] else '左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。'}
+- 終了画面（2026-12-13 の形）：最後の20秒。左＝動画（視聴者に最適）・右＝再生リスト「間違い探し｜毎日の脳トレ」・中央に登録の丸（輪の中心 960,752）。「おつかれさまでした」の画面なし（エンディングの声は終了画面の上で流す。公開の時刻は言わない）。
 
 ## タイトル
 ```

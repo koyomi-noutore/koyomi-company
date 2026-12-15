@@ -96,7 +96,7 @@ def targets(folder, short):
         ep = ep.parent
     if re.match(r"\d{4}-\d{2}-\d{2}_(mushi|mlong)_\d+$", ep.name):   # 虫めがねクイズのショート（2026-11-25 CEO：専用の再生リスト）・長尺 mlong（2026-11-30 同じ再生リスト）
         return ["mushi"]
-    if re.match(r"\d{4}-\d{2}-\d{2}_(text|tlong)_\d+$", ep.name):   # 文字の脳トレのショート・長尺（2026-11-25 CEO：長尺も同じ再生リスト）
+    if re.match(r"\d{4}-\d{2}-\d{2}_(text|tlong|xlong_[a-z]+)_\d+$", ep.name):   # 文字の脳トレのショート・長尺・超長尺（xlong_yomi・xlong_kanji。2026-12-14）（2026-11-25 CEO：長尺も同じ再生リスト）
         return ["text"]
     if re.match(r"\d{4}-\d{2}-\d{2}_w10_\d+$", ep.name):   # 2回分をつないだ全10問の長尺（2026-11-26 CEO：長尺と季節の再生リスト。季節は plan.json の season）
         keys = ["short"] if short else ["long"]
