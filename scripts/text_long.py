@@ -562,7 +562,7 @@ def cross_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False
         wa, wd = Q["across"].replace("□", a), Q["down"].replace("□", a)
         x = box[2] + 60
         size = 96
-        while max(d.textlength("横：" + wa, font=f(size)), d.textlength("縦：" + wd, font=f(size))) > W - x - 50 and size > 48:
+        while max(d.textlength("横：" + wa, font=f(size)), d.textlength("縦：" + wd, font=f(size))) > W - x - 110 and size > 48:
             size -= 4
         cross_word(d, x, CROSS_CENTER[1] - 85, "横", wa, a, size)
         cross_word(d, x, CROSS_CENTER[1] + 85, "縦", wd, a, size)
