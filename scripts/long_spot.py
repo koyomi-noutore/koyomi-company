@@ -311,7 +311,7 @@ def build(folder, spec):
         card = ov.get(f"q{oq}_card")
         Qs = questions[newq - 1]
         if card is not None:       # 読みの上書きがある元の回は、番号だけ新しい番号に（ない回は ep_timeline の標準の文＋readings に任せる）
-            m_ = re.search(r"(?:\d+問目|[ぁ-ん]+もんめ|だい、[ぁ-ん]+もん)、", card)      # 「つぎは、きゅうもんめ、…」のような前置きも番号ごと取る
+            m_ = re.search(r"(?:\d+問目|[ぁ-ん]+もんめ|だい、[ぁ-ん]+もん)(?:は)?、", card)      # 「つぎは、きゅうもんめ、…」のような前置きも番号ごと取る
             if not m_:
                 raise SystemExit(f"{s['dir'].name} の q{oq}_card の読みが想定外：{card!r}")
             vo[f"q{newq}_card"] = f"{newq}問目、" + card[m_.end():]
@@ -399,7 +399,7 @@ def build(folder, spec):
     titleB = f"【間違い探し】{span}で認知症予防｜{season}の絵 全{n}問"
     plan = {
         "episode": folder.name, "season": season, "topics": [f"{season}の間違い探し"],
-        "note": f"超長尺（全{n}問・約{mins}分）。公開済みの10問の回の絵を使い回し（画像APIなし）。元：{sorted(srcs)}。scripts/long_spot.py で作成。サムネは黒帯・左右同じ絵。",
+        "note": f"超長尺（全{n}問・約{mins}分）。公開済みの10問の回の絵を使い回し（画像APIなし）。元：{sorted(srcs)}。scripts/long_spot.py で作成。サムネは{'yellow': '黄帯'}.get(spec.get('band'), '黒帯')・左右同じ絵。",
         "combined": {"sources": sorted(srcs), "order": order_note},
         "youtube": {"title": titleA, "description_file": "description.md", "publish_plan": "未定（CEOが決める）", "title_alt": titleB},
         "screens": screens, "timeline": timeline, "lines": lines, "readings": readings, "voice_override": vo,
@@ -424,7 +424,7 @@ def build(folder, spec):
 
 - 超長尺（全{n}問・約{mins}分＝{fmt(total)}）。公開済みの10問の回の絵を使い回し（画像APIは使わない）。公開日は予定表のとおり（アップロードは監査のあと）。季節は{season}。
 - タイトルは問題数と長さを入れた。「認知症予防」はタイトルとサムネだけ（声・字幕・説明欄では効果を約束しない）。
-- サムネは11/30の標準（黒帯・左右同じ絵・下は「間違いさがし」）。終了画面は12/13確定のデザイン（登録の丸つき）。
+- サムネは11/30の標準（{"黄帯" if spec.get("band")=="yellow" else "黒帯"}・左右同じ絵・下は「間違いさがし」）。終了画面は12/13確定のデザイン（登録の丸つき）。
 
 ## タイトル
 ```
