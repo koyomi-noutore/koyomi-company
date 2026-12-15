@@ -752,7 +752,7 @@ def lines_of(P):
     for i, Q in enumerate(P["questions"], 1):
         Q["_i"] = i
         if P["kind"] == "sil_long":
-            L[f"q{i:02d}_intro"] = (f"{i}問目です。この形は、どこの県でしょう？", f"{NUM[i]}もんめ、です。このかたちは、どこの、けんでしょう？")
+            L[f"q{i:02d}_intro"] = (f"{i}問目です。この形は、どこの県でしょう？", Q.get("intro_voice") or f"{NUM[i]}もんめ、です。このかたちは、どこの、けんでしょう？")
             L[f"q{i:02d}_ans"] = (f"答えは「{Q['a']}」です。", Q.get("ans_voice_full") or f"こたえは、{Q['yomi']}、です。")   # 声には読みをひらがなで渡す
             if Q.get("trivia"):
                 L[f"q{i:02d}_tri"] = tuple(Q["trivia"])
