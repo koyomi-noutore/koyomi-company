@@ -5398,3 +5398,6 @@
 {"time": "2026-12-15T08:54:48+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 100, "output_tokens": 4, "total_tokens": 282}
 {"time": "2026-12-15T08:54:50+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 100, "output_tokens": 4, "total_tokens": 279}
 {"time": "2026-12-15T08:54:52+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 100, "output_tokens": 4, "total_tokens": 279}
+{"time": "2026-12-15T08:58:06+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 490, "output_tokens": 56, "total_tokens": 1932}
+{"time": "2026-12-15T08:58:14+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 490, "output_tokens": 56, "total_tokens": 1932}
+{"time": "2026-12-15T08:58:21+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 490, "output_tokens": 56, "total_tokens": 1932}
