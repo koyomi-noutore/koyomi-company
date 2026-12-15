@@ -25,17 +25,22 @@ def cut(video, a, b, out):
 
 def main(folder, times=3, only=None, extra=True):
     folder = Path(folder)
-    P = TL.load(folder)
+    LM = TL                          # load・lines_of を持つモジュール（虫めがねは mushi_long。2026-12-15）
+    if json.loads((folder / "problem.json").read_text(encoding="utf-8")).get("kind") == "mushi_long":
+        import mushi_long as LM
+    P = LM.load(folder)
     tl = json.loads((folder / "timeline.json").read_text(encoding="utf-8"))
     if "answer_end" not in tl:
         sys.exit("timeline.json に answer_end が無い。build し直す")
-    Qs, L = P["questions"], TL.lines_of(P)
+    Qs, L = P["questions"], LM.lines_of(P)
     tmp = Path(tempfile.mkdtemp(prefix="tans_"))
     wins = []        # (名前, 開始, 終了, 必ず聞こえる語（ひらがな）, 声に渡した文)
     for i in (only or range(1, len(Qs) + 1)):
         Q = Qs[i - 1]
         if "across" in Q:      # ひらがな十字：横・縦の言葉（答えの字を入れたもの）が両方聞こえること
             key = [Q["across"].replace("□", Q["answer"]), Q["down"].replace("□", Q["answer"])]
+        elif "answer_voice" in Q:    # 虫めがね：答えの読み（ひらがな。「さかなの、ぶり」のような言い方は最後の語だけ）
+            key = Q["answer_voice"].split("、")[-1]
         else:
             key = Q.get("yomi") or TL.PREF_YOMI.get(Q.get("a"), "") or Q.get("kanji")
         vt = L[f"q{i:02d}_ans"][1] + (L[f"q{i:02d}_tri"][1] if f"q{i:02d}_tri" in L else "")

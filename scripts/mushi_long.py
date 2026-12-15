@@ -48,7 +48,7 @@ def used_answers(folder):
     used = {d["answer"] for d in M.DEFS}
     for p in Path(__file__).parent.parent.glob("outputs/*_mlong_*/problem.json"):
         P = json.loads(p.read_text(encoding="utf-8"))
-        if p.parent.resolve() != Path(folder).resolve():
+        if p.parent.resolve() != Path(folder).resolve() and not Path(folder).name.split("_", 1)[1].startswith("xlong"):   # 超長尺（2026-12-15）は、mlong の絵を使い回してよい
             used |= {Q["answer"] for Q in P["questions"]}
     return used
 
@@ -60,14 +60,14 @@ def lines_of(P):
         numv = f"{TL.NUM[i]}もんめ。"
         if i == 1:
             L["q01_intro"] = (f"{num}黒い所を、虫めがねでのぞいていきます。この{Q['kind']}、なーんだ？",
-                              f"{numv}くろいところを、むしめがねで、のぞいていきます。この{Q['kind_voice']}、なーんだ？")
+                              Q.get("intro_voice") or f"{numv}くろいところを、むしめがねで、のぞいていきます。この{Q['kind_voice']}、なーんだ？")
         else:
-            L[f"q{i:02d}_intro"] = (f"{num}この{Q['kind']}、なーんだ？", f"{numv}この{Q['kind_voice']}、なーんだ？")
-        L[f"q{i:02d}_ans"] = (f"正解は、{Q['answer']}でした。", f"せいかいは、{Q['answer_voice']}でした。")
+            L[f"q{i:02d}_intro"] = (f"{num}この{Q['kind']}、なーんだ？", Q.get("intro_voice") or f"{numv}この{Q['kind_voice']}、なーんだ？")   # intro_voice：声が崩れた問だけ言い換える
+        L[f"q{i:02d}_ans"] = (f"正解は、{Q['answer']}でした。", Q.get("ans_voice_full") or f"せいかいは、{Q['answer_voice']}でした。")
     L["ready"] = ("わかったかな？", "わかったかな？")
     for k, br in P.get("breaks", {}).items():
         L[f"break{int(k):02d}"] = tuple(br["line"])
-    for j, ln in enumerate(P["ending"]["lines"]):
+    for j, ln in enumerate(TL.ending_lines(P)):      # cta_last なら最後に「スマホのYouTubeで『こよみ先生』と探して、登録してくださいね」
         L[f"end{j + 1}"] = tuple(ln)
     L["cta"] = C.LONG       # 登録の呼びかけ（2026-12-13 CEO決定）
     return L
@@ -130,16 +130,16 @@ def pictures(folder):
 
 def sheet(folder, P):
     """一覧画像：20問の絵（5列×4行）に答えと、特徴的な所（赤）・出発（青）の点。"""
-    c = 300
-    S_ = Image.new("RGB", (5 * c, 4 * (c + 40)), (255, 255, 255))
+    c = 240
+    S_ = Image.new("RGB", (8 * c, ((len(P["questions"]) + 7) // 8) * (c + 40)), (255, 255, 255))
     d = ImageDraw.Draw(S_)
     for i, Q in enumerate(P["questions"], 1):
-        x, y = ((i - 1) % 5) * c, ((i - 1) // 5) * (c + 40)
+        x, y = ((i - 1) % 8) * c, ((i - 1) // 8) * (c + 40)
         S_.paste(Image.open(pic_path(folder, i)).convert("RGB").resize((c, c)), (x, y))
         fx, fy = Q["feature"]; sx, sy = Q["start"]
         d.ellipse((x + fx * c - 8, y + fy * c - 8, x + fx * c + 8, y + fy * c + 8), outline=(220, 0, 0), width=4)
         d.ellipse((x + sx * c - 8, y + sy * c - 8, x + sx * c + 8, y + sy * c + 8), outline=(0, 80, 220), width=4)
-        d.text((x + c // 2, y + c + 20), f"{i} {Q['answer']}（{Q['level']}）", font=TL.f(24), fill=(0, 0, 0), anchor="mm")
+        d.text((x + c // 2, y + c + 20), f"{i} {Q['answer']}（{Q['level'][:2]}）", font=TL.f(22), fill=(0, 0, 0), anchor="mm")
     S_.save(Path(folder) / "sheet.jpg", quality=85)
 
 
@@ -268,7 +268,8 @@ def build(folder):
         voices.append((w, at + 0.3, key, line))
         return dur
 
-    cta_after, cta_at = min(C.AFTER_Q, n), []
+    cta_qs = [min(q, n) for q in P.get("cta_after_qs", [C.AFTER_Q])]    # 登録の呼びかけを入れる問（その問の答えのあと。超長尺は約10分ごと）
+    cta_after, cta_at = cta_qs[0], []
 
     def add_cta():
         """登録の呼びかけ（2026-12-13 CEO決定）：5問目の答えのあと。その回の背景＋こよみ先生＋字幕（吹き出し）だけ。ほかに大きな文字は出さない。"""
@@ -289,7 +290,7 @@ def build(folder):
     t += int(o_len * 10) / 10
     chapters.append((0.0, "オープニング"))
     for i, Q in enumerate(Qs, 1):
-        if i == cta_after + 1:             # 5問目の答えのあと（ひと言のカードより前）に登録の呼びかけ
+        if (i - 1) in cta_qs and i >= 2:   # 5問目（超長尺は16・33問目）の答えのあと（ひと言のカードより前）に登録の呼びかけ
             add_cta()
         pic = load_pic(folder, i)
         key = f"break{i:02d}"
@@ -297,12 +298,14 @@ def build(folder):
             d = say(key, t)
             ln = d + 1.0
             br = P["breaks"][str(i)]
+            ev.setdefault("break_at", []).append((t, ln))
             seq.append((TL.card_frame([(br["title"], 150, TH()["accent"]), (br["sub"], 72, TH()["accent2"])], "wink", V[key][2][0], 0, with_snow=False), ln)); t += ln
         think = Q["think"]
         chapters.append((t, f"{i}問目（この{Q['kind']}なーんだ？）"))
         ev["start"].append(t)
-        d = say(f"q{i:02d}_intro", t)
-        ln = d + 0.8
+        d = say(f"q{i:02d}_intro", t + 0.3)     # 問の頭のピンポンが「○もんめ」の頭にかぶらないよう、声を0.3秒遅らせる（2026-12-15。BGMありで数が聞き取れない問があった）
+        ln = d + 1.1
+        ev.setdefault("intro_win", []).append((t, t + ln))
         seq.append((frame(i, n, Q, pic, "cover", 0, None, V[f"q{i:02d}_intro"][2][0]), ln)); t += ln
         ev["think"].append((t, t + think))
         for k in range(int(think / STEP)):
@@ -322,12 +325,13 @@ def build(folder):
         d = say(f"q{i:02d}_ans", t + 0.2)
         ln = 0.2 + d + 0.3 + 1.4
         seq.append((frame(i, n, Q, pic, "answer", sub=V[f"q{i:02d}_ans"][2][0], face="yay"), ln)); t += ln
-    if n == cta_after:                     # 問が5問以下の回は、最後の答えのあと
+        ev.setdefault("answer_end", []).append(t)       # 声の確かめ（scripts/transcribe_answers.py）が答えの区間を切り出す
+    if n in cta_qs:                        # 問が5問以下の回は、最後の答えのあと
         add_cta()
     ev["end_at"] = t
     TL.ENDING_AT[0] = t
     e0, at, texts = t, t, []
-    for j in range(len(P["ending"]["lines"])):
+    for j in range(len(TL.ending_lines(P))):
         d = say(f"end{j + 1}", at)
         texts.append((at, at + 0.3 + d + 0.3, V[f"end{j + 1}"][2][0]))
         at += 0.3 + d + 0.7
@@ -367,12 +371,26 @@ def build(folder):
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()
+    ce = P.get("chapter_every")      # 超長尺：チャプターを ce 問ごとにまとめる（第1問〜第10問、…）
+    if ce:
+        starts = [c for c in chapters if c[1] != "オープニング"]
+        chapters = [(0.0, f"オープニング・第1問〜第{min(ce, n)}問")] + [(starts[k][0], f"第{k + 1}問〜第{min(k + ce, n)}問") for k in range(ce, n, ce)]
+    TL.ENDING_AT[0] = e0
     write_description(P, folder, chapters, total)
     make_thumbnail(P, folder)
-    (folder / "timeline.json").write_text(json.dumps({"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
-                                                      "ending_style": "2026-12-01", "ending_start": round(e0, 2),   # preflight ⑧
-                                                      "cta_at": cta_at[0][0], "cta_sec": cta_at[0][1], "cta_after_q": cta_after, "cta_style": C.STYLE},   # preflight ⑩（2026-12-13）
-                                                     ensure_ascii=False, indent=1), encoding="utf-8")
+    tl = {"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
+          "ending_style": "2026-12-01", "ending_start": round(e0, 2),   # preflight ⑧
+          "cta_at": cta_at[0][0], "cta_sec": cta_at[0][1], "cta_after_q": cta_after, "cta_style": C.STYLE}   # preflight ⑩（2026-12-13）
+    if len(cta_at) > 1 or P.get("cta_after_qs"):
+        tl["cta_ats"] = [[a, b] for a, b in cta_at]; tl["cta_after_qs"] = cta_qs
+    if P.get("header_style"):
+        tl["header_style"] = P["header_style"]
+    tl["answer_at"] = [round(x, 2) for x in ev["solve_end"]]
+    tl["answer_end"] = [round(x, 2) for x in ev["answer_end"]]
+    tl["intro_win"] = [[round(a, 2), round(b, 2)] for a, b in ev["intro_win"]]
+    tl["break_at"] = [[round(a, 2), round(b, 2)] for a, b in ev.get("break_at", [])]
+    tl["open_sec"] = round(o_len, 2)
+    (folder / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     return round(total, 1)
 
 

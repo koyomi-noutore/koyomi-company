@@ -1,0 +1,1144 @@
+{
+ "id": "xlong_mushi_001",
+ "kind": "mushi_long",
+ "series": "虫めがねクイズ 超長尺 その1：全40問（やさしい・ふつう・むずかしい）",
+ "season": "冬",
+ "count": 40,
+ "header_style": "of_total",
+ "chapter_every": 10,
+ "cta_after_qs": [
+  16,
+  33
+ ],
+ "opening": {
+  "title": "虫めがねクイズ",
+  "count": "全40問",
+  "sub": "何が出てくるかな？",
+  "line": [
+   "虫めがねクイズ、全部で40問。さっそく、1問目です。",
+   "むしめがねくいず、ぜんぶで、よんじゅうもん。さっそく、いちもんめです。"
+  ]
+ },
+ "breaks": {
+  "13": {
+   "title": "ここから「ふつう」",
+   "sub": "虫めがねが少し小さくなります",
+   "line": [
+    "ここからは、ふつうの問題です。虫めがねが、少し小さくなります。",
+    "ここからは、ふつうの、もんだいです。むしめがねが、すこし、ちいさくなります。"
+   ]
+  },
+  "29": {
+   "title": "ここから「むずかしい」",
+   "sub": "虫めがねがもっと小さくなります",
+   "line": [
+    "ここからは、むずかしい問題です。虫めがねが、もっと小さくなります。",
+    "ここからは、むずかしい、もんだいです。むしめがねが、もっと、ちいさくなります。"
+   ]
+  }
+ },
+ "ending": {
+  "title": "おつかれさまでした",
+  "sub": "40問、いくつわかりましたか？",
+  "note": "ほかの脳トレもどうぞ",
+  "cta_last": true,
+  "lines": [
+   [
+    "いくつ、わかりましたか？",
+    "いくつ、わかりましたか？"
+   ],
+   [
+    "つぎの問題は、画面の左から。",
+    "つぎのもんだいは、がめんのひだりから。"
+   ]
+  ]
+ },
+ "thumbnail": {
+  "type": "A",
+  "q": 8,
+  "hook": [
+   "全40問",
+   "わかる？"
+  ],
+  "band": "black",
+  "bottom_std": "虫めがねクイズ"
+ },
+ "description": {
+  "title": "【これなーんだ】虫眼鏡で見えるのは何？全40問 25分｜高齢者の脳トレ・認知症予防",
+  "body": "黒くかくれた絵を、虫めがねで少しずつのぞいて、何の絵かを当てるクイズです。全40問、約25分。食べ物・道具・生き物・植物・お正月の物などが出てきます。やさしい問題から始まり、ふつう、むずかしいの順に、虫めがねが小さくなります。\n1問ごとに、虫めがねが動いて、20秒あまり考える時間があります。そのあと、黒い覆いをめくって答えをお見せします。\n休みながら、好きなところから挑戦できます。下の目次から、見たい問題へ飛べます。\nシニアの方の脳トレ・頭の体操に。高齢者のレクリエーションやデイサービスでも、みんなで楽しめます。\n\n【あそびかた】\n・虫めがねが動いて、丸い所だけ絵が見えます。\n・何の絵か、声に出して、またはメモに書いて考えてください。\n・わかったら、コメントで何問わかったか教えてくださいね。\n\n音声：Fish Audio",
+  "tags": [
+   "虫めがねクイズ",
+   "なーんだクイズ",
+   "これなーんだ",
+   "絵当てクイズ",
+   "脳トレ",
+   "頭の体操",
+   "高齢者 脳トレ",
+   "シニア 脳トレ",
+   "高齢者 レクリエーション",
+   "デイサービス レクリエーション",
+   "レクリエーション",
+   "クイズ",
+   "虫眼鏡"
+  ]
+ },
+ "questions": [
+  {
+   "level": "やさしい",
+   "id": "yakiimo",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "やきいも",
+   "answer_voice": "やきいも",
+   "prompt_subject": "one Japanese roasted sweet potato (yaki-imo) broken in half, showing steaming golden-yellow flesh inside and dark reddish-purple skin outside, a little steam rising.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 107,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "yukidaruma",
+   "kind": "冬のもの",
+   "kind_voice": "ふゆのもの",
+   "answer": "雪だるま",
+   "answer_voice": "ゆきだるま",
+   "prompt_subject": "one cheerful snowman made of two stacked white snowballs, with a red knitted scarf, two black coal eyes, an orange carrot nose and a small blue bucket on its head.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 302,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.35,
+    0.3
+   ],
+   "finale": [
+    0.35,
+    0.3
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "hakucho",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "はくちょう",
+   "answer_voice": "はくちょう",
+   "prompt_subject": "one white swan floating on calm water, side view, long curved neck, orange-and-black beak, folded white wings.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 122,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.8,
+    0.25
+   ],
+   "finale": [
+    0.8,
+    0.25
+   ],
+   "ans_voice_full": "せいかいは、はくちょう、でした。"
+  },
+  {
+   "level": "やさしい",
+   "id": "mafuraa",
+   "kind": "身につける物",
+   "kind_voice": "みにつけるもの",
+   "answer": "マフラー",
+   "answer_voice": "まふらー",
+   "prompt_subject": "one long red knitted scarf with white stripes and fringed ends, laid in a loose wavy shape.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 308,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.2,
+    0.75
+   ],
+   "finale": [
+    0.2,
+    0.75
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "nikuman",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "肉まん",
+   "answer_voice": "にくまん",
+   "prompt_subject": "one fluffy white steamed meat bun (nikuman) with pleated twisted top, on a small square of paper, a little steam rising.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 128,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.35
+   ],
+   "finale": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "ninjin",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "にんじん",
+   "answer_voice": "にんじん",
+   "prompt_subject": "one big orange carrot with a leafy green top, thin root tip at the bottom.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 315,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.12
+   ],
+   "finale": [
+    0.5,
+    0.12
+   ],
+   "intro_voice": "ろくもんめです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "scoop",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "雪かきスコップ",
+   "answer_voice": "ゆきかきスコップ",
+   "prompt_subject": "one snow shovel standing upright: a wide flat blue plastic blade at the bottom, a long wooden handle with a D-shaped grip at the top, a little snow on the blade.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 135,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.55,
+    0.78
+   ],
+   "finale": [
+    0.55,
+    0.78
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "tree",
+   "kind": "飾り",
+   "kind_voice": "かざり",
+   "answer": "クリスマスツリー",
+   "answer_voice": "くりすますつりー",
+   "prompt_subject": "one green Christmas tree decorated with red, gold and blue round ornaments, and a yellow star on top.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 323,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.1
+   ],
+   "finale": [
+    0.5,
+    0.1
+   ],
+   "intro_voice": "はちもんめ。この、かざり、なーんだ？",
+   "ans_voice_full": "せいかいは、くりすますつりー、でした。"
+  },
+  {
+   "level": "やさしい",
+   "id": "ringo",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "りんご",
+   "answer_voice": "りんご",
+   "prompt_subject": "one shiny red apple with a short brown stem and one green leaf, a small white highlight on its skin.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 143,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.55,
+    0.15
+   ],
+   "finale": [
+    0.55,
+    0.15
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "tebukuro",
+   "kind": "身につける物",
+   "kind_voice": "みにつけるもの",
+   "answer": "手ぶくろ",
+   "answer_voice": "てぶくろ",
+   "prompt_subject": "one pair of red knitted wool gloves with five fingers and white snowflake pattern knitted on the back, laid side by side.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 149,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.25,
+    0.22
+   ],
+   "finale": [
+    0.25,
+    0.22
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "niwatori",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "にわとり",
+   "answer_voice": "にわとり",
+   "prompt_subject": "one rooster standing, side view, with a bright red comb and wattle, brown and orange feathers and a long curved tail.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 329,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.85,
+    0.15
+   ],
+   "finale": [
+    0.85,
+    0.15
+   ]
+  },
+  {
+   "level": "やさしい",
+   "id": "ichigo",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "いちご",
+   "answer_voice": "いちご",
+   "prompt_subject": "one big ripe red strawberry with tiny yellow seeds on its surface and a fresh green leafy calyx on top.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 115,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.65,
+    0.2
+   ],
+   "finale": [
+    0.65,
+    0.2
+   ],
+   "intro_voice": "じゅうにもんめ。このたべもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "donabe",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "土鍋",
+   "answer_voice": "どなべ",
+   "prompt_subject": "one Japanese earthenware hot-pot (donabe) with its lid on: round, brown-beige glaze, two small side handles, a round knob on the lid.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 156,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.33
+   ],
+   "finale": [
+    0.5,
+    0.33
+   ],
+   "ans_voice_full": "せいかいは、どなべ、でした。"
+  },
+  {
+   "level": "ふつう",
+   "id": "hakusai",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "白菜",
+   "answer_voice": "はくさい",
+   "prompt_subject": "one whole napa cabbage, pale yellow-green crinkled leaves with thick white stems.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 336,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.2
+   ],
+   "finale": [
+    0.5,
+    0.2
+   ],
+   "intro_voice": "じゅうよんもんめです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "yuzu",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "ゆず",
+   "answer_voice": "ゆず",
+   "prompt_subject": "one yellow yuzu citrus fruit with bumpy dimpled skin, a small stem and one dark green leaf.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 163,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.75,
+    0.2
+   ],
+   "finale": [
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "kagamimochi",
+   "kind": "お正月のもの",
+   "kind_voice": "おしょうがつのもの",
+   "answer": "鏡もち",
+   "answer_voice": "かがみもち",
+   "prompt_subject": "one Japanese kagami-mochi: two stacked round white rice cakes with a small orange on top, on a white paper-lined wooden stand.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 344,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.15
+   ],
+   "finale": [
+    0.5,
+    0.15
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "suzume",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "すずめ",
+   "answer_voice": "すずめ",
+   "prompt_subject": "one plump fluffed-up sparrow (fukura-suzume) perched on a bare twig, brown cap, white cheeks with a black spot, brown streaked wings.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 170,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.72,
+    0.35
+   ],
+   "finale": [
+    0.72,
+    0.35
+   ],
+   "intro_voice": "じゅうなな、もんめ、です。このいきもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "hagoita",
+   "kind": "お正月のもの",
+   "kind_voice": "おしょうがつのもの",
+   "answer": "羽子板",
+   "answer_voice": "はごいた",
+   "prompt_subject": "one decorative Japanese hagoita paddle with a painted design of pine, bamboo and plum blossoms in red and gold, with a colorful feathered shuttlecock beside it.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 350,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "kyusu",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "急須",
+   "answer_voice": "きゅうす",
+   "prompt_subject": "one Japanese teapot (kyusu) made of reddish-brown clay, with a straight side handle sticking out sideways, a short spout and a lid with a small knob.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 177,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.85,
+    0.42
+   ],
+   "finale": [
+    0.85,
+    0.42
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "shiitake",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "しいたけ",
+   "answer_voice": "しいたけ",
+   "prompt_subject": "three shiitake mushrooms, brown round caps with white cracks on top and pale gills underneath.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 381,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "oshiruko",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "おしるこ",
+   "answer_voice": "おしるこ",
+   "prompt_subject": "one lacquered red-and-black wooden bowl of oshiruko: dark red sweet azuki bean soup with two soft toasted white rice cakes floating in it, chopsticks resting on the rim.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 185,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.45,
+    0.4
+   ],
+   "finale": [
+    0.45,
+    0.4
+   ],
+   "intro_voice": "にじゅういち、もんめ、です。このたべもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "koma",
+   "kind": "おもちゃ",
+   "kind_voice": "おもちゃ",
+   "answer": "こま",
+   "answer_voice": "こま",
+   "prompt_subject": "one traditional Japanese wooden spinning top (koma) with colorful red, yellow and blue stripes and a pointed tip, with a short string.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 357,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.15
+   ],
+   "finale": [
+    0.5,
+    0.15
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "buri",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "ぶり",
+   "answer_voice": "さかなの、ぶり",
+   "prompt_subject": "one whole yellowtail fish (buri), side view: streamlined body, dark blue-green back, silver-white belly, a yellow stripe along its side, yellow forked tail.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 191,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.15,
+    0.45
+   ],
+   "finale": [
+    0.15,
+    0.45
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "hanten",
+   "kind": "身につける物",
+   "kind_voice": "みにつけるもの",
+   "answer": "はんてん",
+   "answer_voice": "はんてん",
+   "prompt_subject": "one padded Japanese hanten winter jacket, indigo blue with a checkered pattern, wide sleeves, laid flat.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 364,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "nagagutsu",
+   "kind": "身につける物",
+   "kind_voice": "みにつけるもの",
+   "answer": "長ぐつ",
+   "answer_voice": "ながぐつ",
+   "prompt_subject": "one pair of tall black rubber rain boots standing side by side, glossy, with a little snow on the toes.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 201,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.2
+   ],
+   "finale": [
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "kamo",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "かも",
+   "answer_voice": "かも",
+   "prompt_subject": "one male mallard duck swimming, side view, glossy green head, white neck ring, brown chest and a yellow bill.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 393,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.2,
+    0.4
+   ],
+   "finale": [
+    0.2,
+    0.4
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "gobo",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "ごぼう",
+   "answer_voice": "ごぼう",
+   "prompt_subject": "a bundle of three long burdock roots (gobo), brown, thin and long, with a little soil.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 372,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.3,
+    0.8
+   ],
+   "finale": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "level": "ふつう",
+   "id": "nanten",
+   "kind": "植物",
+   "kind_voice": "しょくぶつ",
+   "answer": "なんてん",
+   "answer_voice": "なんてん",
+   "prompt_subject": "one nandina (nanten) branch with clusters of bright red round berries and slender green leaves.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 385,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.2
+   ],
+   "finale": [
+    0.5,
+    0.2
+   ],
+   "intro_voice": "にじゅうはち、もんめ、です。このしょくぶつ、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "hoshigaki",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "干し柿",
+   "answer_voice": "ほしがき",
+   "prompt_subject": "five dried persimmons (hoshigaki) hanging in a row from a straw rope, deep orange-brown wrinkled skin with a light white powder, each with its stem tied.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 205,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.25
+   ],
+   "finale": [
+    0.5,
+    0.25
+   ],
+   "intro_voice": "にじゅうきゅう、もんめ、です。このたべもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "shimenawa",
+   "kind": "お正月のもの",
+   "kind_voice": "おしょうがつのもの",
+   "answer": "しめ縄",
+   "answer_voice": "しめなわ",
+   "prompt_subject": "one New Year shimenawa straw rope wreath decoration with white zigzag paper streamers, green leaves and a small orange.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 399,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "level": "むずかしい",
+   "id": "mejiro",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "めじろ",
+   "answer_voice": "めじろ",
+   "prompt_subject": "one small Japanese white-eye bird (mejiro) perched on a branch: bright yellow-green feathers, a distinct white ring around the eye, small pointed beak.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 212,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.37,
+    0.4
+   ],
+   "finale": [
+    0.37,
+    0.4
+   ]
+  },
+  {
+   "level": "むずかしい",
+   "id": "suisen",
+   "kind": "植物",
+   "kind_voice": "しょくぶつ",
+   "answer": "すいせん",
+   "answer_voice": "すいせん",
+   "prompt_subject": "three narcissus (suisen) flowers with white petals and a small yellow cup center, long slender green leaves.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 406,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "ans_voice_full": "せいかいは、すいせんの、はなでした。"
+  },
+  {
+   "level": "むずかしい",
+   "id": "stove",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "石油ストーブ",
+   "answer_voice": "せきゆストーブ",
+   "prompt_subject": "one round Japanese kerosene heater (convection stove): cylindrical silver-gray body with a round wire guard, a glowing orange flame window in the middle, a carry handle on top, a kettle-free flat top. No text, no logo.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 219,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.45,
+    0.6
+   ],
+   "finale": [
+    0.45,
+    0.6
+   ]
+  },
+  {
+   "level": "むずかしい",
+   "id": "fugu",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "ふぐ",
+   "answer_voice": "ふぐ",
+   "prompt_subject": "one inflated round pufferfish, yellowish belly, spotted brown back, small fins and big eyes.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 413,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.3,
+    0.4
+   ],
+   "finale": [
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "level": "むずかしい",
+   "id": "anko",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "あんこう",
+   "answer_voice": "あんこう",
+   "prompt_subject": "one anglerfish (ankou), side view: huge wide mouth with many small sharp teeth, flat brownish mottled body, a thin fishing-rod lure on its head.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 227,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.72,
+    0.62
+   ],
+   "finale": [
+    0.72,
+    0.62
+   ],
+   "ans_voice_full": "せいかいは、あんこう、でした。"
+  },
+  {
+   "level": "むずかしい",
+   "id": "daruma",
+   "kind": "置物",
+   "kind_voice": "おきもの",
+   "answer": "だるま",
+   "answer_voice": "だるま",
+   "prompt_subject": "one red Japanese daruma doll, round shape, white face area with thick black eyebrows and mustache and two plain round eyes, the red body decorated only with plain gold wave and cloud patterns. Absolutely no writing, no characters, no kanji, no letters anywhere on the doll.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 421,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "さんじゅうろく、もんめ、です。このおきもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "yakimochi",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "焼きもち",
+   "answer_voice": "やきもち",
+   "prompt_subject": "three square Japanese rice cakes (kirimochi) being grilled on a small wire net, one of them puffed up and swelling with a crack, light brown toasted spots.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 235,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.3,
+    0.4
+   ],
+   "finale": [
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "level": "むずかしい",
+   "id": "hiiragi",
+   "kind": "植物",
+   "kind_voice": "しょくぶつ",
+   "answer": "ひいらぎ",
+   "answer_voice": "ひいらぎ",
+   "prompt_subject": "one holly (hiiragi) branch with glossy dark green spiky leaves and clusters of small red berries.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 427,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.35,
+    0.85
+   ],
+   "finale": [
+    0.35,
+    0.85
+   ],
+   "intro_voice": "さんじゅうはちもんめ、です。このしょくぶつ、なーんだ？",
+   "ans_voice_full": "せいかいは、ひいらぎ、でした。"
+  },
+  {
+   "level": "むずかしい",
+   "id": "tancho",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "タンチョウ",
+   "answer_voice": "たんちょう",
+   "prompt_subject": "one red-crowned crane (tancho) standing in snow, side view: white body, black neck and black tail feathers, a small bright red patch on top of the head, long thin legs.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 240,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.3,
+    0.12
+   ],
+   "finale": [
+    0.3,
+    0.12
+   ],
+   "intro_voice": "さんじゅうきゅう、もんめ、です。このいきもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "shishamo",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "ししゃも",
+   "answer_voice": "ししゃも",
+   "prompt_subject": "three small silver smelt (shishamo) fish side by side, slender bodies with orange-tinted fins.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 436,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.3,
+    0.3
+   ],
+   "finale": [
+    0.3,
+    0.3
+   ]
+  }
+ ]
+}
