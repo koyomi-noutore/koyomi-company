@@ -109,7 +109,7 @@ def pic_path(folder, i):
     return Path(folder) / "pics" / f"q{i:02d}.png"
 
 
-def pictures(folder):
+def pictures(folder, limit=None):
     import os, gemini_image as G
     P = load(folder)
     (Path(folder) / "pics").mkdir(exist_ok=True)
@@ -118,12 +118,14 @@ def pictures(folder):
               "on a plain off-white paper background. No text, no letters, no numbers, no people, no props other than described, no frame, no shadow on the ground. ")
     jobs = {str(i): {"prompt": common + "Subject: " + Q["prompt_subject"], "aspect": "1:1", "size": "1K"}
             for i, Q in enumerate(P["questions"], 1) if not pic_path(folder, i).exists()}
+    if limit:                              # 費用の上限があるとき、足りない絵のうち先頭の limit 枚だけ作る
+        jobs = dict(list(jobs.items())[:limit])
     if jobs:
         res = G.generate_batch(jobs)
         for k, im in res.items():
             im.convert("RGB").save(pic_path(folder, int(k)))
         miss = sorted(set(jobs) - set(res), key=int)
-        if miss:
+        if miss and not limit:
             sys.exit(f"絵ができなかった問：{miss}")
     sheet(folder, P)
 
@@ -135,6 +137,8 @@ def sheet(folder, P):
     d = ImageDraw.Draw(S_)
     for i, Q in enumerate(P["questions"], 1):
         x, y = ((i - 1) % 8) * c, ((i - 1) // 8) * (c + 40)
+        if not pic_path(folder, i).exists():
+            d.text((x + c // 2, y + c // 2), f"{i} 未作成", font=TL.f(22), fill=(150, 0, 0), anchor="mm"); continue
         S_.paste(Image.open(pic_path(folder, i)).convert("RGB").resize((c, c)), (x, y))
         fx, fy = Q["feature"]; sx, sy = Q["start"]
         d.ellipse((x + fx * c - 8, y + fy * c - 8, x + fx * c + 8, y + fy * c + 8), outline=(220, 0, 0), width=4)
@@ -468,7 +472,7 @@ if __name__ == "__main__":
     if cmd == "check":
         sys.exit(0 if check(folder) else 1)
     elif cmd == "pics":
-        pictures(folder)
+        pictures(folder, int(sys.argv[3]) if len(sys.argv) > 3 else None)
     elif cmd == "sheet":
         sheet(folder, load(folder))
     elif cmd == "thumb":
