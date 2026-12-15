@@ -276,11 +276,19 @@ def build(folder, spec):
         A["q"] = newq
         for a in A["answers"]:
             a["type"] = OLD_NAME.get(a["type"], a["type"])
+        for k_, ln_ in spec.get("line_override", {}).items():      # 答えの文の言い換え（例："24.2"＝24問目の違い2）。声が聞き間違えられる語を避ける
+            q_, i_ = (int(v) for v in k_.split("."))
+            if q_ == newq:
+                A["answers"][i_ - 1]["line"] = ln_
         answers.append(A)
         go, go_v = go_text(newq, n)
         keep = {k: json.loads(json.dumps(v)) for k, v in Q.items() if k in ("scene", "level", "answers_intro", "hint_diff", "content_box", "diffs")}
         for d in keep["diffs"]:
             d["type"] = OLD_NAME.get(d.get("type"), d.get("type"))
+        for k_, ln_ in spec.get("line_override", {}).items():
+            q_, i_ = (int(v) for v in k_.split("."))
+            if q_ == newq:
+                keep["diffs"][i_ - 1]["line"] = ln_
         so = spec.get("scene_override", {}).get(str(newq))      # 字幕・声で崩れやすい場面名の言い換え（例：碁→囲碁）
         if so:
             keep["scene"] = so
