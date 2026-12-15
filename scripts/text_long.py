@@ -9,6 +9,10 @@ scripts/text_shorts.py の声の手順（voice）・こよみ先生（owl）・�
 超長尺の漢字の読み方クイズ（kind=yomi_long。題材ごとに5本。2026-12-15 CEO）：outputs/YYYY-MM-DD_xlong_yomi_NNN/problem.json に
   題材・questions（kanji・yomi〔ひらがな〕・level〔初級→中級→上級〕・source〔辞書の出典〕・trivia〔字幕, 声〕）・breaks・thumbnail（type A／B）を書き、check → build → register の順に実行する（見本 outputs/2026-12-18_xlong_yomi_001/problem.json）。
   問題数・cta_after_qs（登録のお願いを入れる問）・chapter_every（チャプターの区切り）・header_style=of_total（第○問／全○問）は problem.json の項目で切り替える。
+超長尺の都道府県シルエットクイズ（kind=sil_long。全47問・47都道府県を1回ずつ。2026-12-15 CEO。5本）：outputs/YYYY-MM-DD_xlong_pref_NNN/problem.json に
+  questions（a＝都道府県名〔漢字〕・level〔初級→中級→上級〕・trivia〔字幕, 声。県庁所在地を言うときは「県庁所在地は○○市です。」の形〕）・breaks・opening・ending・thumbnail を書き、check → build → register の順に実行する。
+  読み（yomi）と地方（region）は PREF_YOMI・REGION から自動で入る（問に書けば上書き）。絵は画像APIを使わず、scripts/japan.geojson（地球地図日本〔国土地理院〕の都道府県境）からプログラムで描く。
+  2本目以降は、問題の並び（questions の順）と ask（問い方。既定 "shape"＝形から県名）を problem.json で変える。cta_after_qs・chapter_every・header_style・think は yomi_long と同じ。
 回のフォルダは outputs/YYYY-MM-DD_tlong_NNN（超長尺は outputs/YYYY-MM-DD_xlong_<種類>_NNN）。定義は <フォルダ>/problem.json（例：outputs/2026-11-25_tlong_001/problem.json）。
 
 画面（横1920×1080・30fps・季節の背景 scripts/season_theme.json）：
@@ -51,6 +55,23 @@ CAPITALS = ["札幌市", "青森市", "盛岡市", "仙台市", "秋田市", "�
             "新潟市", "富山市", "金沢市", "福井市", "甲府市", "長野市", "岐阜市", "静岡市", "名古屋市", "津市", "大津市", "京都市", "大阪市", "神戸市",
             "奈良市", "和歌山市", "鳥取市", "松江市", "岡山市", "広島市", "山口市", "徳島市", "高松市", "松山市", "高知市", "福岡市", "佐賀市", "長崎市",
             "熊本市", "大分市", "宮崎市", "鹿児島市", "那覇市"]
+
+
+PREF_YOMI = {"北海道": "ほっかいどう", "青森県": "あおもりけん", "岩手県": "いわてけん", "宮城県": "みやぎけん", "秋田県": "あきたけん", "山形県": "やまがたけん", "福島県": "ふくしまけん",
+             "茨城県": "いばらきけん", "栃木県": "とちぎけん", "群馬県": "ぐんまけん", "埼玉県": "さいたまけん", "千葉県": "ちばけん", "東京都": "とうきょうと", "神奈川県": "かながわけん",
+             "新潟県": "にいがたけん", "富山県": "とやまけん", "石川県": "いしかわけん", "福井県": "ふくいけん", "山梨県": "やまなしけん", "長野県": "ながのけん", "岐阜県": "ぎふけん",
+             "静岡県": "しずおかけん", "愛知県": "あいちけん", "三重県": "みえけん", "滋賀県": "しがけん", "京都府": "きょうとふ", "大阪府": "おおさかふ", "兵庫県": "ひょうごけん",
+             "奈良県": "ならけん", "和歌山県": "わかやまけん", "鳥取県": "とっとりけん", "島根県": "しまねけん", "岡山県": "おかやまけん", "広島県": "ひろしまけん", "山口県": "やまぐちけん",
+             "徳島県": "とくしまけん", "香川県": "かがわけん", "愛媛県": "えひめけん", "高知県": "こうちけん", "福岡県": "ふくおかけん", "佐賀県": "さがけん", "長崎県": "ながさきけん",
+             "熊本県": "くまもとけん", "大分県": "おおいたけん", "宮崎県": "みやざきけん", "鹿児島県": "かごしまけん", "沖縄県": "おきなわけん"}
+REGION = {}                                      # 地方（慣習的な区分。答えの画面の「○○地方にあるよ」）
+for _r, _ps in {"北海道": ["北海道"], "東北": ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"],
+                "関東": ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"],
+                "中部": ["新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県"],
+                "近畿": ["三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"], "中国": ["鳥取県", "島根県", "岡山県", "広島県", "山口県"],
+                "四国": ["徳島県", "香川県", "愛媛県", "高知県"], "九州・沖縄": ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]}.items():
+    for _p in _ps:
+        REGION[_p] = _r
 
 
 def setup(P):
@@ -216,6 +237,117 @@ def yomi_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False,
     else:
         d.rounded_rectangle((W // 2 - 150, 600, W // 2 + 150, 760), 30, outline=TH["alert"], width=10)
         tc(d, (W // 2, 680), "？", 110, TH["alert"])
+    return speaker(im, face, sub, one_line=True)
+
+
+# ---------- 都道府県シルエットクイズ（超長尺 sil_long。2026-12-15 CEO）：形を大きく→考える→県名と日本地図の中の位置→一言の豆知識 ----------
+# 絵は画像APIを使わず、scripts/japan.geojson（地球地図日本〔国土地理院〕の都道府県境を dataofjapan/land 経由で取り、外周だけ・小数4桁に縮めたもの）から描く。
+GEO, SIL_CACHE = {}, {}
+SIL_BOX = (190, 236, 930, 780)                   # 形を置く枠（左）
+MAP_BOX = (1370, 452, 1735, 780)                 # 日本地図（答えの画面の右下）
+
+
+def geo_rings(name):
+    if not GEO:
+        gj = json.loads((Path(__file__).parent / "japan.geojson").read_text(encoding="utf-8"))
+        for ft in gj["features"]:
+            GEO[ft["properties"]["nam_ja"]] = [p[0] for p in ft["geometry"]["coordinates"]]
+    return GEO[name]
+
+
+def _area(r):
+    return abs(sum(r[i][0] * r[i - 1][1] - r[i - 1][0] * r[i][1] for i in range(len(r)))) / 2
+
+
+FOCUS = {"沖縄県": (126.6, 26.0, 128.7, 27.2), "鹿児島県": (129.4, 30.2, 131.4, 32.3),      # 形を見せる範囲（経度の西・緯度の南・経度の東・緯度の北）。離れた島（先島・大東島・奄美・小笠原など）まで入れると本土・本島が小さくなりすぎる県だけ
+         "東京都": (138.5, 35.4, 140.2, 36.0)}      # 東京都は本土（区部・多摩）だけを形として見せる（伊豆・小笠原の島々は入れない）
+
+
+def _big_rings(name, focus=True):
+    rs = geo_rings(name)
+    if focus and name in FOCUS:
+        x0, y0, x1, y1 = FOCUS[name]
+        rs = [r for r in rs if x0 <= sum(q[0] for q in r) / len(r) <= x1 and y0 <= sum(q[1] for q in r) / len(r) <= y1]
+    mx = max(_area(r) for r in rs)
+    return [r for r in rs if _area(r) > mx * 0.002]
+
+
+def sil_layer(name, w, h, color, outline=None):
+    """都道府県の形（RGBA。w×h の枠にぴったり収める）。同じ引数は作り直さない。"""
+    key = (name, w, h, color, outline)
+    if key in SIL_CACHE:
+        return SIL_CACHE[key]
+    rs = _big_rings(name)
+    k = math.cos(math.radians(sum(p[1] for r in rs for p in r) / sum(len(r) for r in rs)))
+    pts = [(p[0] * k, -p[1]) for r in rs for p in r]
+    minx, maxx, miny, maxy = min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts)
+    ss = 3
+    sc = min(w * 0.94 / (maxx - minx), h * 0.94 / (maxy - miny)) * ss
+    ox, oy = (w * ss - (maxx - minx) * sc) / 2, (h * ss - (maxy - miny) * sc) / 2
+    im = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for r in rs:
+        d.polygon([(ox + (p[0] * k - minx) * sc, oy + (-p[1] - miny) * sc) for p in r], fill=color, outline=outline, width=ss * 2 if outline else 0)
+    SIL_CACHE[key] = im.resize((w, h), Image.LANCZOS)
+    return SIL_CACHE[key]
+
+
+def map_layer(name, w, h):
+    """日本全図（うすい色）に name だけを色つきで。小さい県（東京・香川など）は赤い輪でも示す。"""
+    key = ("map", name, w, h)
+    if key in SIL_CACHE:
+        return SIL_CACHE[key]
+    k = math.cos(math.radians(37))
+    allr = {p: _big_rings(p, False) for p in PREFS}
+    hl = _big_rings(name)                          # 赤く塗る範囲（東京都は本土だけ）
+    pts = [(q[0] * k, -q[1]) for rs in allr.values() for r in rs for q in r]
+    minx, maxx, miny, maxy = min(q[0] for q in pts), max(q[0] for q in pts), min(q[1] for q in pts), max(q[1] for q in pts)
+    ss = 3
+    sc = min(w * 0.97 / (maxx - minx), h * 0.97 / (maxy - miny)) * ss
+    ox, oy = (w * ss - (maxx - minx) * sc) / 2, (h * ss - (maxy - miny) * sc) / 2
+    pj = lambda q: (ox + (q[0] * k - minx) * sc, oy + (-q[1] - miny) * sc)
+    im = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for p, rs in allr.items():
+        if p != name:
+            for r in rs:
+                d.polygon([pj(q) for q in r], fill=TH["edge"], outline=TH["panel"], width=ss)
+    xs, ys = [], []
+    for r in allr[name]:
+        d.polygon([pj(q) for q in r], fill=TH["alert"], outline=TH["alert"], width=ss * 2)
+    for r in hl:
+        pp = [pj(q) for q in r]
+        xs += [a for a, _ in pp]; ys += [b for _, b in pp]
+    if max(xs) - min(xs) < 60 * ss and max(ys) - min(ys) < 60 * ss:        # 小さい県：赤い輪
+        cx, cy, rr = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, 34 * ss
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=TH["alert"], width=5 * ss)
+    SIL_CACHE[key] = im.resize((w, h), Image.LANCZOS)
+    return SIL_CACHE[key]
+
+
+def sil_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
+    """state 0＝出題（右は「どこの県？」）、1＝答え（県名・地方・日本地図の位置）、2＝豆知識の字幕（画面は答えと同じ）。"""
+    im = Image.new("RGB", (W, H), TH["bg"])
+    d = ImageDraw.Draw(im)
+    header(d, i, n, Q, remain, think)
+    tc(d, (1230 if rule else 1130, 118), "形だけで考えてね" if rule else "どこの県？", 56 if rule else 66, TH["ink"])
+    d.rounded_rectangle((160, 215, 1760, 800), 44, fill=TH["panel"], outline=TH["edge"], width=6)
+    x0, y0, x1, y1 = SIL_BOX
+    a = Q["a"]
+    sil = sil_layer(a, x1 - x0, y1 - y0, tuple(TH["accent"]) + (255,) if state else tuple(TH["ink"]) + (255,), None)
+    im.paste(sil, (x0, y0), sil)
+    if state:
+        d.rounded_rectangle((965, 250, 1735, 430), 30, fill=TH["hit"])
+        tc(d, (1350, 340), a, fit(d, a, 150, 700), TH["alert"])
+        reg = Q.get("region") or REGION[a]
+        tc(d, (1165, 520), "日本地図の", 46, TH["muted"])
+        tc(d, (1165, 610), reg, fit(d, reg, 90, 360), TH["accent"])
+        tc(d, (1165, 705), "地方にあるよ" if a != "北海道" else "にあるよ", 46, TH["muted"])
+        m = map_layer(a, MAP_BOX[2] - MAP_BOX[0], MAP_BOX[3] - MAP_BOX[1])
+        im.paste(m, (MAP_BOX[0], MAP_BOX[1]), m)
+    else:
+        d.rounded_rectangle((1000, 330, 1700, 690), 40, outline=TH["alert"], width=10)
+        tc(d, (1350, 510), "？", 260, TH["alert"])
     return speaker(im, face, sub, one_line=True)
 
 
@@ -604,6 +736,9 @@ def expand_words(P):
 def load(folder):
     P = json.loads((Path(folder) / "problem.json").read_text(encoding="utf-8"))
     expand_words(P)
+    if P["kind"] == "sil_long":
+        for Q in P["questions"]:
+            Q.setdefault("yomi", PREF_YOMI.get(Q["a"], ""))
     setup(P)
     T.PROBLEM_ID = P["id"]
     return P
@@ -616,6 +751,12 @@ def lines_of(P):
     kanji = P["kind"] == "kanji_long"
     for i, Q in enumerate(P["questions"], 1):
         Q["_i"] = i
+        if P["kind"] == "sil_long":
+            L[f"q{i:02d}_intro"] = (f"{i}問目です。この形は、どこの県でしょう？", f"{NUM[i]}もんめ、です。このかたちは、どこの、けんでしょう？")
+            L[f"q{i:02d}_ans"] = (f"答えは「{Q['a']}」です。", Q.get("ans_voice_full") or f"こたえは、{Q['yomi']}、です。")   # 声には読みをひらがなで渡す
+            if Q.get("trivia"):
+                L[f"q{i:02d}_tri"] = tuple(Q["trivia"])
+            continue
         if P["kind"] == "yomi_long":
             L[f"q{i:02d}_intro"] = (f"{i}問目です。この漢字、なんと読むでしょう？", f"{NUM[i]}もんめ、です。このかんじ、なんと、よむでしょう？")
             L[f"q{i:02d}_ans"] = (f"答えは「{Q['yomi']}」です。", Q.get("ans_voice_full") or f"こたえは、{Q['yomi']}、です。")   # 声には読みをひらがなで渡す（漢字のまま渡さない）。ans_voice_full：声が別の語に聞こえる問だけ言い換える（2026-12-14 監査 R-1・R-2）
@@ -827,6 +968,9 @@ def register(folder):
     if P["kind"] == "yomi_long":
         reg.setdefault("yomi", {})[P["id"]] = [Q["kanji"] for Q in P["questions"]]
         got = reg["yomi"][P["id"]]
+    elif P["kind"] == "sil_long":
+        reg.setdefault("sil", {})[P["id"]] = [Q["a"] for Q in P["questions"]]
+        got = reg["sil"][P["id"]]
     else:
         reg["kanji"][P["id"]] = [[Q["main"], Q["odd"]] for Q in P["questions"] if "pic" not in Q]
         got = reg["kanji"][P["id"]]
@@ -1042,8 +1186,63 @@ def check_yomi(folder, P):
     return not bad
 
 
+def check_sil(folder, P):
+    """都道府県シルエットクイズ：全47都道府県が1回ずつ（答えの重複・漏れなし）。初級→中級→上級の順。形が geojson にある。
+    豆知識に「県庁所在地は○○です」があれば、PREFS と対の CAPITALS（県庁所在地の一覧）と同じか確かめる。声の文に漢字なし・「入る」系なし。
+    答えの確かめは answer_check.md（問・級・県名・読み・地方・豆知識）に書く。"""
+    Qs, n = P["questions"], len(P["questions"])
+    L = lines_of(P)
+    bad, rows = [], []
+    order = ["初級", "中級", "上級"]
+    lv = [Q["level"] for Q in Qs]
+    if n != P["count"]:
+        bad.append(f"問題数 {n} ≠ {P['count']}")
+    got = [Q["a"] for Q in Qs]
+    if sorted(got) != sorted(PREFS):
+        bad.append(f"47都道府県が1回ずつになっていない：足りない {sorted(set(PREFS) - set(got))}・重複/不明 {sorted(x for x in set(got) if got.count(x) > 1 or x not in PREFS)}")
+    if any(l not in order for l in lv) or lv != sorted(lv, key=order.index):
+        bad.append("難しさの順（初級→中級→上級）になっていない")
+    cap = dict(zip(PREFS, CAPITALS))
+    for i, Q in enumerate(Qs, 1):
+        a = Q["a"]
+        if a not in PREF_YOMI:
+            continue
+        if Q["yomi"] != PREF_YOMI[a]:
+            bad.append(f"{i}問目：読み {Q['yomi']} が一覧（{PREF_YOMI[a]}）と違う")
+        try:
+            geo_rings(a)
+        except KeyError:
+            bad.append(f"{i}問目：{a} の形が japan.geojson にない")
+        for key in [k for k in (f"q{i:02d}_intro", f"q{i:02d}_ans", f"q{i:02d}_tri") if k in L]:
+            vt = L[key][1]
+            if re.search(r"[一-鿿]", vt):
+                bad.append(f"{key}：声の文に漢字が残っている：{vt}")
+            if "はいる" in vt or "にいる" in vt:
+                bad.append(f"{key}：「入る」系の読みがある：{vt}")
+        tri = Q.get("trivia")
+        if not tri:
+            bad.append(f"{i}問目：豆知識がない")
+        else:
+            if len(tri[0]) > 44:
+                bad.append(f"{i}問目：豆知識が長い（44字以内）")
+            m = re.search(r"県庁所在地は(.+?)です", tri[0])
+            if m and m.group(1) != cap[a]:
+                bad.append(f"{i}問目：豆知識の県庁所在地 {m.group(1)} が一覧（{cap[a]}）と違う")
+        rows.append(f"| {i} | {Q['level']} | {a} | {Q['yomi']} | {Q.get('region') or REGION.get(a, '')} | {cap.get(a, '')} | {tri[0] if tri else '—'} |")
+    md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
+          "scripts/text_long.py check の結果。プログラムが「全47都道府県が1回ずつ・初級→中級→上級の順・形のデータがある・声の文に漢字なし・豆知識の県庁所在地が一覧と同じ」を数えた。",
+          "形の出典：地球地図日本（国土地理院）の都道府県境（dataofjapan/land の japan.geojson 経由）。県庁所在地・地方は、公的な一覧（総務省の全国地方公共団体コード・慣習的な地方区分）と同じ。", "",
+          "| 問 | 級 | 県名 | 読み | 地方 | 県庁所在地（一覧） | 豆知識 |", "|---|---|---|---|---|---|---|"] + rows
+    md += ["", "結果：" + ("不合格 " + str(len(bad)) + " 件" if bad else "合格")]
+    (Path(folder) / "answer_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(bad) if bad else f"OK：{n}問")
+    return not bad
+
+
 def check(folder):
     P = load(folder)
+    if P["kind"] == "sil_long":
+        return check_sil(folder, P)
     if P["kind"] == "kanji_long":
         return check_kanji(folder, P)
     if P["kind"] == "chigau_long":
@@ -1187,14 +1386,16 @@ def build(folder):
             d = say(key, t)
             ln = d + 0.3 + 0.7
             br = P["breaks"][str(i)]
+            ev.setdefault("break_at", []).append((t, ln))
             seq.append((card_frame([(br["title"], 150, TH["accent"]), (br["sub"], 72, TH["accent2"])], "wink", V[key][2][0], 0, with_snow=False), ln)); t += ln
         t0 = t
-        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame, "yomi_long": yomi_frame}.get(P["kind"], question_frame)
+        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame, "yomi_long": yomi_frame, "sil_long": sil_frame}.get(P["kind"], question_frame)
         think = Q.get("think", P.get("think", 15))
-        chapters.append((t0, f"{i}問目（{Q.get('kanji') or Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else (Q['pic']['what'] if 'pic' in Q else Q['main'] + 'の中の1字'))}）"))
+        chapters.append((t0, f"{i}問目" if P["kind"] == "sil_long" else f"{i}問目（{Q.get('kanji') or Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else (Q['pic']['what'] if 'pic' in Q else Q['main'] + 'の中の1字'))}）"))
         ev["start"].append(t0)
         d = say(f"q{i:02d}_intro", t)
         ln = d + 0.3 + 0.5
+        ev.setdefault("intro_win", []).append((t, t + ln))
         seq.append((frame(i, n, Q, 0, None, V[f"q{i:02d}_intro"][2][0], "normal", rule=(i == 1), think=think), ln)); t += ln
         ev["think"].append((t, t + think))
         for r in range(think, 0, -1):
@@ -1207,7 +1408,7 @@ def build(folder):
                 ln = 0.3 + d + 0.25 + (0.9 if k == 2 else 0.1)
                 seq.append((kanji_frame(i, n, Q, k, None, V[f"q{i:02d}_ans{k}"][2][0], "yay" if k == 2 else "smile", think=think), ln)); t += ln
             continue
-        if P["kind"] == "yomi_long":        # 答え：読みを出して声で読む→一言の豆知識（あれば）
+        if P["kind"] in ("yomi_long", "sil_long"):        # 答え：読み（県名）を出して声で読む→一言の豆知識（あれば）
             ev["pon"].append(t + 0.3)
             d = say(f"q{i:02d}_ans", t + 0.4)
             ln = 0.4 + d + (0.4 if f"q{i:02d}_tri" in V else 1.0)
@@ -1216,6 +1417,7 @@ def build(folder):
                 d = say(f"q{i:02d}_tri", t)
                 ln = 0.3 + d + 0.8
                 seq.append((frame(i, n, Q, 2, None, V[f"q{i:02d}_tri"][2][0], "smile", think=think), ln)); t += ln
+            ev.setdefault("answer_end", []).append(t)       # 答え→豆知識が終わる時刻（scripts/transcribe_answers.py が動画の音を切り出す）
             continue
         ev["pon"].append(t + 0.35)
         d = say(f"q{i:02d}_ans", t + 0.4)
@@ -1286,6 +1488,12 @@ def build(folder):
     if P.get("header_style"):
         tl["header_style"] = P["header_style"]
     tl["answer_at"] = [round(x, 2) for x in ev["solve_end"]]      # 各問の答えが始まる時刻（声の確かめで動画の音を切り出すため）
+    if ev.get("intro_win"):         # 声の確かめ用の区間（scripts/transcribe_answers.py）
+        tl["intro_win"] = [[round(a, 2), round(b, 2)] for a, b in ev["intro_win"]]
+        tl["break_at"] = [[round(a, 2), round(b, 2)] for a, b in ev.get("break_at", [])]
+        tl["open_sec"] = round(o_len, 2)
+    if ev.get("answer_end"):
+        tl["answer_end"] = [round(x, 2) for x in ev["answer_end"]]
     if P["kind"] == "cross_long":       # 出題中のパネルの中心（preflight が画面の中心か確かめる。2026-12-04）
         tl["cross_panel"] = sorted({(x["q"], tuple(x["center"])) for x in CROSS_LOG})
     (folder / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")

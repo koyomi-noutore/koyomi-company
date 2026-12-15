@@ -9,6 +9,7 @@
 ## 【超長尺 2026-12-15】CEO決定：間違い探し 全30問・約1時間（5本）＋年末50問
 - **作り方は仕組み：`python3 scripts/long_spot.py make <outputs/YYYY-MM-DD_xlong_NNN> --n 30 [--band black|yellow] [--thumb-q 問]`**（画像APIなし。公開予定の10問の回の絵を使い回す）→ `make_episode.py <フォルダ> voice → audio → video → thumbnail → check` → 監査 → upload。50問は `--n 50 --quota 3,5,5,2`（10問ごとの区切りの合計が10になる組）。説明は scripts/long_spot.py の先頭。
 - **絵の選び方：** 全10問・アップロード済み・監査合格の回の自然な場面だけ（第35〜43回は除く）。冬を優先。10問ごとに やさしい→上級（既定 2・3・3・2）。同じ回は1周に1問まで・全体で3問まで（2問までを優先）。**使った絵は knowledge/xlong-used.md に自動で記録され、ほかの超長尺では使わない。**
+- **都道府県シルエット全47問（kind=sil_long。2026-12-15 CEO・5本）：** `outputs/YYYY-MM-DD_xlong_pref_NNN/problem.json`（見本 2026-12-19_xlong_pref_001）を書いて `text_long.py check → build → register`。絵は scripts/japan.geojson（地球地図日本〔国土地理院〕）からプログラムで描く（画像API・費用なし）。出題→考える（think 秒）→県名と日本地図の位置→豆知識。声の確かめは `python3 scripts/transcribe_answers.py <フォルダ>`（BGMありの動画の音から、答え・出題・ひと言・登録・エンディングを3回ずつ文字起こし。1回でも外れたら言い方を変えて作り直す）。
 - **決まりの30問版：** 違いの種類は diff_types が「10問あたり色7つまで」（全体は30問で21つ）。同じ物・同じ変化は1本の中で1度まで（10問版と同じ。30問でも守れる選び方ができた）。
 - **画面・声：** 「第◯問／全N問」（screens.show_total）。声は「○もんめ」。オープニングは10.0秒（チャプターが各10秒以上のため）。
 - **登録のお願い：** 5問ごと（約9〜10分ごと）に約9.6秒（scripts/cta.py の文。2回目以降は plan の timeline.cta_more と lines.extra の cta2〜）。最後はエンディングの「スマホのYouTubeで『こよみ先生』と探して、登録してくださいね」。うんちくは真ん中の問のあと。
