@@ -793,7 +793,7 @@ def lines_of(P):
                 L[f"q{i:02d}_tri"] = tuple(Q["trivia"])
             continue
         if P["kind"] == "yomi_long":
-            L[f"q{i:02d}_intro"] = (f"{i}問目です。この漢字、なんと読むでしょう？", f"{NUM[i]}もんめ、です。このかんじ、なんと、よむでしょう？")
+            L[f"q{i:02d}_intro"] = (f"{i}問目です。この漢字、なんと読むでしょう？", f"{Q.get('num_voice', NUM[i] + 'もんめ、です。')}このかんじ、なんと、よむでしょう？")
             L[f"q{i:02d}_ans"] = (f"答えは「{Q['yomi']}」です。", Q.get("ans_voice_full") or f"こたえは、{Q['yomi']}、です。")   # 声には読みをひらがなで渡す（漢字のまま渡さない）。ans_voice_full：声が別の語に聞こえる問だけ言い換える（2026-12-14 監査 R-1・R-2）
             if Q.get("trivia"):
                 L[f"q{i:02d}_tri"] = tuple(Q["trivia"])
