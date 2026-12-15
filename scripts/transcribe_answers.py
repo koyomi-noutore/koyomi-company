@@ -2,7 +2,8 @@
 
 背景：声だけ（BGMなし）で確かめても、動画に重ねると別の語に聞こえることがある（「こやみ」「みぞ」「ふね」「かるい」「じゅうきゅう」。いずれも監査で差し戻し）。
 使い方：python3 scripts/transcribe_answers.py <回のフォルダ> [--times 3] [--only 3,7,12] [--no-extra]
-  <回のフォルダ>/video.mp4 と timeline.json（answer_at・answer_end・intro_win・break_at・open_sec・cta_ats・ending_start）と problem.json（kind が yomi_long・sil_long）を使う。
+  <回のフォルダ>/video.mp4 と timeline.json（answer_at・answer_end・intro_win・break_at・open_sec・cta_ats・ending_start）と problem.json（kind が yomi_long・sil_long・cross_long）を使う。
+  cross_long（ひらがな十字）は、答えの区間に「横の言葉」「縦の言葉」の両方（例：たこあげ・みやげ）が毎回聞こえるかを見る。
   ① 各問の答え→豆知識の区間を、動画の音のまま（速さを変えずに）--times 回、別々に文字起こしする。聞こえた文に答えの読み（yomi）が1回でも入っていなければ「要確認」。
   ② （--no-extra で省略）各問の出題（「○もんめ」の数の読み）、オープニング、ひと言のカード、登録のお願い、エンディングも同じように確かめる。
      ②は声に渡した文との近さ（difflib）と、「○もんめ」の読みが入っているかを見る。1回でも外れたら「要確認」。
@@ -33,9 +34,12 @@ def main(folder, times=3, only=None, extra=True):
     wins = []        # (名前, 開始, 終了, 必ず聞こえる語（ひらがな）, 声に渡した文)
     for i in (only or range(1, len(Qs) + 1)):
         Q = Qs[i - 1]
-        key = Q.get("yomi") or TL.PREF_YOMI.get(Q.get("a"), "") or Q.get("kanji")
+        if "across" in Q:      # ひらがな十字：横・縦の言葉（答えの字を入れたもの）が両方聞こえること
+            key = [Q["across"].replace("□", Q["answer"]), Q["down"].replace("□", Q["answer"])]
+        else:
+            key = Q.get("yomi") or TL.PREF_YOMI.get(Q.get("a"), "") or Q.get("kanji")
         vt = L[f"q{i:02d}_ans"][1] + (L[f"q{i:02d}_tri"][1] if f"q{i:02d}_tri" in L else "")
-        wins.append((f"答え{i}（{Q.get('a') or Q.get('kanji')}）", tl["answer_at"][i - 1] - 0.2, tl["answer_end"][i - 1], key, vt))
+        wins.append((f"答え{i}（{Q.get('a') or Q.get('kanji') or Q.get('answer')}）", tl["answer_at"][i - 1] - 0.2, tl["answer_end"][i - 1], key, vt))
         if extra and "intro_win" in tl:
             a, b = tl["intro_win"][i - 1]
             wins.append((f"出題{i}", a, b + 0.2, TL.NUM[i] + "もんめ", L[f"q{i:02d}_intro"][1]))
@@ -59,13 +63,14 @@ def main(folder, times=3, only=None, extra=True):
         heard = [h for m, h in res if m == n]
         bad = []
         for h in heard:
-            if key and norm(key) not in norm(h):
+            keys = key if isinstance(key, list) else ([key] if key else [])
+            if any(norm(k) not in norm(h) for k in keys):
                 bad.append(h)
             elif not key and difflib.SequenceMatcher(None, norm(vt), norm(h)).ratio() < 0.85:
                 bad.append(h)
         if bad:
             flags.append(name)
-        rows.append(f"| {name} | {key or '（文全体）'} | " + " ／ ".join(heard) + f" | {'要確認（' + str(len(bad)) + '/' + str(len(heard)) + '回）' if bad else 'OK'} |")
+        rows.append(f"| {name} | {'・'.join(key) if isinstance(key, list) else (key or '（文全体）')} | " + " ／ ".join(heard) + f" | {'要確認（' + str(len(bad)) + '/' + str(len(heard)) + '回）' if bad else 'OK'} |")
     txt = [f"# 動画の音（BGMあり・等倍）の文字起こし：{len(wins)}か所を{times}回ずつ", "",
            f"結果：{'要確認 ' + str(len(flags)) + ' か所：' + '・'.join(flags) if flags else '全部OK（毎回聞き取れた）'}", "",
            "| 場所 | 必ず聞こえる語 | 聞こえた文（回ごと） | 判定 |", "|---|---|---|---|"] + rows

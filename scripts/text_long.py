@@ -13,6 +13,12 @@ scripts/text_shorts.py の声の手順（voice）・こよみ先生（owl）・�
   questions（a＝都道府県名〔漢字〕・level〔初級→中級→上級〕・trivia〔字幕, 声。県庁所在地を言うときは「県庁所在地は○○市です。」の形〕）・breaks・opening・ending・thumbnail を書き、check → build → register の順に実行する。
   読み（yomi）と地方（region）は PREF_YOMI・REGION から自動で入る（問に書けば上書き）。絵は画像APIを使わず、scripts/japan.geojson（地球地図日本〔国土地理院〕の都道府県境）からプログラムで描く。
   2本目以降は、問題の並び（questions の順）と ask（問い方。既定 "shape"＝形から県名）を problem.json で変える。cta_after_qs・chapter_every・header_style・think は yomi_long と同じ。
+超長尺のひらがな十字（kind=cross_long。全40問・約25分・5本。2026-12-15 CEO）：outputs/YYYY-MM-DD_xlong_cross_NNN/problem.json に（見本 outputs/2026-12-20_xlong_cross_001/problem.json）
+  questions（level〔初級→中級→上級〕・across・down〔□を1つ含む形。横3〜6字・縦2〜3字〕・answer・ans_voice〔「○○の、□」の形〕・think）・breaks・opening・ending（cta_last）・thumbnail（hook・band・std_q）を書き、
+  `python3 scripts/cross_dict.py fill <フォルダ>`（辞書 JMdict で across_words・down_words を書き込み、答えが1つか数える）→ check → build → register の順に実行する。
+  check は辞書（xlong のとき）で「答えの言葉が載っている・横縦とも言葉になる字が答えの1つだけ」を独立に確かめ、ショート・これまでの十字の長尺・超長尺の記録（knowledge/xlong-used.json の cross）と同じ言葉を止める。
+  問題数・cta_after_qs・chapter_every・header_style=of_total・intro_voice・ans_voice_full・問ごとの think は yomi_long・sil_long と同じ項目で切り替える。
+  声の確かめ：python3 scripts/transcribe_answers.py <フォルダ> --times 3（十字は答えの区間に横・縦の言葉が両方聞こえるかを見る）。
 回のフォルダは outputs/YYYY-MM-DD_tlong_NNN（超長尺は outputs/YYYY-MM-DD_xlong_<種類>_NNN）。定義は <フォルダ>/problem.json（例：outputs/2026-11-25_tlong_001/problem.json）。
 
 画面（横1920×1080・30fps・季節の背景 scripts/season_theme.json）：
@@ -563,17 +569,29 @@ def cross_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False
     return speaker(im, face, sub, one_line=True)
 
 
-def used_cross(folder):
-    """ショートで出したひらがな十字の言葉（outputs/*_text_*/problem.json の cross）。"""
+def used_cross(folder, own_id=None):
+    """これまでに出したひらがな十字の言葉：ショート（outputs/*_text_*/problem.json の cross）・十字の長尺（cross_long）・超長尺の記録（knowledge/xlong-used.json の cross）。
+    戻り値は {言葉: 出どころ}。own_id の回は数えない。"""
     out = {}
-    for p in sorted(Path(folder).resolve().parent.glob("*_text_*/problem.json")):
+    for p in sorted(Path(folder).resolve().parent.glob("*/problem.json")):
         try:
             J = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if J.get("id") == own_id and own_id:
+            continue
         if J.get("kind") == "cross":
             for w in (J["across"], J["down"]):
                 out[w.replace("□", J["answer"])] = p.parent.name[-8:]
+        elif J.get("kind") == "cross_long" and "xlong" in (own_id or ""):     # 超長尺だけ：これまでの十字の長尺とも重ならない（既存の tlong の確かめは今までどおり）
+            for Q in J["questions"]:
+                for w in (Q["across"], Q["down"]):
+                    out.setdefault(w.replace("□", Q["answer"]), p.parent.name[-12:])
+    if REGISTRY.exists() and "xlong" in (own_id or ""):
+        for rid, ws in json.loads(REGISTRY.read_text(encoding="utf-8")).get("cross", {}).items():
+            if rid != own_id:
+                for w in ws:
+                    out.setdefault(w, rid)
     return out
 
 
@@ -581,16 +599,24 @@ def check_cross(folder, P):
     """答えが1つに決まるか：各問の problem.json に、よこ・たての形（○□○）に当てはまる言葉を、answer 以外も含めて全部書く
     （across_words・down_words。企画が辞書を引いて書き出し、監査が見直す）。真ん中の字が両方にある＝答えになる字が、answer の1つだけかを数える。"""
     Qs, n = P["questions"], len(P["questions"])
-    used = used_cross(folder)
+    used = used_cross(folder, P["id"])
     L = lines_of(P)
     bad, rows = [], []
     levels = [Q["level"] for Q in Qs]
     if n != P["count"]:
         bad.append(f"問題数 {n} ≠ {P['count']}")
-    if levels != sorted(levels, key=lambda x: ["やさしい", "ふつう", "むずかしい"].index(x)):
-        bad.append("難しさの順（やさしい→ふつう→むずかしい）になっていない")
+    order_lv = ["やさしい", "ふつう", "むずかしい"] if levels and levels[0] in ("やさしい", "ふつう", "むずかしい") else ["初級", "中級", "上級"]    # 超長尺は 初級→中級→上級（2026-12-15）
+    if any(x not in order_lv for x in levels) or levels != sorted(levels, key=order_lv.index):
+        bad.append(f"難しさの順（{'→'.join(order_lv)}）になっていない")
     hira = re.compile(r"^[ぁ-ゖー]+$")
-    words = []
+    words, strict, dic = [], [], None
+    if "xlong" in P["id"]:           # 超長尺は辞書でも確かめる（scripts/cross_dict.py。初回は辞書を取得して ~/.cache/koyomi に置く。取得できなければ一覧だけで確かめ、answer_check.md に書く）
+        try:
+            import cross_dict as dic
+            dic.load()
+        except Exception as e:
+            dic = None
+            print("辞書（JMdict）を読めない：", e)
     def fits(w, pat):
         return len(w) == len(pat) and all(pc == "□" or pc == wc for pc, wc in zip(pat, w))
 
@@ -630,6 +656,10 @@ def check_cross(folder, P):
                 bad.append(f"{key}：声の文に漢字が残っている：{vt}")
             if "はいる" in vt or "にいる" in vt:
                 bad.append(f"{key}：「入る」系の読みがある：{vt}")
+        if dic:      # 辞書（JMdict）で独立に確かめる：答えの言葉が載っている・横と縦の両方で言葉になる字が答えの1つだけ（common＝よく使う語、all＝全語）
+            pr, got = dic.verify(Q)
+            bad += [f"{i}問目（辞書）：{x}" for x in pr]
+            strict.append(got["all"] == [a])
         oa = [w for w in Q.get("across_words", []) if w != wa]
         od = [w for w in Q.get("down_words", []) if w != wd]
         rows.append(f"| {i} | {Q['level']} | {Q['across']}／{Q['down']} | {a}（{wa}・{wd}） | {'・'.join(oa) or 'なし'} | {'・'.join(od) or 'なし'} | {'・'.join(sorted(both))} |")
@@ -640,7 +670,7 @@ def check_cross(folder, P):
         bad.append("同じ形（○□○）が2回出ている：" + "・".join(sorted({x for x in shapes if shapes.count(x) > 1})))
     if len({Q["answer"] for Q in Qs}) != n:
         bad.append("同じ答えの字が2問ある")
-    order = ["やさしい", "ふつう", "むずかしい"]   # やさしい＝短く、むずかしい＝長く（横の字数の平均が下がらない）
+    order = order_lv   # やさしい＝短く、むずかしい＝長く（横の字数の平均が下がらない）
     avg = [sum(len(Q["across"]) for Q in Qs if Q["level"] == lv) / max(1, sum(Q["level"] == lv for Q in Qs)) for lv in order if any(Q["level"] == lv for Q in Qs)]
     if any(b < a_ for a_, b in zip(avg, avg[1:])):
         bad.append(f"横の字数がやさしい→むずかしいで長くなっていない（平均 {[round(x, 1) for x in avg]}）")
@@ -648,6 +678,11 @@ def check_cross(folder, P):
           "各問の、横・縦の形（□を含む）に当てはまる言葉を、答え以外も書き出し（problem.json の across_words・down_words）、",
           "両方で言葉になる真ん中の字が答えの1つだけかを、プログラム（scripts/text_long.py check）が数えた結果。ショートで使った言葉は使っていない。", "",
           "| 問 | 難しさ | 問題（横／縦） | 答え | 横の他の言葉 | 縦の他の言葉 | 両方で言葉になる字 |", "|---|---|---|---|---|---|---|"] + rows
+    if dic:
+        md += ["", f"辞書（JMdict）での確かめ：全{n}問で、答えの言葉が辞書に載っている・横と縦の両方で言葉になる字が答えの1つだけ（よく使う語の印がある語の全部で数えた）。"
+               f"印のない語まで広げた全語で数えても1つだけの問：{sum(strict)} 問。"]
+    elif "xlong" in P["id"]:
+        md += ["", "辞書（JMdict）が使えなかったため、problem.json の一覧だけで確かめた。"]
     md += ["", "結果：" + ("不合格 " + str(len(bad)) + " 件" if bad else "合格（答えは全問で1つに決まる）")]
     (Path(folder) / "answer_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(bad) if bad else f"OK：{n}問")
@@ -971,6 +1006,9 @@ def register(folder):
     elif P["kind"] == "sil_long":
         reg.setdefault("sil", {})[P["id"]] = [Q["a"] for Q in P["questions"]]
         got = reg["sil"][P["id"]]
+    elif P["kind"] == "cross_long":      # 十字：出した言葉（横・縦の答え入りの言葉）を記録。次の回が同じ言葉を使わない（2026-12-15）
+        reg.setdefault("cross", {})[P["id"]] = [w for Q in P["questions"] for w in (Q["across"].replace("□", Q["answer"]), Q["down"].replace("□", Q["answer"]))]
+        got = reg["cross"][P["id"]]
     else:
         reg["kanji"][P["id"]] = [[Q["main"], Q["odd"]] for Q in P["questions"] if "pic" not in Q]
         got = reg["kanji"][P["id"]]
@@ -1426,6 +1464,8 @@ def build(folder):
             for k in range(1, 5):
                 seq.append((cross_frame(i, n, Q, 1, None, None, "smile", think=think, slide=k / 5), 0.1)); t += 0.1; ln -= 0.1
         seq.append((frame(i, n, Q, 1, None, V[f"q{i:02d}_ans"][2][0], "yay", think=think), ln)); t += ln
+        if P["kind"] == "cross_long":
+            ev.setdefault("answer_end", []).append(t)       # 声の確かめ（scripts/transcribe_answers.py）が答えの区間を切り出す
     if n in cta_qs:                        # 問が5問以下の回は、最後の答えのあと
         add_cta()
     # エンディング（汎用の案内）
