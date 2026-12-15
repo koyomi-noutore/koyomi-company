@@ -2602,3 +2602,4 @@
 {"time": "2026-12-15T03:25:15+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 561, "output_tokens": 59, "total_tokens": 1929}
 {"time": "2026-12-15T03:25:16+00:00", "model": "vertex:gemini-3.5-flash", "size": "-", "prompt_tokens": 561, "output_tokens": 60, "total_tokens": 2255}
 {"time": "2026-12-15T03:25:57+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 88, "output_tokens": 1120, "total_tokens": 1478}
+{"time": "2026-12-15T03:26:56+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 91, "output_tokens": 1120, "total_tokens": 1490}
