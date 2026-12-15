@@ -636,7 +636,7 @@
     0.45,
     0.4
    ],
-   "intro_voice": "にじゅういち、もんめ、です。このたべもの、なーんだ？"
+   "intro_voice": "にじゅういちもんめ。このたべもの、なーんだ？"
   },
   {
    "level": "ふつう",
@@ -775,7 +775,7 @@
    "kind_voice": "たべもの",
    "answer": "ごぼう",
    "answer_voice": "ごぼう",
-   "prompt_subject": "a bundle of three long burdock roots (gobo), brown, thin and long, with a little soil.",
+   "prompt_subject": "a bundle of three very long, thin, straight burdock roots (gobo), each about 3 cm thick and very long like slender dark-brown sticks, rough muddy brown skin with fine hairy rootlets and clumps of soil, leaf stalk cut ends at the top, laid diagonally across the frame.",
    "lens": 0.3,
    "think": 25,
    "seed": 372,
@@ -786,12 +786,12 @@
     0.87
    ],
    "feature": [
-    0.3,
-    0.8
+    0.4,
+    0.5
    ],
    "finale": [
-    0.3,
-    0.8
+    0.4,
+    0.5
    ]
   },
   {
@@ -1121,10 +1121,10 @@
    "kind_voice": "いきもの",
    "answer": "ししゃも",
    "answer_voice": "ししゃも",
-   "prompt_subject": "three small silver smelt (shishamo) fish side by side, slender bodies with orange-tinted fins.",
+   "prompt_subject": "three grilled shishamo (capelin smelt) fish laid side by side on a small plate, each about 12 cm long, golden-brown grilled skin with charred spots, fat swollen bellies full of roe visible, small heads with eyes and tiny open mouths, small tail fins.",
    "lens": 0.25,
    "think": 28,
-   "seed": 436,
+   "seed": 437,
    "grid": 4,
    "skip": 2,
    "start": [
@@ -1132,12 +1132,12 @@
     0.13
    ],
    "feature": [
-    0.3,
-    0.3
+    0.55,
+    0.42
    ],
    "finale": [
-    0.3,
-    0.3
+    0.55,
+    0.42
    ]
   }
  ]
