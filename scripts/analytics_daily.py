@@ -21,6 +21,7 @@
 - **鮮度（2026-12-15 CEO指示）：Studioの数字（studio/ の最新）が7日を超えたら、日報の一番上に「⚠ 表示回数・クリック率が◯日止まっています（最新：◯月◯日）」と書き、終了コード3で終える。**
   毎朝のタスクは、終了コード3のとき、報告の一番上にそのことを書き、その日のうちに事業部長へ報告する。古い数字で判定・提案をしない。
 - トークンの値は画面にもファイルにも出さない。
+- 最後にコメント返信（scripts/comment_replies.py daily：✓の行を送る→新しいコメントを足して下書き）を動かす。失敗しても上の結果は変わらない（2026-12-17）。
 """
 import csv, json, re, sys, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
@@ -389,5 +390,22 @@ def main():
         sys.exit(2)
 
 
+def comment_replies():
+    """コメント返信（2026-12-17 CEO決定）：前日までに✓が付いた返信を送り、新しいコメントをシートに足して下書きを書く。
+    失敗しても毎朝の数字（日報・終了コード）は止めない。日付を指定した再実行と KOYOMI_NO_COMMENTS=1 のときは動かさない。"""
+    import os, subprocess
+    if len(sys.argv) > 1 or os.environ.get("KOYOMI_NO_COMMENTS"):
+        return
+    try:
+        r = subprocess.run([sys.executable, str(Path(__file__).parent / "comment_replies.py"), "daily"],
+                           capture_output=True, text=True, timeout=600)
+        print("コメント返信：" + " / ".join((r.stdout + r.stderr).strip().splitlines()[-4:]))
+    except Exception as e:
+        print(f"コメント返信：動きませんでした（{type(e).__name__}）")
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        comment_replies()
