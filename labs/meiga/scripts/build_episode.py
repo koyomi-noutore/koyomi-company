@@ -93,6 +93,11 @@ if hn:
     v = np.concatenate([hv, np.zeros(int(0.5 * SR), np.float32), v[int(max(0, sents[1][0] - 0.05) * SR):]])
     SENT[0] = hn["text"]
     res, sents = F.align(v, SR, SENT)
+# V-16（12-16 #19）：文の始まりが声の途中（無音でない所）に割り振られたら、字幕と声がずれるので止める
+_runs = K.speech_runs(v, SR, thr=max(0.01, np.percentile(np.abs(v), 90) * 0.08), min_gap=0.09)
+_mid = [j for j, (a, b) in enumerate(sents) if j > 0 and any(r0 + 0.05 < a < r1 - 0.05 for r0, r1 in _runs)]
+if _mid:
+    sys.exit(f"{EP}: 文 {_mid} の始まりが声の途中になりました（字幕と声がずれる）。fishvoice.align を見直してください")
 sp = np.concatenate([v[int(a * SR):int(b * SR)] for a, b in sents]); v = v * (0.11 / (np.sqrt((sp ** 2).mean()) + 1e-9))
 hook_end = 0.05 + (sents[0][1] - sents[0][0])
 # 12-11 Ichiroの決定：フックの曲・テンポ・リズムは全回モナ・リザと完全に同じ（音のブランディング）。フックはのばさない。

@@ -37,8 +37,10 @@ def align(v, sr, sentences, thr=None):
             for a in (1, 2, 3):
                 for b in (1, 2, 3):
                     if i + a > C or j + b > R: continue
-                    if len({cl[k][0] for k in range(i, i + a)}) > 1 and b == 1 and a > 1:
-                        pen = 4.0   # 文の区切りを1つの区間にまとめるのは避ける
+                    if len({cl[k][0] for k in range(i, i + a)}) > 1:
+                        # 文の区切りを1つの塊にまとめるのは避ける。区間が2つ以上でも、文の境目が声の途中（区間の中）に
+                        # 割り振られて字幕が1句ずつずれる（12-16 #19：14 オフィーリア「生と死の…」から後がずれた）
+                        pen = 4.0 if b == 1 else 2.0
                     else: pen = 0.0
                     dur = sum(runs[k][1] - runs[k][0] for k in range(j, j + b))
                     exp = rate * sum(cl[k][2] for k in range(i, i + a))

@@ -3,7 +3,7 @@
  "title": "15_最後の晩餐",
  "script_doc": "scripts_v14_voiced.md",
  "script_no": "15",
- "voice": "15.mp3",
+ "voice": "15v.mp3",
  "painting": "src/last_supper.jpg",
  "hook": {
   "text": [
