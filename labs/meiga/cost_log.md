@@ -367,3 +367,5 @@
 | 2026-12-15 10:43 | E18バベル workers 静止画 | gemini-3-pro-image | 1枚 | 20円 |
 | 2026-12-15 10:45 | E18バベル workers 作り直し | gemini-3-pro-image | 1枚 | 20円 |
 | 2026-12-15 10:45 | E18バベル painter 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-17 08:03 | E05真珠の耳飾り a2v 静止画 | gemini-3-pro-image | 1枚 | 20円 |
+| 2026-12-17 08:04 | E05真珠の耳飾り a5v 静止画 | gemini-3-pro-image | 1枚 | 20円 |
