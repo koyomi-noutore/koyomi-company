@@ -32,6 +32,8 @@ def similarity(ep):
         S[(a, b)] = S[(b, a)] = float((F[a] * F[b]).mean())
     return F, S
 
+HANDS = re.compile(r"\bhands?\b", re.I)
+OWNER = re.compile(r"(painter|vermeer|artist|\bman\b|\bmen\b|woman|women|girl|boy|auctioneer|assistant|worker|monk|king|queen|soldier|\bhis\b|\bher\b|their|\w+'s)\W+(\w+\W+){0,3}hands?", re.I)
 CAMERAS = {"引き", "中", "寄り", "見上げ", "見下ろし"}
 
 def plan_rules(ep, seg):
@@ -48,6 +50,9 @@ def plan_rules(ep, seg):
         done = os.path.exists(os.path.join(ROOT, "work", ep, k + ".png")) or os.path.exists(os.path.join(ROOT, "assets", ep, k + ".jpg"))
         if s.get("base") and not s.get("crop") and not done:
             ng.append(f"絵 {k} が編集（base: {s['base']}）で作る計画 → 編集は使わない。refs にして新しく描く（場面の説明も prompt に書く）")
+        # V-15（12-16 #18）：「手」の絵で持ち主を書かないと、画風の手本（人物画）の人がもう1人描かれる（05：少女が2人）
+        if not done and HANDS.search(s.get("prompt", "")) and not OWNER.search(s.get("prompt", "")):
+            ng.append(f"絵 {k}：手が出てくるのに、誰の手か書いていない → 「the painter's hands」のように持ち主を名指しする")
     for i in range(1, len(seg)):
         a, b = seg[i - 1][1], seg[i][1]
         if "PAINT" in (a, b) or a not in shots or b not in shots: continue

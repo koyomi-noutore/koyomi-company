@@ -1,6 +1,6 @@
 {
  "ep": "05_pearl",
- "piece_cap": 400,
+ "piece_cap": 440,
  "tag": "E05真珠の耳飾り",
  "style_ref": "src/pearl_earring.jpg",
  "style_url": "https://commons.wikimedia.org/wiki/Special:FilePath/1665_Girl_with_a_Pearl_Earring.jpg?width=1280",
@@ -32,13 +32,14 @@
    "camera": "中"
   },
   {
-   "key": "a2",
-   "label": "ラピスラズリ",
+   "key": "a2v",
+   "label": "ラピスラズリ（フェルメール）",
    "refs": [
+    "a0",
     "a"
    ],
-   "prompt": "Close view of the same studio table: hands grinding a deep blue lapis lazuli stone into powder on a stone slab with a glass muller, a small pile of brilliant ultramarine pigment, and on the easel behind, a turban being painted in that deep blue.",
-   "camera": "寄り"
+   "camera": "中",
+   "prompt": "Close view of the same studio table: in the foreground, the painter Vermeer himself (a man in his early thirties with long brown hair, a dark doublet and a plain white collar, the same painter as in the reference image), seen from the side with his eyes down on his work, grinds a deep blue lapis lazuli stone into powder on a stone slab with a glass muller; a small pile of brilliant ultramarine pigment. Far behind him, small and out of focus by the window, the young girl in the blue and yellow turban sits for the portrait (she appears only once, only in the background)."
   },
   {
    "key": "a4",
@@ -47,13 +48,13 @@
    "camera": "中"
   },
   {
-   "key": "a5",
-   "label": "金より高い",
+   "key": "a5v",
+   "label": "金より高い（フェルメール）",
    "refs": [
-    "a2"
+    "a2v"
    ],
-   "prompt": "On the same studio table: a brass balance scale weighs a small heap of brilliant ultramarine powder against a pile of gold coins; the blue side is heavier.",
-   "camera": "寄り"
+   "camera": "寄り",
+   "prompt": "On the same studio table: a brass balance scale weighs a small heap of brilliant ultramarine powder against a pile of gold coins; the blue side is heavier. Behind the scale, the painter Vermeer himself (a man in his early thirties with long brown hair, a dark doublet and a plain white collar, the same painter as in the reference image), seen from the side with his eyes down on his work, his hand steadying the beam. Far behind him, small and out of focus by the window, the young girl in the blue and yellow turban sits for the portrait (she appears only once, only in the background)."
   },
   {
    "key": "a3",

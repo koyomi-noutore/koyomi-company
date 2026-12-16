@@ -12,16 +12,15 @@ SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 YEL = (255, 212, 0)
 
 def phrases(text):
-    """文をアクセント句に分ける。[(表記, モーラ数)]"""
-    import re
-    digits = iter(re.findall(r"[0-9０-９,，]+", text))
+    """文をアクセント句に分ける。[(表記, モーラ数)]
+    表記は必ず台本の文字そのもの（12-16 #17）。pyopenjtalk は数字を漢数字に、英数字を全角に変えるので、
+    区切りの位置だけを使い、文字は台本から切り出す（「100億」が「100」、「2人」が「二人」になっていた）。"""
+    import difflib, unicodedata
     nj = pyopenjtalk.run_frontend(text)
     out = []; prev = None
     for n in nj:
         s, m = n["string"], max(0, n["mora_size"])
         g1 = n["pos_group1"]
-        if g1 == "数" and re.search(r"[0-9０-９]", text):  # 数字は元の表記（1911）に戻す（漢数字の原稿ではそのまま）
-            s = "" if (prev is not None and prev["pos_group1"] == "数") else next(digits, s)
         attach = (n["pos"] in ("助詞", "助動詞", "記号") or g1 in ("接尾", "非自立") or m == 0
                   or (prev is not None and prev["pos_group1"] == "数" and g1 == "数"))
         if out and attach:
@@ -29,7 +28,23 @@ def phrases(text):
         else:
             out.append([s, m])
         prev = n
-    return [(s, m) for s, m in out if s.strip()]
+    src = text.strip()
+    A = unicodedata.normalize("NFKC", "".join(s for s, _ in out)); B = unicodedata.normalize("NFKC", src)
+    ops = difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes()
+    def to_src(i):   # 区切りの位置を台本の位置に移す（数字の途中では切らない）
+        for tag, a0, a1, b0, b1 in ops:
+            if a0 <= i < a1 or (i == a1 == len(A)):
+                return b0 + (i - a0) if tag == "equal" else (b0 if i == a0 else b1)
+        return len(B)
+    res, pos, cut = [], 0, 0
+    for s, m in out:
+        pos += len(unicodedata.normalize("NFKC", s)); e = to_src(pos)
+        res.append([src[cut:e], m]); cut = e
+    if res: res[-1][0] += src[cut:]
+    res = [(s, m) for s, m in res if s.strip()]
+    if "".join(s for s, _ in res) != src.replace(" ", "") and "".join(s for s, _ in res) != src:   # V-14：字幕は台本と1字も違えない
+        raise ValueError(f"字幕が台本と合いません：{''.join(s for s, _ in res)} ／ 台本：{src}")
+    return res
 
 def speech_runs(v, sr, thr=0.02, min_gap=0.12):
     """声の中の、無音で区切られた区間 [(始, 終)]（秒）。"""

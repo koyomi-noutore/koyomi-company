@@ -64,9 +64,12 @@ CAM_EN = {"引き": "Camera: wide shot, the whole place visible.", "中": "Camer
           "見下ろし": "Camera: high angle looking down."}
 
 SHOTS = {x["key"]: x for x in plan["shots"]}
+# 12-16 V-15（#18）：画風の手本は人物画が多い。人を名指ししない「手」の絵で、手本の人物がもう1人描かれた（05 少女が2人）
+ONCE = ("People: draw only the people this prompt names, and each person exactly once. The person in the style sample "
+        "is not in this scene unless this prompt names them; never add a second copy of anyone.")
 
 def gen(s, p, extra="", fresh=False):
-    k = s["key"]; extra = CAM_EN.get(s.get("camera"), "") + " " + extra
+    k = s["key"]; extra = CAM_EN.get(s.get("camera"), "") + " " + ONCE + " " + extra
     if fresh:                   # 作り直し（12-08 V-13）：元の絵・参考の絵を渡さず、画風の手本だけで新しく描く。
         # 渡した絵の構図がそのまま写るのが「似すぎ」の原因。同じ絵を渡したままでは何度やっても似る。
         scene = SHOTS[s["base"]]["prompt"] + " Now: " if s.get("base") else ""
