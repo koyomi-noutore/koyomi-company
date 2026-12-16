@@ -5,7 +5,7 @@
 
   タブ「動画一覧」 A 動画ID / B 種類 / C 回 / D タイトル / E【入力】予定日 / F【入力】枠 / G 重複(式)
                    H YouTubeの状態 / I YouTubeの予約・公開時刻 / J 照合(式) / K Studioリンク / L キー(式・非表示)
-  タブ「カレンダー」 今日から60日 × 公開時刻（SLOTS。2026-11-27〜 7:30・13:00・17:00）。動画一覧の入力から式で出す（プログラムを待たない）。
+  タブ「カレンダー」 今日から60日 × 公開時刻（SLOTS。2026-11-27〜 7:30・13:00・17:00、2026-12-18〜 20:00）。動画一覧の入力から式で出す（プログラムを待たない）。
   タブ「在庫」     予定日が空の非公開の動画を、種類ごとに式で並べる。
 
 決まり：
@@ -43,7 +43,7 @@ from credentials import vertex_service_account, rs256_sign  # noqa: E402
 
 CONF = Path(__file__).parent / "schedule_sheet.json"
 LIST, CAL, STOCK = "動画一覧", "カレンダー", "在庫"
-SLOTS = ["7:30", "13:00", "17:00"]   # 2026-11-27〜 CEO決定（旧 8:30・14:30・18:30）。公開時刻の正はここ。ショートの2枠は種類を決めない
+SLOTS = ["7:30", "13:00", "17:00", "20:00"]   # 2026-12-17 CEO：20:00 を足す（12/18〜、間違い探し以外のショートの枠）。 2026-11-27〜 CEO決定（旧 8:30・14:30・18:30）。公開時刻の正はここ。ショートの2枠は種類を決めない
 OLD_SLOTS = ["8:30", "14:30", "18:30"]   # 過去の行に残る値。選択肢には残す
 DELETE = "削除"
 USED10 = "10問版"   # 2026-11-26 CEO：10問の長尺に使った5問の回。単独では出さない（削除と同じく在庫・カレンダー・注意から外す）   # 枠の選択肢。作り直して不要になった動画などに付ける（カレンダー・在庫・注意から外す。2026-11-24 CEO）
@@ -229,8 +229,12 @@ def upgrade(sid, tok):
                                        "textFormat": {"strikethrough": True, "foregroundColor": color("#666666")}}}}}})
     call(base + ":batchUpdate", tok, {"requests": reqs})
     if CAL in sh:   # 2026-11-27：カレンダーの見出しを今の時刻にそろえる（式は見出しの文字で枠を照らすので、見出しを直せばよい）
+        last = chr(ord("A") + len(SLOTS))   # 2026-12-17：20:00 の列（E）を足した。列の式も見出しに合わせて入れる
         call(base + "/values:batchUpdate", tok, {"valueInputOption": "RAW",
-                                                 "data": [{"range": f"'{CAL}'!B1:D1", "values": [SLOTS]}]})
+                                                 "data": [{"range": f"'{CAL}'!B1:{last}1", "values": [SLOTS]}]})
+        call(base + "/values:batchUpdate", tok, {"valueInputOption": "USER_ENTERED",
+                                                 "data": [{"range": f"'{CAL}'!E2:E{CAL_DAYS + 1}",
+                                                           "values": [[cal_cell(r, "E")] for r in range(2, CAL_DAYS + 2)]}]})
     if STOCK in sh:
         call(base + "/values:batchUpdate", tok, {"valueInputOption": "USER_ENTERED",
                                                  "data": [{"range": f"'{STOCK}'!A2:D3", "values": stock_formulas()}]})
@@ -319,15 +323,15 @@ def setup(sid, tok):
     if CAL in [a["addSheet"]["properties"]["title"] for a in add if "addSheet" in a]:
         C = have[CAL]
         rows = [["日付"] + SLOTS]
-        rows.append([f"=ARRAYFORMULA(TODAY()+SEQUENCE({CAL_DAYS})-1)"] + [cal_cell(2, c) for c in "BCD"])
-        rows += [[None] + [cal_cell(r, c) for c in "BCD"] for r in range(3, CAL_DAYS + 2)]
-        vals.append({"range": f"'{CAL}'!A1:D1", "values": [rows[0]], "_raw": True})
-        vals.append({"range": f"'{CAL}'!A2:D{CAL_DAYS + 1}", "values": [[x if x is not None else "" for x in r] for r in rows[1:]]})
-        body = rng(C, 1, CAL_DAYS + 1, 1, 4)
+        rows.append([f"=ARRAYFORMULA(TODAY()+SEQUENCE({CAL_DAYS})-1)"] + [cal_cell(2, c) for c in "BCDE"])
+        rows += [[None] + [cal_cell(r, c) for c in "BCDE"] for r in range(3, CAL_DAYS + 2)]
+        vals.append({"range": f"'{CAL}'!A1:E1", "values": [rows[0]], "_raw": True})
+        vals.append({"range": f"'{CAL}'!A2:E{CAL_DAYS + 1}", "values": [[x if x is not None else "" for x in r] for r in rows[1:]]})
+        body = rng(C, 1, CAL_DAYS + 1, 1, 5)
         reqs += [
             {"updateSheetProperties": {"properties": {"sheetId": C, "gridProperties": {"frozenRowCount": 1}},
                                        "fields": "gridProperties.frozenRowCount"}},
-            fmt(rng(C, 0, 1, 0, 4), {"textFormat": {"bold": True}, "backgroundColor": color("#E8EAED"),
+            fmt(rng(C, 0, 1, 0, 5), {"textFormat": {"bold": True}, "backgroundColor": color("#E8EAED"),
                                       "horizontalAlignment": "CENTER", "numberFormat": {"type": "TEXT"}},
                 "userEnteredFormat(textFormat,backgroundColor,horizontalAlignment,numberFormat)"),
             fmt(rng(C, 1, CAL_DAYS + 1, 0, 1), {"numberFormat": {"type": "DATE", "pattern": "m/d(ddd)"},

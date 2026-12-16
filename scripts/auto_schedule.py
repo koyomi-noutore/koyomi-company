@@ -5,7 +5,7 @@ youtube_upload.upload() がアップロードの直後に book() を呼ぶ。手
   python3 scripts/auto_schedule.py <フォルダ> --dry-run  # 入れる枠を表示するだけ
 
 決まり（knowledge/schedule.md 2026-11-27）：
-  - 枠は 長尺 7:30／ショート 13:00・17:00（schedule_sync.SLOTS が正）。毎日。
+  - 枠は 長尺 7:30／ショート 13:00・17:00（間違い探し）・20:00（間違い探し以外、2026-12-18〜。同じ形式を2日続けない）。毎日。
   - 長尺：いちばん後ろの長尺の次の日の 7:30（あいだに空きがあればそこ）。明日より前には入れない。
   - ショート：空いている 13:00・17:00 のうち一番早い枠。ただし
       ・間違い探しのショートは、元の長尺（と、その回を使った10問版）の公開日か、それより後
@@ -24,6 +24,20 @@ import schedule_sync as SS   # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 JST = SS.JST
 LONG_SLOT, SHORT_SLOTS = SS.SLOTS[0], SS.SLOTS[1:]
+# 2026-12-17 CEO：13:00・17:00 は間違い探しのショート、20:00（12/18〜）は間違い探し以外のショート。
+SPOT_SLOTS = ["13:00", "17:00"]
+TEXT_SLOT, TEXT_FROM = "20:00", dt.date(2026, 12, 18)
+
+
+def fmt_of(title):
+    """20:00 の枠で「同じ形式を2日続けない」ための形式の名前（題名から）。"""
+    import re
+    for name, pat in (("ちがうのどーれだ", r"ちがう.*どれ|ちがうのどーれだ"), ("漢字の間違い探し", r"漢字間違い探し|違う字"),
+                      ("読み方", r"読め"), ("ひらがな十字", r"十字|1文字は|あてはまる"), ("虫めがね", r"なーんだ|虫めがね"),
+                      ("都道府県", r"県|都道府県|国の名前")):
+        if re.search(pat, title):
+            return name
+    return "文字"
 HORIZON = 120
 
 
@@ -84,7 +98,15 @@ def choose(vid, short, folder, videos, now=None):
         raise SystemExit("長尺の空き枠が見つからない")
     lo = earliest_for_short(folder, videos) if me == "間違い探しショート" else None
     d0 = max(start, lo) if lo else start
-    seq = [at(d0 + dt.timedelta(days=i), s) for i in range(HORIZON) for s in SHORT_SLOTS]
+    if me == "間違い探しショート":
+        seq = [at(d0 + dt.timedelta(days=i), s) for i in range(HORIZON) for s in SPOT_SLOTS]
+    else:   # 2026-12-17：間違い探し以外は 20:00。同じ形式を2日続けない
+        d0 = max(d0, TEXT_FROM)
+        fm = {t.date(): fmt_of(videos[v]["snippet"]["title"]) for v in videos
+              for t in [SS.state(videos[v])[1]] if t and t.strftime("%H:%M") == TEXT_SLOT and v != vid}
+        mine = fmt_of(videos[vid]["snippet"]["title"])
+        seq = [at(d0 + dt.timedelta(days=i), TEXT_SLOT) for i in range(HORIZON)]
+        seq = [t for t in seq if mine not in (fm.get(t.date() - dt.timedelta(days=1)), fm.get(t.date() + dt.timedelta(days=1)))]
     free = [t for t in seq if t not in busy]
     if not free:
         raise SystemExit("ショートの空き枠が見つからない")
