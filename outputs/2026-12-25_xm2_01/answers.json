@@ -1,0 +1,172 @@
+{
+ "screen": {
+  "size": [
+   1920,
+   1080
+  ],
+  "picture_size_on_screen": [
+   960,
+   1080
+  ],
+  "safe_y_on_screen": [
+   54,
+   918
+  ],
+  "level_range_pct_of_screen_width": {
+   "やさしい": [
+    6.0,
+    8.0
+   ],
+   "初級": [
+    5.0,
+    6.0
+   ],
+   "中級": [
+    4.0,
+    5.0
+   ],
+   "上級": [
+    3.0,
+    4.0
+   ]
+  }
+ },
+ "note": "box_px・circle_px は 8:9 に切り抜いた高解像度の絵（qN_a.png、1856×2088）のピクセル。content_px はそのうち画面に出す範囲（白いふちを除いた8:9）。*_screen は画面の上での座標（右の絵は x に960を足す）。object_screen_width_pct は、変わる物そのものの幅を画面幅で割った値（難易度の基準）。object_picture_width_pct は片方の絵の幅で割った値（参考）。",
+ "questions": [
+  {
+   "q": 1,
+   "scene": "枕元のプレゼントの朝",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 309,
+   "outside_box_max_distance_px": 9.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "ノートが大きい",
+     "line": "机の上の、ノートが、大きくなりました。",
+     "box_px": [
+      60,
+      810,
+      430,
+      960
+     ],
+     "box_screen": [
+      31,
+      419,
+      222,
+      497
+     ],
+     "circle_a_screen": [
+      31,
+      419,
+      222,
+      497
+     ],
+     "circle_b_screen": [
+      31,
+      419,
+      222,
+      497
+     ],
+     "object_w_px": 250,
+     "object_picture_width_pct": 13.47,
+     "object_screen_width_pct": 6.73,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ランプのかさが緑",
+     "line": "ランプの、かさが、緑色に、なりました。",
+     "box_px": [
+      1518,
+      796,
+      1754,
+      1030
+     ],
+     "box_screen": [
+      785,
+      412,
+      907,
+      533
+     ],
+     "circle_a_screen": [
+      789,
+      416,
+      903,
+      529
+     ],
+     "circle_b_screen": [
+      789,
+      416,
+      903,
+      529
+     ],
+     "object_w_px": 236,
+     "object_picture_width_pct": 12.72,
+     "object_screen_width_pct": 6.36,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "ベッドのリボンがない",
+     "line": "ベッドの上の、赤いリボンが、なくなりました。",
+     "box_px": [
+      270,
+      1362,
+      505,
+      1505
+     ],
+     "box_screen": [
+      140,
+      704,
+      261,
+      778
+     ],
+     "circle_a_screen": [
+      140,
+      704,
+      261,
+      778
+     ],
+     "circle_b_screen": [
+      140,
+      704,
+      261,
+      778
+     ],
+     "object_w_px": 235,
+     "object_picture_width_pct": 12.66,
+     "object_screen_width_pct": 6.33,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "swap",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
