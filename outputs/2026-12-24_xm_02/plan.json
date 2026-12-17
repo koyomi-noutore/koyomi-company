@@ -1,0 +1,678 @@
+{
+ "season": "冬",
+ "screens": {
+  "opening_title": "クリスマスイブの間違い探し　全30問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "「イブ」って 何のこと？",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "クリスマスの 前の晩です",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "昔の暦では 日が暮れると",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "次の日が はじまりました",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "だから 24日の夜から",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "お祝いが 始まるのです",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "クリスマスの名人"
+   ],
+   [
+    "22〜29個",
+    "ツリー飾りの達人"
+   ],
+   [
+    "11〜21個",
+    "サンタさんの助手"
+   ],
+   [
+    "0〜10個",
+    "まずはツリーから"
+   ]
+  ],
+  "ending_note": "イブの夜に、ゆっくり ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つさがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  },
+  "ending_style": "2026-12-01",
+  "cta_style": "2026-12-13"
+ },
+ "timeline": {
+  "total": 1179.2,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 598.6,
+   "7": 708.6,
+   "8": 818.6,
+   "9": 928.6,
+   "10": 1038.6
+  },
+  "unchiku": [
+   566.6,
+   598.6
+  ],
+  "ending": [
+   1148.6,
+   1179.2
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8,
+  "cta": [
+   557.0,
+   566.6
+  ]
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "クリスマスイブの間違い探し。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 11.1,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。",
+    "face": "smile",
+    "until": 20.6
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "つぎの問題は、画面の左から。ぜんぶまとめて見るなら、右からどうぞ。",
+    "face": "wink",
+    "until": 30.3
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ],
+  "cta": [
+   {
+    "id": "cta1",
+    "at": 0.2,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。毎朝、新しい問題が届きます。",
+    "face": "smile",
+    "until": 9.4
+   }
+  ]
+ },
+ "readings": [],
+ "voice_override": {
+  "q1_card": "1問目、やさしい。さんたの、いしょうを、きる、そふです。",
+  "q2_card": "2問目、やさしい。くつしたを、つるす、しんしつです。",
+  "q3_card": "3問目、しょきゅう。りーすを、つくる、さぎょうだいです。",
+  "q4_card": "4問目、しょきゅう。つりーを、はこぶ、ゆきの、かえりみちです。",
+  "q5_card": "5問目、しょきゅう。ぷれぜんとを、とどける、ゆうびんやさんです。",
+  "q6_card": "6問目、ふつう。くっきーの、かたぬきを、する、しょくたくです。",
+  "q7_card": "7問目、ふつう。よるの、こうえんの、いるみねーしょんです。",
+  "q8_card": "8問目、ふつう。おもちゃやの、みせさきです。",
+  "q9_card": "9問目、じょうきゅう。ゆきだるまに、まふらーを、まく、にわです。",
+  "q10_card": "10問目、じょうきゅう。よるの、ばすていです。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "thumbnail": {
+  "style": "band",
+  "question": 1,
+  "band": "black",
+  "hook": [
+   "クリスマス",
+   "の30問!"
+  ],
+  "std": "2026-11-30"
+ },
+ "episode": "2026-12-24_xm_02",
+ "topics": [
+  "クリスマスイブの自然な場面"
+ ],
+ "note": "クリスマスイブスペシャル（12/24）の元の絵 2/3。全10問・新規（Vertex）。画像は超長尺 xlong_xmaseve に使う（単独では出さない）。",
+ "youtube": {
+  "title": "クリスマスイブの間違い探し 2026-12-24_xm_02",
+  "description_file": "description.md",
+  "publish_plan": "（元の絵。単独では出さない）"
+ },
+ "questions": [
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 1,
+   "scene": "サンタの衣装を着る祖父",
+   "level": "やさしい",
+   "prompt": "Scene: a Japanese bedroom-dressing room on the evening of December 24th. An elderly grandfather with a white mustache stands in front of a tall wooden mirror, putting on a red Santa jacket over his sweater while his wife in a green cardigan helps fasten the wide black belt; a Santa hat lies on a wooden stool beside him, a pair of black boots on the floor, a white sack with gifts on the bed behind, a wooden wardrobe at the left, a window with a blue curtain and dusk outside, a small table lamp on a dresser. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "（未定1-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "消える",
+     "label": "（未定1-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "（未定1-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 2,
+   "scene": "靴下をつるす寝室",
+   "level": "やさしい",
+   "prompt": "Scene: a cozy Japanese bedroom on the evening of December 24th. A grandmother in a gray cardigan and a little boy in blue pajamas hang big knitted red and green stockings on the wooden bedposts of a bed with a quilt; a bedside table with a lamp and a glass of water, a small potted tree on a dresser, a window with curtains and a night sky with snow, a rug on the floor, a toy wooden train on the floor, a bookshelf with picture books. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "（未定2-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "（未定2-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "（未定2-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 3,
+   "scene": "リースを作る作業台",
+   "level": "初級",
+   "prompt": "Scene: a bright Japanese craft room on the afternoon of December 24th. An elderly woman in a green apron sits at a big wooden workbench, binding pine branches and holly onto a round wreath ring with wire; on the bench are a spool of wire, pruning shears, pine cones in a basket, a bundle of fir branches, a few red berries in a dish and a finished wreath leaning on the wall; a man in a navy sweater holds a ribbon beside her; shelves with baskets and tools, a window with a plant. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "位置",
+     "label": "（未定3-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "（未定3-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "（未定3-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 4,
+   "scene": "ツリーを運ぶ雪の帰り道",
+   "level": "初級",
+   "prompt": "Scene: a quiet snowy residential street of a Japanese town in the evening of December 24th. A man in a navy coat and gray scarf carries a small fir tree over his shoulder while a little girl in a green hat and red mittens walks beside him holding a paper bag; snow falling softly, houses with lit windows, a stone wall, a utility pole with a street lamp, a bicycle parked beside a gate, small snowmen on a wall, fresh footprints in the snow. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "増える",
+     "label": "（未定4-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "（未定4-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "消える",
+     "label": "（未定4-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 5,
+   "scene": "プレゼントを届ける郵便屋さん",
+   "level": "初級",
+   "prompt": "Scene: the front entrance of a Japanese home on the afternoon of December 24th. A postman in a navy uniform and cap hands a wrapped parcel to a grandmother in a gray cardigan standing in the open doorway; his red postal motorbike with a rear box stands at the gate; a decorated wreath on the door, a mailbox at the gate, potted evergreen plants, stepping stones through a small garden with a little snow, a lantern by the door, shoes lined up inside the genkan. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "数",
+     "label": "（未定5-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "（未定5-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "（未定5-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 6,
+   "scene": "クッキーの型抜きをする食卓",
+   "level": "中級",
+   "prompt": "Scene: a Japanese dining room on the afternoon of December 24th. Two children, a girl in a yellow sweater and a boy in a green sweater, with their grandmother in a blue apron, cut cookie dough with star and tree shaped cutters at a large wooden table dusted with flour; a rolling pin, a baking tray with cut cookies, a bowl of colorful icing, sprinkles in small jars, an oven with cookies visible through the glass, a hutch with dishes in the background, a window with winter light. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "消える",
+     "label": "（未定6-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "（未定6-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "（未定6-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 7,
+   "scene": "夜の公園のイルミネーション",
+   "level": "中級",
+   "prompt": "Scene: a city park in a Japanese town on the evening of December 24th, trees wrapped in warm white lights and a big lit evergreen tree with a ring of lights, a wooden pergola with lights. An elderly couple in navy coats sit on a bench sharing a green thermos; a mother pushes a stroller; a boy in a green hat points at the lights; a lamp post, a gravel path, a trash can and a drinking fountain, dusk blue sky. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "（未定7-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "（未定7-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "（未定7-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 8,
+   "scene": "おもちゃ屋の店先",
+   "level": "中級",
+   "prompt": "Scene: the inside of a small friendly Japanese toy shop on the evening of December 24th. Wooden shelves hold toy trains, stuffed bears, building blocks in plain colors, dolls and wooden puzzles; the shopkeeper, a man in a green apron, wraps a gift box on the counter while a father in a gray coat waits holding a shopping bag; a small decorated tree by the window, a toy train circling a track on a low table, a ladder against the shelf, a rack of balloons. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "位置",
+     "label": "（未定8-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "増える",
+     "label": "（未定8-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "消える",
+     "label": "（未定8-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 9,
+   "scene": "雪だるまにマフラーを巻く庭",
+   "level": "上級",
+   "prompt": "Scene: the garden of a Japanese house at dusk on December 24th, soft snow on the ground. A little girl in a red coat and a grandfather in a navy coat put a knitted blue scarf and a bucket hat on a round snowman with a carrot nose and coal buttons; a snow shovel stuck in the snow, a wooden fence, a stone lantern covered with snow, a veranda with lit window, a sled leaning at the wall, a bare persimmon tree. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "（未定9-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "（未定9-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "（未定9-3）",
+     "line": ""
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 10,
+   "scene": "夜のバス停",
+   "level": "上級",
+   "prompt": "Scene: a bus stop on a snowy road of a Japanese town on the night of December 24th. A shelter with a wooden bench and a lit lamp; an elderly woman in a gray coat sits holding a wrapped gift and a paper bag; a young man in a navy coat stands holding a cake box; behind them a decorated lit evergreen tree in front of a closed shop, a vending machine glowing, a lamp post, a bicycle rack, snow falling, a signpost with plain blank board, tire tracks in the snow. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "（未定10-1）",
+     "line": ""
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "（未定10-2）",
+     "line": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "（未定10-3）",
+     "line": ""
+    }
+   ]
+  }
+ ],
+ "unchiku_source": ""
+}
