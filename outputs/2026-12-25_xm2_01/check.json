@@ -1,14 +1,5 @@
 {
  "problems": [
-  "読み・間：op：声に渡す文に漢字が残っている 間違探（readings か voice_override に読みを足す）",
-  "読み・間：op2：声に渡す文に漢字が残っている 難（readings か voice_override に読みを足す）",
-  "読み・間：q1_go：声に渡す文に漢字が残っている 右絵違探（readings か voice_override に読みを足す）",
-  "読み・間：q1_ans2：声に渡す文に漢字が残っている 緑色（readings か voice_override に読みを足す）",
-  "読み・間：c_comment：声に渡す文に漢字が残っている 半分来見数教（readings か voice_override に読みを足す）",
-  "読み・間：cta1：声に渡す文に漢字が残っている 先生探登録毎朝新問題届（readings か voice_override に読みを足す）",
-  "読み・間：e2：声に渡す文に漢字が残っている 違見今日称号（readings か voice_override に読みを足す）",
-  "読み・間：e3：声に渡す文に漢字が残っている 先生探登録（readings か voice_override に読みを足す）",
-  "読み・間：e4：声に渡す文に漢字が残っている 問題画面左見右（readings か voice_override に読みを足す）",
   "声がまだない",
   "動画がまだない",
   "サムネがまだない"

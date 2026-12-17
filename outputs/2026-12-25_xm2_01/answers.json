@@ -49,41 +49,41 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 309,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 241,
+   "outside_box_max_distance_px": 7.0,
    "answers": [
     {
      "id": 1,
      "type": "大きさ",
-     "label": "ノートが大きい",
-     "line": "机の上の、ノートが、大きくなりました。",
+     "label": "スケッチブックが大きい",
+     "line": "スケッチブックが、大きくなりました。",
      "box_px": [
       60,
-      810,
-      430,
-      960
+      790,
+      470,
+      975
      ],
      "box_screen": [
       31,
-      419,
-      222,
-      497
+      409,
+      243,
+      504
      ],
      "circle_a_screen": [
-      31,
-      419,
-      222,
-      497
+      35,
+      413,
+      239,
+      500
      ],
      "circle_b_screen": [
-      31,
-      419,
-      222,
-      497
+      35,
+      413,
+      239,
+      500
      ],
-     "object_w_px": 250,
-     "object_picture_width_pct": 13.47,
-     "object_screen_width_pct": 6.73,
+     "object_w_px": 270,
+     "object_picture_width_pct": 14.55,
+     "object_screen_width_pct": 7.27,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -93,38 +93,38 @@
     {
      "id": 2,
      "type": "色",
-     "label": "ランプのかさが緑",
-     "line": "ランプの、かさが、緑色に、なりました。",
+     "label": "くまのぬいぐるみが白い",
+     "line": "くまの、ぬいぐるみが、白くなりました。",
      "box_px": [
-      1518,
-      796,
-      1754,
-      1030
+      895,
+      740,
+      1125,
+      1095
      ],
      "box_screen": [
-      785,
-      412,
-      907,
-      533
+      463,
+      383,
+      582,
+      566
      ],
      "circle_a_screen": [
-      789,
-      416,
-      903,
-      529
+      467,
+      387,
+      578,
+      562
      ],
      "circle_b_screen": [
-      789,
-      416,
-      903,
-      529
+      467,
+      387,
+      578,
+      562
      ],
-     "object_w_px": 236,
-     "object_picture_width_pct": 12.72,
-     "object_screen_width_pct": 6.36,
+     "object_w_px": 225,
+     "object_picture_width_pct": 12.12,
+     "object_screen_width_pct": 6.06,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -146,16 +146,16 @@
       778
      ],
      "circle_a_screen": [
-      140,
-      704,
-      261,
-      778
+      144,
+      709,
+      257,
+      774
      ],
      "circle_b_screen": [
-      140,
-      704,
-      261,
-      778
+      144,
+      709,
+      257,
+      774
      ],
      "object_w_px": 235,
      "object_picture_width_pct": 12.66,

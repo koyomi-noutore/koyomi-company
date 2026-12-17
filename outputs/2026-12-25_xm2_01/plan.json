@@ -278,7 +278,16 @@
   "q1_card": "1問目、やさしい。まくらもとの、ぷれぜんとの、あさです。",
   "q1_ans0": "こたえです。",
   "q1_ans3": "べっどの、うえの、あかい、りぼんが、なくなりました。",
-  "q1_ans1": "つくえの、うえの、のーとが、おおきく、なりました。"
+  "q1_ans1": "すけっちぶっくが、おおきく、なりました。",
+  "q1_ans2": "くまの、ぬいぐるみが、しろく、なりました。",
+  "op": "クリスマスの、まちがいさがし。",
+  "op2": "だんだん、むずかしく、なります。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "cta1": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。まいあさ、あたらしいもんだいがとどきます。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。",
+  "e4": "つぎのもんだいは、がめんのひだりから。ぜんぶまとめてみるなら、みぎからどうぞ。"
  },
  "voice": {
   "provider": "fish",
@@ -332,40 +341,46 @@
    "scene": "枕元のプレゼントの朝",
    "level": "やさしい",
    "prompt": "Scene: a child's bedroom on Christmas morning, bright soft winter daylight coming through a window that shows a snowy garden. A little girl about six years old in blue pajamas sits on her bed holding up a soft brown teddy bear with a green scarf that she has just taken out of an opened gift box. An elderly Japanese grandmother with gray hair in a bun and a beige cardigan sits on the edge of the bed beside her, untying the ribbon of a second small wrapped present on her lap. On the quilt lie scraps of wrapping paper, a loose ribbon and the opened box. Beside the bed stands a small wooden bedside table with a lamp, a glass of water and a small potted plant. Below the bedside table is an open shelf holding a woven basket and a stuffed rabbit. There are no books anywhere in the room. On the wooden floor are a round rug with a wooden toy train set, a pair of slippers and a toy box. A wooden shelf on the wall holds a doll, building blocks, a toy drum, a toy xylophone and a wooden toy car. A small desk with a chair stands under the window, and a small green wreath hangs from a hook on the door. Warm golden-white morning light. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the plain cream curtain at the window becomes a curtain with clear vertical blue and cream stripes (same shape, same place); (b) the lamp shade of the bedside lamp becomes green (same shape, the lit glow stays; the lamp base unchanged); (c) the toy wooden train on the rug is a green locomotive with two cars behind it; remove the last car at the right end completely so only the locomotive and one car remain (the rug and track show where it was; no ghost).",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the spiral-bound sketchbook on the desk becomes much bigger (about 1.5 times wider and longer, same tilt and drawing); (b) the wrapping paper of the gift box on the grandmother's lap becomes plain bright yellow (red ribbon unchanged); (c) the long red ribbon lying on the quilt at the foot of the bed is removed completely (the quilt pattern continues, no ghost).",
    "diffs": [
     {
      "id": 1,
      "type": "大きさ",
-     "label": "ノートが大きい",
-     "line": "机の上の、ノートが、大きくなりました。",
+     "label": "スケッチブックが大きい",
+     "line": "スケッチブックが、大きくなりました。",
      "box": [
       60,
-      810,
-      430,
-      960
+      790,
+      470,
+      975
      ],
-     "object_w": 250,
-     "src": "swap"
+     "object_w": 270,
+     "src": "swap",
+     "circle": [
+      68,
+      798,
+      462,
+      967
+     ]
     },
     {
      "id": 2,
      "type": "色",
-     "label": "ランプのかさが緑",
-     "line": "ランプの、かさが、緑色に、なりました。",
+     "label": "くまのぬいぐるみが白い",
+     "line": "くまの、ぬいぐるみが、白くなりました。",
      "box": [
-      1518,
-      796,
-      1754,
-      1030
+      895,
+      740,
+      1125,
+      1095
      ],
-     "object_w": 236,
-     "src": "1",
+     "object_w": 225,
+     "src": "swap",
      "circle": [
-      1526,
-      804,
-      1746,
-      1022
+      903,
+      748,
+      1117,
+      1087
      ]
     },
     {
@@ -380,7 +395,13 @@
       1505
      ],
      "object_w": 235,
-     "src": "swap"
+     "src": "swap",
+     "circle": [
+      278,
+      1370,
+      497,
+      1497
+     ]
     }
    ]
   }
