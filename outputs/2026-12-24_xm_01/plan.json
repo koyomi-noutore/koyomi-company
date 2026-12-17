@@ -285,7 +285,7 @@
   "q9_card": "9問目、じょうきゅう。まどべの、きゃんどるです。",
   "q10_card": "10問目、じょうきゅう。よるの、きょうかいの、まえです。",
   "q1_ans1": "くっしょんが、あおく、なりました。",
-  "q1_ans2": "らんぷの、かさが、かくばった、かたちに、なりました。",
+  "q1_ans2": "おばあさんの、せーたーが、しまもように、なりました。",
   "q1_ans3": "つりーの、ほしが、おおきく、なりました。",
   "q1_ans0": "こたえです。",
   "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
@@ -417,22 +417,22 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "ランプのかさが角ばる",
-     "line": "ランプのかさが、角ばった形になりました。",
+     "type": "模様",
+     "label": "セーターがしま",
+     "line": "おばあさんのセーターが、しまもようになりました。",
      "box": [
-      100,
-      560,
-      410,
-      860
+      340,
+      780,
+      900,
+      1230
      ],
-     "object_w": 260,
-     "src": "3",
+     "object_w": 480,
+     "src": "4",
      "circle": [
-      108,
-      568,
-      402,
-      852
+      348,
+      788,
+      892,
+      1222
      ]
     },
     {
@@ -456,10 +456,11 @@
      ]
     }
    ],
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the green cushion on the sofa becomes bright blue (same shape, same place); (b) the round pine-cone wreath on the wall at the upper left is removed completely, leaving only the plain cream wall; (c) the small wicker basket on the coffee table at the bottom becomes about 1.6 times larger (same shape, same place, still sitting on the table).",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the green cushion on the sofa becomes bright blue (same shape, same place); (b) the grandmother's cream sweater gets horizontal navy stripes; (c) the gold star on top of the Christmas tree becomes about 1.6 times larger.",
    "edit_prompts": {
     "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the gold star on top of the Christmas tree becomes about 1.6 times larger (same shape, same place, still sitting on the tree top).",
-    "3": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the floor lamp's round conical cream lampshade becomes a square box-shaped lampshade with straight vertical sides and flat top, the same cream color, same size, same place, glowing the same way."
+    "3": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the floor lamp's round conical cream lampshade becomes a square box-shaped lampshade with straight vertical sides and flat top, the same cream color, same size, same place, glowing the same way.",
+    "4": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the grandmother's cream cable-knit sweater (body and both sleeves) gets bold horizontal navy-blue stripes across it, while keeping the cable-knit texture, the same shape and the same pose; the red ornament she holds, her hands, face, hair and the tree stay exactly the same."
    }
   },
   {
