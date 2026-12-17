@@ -283,7 +283,64 @@
   "q7_card": "7問目、ふつう。ゆきの、ふる、えきまえです。",
   "q8_card": "8問目、ふつう。こどもかいの、じゅんびです。",
   "q9_card": "9問目、じょうきゅう。まどべの、きゃんどるです。",
-  "q10_card": "10問目、じょうきゅう。よるの、きょうかいの、まえです。"
+  "q10_card": "10問目、じょうきゅう。よるの、きょうかいの、まえです。",
+  "q1_ans1": "くっしょんが、あおく、なりました。",
+  "q1_ans2": "らんぷの、かさが、かくばった、かたちに、なりました。",
+  "q1_ans3": "つりーの、ほしが、おおきく、なりました。",
+  "q1_ans0": "こたえです。",
+  "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q2_ans1": "あわだてきが、さかさに、なりました。",
+  "q2_ans2": "いちごの、おさらが、ふたつに、なりました。",
+  "q2_ans3": "えぷろんが、みずたまもように、なりました。",
+  "q2_ans0": "こたえです。",
+  "q2_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q3_ans1": "はさみの、ばしょが、かわりました。",
+  "q3_ans2": "りぼんの、かたちが、かわりました。",
+  "q3_ans3": "くっしょんが、あかく、なりました。",
+  "q3_ans0": "こたえです。",
+  "q3_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q4_ans1": "がいとうが、ひとつ、ふえました。",
+  "q4_ans2": "ぽいんせちあの、はちが、おおきく、なりました。",
+  "q4_ans3": "じてんしゃが、なくなりました。",
+  "q4_ans0": "こたえです。",
+  "q4_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q5_ans1": "はこが、ひとつ、ふえました。",
+  "q5_ans2": "こーとが、みどりに、なりました。",
+  "q5_ans3": "ふくろが、たおれました。",
+  "q5_ans0": "こたえです。",
+  "q5_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q6_ans1": "ろーるぱんが、ひとつ、なくなりました。",
+  "q6_ans2": "かーてんが、みずたまもように、なりました。",
+  "q6_ans3": "さらだの、ぼうるが、おおきく、なりました。",
+  "q6_ans0": "こたえです。",
+  "q6_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q7_ans1": "こーとが、きいろく、なりました。",
+  "q7_ans2": "べんちの、せもたれが、まるく、なりました。",
+  "q7_ans3": "じてんしゃが、さんだいに、なりました。",
+  "q7_ans0": "こたえです。",
+  "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q8_ans1": "はしごの、ばしょが、かわりました。",
+  "q8_ans2": "かみの、わかざりが、ひとつ、ふえました。",
+  "q8_ans3": "だんぼーるの、はこが、なくなりました。",
+  "q8_ans0": "こたえです。",
+  "q8_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q9_ans1": "まつぼっくりの、りーすの、むきが、かわりました。",
+  "q9_ans2": "きゃんどるが、ひとつ、ふえました。",
+  "q9_ans3": "もうふが、しまもように、なりました。",
+  "q9_ans0": "こたえです。",
+  "q9_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q10_ans1": "らんたんが、おおきく、なりました。",
+  "q10_ans2": "つえが、にほんに、なりました。",
+  "q10_ans3": "かばんが、あかく、なりました。",
+  "q10_ans0": "こたえです。",
+  "q10_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "op": "くりすますいぶの、まちがいさがし。",
+  "op2": "だんだん、むずかしく、なります。",
+  "c_comment": "はんぶんまで、きました。みつかった、かずを、あとで、こめんとで、おしえてくださいね。",
+  "cta1": "すまほの、ゆーちゅーぶで、こよみせんせい、と、さがして、とうろくしてくださいね。まいあさ、あたらしい、もんだいが、とどきます。",
+  "e2": "さんじゅっこの、ちがい、いくつ、みつかりましたか。きょうの、しょうごうです。",
+  "e3": "すまほの、ゆーちゅーぶで、こよみせんせい、と、さがして、とうろくしてくださいね。",
+  "e4": "つぎの、もんだいは、がめんの、ひだりから。ぜんぶまとめて、みるなら、みぎから、どうぞ。"
  },
  "voice": {
   "provider": "fish",
@@ -360,46 +417,50 @@
     },
     {
      "id": 2,
-     "type": "消える",
-     "label": "壁のリースがない",
-     "line": "かべの、リースが、なくなりました。",
+     "type": "形",
+     "label": "ランプのかさが角ばる",
+     "line": "ランプのかさが、角ばった形になりました。",
      "box": [
-      220,
-      90,
-      540,
-      440
+      100,
+      560,
+      410,
+      860
      ],
-     "object_w": 295,
-     "src": "1",
+     "object_w": 260,
+     "src": "3",
      "circle": [
-      228,
-      98,
-      532,
-      432
+      108,
+      568,
+      402,
+      852
      ]
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "かごが大きい",
-     "line": "テーブルの、かごが、おおきく、なりました。",
+     "label": "ツリーの星が大きい",
+     "line": "ツリーの星が、大きくなりました。",
      "box": [
-      730,
-      1800,
-      1110,
-      2088
+      725,
+      185,
+      955,
+      480
      ],
-     "object_w": 240,
-     "src": "1",
+     "object_w": 128,
+     "src": "2",
      "circle": [
-      738,
-      1808,
-      1102,
-      2080
+      733,
+      193,
+      947,
+      472
      ]
     }
    ],
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the green cushion on the sofa becomes bright blue (same shape, same place); (b) the round pine-cone wreath on the wall at the upper left is removed completely, leaving only the plain cream wall; (c) the small wicker basket on the coffee table at the bottom becomes about 1.6 times larger (same shape, same place, still sitting on the table)."
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the green cushion on the sofa becomes bright blue (same shape, same place); (b) the round pine-cone wreath on the wall at the upper left is removed completely, leaving only the plain cream wall; (c) the small wicker basket on the coffee table at the bottom becomes about 1.6 times larger (same shape, same place, still sitting on the table).",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the gold star on top of the Christmas tree becomes about 1.6 times larger (same shape, same place, still sitting on the tree top).",
+    "3": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the floor lamp's round conical cream lampshade becomes a square box-shaped lampshade with straight vertical sides and flat top, the same cream color, same size, same place, glowing the same way."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -420,19 +481,19 @@
      "id": 1,
      "type": "向き",
      "label": "泡立て器が逆さ",
-     "line": "あわだてきが、さかさに、なりました。"
+     "line": "泡立て器が、逆さになりました。"
     },
     {
      "id": 2,
      "type": "数",
      "label": "いちごの皿が二つ",
-     "line": "いちごの、おさらが、ふたつに、なりました。"
+     "line": "いちごの皿が、二つになりました。"
     },
     {
      "id": 3,
      "type": "模様",
      "label": "エプロンが水玉",
-     "line": "えぷろんが、みずたまもように、なりました。"
+     "line": "エプロンが、水玉もようになりました。"
     }
    ]
   },
@@ -455,19 +516,19 @@
      "id": 1,
      "type": "位置",
      "label": "はさみが反対側",
-     "line": "はさみの、いちが、かわりました。"
+     "line": "はさみの場所が、変わりました。"
     },
     {
      "id": 2,
      "type": "形",
      "label": "リボンが星形",
-     "line": "りぼんの、かたちが、かわりました。"
+     "line": "リボンの形が、変わりました。"
     },
     {
      "id": 3,
      "type": "色",
      "label": "クッションが赤",
-     "line": "くっしょんが、あかく、なりました。"
+     "line": "クッションが、赤くなりました。"
     }
    ]
   },
@@ -490,19 +551,19 @@
      "id": 1,
      "type": "増える",
      "label": "街灯が増える",
-     "line": "がいとうが、ひとつ、ふえました。"
+     "line": "街灯が、ひとつ増えました。"
     },
     {
      "id": 2,
      "type": "大きさ",
      "label": "ポインセチアの鉢が大きい",
-     "line": "ぽいんせちあの、はちが、おおきく、なりました。"
+     "line": "ポインセチアの鉢が、大きくなりました。"
     },
     {
      "id": 3,
      "type": "消える",
      "label": "自転車がない",
-     "line": "じてんしゃが、なくなりました。"
+     "line": "自転車が、なくなりました。"
     }
    ]
   },
@@ -525,19 +586,19 @@
      "id": 1,
      "type": "数",
      "label": "箱が一つ増える",
-     "line": "はこが、ひとつ、ふえました。"
+     "line": "箱が、ひとつ増えました。"
     },
     {
      "id": 2,
      "type": "色",
      "label": "コートが緑",
-     "line": "こーとが、みどりに、なりました。"
+     "line": "コートが、緑になりました。"
     },
     {
      "id": 3,
      "type": "向き",
      "label": "ベンチの袋が倒れる",
-     "line": "ふくろが、たおれました。"
+     "line": "袋が、倒れました。"
     }
    ]
   },
@@ -559,20 +620,20 @@
     {
      "id": 1,
      "type": "消える",
-     "label": "パンのかごがない",
-     "line": "ぱんの、かごが、なくなりました。"
+     "label": "ロールパンが一つない",
+     "line": "ロールパンが、ひとつなくなりました。"
     },
     {
      "id": 2,
      "type": "模様",
      "label": "カーテンが水玉",
-     "line": "かーてんが、みずたまもように、なりました。"
+     "line": "カーテンが、水玉もようになりました。"
     },
     {
      "id": 3,
      "type": "大きさ",
      "label": "サラダのボウルが大きい",
-     "line": "さらだの、ぼうるが、おおきく、なりました。"
+     "line": "サラダのボウルが、大きくなりました。"
     }
    ]
   },
@@ -594,20 +655,20 @@
     {
      "id": 1,
      "type": "色",
-     "label": "マフラーが黄色",
-     "line": "まふらーが、きいろく、なりました。"
+     "label": "コートが黄色",
+     "line": "コートが、黄色くなりました。"
     },
     {
      "id": 2,
      "type": "形",
      "label": "ベンチの背が丸い",
-     "line": "べんちの、せが、まるく、なりました。"
+     "line": "ベンチの背もたれが、丸くなりました。"
     },
     {
      "id": 3,
      "type": "数",
      "label": "自転車が三台",
-     "line": "じてんしゃが、さんだいに、なりました。"
+     "line": "自転車が、三台になりました。"
     }
    ]
   },
@@ -630,19 +691,19 @@
      "id": 1,
      "type": "位置",
      "label": "はしごが反対側",
-     "line": "はしごの、いちが、かわりました。"
+     "line": "はしごの場所が、変わりました。"
     },
     {
      "id": 2,
      "type": "増える",
-     "label": "ちょうちん飾りが増える",
-     "line": "かざりが、ひとつ、ふえました。"
+     "label": "紙の輪かざりが増える",
+     "line": "紙の輪かざりが、ひとつ増えました。"
     },
     {
      "id": 3,
      "type": "消える",
      "label": "段ボール箱がない",
-     "line": "だんぼーるの、はこが、なくなりました。"
+     "line": "段ボールの箱が、なくなりました。"
     }
    ]
   },
@@ -665,19 +726,19 @@
      "id": 1,
      "type": "向き",
      "label": "松ぼっくりのリースが縦",
-     "line": "りーすの、むきが、かわりました。"
+     "line": "松ぼっくりのリースの向きが、変わりました。"
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "花びんが細い",
-     "line": "かびんの、かたちが、かわりました。"
+     "type": "増える",
+     "label": "キャンドルが一つ増える",
+     "line": "キャンドルが、ひとつ増えました。"
     },
     {
      "id": 3,
      "type": "模様",
      "label": "毛布がしま",
-     "line": "もうふが、しまもように、なりました。"
+     "line": "毛布が、しまもようになりました。"
     }
    ]
   },
@@ -700,19 +761,19 @@
      "id": 1,
      "type": "大きさ",
      "label": "ランタンが大きい",
-     "line": "らんたんが、おおきく、なりました。"
+     "line": "ランタンが、大きくなりました。"
     },
     {
      "id": 2,
      "type": "数",
      "label": "杖が二本",
-     "line": "つえが、にほんに、なりました。"
+     "line": "杖が、二本になりました。"
     },
     {
      "id": 3,
      "type": "色",
-     "label": "帽子が赤",
-     "line": "ぼうしが、あかく、なりました。"
+     "label": "かばんが赤",
+     "line": "かばんが、赤くなりました。"
     }
    ]
   }
