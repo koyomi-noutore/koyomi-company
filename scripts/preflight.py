@@ -113,9 +113,18 @@ def picture_problems(folder):
     return out
 
 
+def desc_time_problems(folder):
+    """説明欄に古い公開時刻（8時半）があれば止める（2026-12-17 事業部長：長尺は朝7:30）。"""
+    d = Path(folder) / "description.md"
+    if d.exists() and re.search(r"[8８]時半", d.read_text(encoding="utf-8")):
+        return ["description.md：説明欄に古い時刻「8時半」がある（今は長尺 朝7時半。knowledge/description-template.md）"]
+    return []
+
+
 def check(folder, action="upload", thumb=None, short=False):
     folder = Path(folder)
     P = voice_problems(folder)
+    P += desc_time_problems(folder)
     if not short:
         if thumb is None and (folder / "thumbnail.jpg").exists():
             thumb = folder / "thumbnail.jpg"
