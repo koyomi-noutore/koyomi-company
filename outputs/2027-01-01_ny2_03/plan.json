@@ -276,24 +276,54 @@
  "voice_override": {
   "q1_card": "1問目、やさしい。はつうりの、やおやです。",
   "q1_ans0": "こたえです。",
+  "q1_ans1": "ておしぐるまが、あかく、なりました。",
+  "q1_ans2": "おばあさんの、ねぎが、おおきく、なりました。",
+  "q1_ans3": "かべの、まないたが、なくなりました。",
   "q2_card": "2問目、やさしい。えきでんの、えんどうです。",
   "q2_ans0": "こたえです。",
+  "q2_ans1": "てまえの、はたが、あかく、なりました。",
+  "q2_ans2": "こーんが、ふたつに、なりました。",
+  "q2_ans3": "すいとうが、おおきく、なりました。",
   "q3_card": "3問目、しょきゅう。はつぜりの、うおいちばです。",
   "q3_ans0": "こたえです。",
+  "q3_ans1": "さぎょうの、ひとの、かぎが、なくなりました。",
+  "q3_ans2": "はかりが、おおきく、なりました。",
+  "q3_ans3": "おじいさんの、エプロンが、きいろく、なりました。",
   "q4_card": "4問目、しょきゅう。かんみどころの、おしるこです。",
   "q4_ans0": "こたえです。",
+  "q4_ans1": "のれんが、みずたまに、なりました。",
+  "q4_ans2": "うしろの、まるいすが、なくなりました。",
+  "q4_ans3": "おぼんの、おわんが、ひとつに、なりました。",
   "q5_card": "5問目、しょきゅう。わがしやの、みせさきです。",
   "q5_ans0": "こたえです。",
+  "q5_ans1": "おきゃくさんの、ふろしきが、あかく、なりました。",
+  "q5_ans2": "したの、おけが、なくなりました。",
+  "q5_ans3": "ひよけが、むじに、なりました。",
   "q6_card": "6問目、ふつう。たけうまの、こうえんです。",
   "q6_ans0": "こたえです。",
+  "q6_ans1": "おとこのこの、ずぼんが、みどりに、なりました。",
+  "q6_ans2": "じゃぐちが、おおきく、なりました。",
+  "q6_ans3": "すなばの、バケツが、さかさに、なりました。",
   "q7_card": "7問目、ふつう。けんどうの、はつげいこです。",
   "q7_ans0": "こたえです。",
+  "q7_ans1": "せんせいの、はかまが、みどりに、なりました。",
+  "q7_ans2": "たいこが、おおきく、なりました。",
+  "q7_ans3": "かべの、あかい、かざりひもが、なくなりました。",
   "q8_card": "8問目、ふつう。くまでの、みせさきです。",
   "q8_ans0": "こたえです。",
-  "q9_card": "9問目、じょうきゅう。はなやの、みせさきです。",
+  "q8_ans1": "うえの、おうぎが、さかさに、なりました。",
+  "q8_ans2": "ひょうたんが、ひとつに、なりました。",
+  "q8_ans3": "てに、もった、くまでが、おおきく、なりました。",
+  "q9_card": "9問目、ふつう。はなやの、みせさきです。",
   "q9_ans0": "こたえです。",
-  "q10_card": "10問目、じょうきゅう。しんねんの、げんかんです。",
-  "q10_ans0": "こたえです。"
+  "q9_ans1": "ほうそうしが、あおく、なりました。",
+  "q9_ans2": "はぼたんが、みっつに、なりました。",
+  "q9_ans3": "じょうろが、なくなりました。",
+  "q10_card": "10問目、ふつう。しんねんの、げんかんです。",
+  "q10_ans0": "こたえです。",
+  "q10_ans1": "かさたてが、しかくい、かたちに、なりました。",
+  "q10_ans2": "げたが、さかさに、なりました。",
+  "q10_ans3": "てぶくろが、なくなりました。"
  },
  "voice": {
   "provider": "fish",
@@ -347,8 +377,69 @@
    "scene": "初売りの八百屋",
    "level": "やさしい",
    "prompt": "Scene: a vegetable shop front on New Year's morning on a shopping street. An elderly shopkeeper in a gray apron stands behind wooden crates of white radishes, green cabbages, leeks, potatoes and carrots, weighing a bundle of leeks on a hanging scale; a woman customer in a green coat with a wicker basket waits. A plain striped awning above, a stack of empty wooden crates, a green wheelbarrow and a blue bucket beside the shop. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the green wooden hand cart at the lower left becomes bright red; (b) the long green leek held by the old woman becomes about 1.5 times longer and larger; (c) the three frying pans hanging on the wall at the upper left: remove one pan completely so that two remain, and the wall continues naturally.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "手押し車が赤",
+     "line": "手押し車が、赤くなりました。",
+     "box": [
+      35,
+      1275,
+      588,
+      2088
+     ],
+     "object_w": 502,
+     "src": "1",
+     "circle": [
+      43,
+      1283,
+      580,
+      2080
+     ]
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "ねぎが大きい",
+     "line": "おばあさんのねぎが、大きくなりました。",
+     "box": [
+      786,
+      770,
+      1373,
+      1338
+     ],
+     "object_w": 536,
+     "src": "1",
+     "circle": [
+      794,
+      778,
+      1365,
+      1330
+     ]
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "まな板がない",
+     "line": "壁のまな板が、なくなりました。",
+     "box": [
+      559,
+      683,
+      707,
+      947
+     ],
+     "object_w": 77,
+     "src": "1",
+     "circle": [
+      567,
+      691,
+      699,
+      939
+     ]
+    }
+   ]
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -364,8 +455,69 @@
    "scene": "駅伝の沿道",
    "level": "やさしい",
    "prompt": "Scene: a roadside on New Year's Day during a relay road race. Spectators in winter coats stand along the road holding small plain blue and green triangular flags on sticks: an elderly woman with a thermos, an elderly man, and a father with a small child on his shoulders. A runner in a plain navy sash with no bib and no number runs along the road in the middle distance, and a white support van follows. At the side of the road stand orange traffic cones, a folding chair with a blanket and a bare ginkgo tree; a small bridge in the background. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the blue triangular flag held by the old woman's neighbor (the man in the middle) becomes bright red; (b) there are two orange traffic cones on the road side: remove one completely so that one remains; (c) the silver thermos bottle in the old woman's hand becomes about 1.6 times larger.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "手前の旗が赤",
+     "line": "手前の旗が、赤くなりました。",
+     "box": [
+      1155,
+      1145,
+      1585,
+      1482
+     ],
+     "object_w": 369,
+     "src": "1",
+     "circle": [
+      1163,
+      1153,
+      1577,
+      1474
+     ]
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "コーンが二つ",
+     "line": "コーンが、二つになりました。",
+     "box": [
+      1357,
+      721,
+      1579,
+      1033
+     ],
+     "object_w": 161,
+     "src": "1",
+     "circle": [
+      1365,
+      729,
+      1571,
+      1025
+     ]
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "水筒が大きい",
+     "line": "水筒が、大きくなりました。",
+     "box": [
+      657,
+      1439,
+      985,
+      2021
+     ],
+     "object_w": 267,
+     "src": "1",
+     "circle": [
+      665,
+      1447,
+      977,
+      2013
+     ]
+    }
+   ]
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -381,8 +533,69 @@
    "scene": "初競りの魚市場",
    "level": "初級",
    "prompt": "Scene: a fish market hall at dawn on New Year's morning. Several workers in white rubber boots, caps and blue aprons stand around two huge whole tuna lying on a wooden pallet, one worker holds a bamboo-handled hook, another a flashlight; white plain styrofoam crates are stacked behind, a hand cart and a hanging scale stand at the right, and wet concrete floor with puddles reflects the lights. Plain gray steel pillars and a roll-up door. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the long iron hook pole held by the worker at the left is removed completely, and the background continues naturally (his hand is relaxed); (b) the hanging scale (dial and pan) in the middle becomes about 1.6 times larger; (c) the big old man's blue apron becomes bright yellow.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "鉤がない",
+     "line": "作業の人の鉤が、なくなりました。",
+     "box": [
+      243,
+      564,
+      499,
+      1694
+     ],
+     "object_w": 256,
+     "src": "1",
+     "circle": [
+      251,
+      572,
+      491,
+      1686
+     ]
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "はかりが大きい",
+     "line": "はかりが、大きくなりました。",
+     "box": [
+      1469,
+      199,
+      1856,
+      1185
+     ],
+     "object_w": 361,
+     "src": "1",
+     "circle": [
+      1477,
+      207,
+      1848,
+      1177
+     ]
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "エプロンが黄色",
+     "line": "おじいさんのエプロンが、黄色くなりました。",
+     "box": [
+      854,
+      773,
+      1444,
+      1416
+     ],
+     "object_w": 590,
+     "src": "1",
+     "circle": [
+      862,
+      781,
+      1436,
+      1408
+     ]
+    }
+   ]
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -398,8 +611,81 @@
    "scene": "甘味処のお汁粉",
    "level": "初級",
    "prompt": "Scene: a small Japanese sweet shop on New Year's Day. At a wooden table by the window, an elderly couple in navy and green coats eat red bean soup with grilled rice cake from lacquer bowls. A woman in a white apron and headscarf carries a tray with two more bowls and a teapot from the counter. On the counter stand a glass case of sweets, a big iron kettle on a small stove, a stack of lacquer bowls and a ceramic teapot. A plain blank noren curtain hangs at the door, a round wooden stool sits at the window. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the plain navy noren curtain hanging at the top gets a clear pattern of large white polka dots all over it; (b) the round wooden stool at the left behind the table is removed completely, and the floor continues; (c) the old woman holds a tray with two bowls of red-bean soup: remove one bowl completely so that one bowl remains.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "のれんが水玉",
+     "line": "のれんが、水玉になりました。",
+     "box": [
+      945,
+      240,
+      1400,
+      745
+     ],
+     "object_w": 455,
+     "src": "1",
+     "circle": [
+      953,
+      248,
+      1392,
+      737
+     ]
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "丸いすがない",
+     "line": "うしろの丸いすが、なくなりました。",
+     "box": [
+      133,
+      1211,
+      521,
+      1665
+     ],
+     "object_w": 317,
+     "src": "1",
+     "circle": [
+      141,
+      1219,
+      513,
+      1657
+     ]
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "お椀が一つ",
+     "line": "お盆のお椀が、一つになりました。",
+     "box": [
+      930,
+      1308,
+      1193,
+      1576
+     ],
+     "object_w": 192,
+     "src": "r1",
+     "circle": [
+      938,
+      1316,
+      1185,
+      1568
+     ]
+    }
+   ],
+   "retries": {
+    "r1": {
+     "crop": [
+      700,
+      1000,
+      1400,
+      1700
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: an old woman's hands hold a wooden tray with two black-and-red bowls of red-bean soup and one small teapot. Remove exactly one of the two bowls (the bowl at the right side of the tray) completely, so that exactly one bowl and the teapot remain on the tray, and the tray surface continues naturally. Do not change the teapot, the other bowl, her hands or her clothes. Keep everything else exactly the same, same style and colors. No text."
+    }
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -415,8 +701,72 @@
    "scene": "和菓子屋の店先",
    "level": "初級",
    "prompt": "Scene: the front of a traditional sweets shop on New Year's Day. An elderly shopkeeper in a white apron and cap stands behind a glass display case of red-and-white round buns, pink and white sweets on trays and a stack of wooden gift boxes; a woman customer in a green coat holds a gift box wrapped with a blue cloth. All packages and boxes are wrapped in plain blank paper with no labels or characters. On the counter stand a brass scale, a ceramic tea set and a bamboo basket of small packages. A plain striped awning, a sliding glass door and a round stool at the side. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the blue cloth bundle held by the customer becomes bright red; (b) the small wooden tub at the right side is turned upside down; (c) the small white teapot on the counter at the back becomes about 1.6 times larger.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "風呂敷が赤",
+     "line": "お客さんの風呂敷が、赤くなりました。",
+     "box": [
+      1062,
+      1112,
+      1250,
+      1268
+     ],
+     "object_w": 185,
+     "src": "1",
+     "circle": [
+      1070,
+      1120,
+      1242,
+      1260
+     ]
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "桶がない",
+     "line": "下の桶が、なくなりました。",
+     "box": [
+      1590,
+      1448,
+      1840,
+      1795
+     ],
+     "object_w": 179,
+     "src": "1",
+     "circle": [
+      1598,
+      1456,
+      1832,
+      1787
+     ]
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "日よけが無地",
+     "line": "日よけが、無地になりました。",
+     "src": "2",
+     "box": [
+      80,
+      0,
+      1835,
+      485
+     ],
+     "object_w": 1750,
+     "circle": [
+      88,
+      8,
+      1827,
+      477
+     ]
+    }
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the striped fabric awning at the top (brown and cream stripes) becomes completely plain cream-colored fabric with no stripes at all, same shape and folds."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -432,8 +782,69 @@
    "scene": "竹馬の公園",
    "level": "中級",
    "prompt": "Scene: a small park on a clear New Year's day. A boy in a green padded jacket stands tall on bamboo stilts, holding the poles, while a girl in a blue coat cheers and another boy in a gray sweater plays with a spinning wooden top on the ground. An elderly man sits on a bench beside a bicycle holding a thermos. Behind: a swing set, a round sand pit with a small bucket and shovel, a bare tree, a wooden fence and a small water fountain. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the boy's blue jeans at the lower left of the sand area (the boy crouching at the bottom, grey sweater) become bright green trousers; (b) the water tap on the stone fountain at the right becomes about twice as large; (c) the red bucket in the sand pit is turned upside down (open end on the sand).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ズボンが緑",
+     "line": "男の子のズボンが、緑になりました。",
+     "box": [
+      1385,
+      1727,
+      1716,
+      2043
+     ],
+     "object_w": 260,
+     "src": "1",
+     "circle": [
+      1393,
+      1735,
+      1708,
+      2035
+     ]
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "蛇口が大きい",
+     "line": "蛇口が、大きくなりました。",
+     "box": [
+      1549,
+      577,
+      1723,
+      757
+     ],
+     "object_w": 103,
+     "src": "1",
+     "circle": [
+      1557,
+      585,
+      1715,
+      749
+     ]
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "バケツが逆さ",
+     "line": "砂場のバケツが、逆さになりました。",
+     "box": [
+      657,
+      432,
+      844,
+      682
+     ],
+     "object_w": 116,
+     "src": "1",
+     "circle": [
+      665,
+      440,
+      836,
+      674
+     ]
+    }
+   ]
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -449,8 +860,72 @@
    "scene": "剣道の初稽古",
    "level": "中級",
    "prompt": "Scene: a wooden-floored dojo on New Year's Day. Two kendo practitioners in dark blue uniforms and full armor with face masks face each other with bamboo swords; an elderly teacher in a white top and dark blue hakama stands at the side with arms folded. Along the wall stand a wooden rack of bamboo swords, a shelf with rolled-up towels, and several armor sets with masks on stands; a big plain drum hangs on a stand at the right; a paper sliding window lets daylight in. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the old teacher's navy hakama skirt becomes bright green; (b) the big drum on its stand at the right becomes about 1.5 times larger; (c) the small orange tassels hanging on the wall at the upper middle are removed completely, and the wall continues.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "袴が緑",
+     "line": "先生の袴が、緑になりました。",
+     "box": [
+      1021,
+      1569,
+      1654,
+      2088
+     ],
+     "object_w": 582,
+     "src": "1",
+     "circle": [
+      1029,
+      1577,
+      1646,
+      2080
+     ]
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "太鼓が大きい",
+     "line": "太鼓が、大きくなりました。",
+     "src": "2",
+     "box": [
+      1503,
+      248,
+      1856,
+      831
+     ],
+     "object_w": 353,
+     "circle": [
+      1511,
+      256,
+      1848,
+      823
+     ]
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "赤い飾りひもがない",
+     "line": "壁の赤い飾りひもが、なくなりました。",
+     "box": [
+      1121,
+      411,
+      1316,
+      700
+     ],
+     "object_w": 144,
+     "src": "1",
+     "circle": [
+      1129,
+      419,
+      1308,
+      692
+     ]
+    }
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the big round taiko drum hanging in its wooden frame at the upper right becomes much larger, about 1.8 times larger in diameter (the drum skin and its red-brown rim), so it clearly looks bigger than before and fills more of the wall at the right; its frame stays and the drum still hangs from the top beam."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -465,9 +940,75 @@
    "q": 8,
    "scene": "熊手の店先",
    "level": "中級",
-   "prompt": "Scene: a festival stall selling lucky decorated bamboo rakes on New Year's Day. A stallholder in a happi coat stands behind a wooden counter; behind him several large decorated bamboo rakes with plain gold and white ornaments, plain fans, round lucky gourds and tassels (all of them without any characters, marks or patterns of writing) hang from a bamboo frame, and smaller ones stand in a wooden stand. A customer, an elderly man in a navy coat, holds a small decorated rake. On the counter stand a tray of small clappers, a brass bell and a stack of plain blank paper bags. A bare tree and a stone lantern are behind. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "prompt": "Scene: a festival stall selling lucky decorated bamboo rakes on New Year's Day. A stallholder in a happi coat stands behind a wooden counter; behind him several large decorated bamboo rakes with plain gold and white ornaments, plain fans, round lucky gourds and tassels (decorated ONLY with gold fans, gourds and tassels: absolutely no tags, no placards, no paper strips, no red-and-white labels, no characters of any kind) hang from a bamboo frame, and smaller ones stand in a wooden stand. A customer, an elderly man in a navy coat, holds a small decorated rake. On the counter stand a tray of small clappers, a brass bell and a stack of plain blank paper bags. A bare tree and a stone lantern are behind. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the white fan with a red circle hanging at the top middle is turned upside down; (b) the small wooden stand in the middle holds several decorated rakes: remove two of them completely so that fewer remain, and the stand continues; (c) the small decorated rake held in the stallholder's hand becomes about 1.8 times larger.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "扇が逆さ",
+     "line": "上の扇が、逆さになりました。",
+     "src": "1",
+     "box": [
+      563,
+      127,
+      872,
+      549
+     ],
+     "object_w": 309,
+     "circle": [
+      571,
+      135,
+      864,
+      541
+     ]
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "ひょうたんが一つ",
+     "line": "ひょうたんが、一つになりました。",
+     "src": "4",
+     "box": [
+      870,
+      110,
+      1010,
+      430
+     ],
+     "object_w": 140,
+     "circle": [
+      878,
+      118,
+      1002,
+      422
+     ]
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "熊手が大きい",
+     "line": "手に持った熊手が、大きくなりました。",
+     "src": "3",
+     "box": [
+      580,
+      740,
+      1110,
+      1290
+     ],
+     "object_w": 530,
+     "circle": [
+      588,
+      748,
+      1102,
+      1282
+     ]
+    }
+   ],
+   "edit_prompts": {
+    "3": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the decorated rake held in the stallholder's hand becomes about 1.8 times larger (longer handle, wider head, bigger fan and tassel), still held in the same hand. Do not change anything else, including the small wooden stand and the rakes on it.",
+    "4": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: two round brown gourds hang at the top of the stall; remove the right one (the gourd with the red cord hanging at the upper middle, next to the white fan) completely, so that only the left gourd remains, and the background and the bamboo bar continue naturally.",
+    "5": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the small decorated bamboo rake held by the customer at the right edge (the old woman in the navy coat) is turned upside down: the rake head with its tines now points downward and the handle points upward, still held in the same hand."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -481,10 +1022,86 @@
    ],
    "q": 9,
    "scene": "花屋の店先",
-   "level": "上級",
+   "level": "中級",
    "prompt": "Scene: the front of a florist's shop on New Year's morning. A woman in a green apron arranges flowers into a blue bucket. Buckets and ceramic pots of winter flowers fill the shop front: white and yellow chrysanthemums, red nandina, pink winter peonies, small pine branches, yellow wax-bud branches, ornamental cabbages and small potted plants, partly overlapping on shelves and a wooden stand. A wooden stool holds a pair of scissors and a roll of green paper; a bicycle with a basket stands at the side. The shop front is filled with flowers and small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the scissors lying on the round wooden stool at the right are removed completely, and the stool top continues; (b) the wooden crate holds three ornamental cabbages: remove one so that two remain; (c) the roll of green wrapping paper on the round stool becomes bright blue.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "包装紙が青",
+     "line": "包装紙が、青くなりました。",
+     "src": "2",
+     "box": [
+      1318,
+      1481,
+      1671,
+      1766
+     ],
+     "object_w": 302,
+     "circle": [
+      1326,
+      1489,
+      1663,
+      1758
+     ]
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "葉ぼたんが三つ",
+     "line": "葉ぼたんが、三つになりました。",
+     "src": "r1",
+     "box": [
+      534,
+      1701,
+      771,
+      1976
+     ],
+     "object_w": 170,
+     "circle": [
+      542,
+      1709,
+      763,
+      1968
+     ]
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "じょうろがない",
+     "line": "じょうろが、なくなりました。",
+     "src": "2",
+     "box": [
+      500,
+      705,
+      790,
+      935
+     ],
+     "object_w": 285,
+     "circle": [
+      508,
+      713,
+      782,
+      927
+     ]
+    }
+   ],
+   "retries": {
+    "r1": {
+     "crop": [
+      190,
+      1500,
+      778,
+      2088
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: a wooden crate holds four round ornamental cabbages (a pink one at the left, a pale yellow-green one at the top middle, a pale yellow-green one at the right, and a pink one at the bottom front). Remove exactly the pale yellow-green cabbage at the right completely, so that exactly three cabbages remain in the crate, and the crate and its shadow continue naturally. Do not change the other three cabbages, the crate or the stool. Keep everything else exactly the same, same style and colors. No text."
+    }
+   },
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these three changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the roll of green wrapping paper lying on the round wooden stool at the lower right becomes bright blue (the scissors lying next to it stay exactly where they are); (b) the wooden crate at the lower left holds three round ornamental cabbages (two pink and one pale yellow-green): remove the pale yellow-green cabbage at the right end completely, so that only the two pink cabbages remain in the crate and the crate continues naturally; (c) the grey-green metal watering can at the left in the middle of the picture (standing on the shelf beside the pink flowers) is removed completely, and the shelf continues."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -498,10 +1115,83 @@
    ],
    "q": 10,
    "scene": "新年の玄関",
-   "level": "上級",
+   "level": "中級",
    "prompt": "Scene: the entrance hall of a Japanese house on New Year's Day. A stone floor with many pairs of shoes, boots and slippers; a wooden shoe cabinet with a vase of pine and nandina, a ceramic dish and a small ornament; an umbrella stand with three umbrellas; a coat rack with a navy coat, a gray scarf and a hat; an elderly man in a gray cardigan welcomes a guest, a woman in a green coat who holds a blue cloth-wrapped gift box and a paper bag. A small wooden stool, a wicker basket and a doormat. There are no daruma dolls. The hall is filled with small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the round blue-and-white porcelain umbrella stand at the left becomes a square box-shaped stand (square top and straight sides, same blue-and-white colors, umbrellas still in it); (b) the pair of wooden geta sandals at the lower right: one of them is turned upside down; (c) the brown work gloves lying on the small stool at the lower left are removed completely, and the stool top continues.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "傘立てが四角い",
+     "line": "傘立てが、四角い形になりました。",
+     "box": [
+      186,
+      1242,
+      435,
+      1633
+     ],
+     "object_w": 178,
+     "src": "1",
+     "circle": [
+      194,
+      1250,
+      427,
+      1625
+     ]
+    },
+    {
+     "id": 2,
+     "type": "向き",
+     "label": "下駄が逆さ",
+     "line": "下駄が、逆さになりました。",
+     "src": "r1",
+     "box": [
+      1040,
+      1777,
+      1279,
+      1921
+     ],
+     "object_w": 168,
+     "circle": [
+      1048,
+      1785,
+      1271,
+      1913
+     ]
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "手袋がない",
+     "line": "手袋が、なくなりました。",
+     "box": [
+      7,
+      1748,
+      331,
+      1943
+     ],
+     "object_w": 253,
+     "src": "1",
+     "circle": [
+      15,
+      1756,
+      323,
+      1935
+     ]
+    }
+   ],
+   "retries": {
+    "r1": {
+     "crop": [
+      880,
+      1688,
+      1480,
+      2088
+     ],
+     "aspect": "3:2",
+     "prompt": "Edit this close-up illustration: a pair of wooden geta sandals lies on a stone floor, the back one with a dark blue strap and the front one with a red strap. Turn ONLY the back geta (blue strap) upside down: it now lies flipped over, showing its flat bottom side with its two wooden teeth (the two raised blocks) pointing up, with no strap visible. The front geta with the red strap stays exactly as it is. Do not change the sneakers, shoes or the floor. Keep everything else exactly the same, same style and colors. No text."
+    }
+   }
   }
  ],
  "unchiku_source": ""

@@ -276,45 +276,54 @@
  "voice_override": {
   "q1_card": "1問目、やさしい。おとその、ざしきです。",
   "q1_ans0": "こたえです。",
-  "q1_ans1": "てまえの、ざぶとんが、あかく、なりました。",
+  "q1_ans1": "ざぶとんが、むらさきに、なりました。",
   "q1_ans2": "かびんが、なくなりました。",
-  "q1_ans3": "まどの、まつが、おおきく、なりました。",
+  "q1_ans3": "まどの、そとの、まつの、えだが、みじかく、なりました。",
   "q2_card": "2問目、やさしい。ふくぶくろの、おちゃのまです。",
   "q2_ans0": "こたえです。",
-  "q2_ans1": "ぼうしが、きいろく、なりました。",
-  "q2_ans2": "マフラーが、なくなりました。",
-  "q2_ans3": "マグカップが、おおきく、なりました。",
+  "q2_ans1": "ぼうしが、むらさきに、なりました。",
+  "q2_ans2": "まどの、そとの、きが、なくなりました。",
+  "q2_ans3": "たなの、どんぶりが、おおきく、なりました。",
   "q3_card": "3問目、しょきゅう。ふくわらいの、ざたくです。",
   "q3_ans0": "こたえです。",
+  "q3_ans1": "おじいさんの、かーでぃがんが、みどりに、なりました。",
+  "q3_ans2": "おばあさんの、ふくが、こうしもように、なりました。",
+  "q3_ans3": "ふすまの、とってが、なくなりました。",
   "q4_card": "4問目、しょきゅう。かるたとりの、ざしきです。",
   "q4_ans0": "こたえです。",
-  "q4_ans1": "おばあさんの、カーディガンが、みどりに、なりました。",
+  "q4_ans1": "おとこのこの、せーたーが、あかく、なりました。",
   "q4_ans2": "かるたの、はこが、なくなりました。",
-  "q4_ans3": "ふだが、たてむきに、なりました。",
+  "q4_ans3": "おぼんが、しかくい、かたちに、なりました。",
   "q5_card": "5問目、しょきゅう。すごろくの、ざたくです。",
   "q5_ans0": "こたえです。",
   "q5_ans1": "あかい、こまが、むらさきに、なりました。",
   "q5_ans2": "おかしが、なくなりました。",
-  "q5_ans3": "さいころの、つつが、おおきく、なりました。",
+  "q5_ans3": "おじゅうが、おおきく、なりました。",
   "q6_card": "6問目、ふつう。ことの、ざしきです。",
   "q6_ans0": "こたえです。",
   "q6_ans1": "とこのまの、つぼが、あおく、なりました。",
   "q6_ans2": "はおりが、しましまもように、なりました。",
-  "q6_ans3": "ゆのみが、なくなりました。",
+  "q6_ans3": "こものいれが、なくなりました。",
   "q7_card": "7問目、ふつう。はつがまの、おちゃせきです。",
   "q7_ans0": "こたえです。",
   "q7_ans1": "ちゃわんが、しまもように、なりました。",
   "q7_ans2": "ちゃいれが、なくなりました。",
-  "q7_ans3": "みずさしが、おおきく、なりました。",
+  "q7_ans3": "かけじくが、おおきく、なりました。",
   "q8_card": "8問目、ふつう。おしょうがつの、いけばなです。",
   "q8_ans0": "こたえです。",
-  "q9_card": "9問目、じょうきゅう。かみだなの、おそなえです。",
+  "q8_ans1": "とっくりが、ふとく、なりました。",
+  "q8_ans2": "きりふきが、なくなりました。",
+  "q8_ans3": "きくの、はなが、おおきく、なりました。",
+  "q9_card": "9問目、ふつう。かみだなの、おそなえです。",
   "q9_ans0": "こたえです。",
   "q9_ans1": "しろい、びんが、いっぽんに、なりました。",
-  "q9_ans2": "しおの、こざらが、なくなりました。",
+  "q9_ans2": "みぎの、さかきが、おおきく、なりました。",
   "q9_ans3": "ふみだいの、ぬのが、あおく、なりました。",
-  "q10_card": "10問目、じょうきゅう。しちふくじんの、かざりだなです。",
-  "q10_ans0": "こたえです。"
+  "q10_card": "10問目、ふつう。しちふくじんの、かざりだなです。",
+  "q10_ans0": "こたえです。",
+  "q10_ans1": "カーテンが、しまもように、なりました。",
+  "q10_ans2": "しちふくじんの、にんぎょうが、なくなりました。",
+  "q10_ans3": "たからぶねが、おおきく、なりました。"
  },
  "voice": {
   "provider": "fish",
@@ -368,25 +377,67 @@
    "scene": "お屠蘇の座敷",
    "level": "やさしい",
    "prompt": "Scene: a tatami room on New Year's morning. Around a low wooden table sit a grandmother in a navy cardigan, a grandfather in a gray cardigan and a young woman in a green sweater. The young woman pours from a long-handled black lacquer sake kettle into a small flat red lacquer cup held by the grandfather; on a wooden tray on the table stand three more stacked flat cups and a small teapot. Blue, green and gray floor cushions, a paper sliding window with a pine tree outside, a small flower vase with a pine sprig on a low shelf, a tea cabinet at the right. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the blue floor cushion at the front left becomes bright red; (b) the small vase with a pine sprig on the low shelf at the left edge is removed completely, and the shelf continues; (c) the pine tree seen through the window becomes about 1.5 times bigger.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the green floor cushion in the lower foreground becomes purple (same shape, same place); (b) the small vase with a pine sprig on the low side table at the left is removed completely, and the table top continues; (c) the pine tree seen outside through the window becomes about half its size, with snowy garden behind.",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "座布団が赤",
-     "line": "手前の座布団が、赤くなりました。"
+     "label": "座布団が紫",
+     "line": "座布団が、紫になりました。",
+     "box": [
+      362,
+      1735,
+      1146,
+      2088
+     ],
+     "object_w": 693,
+     "src": "1",
+     "circle": [
+      370,
+      1743,
+      1138,
+      2080
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
      "label": "花瓶がない",
-     "line": "花瓶が、なくなりました。"
+     "line": "花瓶が、なくなりました。",
+     "box": [
+      0,
+      526,
+      355,
+      1059
+     ],
+     "object_w": 283,
+     "src": "1",
+     "circle": [
+      8,
+      534,
+      347,
+      1051
+     ]
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "窓の松が大きい",
-     "line": "窓の松が、大きくなりました。"
+     "type": "形",
+     "label": "窓の松の枝が短い",
+     "line": "窓の外の松の枝が、短くなりました。",
+     "box": [
+      838,
+      31,
+      1337,
+      432
+     ],
+     "object_w": 350,
+     "src": "1",
+     "circle": [
+      846,
+      39,
+      1329,
+      424
+     ]
     }
    ]
   },
@@ -404,25 +455,67 @@
    "scene": "福袋のお茶の間",
    "level": "やさしい",
    "prompt": "Scene: a living room on New Year's Day. A girl about eight in a green sweater kneels on a floor cushion at a low table, opening a big plain blank brown paper bag filled with surprises; spread on the table are a knitted blue hat, a striped scarf, a ceramic mug, a small teapot and a round cushion. Her grandmother in a navy cardigan sits beside her laughing and holding a pair of wool gloves. There are no books on the shelves. A heating kotatsu blanket, a tea tray with cups, a plain wooden cabinet and a window with a bare tree outside fill the room. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the knitted blue hat on the kotatsu table becomes bright yellow; (b) the red-and-white striped scarf lying on the table is removed completely, and the table top and blanket continue; (c) the flower-patterned mug on the table becomes about 1.7 times bigger.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the blue knitted hat on the kotatsu table becomes purple (same shape, same place); (b) the bare tree seen outside through the window at the right is removed completely, leaving the snowy garden and fence; (c) the small blue-and-white bowl at the top of the wall shelf becomes about twice as large.",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "帽子が黄色",
-     "line": "帽子が、黄色くなりました。"
+     "label": "帽子が紫",
+     "line": "帽子が、紫になりました。",
+     "box": [
+      610,
+      1153,
+      1012,
+      1427
+     ],
+     "object_w": 311,
+     "src": "1",
+     "circle": [
+      618,
+      1161,
+      1004,
+      1419
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
-     "label": "マフラーがない",
-     "line": "マフラーが、なくなりました。"
+     "label": "窓の外の木がない",
+     "line": "窓の外の木が、なくなりました。",
+     "box": [
+      1358,
+      0,
+      1771,
+      830
+     ],
+     "object_w": 362,
+     "src": "1",
+     "circle": [
+      1366,
+      8,
+      1763,
+      822
+     ]
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "マグカップが大きい",
-     "line": "マグカップが、大きくなりました。"
+     "label": "棚のどんぶりが大きい",
+     "line": "棚のどんぶりが、大きくなりました。",
+     "box": [
+      460,
+      67,
+      722,
+      280
+     ],
+     "object_w": 171,
+     "src": "1",
+     "circle": [
+      468,
+      75,
+      714,
+      272
+     ]
     }
    ]
   },
@@ -440,8 +533,72 @@
    "scene": "福笑いの座卓",
    "level": "初級",
    "prompt": "Scene: a tatami room on New Year's Day. A grandfather in a gray cardigan wearing a white cloth blindfold reaches toward a large sheet of paper on the low table, on which a big blank round face outline is drawn; around the sheet lie loose cut-out paper eyes, eyebrows, a nose and a mouth. Two grandchildren in green and blue sweaters laugh and point at the sheet, and a grandmother in a navy cardigan holds a spare pair of cut-out eyes. The walls are plain, with no hanging scroll and no calligraphy or seal marks. On the table also stand a tea tray with cups and a dish of rice crackers; sliding paper doors and a tea cabinet are behind. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the old man's gray cardigan becomes bright green; (b) of the two small pink lip-shaped paper pieces at the upper right of the large white paper, the left one is turned upside down (rotated 180 degrees, same place); (c) the small round handle on the white sliding door at the upper left is removed completely, leaving a smooth plain door.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "おじいさんのカーディガンが緑",
+     "line": "おじいさんのカーディガンが、緑になりました。",
+     "box": [
+      141,
+      918,
+      860,
+      1500
+     ],
+     "object_w": 668,
+     "src": "1",
+     "circle": [
+      149,
+      926,
+      852,
+      1492
+     ]
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "おばあさんの服が格子",
+     "line": "おばあさんの服が、格子もようになりました。",
+     "src": "2",
+     "box": [
+      1355,
+      940,
+      1749,
+      1359
+     ],
+     "object_w": 400,
+     "circle": [
+      1363,
+      948,
+      1741,
+      1351
+     ]
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "ふすまの取っ手がない",
+     "line": "ふすまの取っ手が、なくなりました。",
+     "src": "2",
+     "box": [
+      415,
+      585,
+      535,
+      690
+     ],
+     "object_w": 50,
+     "circle": [
+      423,
+      593,
+      527,
+      682
+     ]
+    }
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grandmother's navy cardigan (the woman at the right, holding a paper mask) gets a bold checkered plaid pattern in navy and white; (b) the small round dark handle on the large white sliding door at the upper left is removed completely, leaving a smooth plain door."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -457,27 +614,72 @@
    "scene": "かるた取りの座敷",
    "level": "初級",
    "prompt": "Scene: a tatami room on New Year's Day. On the floor, many plain blank small picture cards lie spread over the tatami between two kneeling players, a grandmother in a navy cardigan and a boy in a green sweater, both leaning forward with a hand ready. A grandfather in a gray cardigan sits holding a stack of cards as the reader. Beside them are a wooden card box, a tea tray with three cups and a teapot, and a floor cushion. A paper sliding door and a small shelf with a vase are behind. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grandmother's navy cardigan becomes bright green; (b) the wooden card box on the tatami at the left is removed completely, and the tatami continues; (c) one single card in the middle of the field is turned 90 degrees so that it lies in portrait orientation.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grandmother's navy cardigan becomes bright yellow; (b) the wooden card box on the tatami at the left is removed completely, and the tatami continues; (c) one single card in the middle of the field is turned 90 degrees so that it lies in portrait orientation.",
    "diffs": [
     {
      "id": 1,
      "type": "色",
-     "label": "カーディガンが緑",
-     "line": "おばあさんのカーディガンが、緑になりました。"
+     "label": "男の子のセーターが赤",
+     "line": "男の子のセーターが、赤くなりました。",
+     "src": "2",
+     "box": [
+      1037,
+      955,
+      1452,
+      1473
+     ],
+     "object_w": 324,
+     "circle": [
+      1045,
+      963,
+      1444,
+      1465
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
      "label": "かるたの箱がない",
-     "line": "かるたの箱が、なくなりました。"
+     "line": "かるたの箱が、なくなりました。",
+     "src": "1",
+     "box": [
+      0,
+      1393,
+      390,
+      1709
+     ],
+     "object_w": 349,
+     "circle": [
+      8,
+      1401,
+      382,
+      1701
+     ]
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "札が縦向き",
-     "line": "札が、縦向きになりました。"
+     "type": "形",
+     "label": "お盆が四角い",
+     "line": "お盆が、四角くなりました。",
+     "src": "2",
+     "box": [
+      674,
+      1805,
+      1337,
+      2088
+     ],
+     "object_w": 572,
+     "circle": [
+      682,
+      1813,
+      1329,
+      2080
+     ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the boy's green sweater becomes bright red; (b) the open wooden box holding cards at the lower left of the floor is removed completely, and the tatami floor continues; (c) the round wooden tray with three tea cups and a teapot at the bottom center becomes a rectangular tray (the same cups and teapot stay on it)."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -499,21 +701,66 @@
      "id": 1,
      "type": "色",
      "label": "赤い駒が紫",
-     "line": "赤い駒が、紫になりました。"
+     "line": "赤い駒が、紫になりました。",
+     "box": [
+      821,
+      1258,
+      1088,
+      1431
+     ],
+     "object_w": 176,
+     "src": "1",
+     "circle": [
+      829,
+      1266,
+      1080,
+      1423
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
      "label": "お菓子がない",
-     "line": "お菓子が、なくなりました。"
+     "line": "お菓子が、なくなりました。",
+     "box": [
+      592,
+      1690,
+      919,
+      1931
+     ],
+     "object_w": 276,
+     "src": "1",
+     "circle": [
+      600,
+      1698,
+      911,
+      1923
+     ]
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "筒が大きい",
-     "line": "さいころの筒が、大きくなりました。"
+     "label": "お重が大きい",
+     "line": "お重が、大きくなりました。",
+     "src": "2",
+     "box": [
+      1214,
+      469,
+      1553,
+      822
+     ],
+     "object_w": 248,
+     "circle": [
+      1222,
+      477,
+      1545,
+      814
+     ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the red-and-gold lacquer tiered box (jubako, three drawers) standing on the lower shelf at the upper right becomes about 1.6 times larger in every direction, still resting on the same shelf."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -535,21 +782,66 @@
      "id": 1,
      "type": "色",
      "label": "壺が青",
-     "line": "床の間の壺が、青くなりました。"
+     "line": "床の間の壺が、青くなりました。",
+     "box": [
+      1588,
+      566,
+      1834,
+      865
+     ],
+     "object_w": 155,
+     "src": "1",
+     "circle": [
+      1596,
+      574,
+      1826,
+      857
+     ]
     },
     {
      "id": 2,
      "type": "模様",
      "label": "羽織がしま",
-     "line": "羽織が、しましま模様になりました。"
+     "line": "羽織が、しましま模様になりました。",
+     "box": [
+      629,
+      630,
+      1395,
+      1461
+     ],
+     "object_w": 500,
+     "src": "1",
+     "circle": [
+      637,
+      638,
+      1387,
+      1453
+     ]
     },
     {
      "id": 3,
      "type": "なくなる",
-     "label": "湯のみがない",
-     "line": "湯のみが、なくなりました。"
+     "label": "小物入れがない",
+     "line": "小物入れが、なくなりました。",
+     "src": "2",
+     "box": [
+      265,
+      1672,
+      673,
+      1989
+     ],
+     "object_w": 337,
+     "circle": [
+      273,
+      1680,
+      665,
+      1981
+     ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the small open wooden box holding small items on the tatami floor at the lower left is removed completely, and the tatami floor continues."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -571,21 +863,66 @@
      "id": 1,
      "type": "模様",
      "label": "茶碗がしま",
-     "line": "茶碗が、しま模様になりました。"
+     "line": "茶碗が、しま模様になりました。",
+     "box": [
+      856,
+      1289,
+      1127,
+      1526
+     ],
+     "object_w": 180,
+     "src": "1",
+     "circle": [
+      864,
+      1297,
+      1119,
+      1518
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
      "label": "茶入れがない",
-     "line": "茶入れが、なくなりました。"
+     "line": "茶入れが、なくなりました。",
+     "box": [
+      1230,
+      1750,
+      1520,
+      1970
+     ],
+     "object_w": 130,
+     "src": "1",
+     "circle": [
+      1238,
+      1758,
+      1512,
+      1962
+     ]
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "水指が大きい",
-     "line": "水指が、大きくなりました。"
+     "label": "掛け軸が大きい",
+     "line": "掛け軸が、大きくなりました。",
+     "src": "2",
+     "box": [
+      410,
+      114,
+      829,
+      1069
+     ],
+     "object_w": 399,
+     "circle": [
+      418,
+      122,
+      821,
+      1061
+     ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the hanging scroll on the wall (blank cream paper with a green border) becomes about 1.5 times larger in both width and length, hanging from the same place at the top."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -601,42 +938,67 @@
    "scene": "お正月の生け花",
    "level": "中級",
    "prompt": "Scene: a room with a low table on New Year's Day. An elderly woman in a navy cardigan kneels, trimming a pine branch with flower scissors over a big ceramic vase already filled with pine branches, a few red nandina berries and white chrysanthemums. On the low table stand a small spare vase, a bamboo basket holding trimmed twigs, a spray bottle, a flower-shaped metal holder and a folded blue cloth. A paper sliding window with a garden behind, a floor cushion in green. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
-  },
-  {
-   "go": "右の絵の違いを、3つ探してください。どうぞ。",
-   "answers_intro": "答えです。",
-   "hint_diff": null,
-   "content_box": [
-    0,
-    0,
-    1856,
-    2088
-   ],
-   "q": 9,
-   "scene": "神棚のお供え",
-   "level": "上級",
-   "prompt": "Scene: a household shrine shelf on a plain wall of a tatami room on New Year's Day. A high wooden shelf holds a small miniature wooden shrine house, a pair of white ceramic sake bottles, two vases with green sakaki branches, a small dish of rice, a small dish of salt, a small cup of water, a pair of small wooden stands, a white paper-streamer rope above, and a small brass bell. An elderly man in a gray cardigan stands on tatami below reaching up to set a white offering cup on the shelf; a wooden step stool is beside him, and a folded white cloth lies on it. The shelf is filled with small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the two tall white sake bottles: remove the left one so only one remains; (b) the small dish of salt on the shelf is removed completely, and the shelf continues; (c) the white folded cloth on the step stool becomes light blue.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the brown ceramic sake bottle (tokkuri) on the low table at the lower left becomes much fatter and rounder in its body (same brown color, same place); (b) the clear spray bottle with a red nozzle on the low table is removed completely, and the table top continues; (c) the large white chrysanthemum flower at the front of the vase becomes about twice as large.",
    "diffs": [
     {
      "id": 1,
-     "type": "数",
-     "label": "白い瓶が一本",
-     "line": "白い瓶が、一本になりました。"
+     "type": "形",
+     "label": "徳利が太い",
+     "line": "徳利が、太くなりました。",
+     "box": [
+      135,
+      1398,
+      588,
+      1940
+     ],
+     "object_w": 430,
+     "src": "1",
+     "circle": [
+      143,
+      1406,
+      580,
+      1932
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
-     "label": "塩の小皿がない",
-     "line": "塩の小皿が、なくなりました。"
+     "label": "霧吹きがない",
+     "line": "霧吹きが、なくなりました。",
+     "box": [
+      787,
+      1588,
+      966,
+      1959
+     ],
+     "object_w": 156,
+     "src": "1",
+     "circle": [
+      795,
+      1596,
+      958,
+      1951
+     ]
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "踏み台の布が青",
-     "line": "踏み台の布が、青くなりました。"
+     "type": "大きさ",
+     "label": "菊の花が大きい",
+     "line": "菊の花が、大きくなりました。",
+     "box": [
+      450,
+      620,
+      860,
+      1150
+     ],
+     "object_w": 290,
+     "src": "1",
+     "circle": [
+      458,
+      628,
+      852,
+      1142
+     ]
     }
    ]
   },
@@ -650,12 +1012,155 @@
     1856,
     2088
    ],
+   "q": 9,
+   "scene": "神棚のお供え",
+   "level": "中級",
+   "prompt": "Scene: a household shrine shelf on a plain wall of a tatami room on New Year's Day. A high wooden shelf holds a small miniature wooden shrine house, a pair of white ceramic sake bottles, two vases with green sakaki branches, a small dish of rice, a small dish of salt, a small cup of water, a pair of small wooden stands, a white paper-streamer rope above, and a small brass bell. An elderly man in a gray cardigan stands on tatami below reaching up to set a white offering cup on the shelf; a wooden step stool is beside him, and a folded white cloth lies on it. The shelf is filled with small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the two tall white sake bottles: remove the left one so only one remains; (b) the small dish of salt on the shelf is removed completely, and the shelf continues; (c) the white folded cloth on the step stool becomes light blue.",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "数",
+     "label": "白い瓶が一本",
+     "line": "白い瓶が、一本になりました。",
+     "box": [
+      939,
+      333,
+      1135,
+      653
+     ],
+     "object_w": 105,
+     "src": "1",
+     "circle": [
+      947,
+      341,
+      1127,
+      645
+     ]
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "右の榊が大きい",
+     "line": "右の榊が、大きくなりました。",
+     "src": "3",
+     "box": [
+      1340,
+      0,
+      1856,
+      891
+     ],
+     "object_w": 480,
+     "circle": [
+      1348,
+      8,
+      1848,
+      883
+     ]
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "踏み台の布が青",
+     "line": "踏み台の布が、青くなりました。",
+     "box": [
+      720,
+      1335,
+      1080,
+      1633
+     ],
+     "object_w": 269,
+     "src": "1",
+     "circle": [
+      728,
+      1343,
+      1072,
+      1625
+     ]
+    }
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the tall leafy sakaki plant in the dark vase at the right end of the shelf becomes about 1.5 times larger (taller and fuller), still standing in the same vase.",
+    "3": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the dark vase at the right end of the shelf, together with the leafy sakaki plant in it, becomes about 1.7 times larger in every direction (clearly bigger than the vase at the left end), still standing on the shelf at the same place."
+   }
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
    "q": 10,
    "scene": "七福神の飾り棚",
-   "level": "上級",
+   "level": "中級",
    "prompt": "Scene: a display cabinet in a living room on New Year's Day. On three shelves of a wooden cabinet stand seven small painted figurines of cheerful old gods with different items: one with a big sack, one with a mallet, one with a fan, one with a fishing rod, one with a long white beard and a staff, one with a lute, one with a tall hat; also a small wooden treasure ship model with a little sail, a small vase with a pine sprig and a small round ceramic dish. An elderly woman in a navy cardigan stands at the left dusting a figurine with a small brush. The sail of the little ship is plain blank cloth; there is no wall calendar and no framed picture. The shelves are filled with small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "",
-   "diffs": []
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the pale green curtain at the window on the right gets bold vertical stripes of dark green (same shape); (b) the gray-haired woman figurine holding a fan, on the top shelf of the right section of the glass cabinet, is removed completely, and the empty shelf and glass continue; (c) the toy treasure ship on the blue base at the lower right shelf becomes about 1.4 times larger (still on its blue base).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "カーテンがしま",
+     "line": "カーテンが、しま模様になりました。",
+     "box": [
+      1263,
+      52,
+      1541,
+      821
+     ],
+     "object_w": 187,
+     "src": "1",
+     "circle": [
+      1271,
+      60,
+      1533,
+      813
+     ]
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "七福神の人形がない",
+     "line": "七福神の人形が、なくなりました。",
+     "box": [
+      695,
+      297,
+      989,
+      714
+     ],
+     "object_w": 203,
+     "src": "1",
+     "circle": [
+      703,
+      305,
+      981,
+      706
+     ]
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "宝船が大きい",
+     "line": "宝船が、大きくなりました。",
+     "box": [
+      692,
+      1129,
+      1098,
+      1667
+     ],
+     "object_w": 315,
+     "src": "1",
+     "circle": [
+      700,
+      1137,
+      1090,
+      1659
+     ]
+    }
+   ]
   }
  ],
  "unchiku_source": ""

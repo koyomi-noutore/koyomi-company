@@ -292,7 +292,7 @@
   "q4_card": "4問目、しょきゅう。おみくじの、むすびどころです。",
   "q4_ans0": "こたえです。",
   "q4_ans1": "かばんが、みどりに、なりました。",
-  "q4_ans2": "きの、はこが、なくなりました。",
+  "q4_ans2": "おみくじの、はこと、トレイが、なくなりました。",
   "q4_ans3": "みぎの、はしらが、ふとく、なりました。",
   "q5_card": "5問目、しょきゅう。ほんでんの、まえです。",
   "q5_ans0": "こたえです。",
@@ -314,12 +314,12 @@
   "q8_ans1": "ひしゃくが、さんぼんに、なりました。",
   "q8_ans2": "スカーフが、あかく、なりました。",
   "q8_ans3": "てぬぐいが、たかく、なりました。",
-  "q9_card": "9問目、じょうきゅう。じゅよしょの、おまもりです。",
+  "q9_card": "9問目、ふつう。じゅよしょの、おまもりです。",
   "q9_ans0": "こたえです。",
-  "q9_ans1": "やが、よんほんに、なりました。",
-  "q9_ans2": "おまもりが、さかさに、なりました。",
-  "q9_ans3": "しろい、かみが、なくなりました。",
-  "q10_card": "10問目、じょうきゅう。えまの、かけどころです。",
+  "q9_ans1": "やが、ごほんに、なりました。",
+  "q9_ans2": "みどりの、おまもりが、さかさに、なりました。",
+  "q9_ans3": "ハンドベルが、なくなりました。",
+  "q10_card": "10問目、しょきゅう。えまの、かけどころです。",
   "q10_ans0": "こたえです。",
   "q10_ans1": "ふでが、さんぼんに、なりました。",
   "q10_ans2": "ながぐつが、あおく、なりました。",
@@ -620,19 +620,61 @@
      "id": 1,
      "type": "色",
      "label": "かばんが緑",
-     "line": "かばんが、緑になりました。"
+     "line": "かばんが、緑になりました。",
+     "box": [
+      27,
+      1002,
+      336,
+      1292
+     ],
+     "object_w": 218,
+     "src": "1",
+     "circle": [
+      35,
+      1010,
+      328,
+      1284
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
-     "label": "木の箱がない",
-     "line": "木の箱が、なくなりました。"
+     "label": "おみくじの箱とトレイがない",
+     "line": "おみくじの箱と、トレイが、なくなりました。",
+     "box": [
+      1064,
+      666,
+      1856,
+      1104
+     ],
+     "object_w": 330,
+     "src": "1",
+     "circle": [
+      1072,
+      674,
+      1848,
+      1096
+     ]
     },
     {
      "id": 3,
      "type": "大きさ",
      "label": "右の柱が太い",
-     "line": "右の柱が、太くなりました。"
+     "line": "右の柱が、太くなりました。",
+     "box": [
+      1490,
+      1092,
+      1824,
+      2088
+     ],
+     "object_w": 243,
+     "src": "1",
+     "circle": [
+      1498,
+      1100,
+      1816,
+      2080
+     ]
     }
    ]
   },
@@ -656,19 +698,61 @@
      "id": 1,
      "type": "色",
      "label": "男の人のコートが緑",
-     "line": "男の人のコートが、緑になりました。"
+     "line": "男の人のコートが、緑になりました。",
+     "box": [
+      1050,
+      815,
+      1450,
+      1290
+     ],
+     "object_w": 350,
+     "src": "1",
+     "circle": [
+      1058,
+      823,
+      1442,
+      1282
+     ]
     },
     {
      "id": 2,
      "type": "なくなる",
      "label": "左の石灯籠がない",
-     "line": "左の石灯籠が、なくなりました。"
+     "line": "左の石灯籠が、なくなりました。",
+     "box": [
+      295,
+      881,
+      757,
+      1574
+     ],
+     "object_w": 371,
+     "src": "1",
+     "circle": [
+      303,
+      889,
+      749,
+      1566
+     ]
     },
     {
      "id": 3,
      "type": "大きさ",
      "label": "鈴が大きい",
-     "line": "鈴が、大きくなりました。"
+     "line": "鈴が、大きくなりました。",
+     "box": [
+      791,
+      0,
+      1187,
+      417
+     ],
+     "object_w": 305,
+     "src": "1",
+     "circle": [
+      799,
+      8,
+      1179,
+      409
+     ]
     }
    ]
   },
@@ -769,22 +853,76 @@
     {
      "id": 1,
      "type": "数",
-     "label": "お盆のコップが四つ",
-     "line": "お盆の紙コップが、四つになりました。"
+     "label": "紙コップが四つ",
+     "line": "お盆の紙コップが、四つになりました。",
+     "box": [
+      1135,
+      1184,
+      1427,
+      1454
+     ],
+     "object_w": 201,
+     "src": "r1",
+     "circle": [
+      1143,
+      1192,
+      1419,
+      1446
+     ]
     },
     {
      "id": 2,
      "type": "模様",
      "label": "頭巾が水玉",
-     "line": "頭巾が、水玉もようになりました。"
+     "line": "頭巾が、水玉もようになりました。",
+     "box": [
+      349,
+      394,
+      811,
+      730
+     ],
+     "object_w": 371,
+     "src": "1",
+     "circle": [
+      357,
+      402,
+      803,
+      722
+     ]
     },
     {
      "id": 3,
      "type": "なくなる",
      "label": "やかんがない",
-     "line": "やかんが、なくなりました。"
+     "line": "やかんが、なくなりました。",
+     "box": [
+      708,
+      923,
+      982,
+      1322
+     ],
+     "object_w": 183,
+     "src": "1",
+     "circle": [
+      716,
+      931,
+      974,
+      1314
+     ]
     }
-   ]
+   ],
+   "retries": {
+    "r1": {
+     "crop": [
+      1050,
+      1100,
+      1650,
+      1700
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: a wooden tray holds six paper cups. Remove exactly two paper cups from the tray (the two cups at the right end of the tray), completely, so that exactly four paper cups remain on the tray, and the tray surface continues naturally. Do not change the ladle, the small bowl, the folded cloth, the table, or the other four cups. Keep everything else exactly the same, same style and colors. No text."
+    }
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -888,29 +1026,83 @@
    ],
    "q": 9,
    "scene": "授与所の御守り",
-   "level": "上級",
+   "level": "中級",
    "prompt": "Scene: the amulet counter of a shrine on New Year's Day. A shrine maiden in a white top and a muted red skirt arranges small amulet pouches on a wooden shelf-counter. Many small plain blank amulet pouches in blue, green, gold, white and purple hang from hooks on a wooden board, partly overlapping; on the counter stand a wooden rack holding five white-feathered ceremonial arrows, a small bamboo basket of little bells, a wooden tray of blank wooden plaques and a small brass bell. The counter and shelves are filled with small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the five feathered arrows in the wooden rack: remove the rightmost one so that four remain; (b) the green amulet in the top row (second from the left) hangs upside down; (c) the small white card lying on the counter in front of the rope coil is removed completely.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the wooden rack holds six feathered arrows; remove the rightmost arrow completely so that five remain; (b) the small purple amulet lying flat on the counter near the basket of bells is turned upside down (rotated 180 degrees, same place); (c) the brass hand bell with a wooden handle standing at the lower right of the counter is removed completely, and the counter top continues.",
    "diffs": [
     {
      "id": 1,
      "type": "数",
-     "label": "矢が四本",
-     "line": "矢が、四本になりました。"
+     "label": "矢が五本",
+     "line": "矢が、五本になりました。",
+     "box": [
+      225,
+      681,
+      574,
+      1315
+     ],
+     "object_w": 258,
+     "src": "1",
+     "circle": [
+      233,
+      689,
+      566,
+      1307
+     ]
     },
     {
      "id": 2,
      "type": "向き",
-     "label": "お守りが逆さ",
-     "line": "お守りが、逆さになりました。"
+     "label": "緑のお守りが逆さ",
+     "line": "緑のお守りが、逆さになりました。",
+     "box": [
+      490,
+      300,
+      720,
+      545
+     ],
+     "object_w": 170,
+     "src": "1",
+     "circle": [
+      498,
+      308,
+      712,
+      537
+     ]
     },
     {
      "id": 3,
      "type": "なくなる",
-     "label": "白い紙がない",
-     "line": "白い紙が、なくなりました。"
+     "label": "ハンドベルがない",
+     "line": "ハンドベルが、なくなりました。",
+     "src": "r1",
+     "box": [
+      1524,
+      1327,
+      1827,
+      1758
+     ],
+     "object_w": 232,
+     "circle": [
+      1532,
+      1335,
+      1819,
+      1750
+     ]
     }
-   ]
+   ],
+   "retries": {
+    "r1": {
+     "crop": [
+      1350,
+      1250,
+      1856,
+      1756
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: a brass hand bell with a wooden handle stands on the right end of a wooden counter. Remove the hand bell completely, including its handle, clapper and shadow, so the wooden counter top continues naturally with its wood grain. Do not change anything else. Keep everything else exactly the same, same style and colors. No text."
+    }
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -924,7 +1116,7 @@
    ],
    "q": 10,
    "scene": "絵馬の掛け所",
-   "level": "上級",
+   "level": "初級",
    "prompt": "Scene: the plaque-hanging rack of a shrine on New Year's Day. A tall wooden rack with many small pentagon-shaped blank wooden plaques hung on cords in several tiers, each with a small simple painted picture of a horse head or a pine branch, hanging close together and partly overlapping. A woman in a green coat hangs one more plaque on the rack, and her small grandchild in a blue coat watches beside her. A wooden table at the left holds a pen stand with brushes, a small stack of blank plaques and a thermos; a stone lantern, a bamboo broom and cedar trees are behind. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the four brushes in the blue and white cup: remove one so that three remain; (b) the child's orange boots become bright blue; (c) the small stack of plain wooden plaques on the table is removed completely, and the table top continues.",
    "diffs": [
