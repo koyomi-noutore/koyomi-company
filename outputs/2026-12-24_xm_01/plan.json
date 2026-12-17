@@ -342,21 +342,64 @@
      "id": 1,
      "type": "色",
      "label": "クッションが青",
-     "line": "クッションが、青く、なりました。"
+     "line": "クッションが、青くなりました。",
+     "box": [
+      1560,
+      1180,
+      1830,
+      1620
+     ],
+     "object_w": 230,
+     "src": "1",
+     "circle": [
+      1568,
+      1188,
+      1822,
+      1612
+     ]
     },
     {
      "id": 2,
      "type": "消える",
      "label": "壁のリースがない",
-     "line": "かべの、リースが、なくなりました。"
+     "line": "かべの、リースが、なくなりました。",
+     "box": [
+      220,
+      90,
+      540,
+      440
+     ],
+     "object_w": 295,
+     "src": "1",
+     "circle": [
+      228,
+      98,
+      532,
+      432
+     ]
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "ツリーの星が大きい",
-     "line": "ツリーの、ほしが、おおきく、なりました。"
+     "label": "かごが大きい",
+     "line": "テーブルの、かごが、おおきく、なりました。",
+     "box": [
+      730,
+      1800,
+      1110,
+      2088
+     ],
+     "object_w": 240,
+     "src": "1",
+     "circle": [
+      738,
+      1808,
+      1102,
+      2080
+     ]
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the green cushion on the sofa becomes bright blue (same shape, same place); (b) the round pine-cone wreath on the wall at the upper left is removed completely, leaving only the plain cream wall; (c) the small wicker basket on the coffee table at the bottom becomes about 1.6 times larger (same shape, same place, still sitting on the table)."
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
