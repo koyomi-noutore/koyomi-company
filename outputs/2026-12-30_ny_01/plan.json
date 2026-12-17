@@ -1,0 +1,1428 @@
+{
+  "season": "冬",
+  "screens": {
+    "opening_title": "冬の花屋さんの間違い探し　全10問",
+    "opening_sub": "やさしい問題から 順番に",
+    "unchiku_header": "こよみ先生の 冬の小話",
+    "unchiku_slides": [
+      {
+        "until": 7,
+        "texts": [
+          [
+            "ひと休み",
+            960,
+            330,
+            130,
+            [
+              40,
+              90,
+              140
+            ],
+            6
+          ],
+          [
+            "こよみ先生の 季節のお話",
+            960,
+            520,
+            80,
+            [
+              110,
+              84,
+              60
+            ],
+            0
+          ]
+        ]
+      },
+      {
+        "until": 15,
+        "texts": [
+          [
+            "「水仙」の 別名は？",
+            960,
+            330,
+            100,
+            [
+              40,
+              90,
+              140
+            ],
+            6
+          ],
+          [
+            "冬に咲く 花です",
+            960,
+            520,
+            100,
+            [
+              59,
+              47,
+              37
+            ],
+            0
+          ]
+        ]
+      },
+      {
+        "until": 25,
+        "texts": [
+          [
+            "雪の中でも 咲くので",
+            960,
+            330,
+            100,
+            [
+              40,
+              90,
+              140
+            ],
+            6
+          ],
+          [
+            "「雪中花」と 呼ばれます",
+            960,
+            520,
+            100,
+            [
+              59,
+              47,
+              37
+            ],
+            0
+          ]
+        ]
+      },
+      {
+        "until": 40,
+        "texts": [
+          [
+            "寒い冬の 庭に",
+            960,
+            330,
+            100,
+            [
+              40,
+              90,
+              140
+            ],
+            6
+          ],
+          [
+            "香りを 届けます",
+            960,
+            520,
+            100,
+            [
+              59,
+              47,
+              37
+            ],
+            0
+          ]
+        ]
+      }
+    ],
+    "ending_titles": [
+      [
+        "30個",
+        "花屋の名人"
+      ],
+      [
+        "22〜29個",
+        "花束の達人"
+      ],
+      [
+        "11〜21個",
+        "お店の人気者"
+      ],
+      [
+        "0〜10個",
+        "まずは水やりから"
+      ]
+    ],
+    "ending_note": "水やりの方も、毎日ためせば 名人です",
+    "ending_next": "ほかの間違い探しも どうぞ",
+    "owl_layout": "bottom",
+    "rule_overlay": {
+      "text": "右の絵で 違いを3つ さがそう",
+      "sub": "1問 90秒",
+      "sec": 8.0
+    },
+    "ending_style": "2026-12-01",
+    "cta_style": "2026-12-13"
+  },
+  "timeline": {
+    "total": 1179.2,
+    "opening": [
+      0.0,
+      7.0
+    ],
+    "rule": [
+      7.0,
+      7.0
+    ],
+    "q_start": {
+      "1": 7.0,
+      "2": 117.0,
+      "3": 227.0,
+      "4": 337.0,
+      "5": 447.0,
+      "6": 598.6,
+      "7": 708.6,
+      "8": 818.6,
+      "9": 928.6,
+      "10": 1038.6
+    },
+    "unchiku": [
+      566.6,
+      598.6
+    ],
+    "ending": [
+      1148.6,
+      1179.2
+    ],
+    "card": 3.0,
+    "solve": 90.0,
+    "answer": 17.0,
+    "hint_at": null,
+    "ten_at": 80.0,
+    "ans_first": 1.6,
+    "ans_step": 4.8,
+    "solve_calls": [
+      [
+        30,
+        "あと60秒です。"
+      ],
+      [
+        60,
+        "あと30秒です。"
+      ]
+    ],
+    "go_delay": 2.8,
+    "cta": [
+      557.0,
+      566.6
+    ]
+  },
+  "lines": {
+    "opening": [
+      {
+        "id": "op",
+        "at": 0.0,
+        "text": "冬の花屋さんの間違い探し。",
+        "face": "smile",
+        "until": 3.9
+      },
+      {
+        "id": "op2",
+        "at": 3.9,
+        "text": "だんだん、難しくなります。",
+        "face": "wink",
+        "until": 7.0
+      }
+    ],
+    "rule": [],
+    "unchiku": [],
+    "ending": [
+      {
+        "id": "e1",
+        "at": 0.0,
+        "text": "これで10問、おしまいです。",
+        "face": "yay",
+        "until": 3.6
+      },
+      {
+        "id": "e2",
+        "at": 3.6,
+        "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+        "face": "smile",
+        "until": 10.2
+      },
+      {
+        "id": "e3",
+        "at": 11.1,
+        "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。",
+        "face": "smile",
+        "until": 20.6
+      },
+      {
+        "id": "e4",
+        "at": 21.0,
+        "text": "つぎの問題は、画面の左から。ぜんぶまとめて見るなら、右からどうぞ。",
+        "face": "wink",
+        "until": 30.3
+      }
+    ],
+    "extra": [
+      {
+        "id": "c_comment",
+        "at": 464.0,
+        "face": "smile",
+        "until": 473.0,
+        "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+      }
+    ],
+    "cta": [
+      {
+        "id": "cta1",
+        "at": 0.2,
+        "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。毎朝、新しい問題が届きます。",
+        "face": "smile",
+        "until": 9.4
+      }
+    ]
+  },
+  "readings": [],
+  "voice_override": {
+    "q1_card": "1問目、やさしい。としのいちの、いりぐちです。",
+    "q1_ans0": "こたえです。",
+    "q1_ans1": "てまえの、つぼが、きいろく、なりました。",
+    "q1_ans2": "まるい、こしかけが、なくなりました。",
+    "q1_ans3": "ちょうちんが、ひとつ、ふえました。",
+    "q2_card": "2問目、やさしい。しめかざりの、みせさきです。",
+    "q2_ans0": "こたえです。",
+    "q2_ans1": "てまえの、わが、しかくく、なりました。",
+    "q2_ans2": "きの、はちが、なくなりました。",
+    "q2_ans3": "ガラスの、びんが、おおきく、なりました。",
+    "q3_card": "3問目、しょきゅう。かどまつの、みせさきです。",
+    "q3_ans0": "こたえです。",
+    "q3_ans1": "まつの、うつわが、あかく、なりました。",
+    "q3_ans2": "きの、たるが、ひとつ、ふえました。",
+    "q3_ans3": "しめなわの、わが、まるく、なりました。",
+    "q4_card": "4問目、しょきゅう。かんぶつやの、こんぶと、まめです。",
+    "q4_ans0": "こたえです。",
+    "q4_ans1": "まどべの、きんちゃくが、おおきく、なりました。",
+    "q4_ans2": "はしごが、なくなりました。",
+    "q4_ans3": "はかりの、むきが、はんたいに、なりました。",
+    "q5_card": "5問目、しょきゅう。もちやの、かがみもちです。",
+    "q5_ans0": "こたえです。",
+    "q5_ans1": "しろい、ぬのが、なくなりました。",
+    "q5_ans2": "はちの、みかんが、ふえました。",
+    "q5_ans3": "せいろの、ふたが、ずれました。",
+    "q6_card": "6問目、ちゅうきゅう。さいまつの、ふくびきです。",
+    "q6_ans0": "こたえです。",
+    "q6_ans1": "つくえの、しろい、クロスが、しましまに、なりました。",
+    "q6_ans2": "じてんしゃの、かごが、なくなりました。",
+    "q6_ans3": "きっぷが、たかく、つみあがりました。",
+    "q7_card": "7問目、ちゅうきゅう。おにしめの、そうざいやです。",
+    "q7_ans0": "こたえです。",
+    "q7_ans1": "みどりの、トレーが、あかく、なりました。",
+    "q7_ans2": "じゅうばこが、ひとつ、へりました。",
+    "q7_ans3": "ふたつきの、かめが、ほそながく、なりました。",
+    "q8_card": "8問目、ちゅうきゅう。はごいたの、みせさきです。",
+    "q8_ans0": "こたえです。",
+    "q8_ans1": "のれんが、みずたまもように、なりました。",
+    "q8_ans2": "しろい、つぼに、とってが、つきました。",
+    "q8_ans3": "おちゃの、かんが、おおきく、なりました。",
+    "q9_card": "9問目、じょうきゅう。かなものやの、どうぐの、かべです。",
+    "q9_ans0": "こたえです。",
+    "q9_ans1": "ちいさな、すずが、あおく、なりました。",
+    "q9_ans2": "きの、ひしゃくが、ひとつ、なくなりました。",
+    "q9_ans3": "ペンチが、しましまに、なりました。",
+    "q10_card": "10問目、じょうきゅう。こまものやの、ひきだしです。",
+    "q10_ans0": "こたえです。",
+    "q10_ans1": "はりやまが、みずたまもように、なりました。",
+    "q10_ans2": "いとまきの、ひとつが、あかく、なりました。",
+    "q10_ans3": "けいとが、ひとつ、へりました。"
+  },
+  "voice": {
+    "provider": "fish",
+    "reference_id": "63819275ce38440ea245ca988abf976e",
+    "model": "s1",
+    "speed": 0.88,
+    "credit": "音声：Fish Audio（AIで合成した音声です）"
+  },
+  "images": {
+    "model": "gemini-3-pro-image",
+    "size": "2K",
+    "aspect": "4:5",
+    "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+    "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+    "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+    "batch": true,
+    "neutral_target": 1.4
+  },
+  "thumbnail": {
+    "style": "band",
+    "question": 1,
+    "band": "yellow",
+    "hook": [
+      "満点",
+      "とれる？"
+    ],
+    "std": "2026-11-30"
+  },
+  "episode": "2026-12-30_ny_01",
+  "topics": [
+    "年の市と歳末の商店街"
+  ],
+  "note": "第49回（冬：花屋さん・全10問・新規）。在庫づくり1本目（12/14）。画風は案Y（水彩）＋自然な一つの場面。サムネは黄帯・フック「満点とれる？」。",
+  "youtube": {
+    "title": "年末の間違い探し 2026-12-30_ny_01",
+    "description_file": "description.md",
+    "publish_plan": "（年末スペシャルの元の絵。単独では出さない）"
+  },
+  "questions": [
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r3": {
+          "crop": [
+            160,
+            40,
+            1480,
+            783
+          ],
+          "aspect": "16:9",
+          "prompt": "Edit this close-up illustration: add one more plain white paper lantern hanging from the rope at the far left, close to the wooden pole, the same size and style as the other three lanterns (so the rope now has four lanterns). Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 1,
+      "scene": "年の市の入口",
+      "level": "やさしい",
+      "prompt": "Scene: the entrance of a year-end street market on an old shopping street on a clear cold winter morning. An elderly Japanese woman in a navy coat and white scarf, holding a green bamboo basket, walks in under a rope stretched between two wooden poles, from which three plain white paper lanterns hang. Beside the entrance a seller in a gray apron stands behind a wooden stall table; on the table are a blue ceramic water jug and a stack of straw baskets, and a round wooden stool stands on the pavement in front of the table. Plain striped awnings of other stalls are behind. Thin snow at the roadside. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the blue ceramic water jug on the stall table becomes bright yellow (same shape, same place); (b) the round wooden stool on the pavement is removed completely, and the pavement continues naturally; (c) a fourth plain white paper lantern is added to the rope, hanging beside the other three, same kind.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "色",
+          "label": "つぼが黄色",
+          "line": "手前の、つぼが、黄色くなりました。",
+          "box": [
+            1142,
+            1032,
+            1395,
+            1363
+          ],
+          "object_w": 253,
+          "src": "1",
+          "circle": [
+            1150,
+            1040,
+            1387,
+            1355
+          ]
+        },
+        {
+          "id": 2,
+          "type": "消える",
+          "label": "丸椅子がない",
+          "line": "丸い腰かけが、なくなりました。",
+          "box": [
+            1054,
+            1574,
+            1434,
+            2088
+          ],
+          "object_w": 380,
+          "src": "1",
+          "circle": [
+            1062,
+            1582,
+            1426,
+            2080
+          ]
+        },
+        {
+          "id": 3,
+          "type": "増える",
+          "label": "ちょうちんが増える",
+          "line": "ちょうちんが、ひとつ、増えました。",
+          "box": [
+            263,
+            56,
+            583,
+            361
+          ],
+          "object_w": 320,
+          "src": "r3",
+          "circle": [
+            271,
+            64,
+            575,
+            353
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r1": {
+          "crop": [
+            250,
+            380,
+            1050,
+            980
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: the round straw rope wreath hanging from the pole becomes a rounded square shape (four corners, four fairly straight sides) instead of round, same size, same straw material and same decoration. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r1b": {
+          "crop": [
+            250,
+            380,
+            1050,
+            980
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: the round straw rope wreath hanging from the pole is redrawn as a clear SQUARE: four straight sides and four sharp corners, like a square picture frame made of straw rope, same size, same decoration of fern leaves and paper streamers. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 2,
+      "scene": "しめ飾り売り",
+      "level": "やさしい",
+      "prompt": "Scene: a stall selling New Year straw rope decorations on a winter shopping street. A cheerful elderly Japanese man in a dark blue happi coat and a gray knitted cap stands behind a wooden stall counter. Several large round straw rope wreaths hang from a horizontal wooden pole above the counter, and one large wreath leans against the counter front on the ground. On the counter there is a large rounded orange (daidai) in a wooden bowl, a bundle of white paper streamers, and a plain green glass bottle that has no label at all. Thin snow on the roof edge of the stall. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the large straw wreath leaning against the counter front on the ground becomes square-shaped instead of round (same size, same straw texture); (b) the wooden bowl with the large orange is removed completely together with the orange, and the counter continues naturally; (c) the green glass bottle on the counter becomes about twice as tall and wide.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "形",
+          "label": "わが四角い",
+          "line": "手前の、わが、四角くなりました。",
+          "box": [
+            392,
+            485,
+            791,
+            908
+          ],
+          "object_w": 399,
+          "src": "r1b",
+          "circle": [
+            400,
+            493,
+            783,
+            900
+          ]
+        },
+        {
+          "id": 2,
+          "type": "消える",
+          "label": "木のはちがない",
+          "line": "木のはちが、なくなりました。",
+          "box": [
+            398,
+            1069,
+            803,
+            1429
+          ],
+          "object_w": 405,
+          "src": "1",
+          "circle": [
+            406,
+            1077,
+            795,
+            1421
+          ]
+        },
+        {
+          "id": 3,
+          "type": "大きさ",
+          "label": "びんが大きい",
+          "line": "ガラスのびんが、大きくなりました。",
+          "box": [
+            1333,
+            896,
+            1533,
+            1458
+          ],
+          "object_w": 200,
+          "src": "1",
+          "circle": [
+            1341,
+            904,
+            1525,
+            1450
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r3": {
+          "crop": [
+            1000,
+            160,
+            1600,
+            760
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the small round straw rope wreath hanging on the wooden wall becomes a rounded square shape (four corners) instead of round, same size, same straw material. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 3,
+      "scene": "門松の店先",
+      "level": "初級",
+      "prompt": "Scene: the front of a small shop selling pine and bamboo New Year decorations, on a snowy winter morning. An elderly Japanese woman in a green apron and blue headscarf ties a rope around a bamboo-and-pine arrangement standing in a wooden tub on the ground. Two more pine arrangements stand in tubs near the wall. On a low wooden bench by the door sit a gray-green ceramic pot with a small pine and a bundle of white paper streamers. A bamboo broom leans against the wall. Soft bright daylight. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the gray-green ceramic pot on the bench becomes bright red; (b) one more wooden tub holding a small pine arrangement is added on the ground beside the other tubs, same kind; (c) the bamboo broom's handle becomes noticeably bent in the middle.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "色",
+          "label": "松の器が赤",
+          "line": "松の器が、赤くなりました。",
+          "box": [
+            1244,
+            1147,
+            1483,
+            1430
+          ],
+          "object_w": 239,
+          "src": "1",
+          "circle": [
+            1252,
+            1155,
+            1475,
+            1422
+          ]
+        },
+        {
+          "id": 2,
+          "type": "増える",
+          "label": "たるが増える",
+          "line": "木のたるが、ひとつ、増えました。",
+          "box": [
+            916,
+            1323,
+            1405,
+            2088
+          ],
+          "object_w": 489,
+          "src": "1",
+          "circle": [
+            924,
+            1331,
+            1397,
+            2080
+          ]
+        },
+        {
+          "id": 3,
+          "type": "形",
+          "label": "しめなわの輪が丸い",
+          "line": "しめなわの、わが、丸くなりました。",
+          "box": [
+            1192,
+            393,
+            1418,
+            623
+          ],
+          "object_w": 226,
+          "src": "r3",
+          "circle": [
+            1200,
+            401,
+            1410,
+            615
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r1": {
+          "crop": [
+            60,
+            230,
+            660,
+            830
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the small brown cloth bag hanging from the window frame becomes about twice as large (same shape and color). Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r3": {
+          "crop": [
+            700,
+            1280,
+            1500,
+            1880
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: the brass hand scale on the counter is mirrored left to right (its pans and stand are reversed), same size and place. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 4,
+      "scene": "乾物屋の昆布と豆",
+      "level": "初級",
+      "prompt": "Scene: inside a small dried-goods shop in winter. An elderly Japanese shopkeeper in a white apron and gray cap scoops dried black beans into a paper bag behind a wooden counter. On the counter sit a wooden tray of rolled dark kelp, two glass jars of dried beans, and an old brass hand scale. On the wall behind him are wooden shelves with plain cardboard boxes and baskets. A tall wooden stepladder stands against the right wall. A clay stove with a kettle warms the corner. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden tray of rolled dark kelp on the counter becomes about twice as large; (b) the tall wooden stepladder is removed completely and the wall continues naturally; (c) one woven basket on the shelf is turned upside down.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "大きさ",
+          "label": "きんちゃくが大きい",
+          "line": "窓べの、きんちゃくが、大きくなりました。",
+          "box": [
+            232,
+            330,
+            403,
+            543
+          ],
+          "object_w": 171,
+          "src": "r1",
+          "circle": [
+            240,
+            338,
+            395,
+            535
+          ]
+        },
+        {
+          "id": 2,
+          "type": "消える",
+          "label": "はしごがない",
+          "line": "はしごが、なくなりました。",
+          "box": [
+            1336,
+            47,
+            1773,
+            1364
+          ],
+          "object_w": 437,
+          "src": "1",
+          "circle": [
+            1344,
+            55,
+            1765,
+            1356
+          ]
+        },
+        {
+          "id": 3,
+          "type": "向き",
+          "label": "はかりが左右反対",
+          "line": "はかりの、むきが、反対に、なりました。",
+          "box": [
+            847,
+            1432,
+            1232,
+            1573
+          ],
+          "object_w": 385,
+          "src": "r3",
+          "circle": [
+            855,
+            1440,
+            1224,
+            1565
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r2": {
+          "crop": [
+            250,
+            1450,
+            950,
+            1917
+          ],
+          "aspect": "3:2",
+          "prompt": "Edit this close-up illustration: add five more oranges heaped in the blue bowl so it is clearly fuller with oranges. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r1": {
+          "crop": [
+            45,
+            960,
+            745,
+            1660
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: remove the small white crumpled cloth bundle lying on the table at the center-left, the wooden table surface continues naturally with no trace of it. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 5,
+      "scene": "餅屋の鏡餅",
+      "level": "初級",
+      "prompt": "Scene: a rice cake shop in winter with a sliding glass door. An elderly Japanese woman in a white apron and white headscarf wraps a stack of two round white rice cakes in clear paper on a wooden table. On the table are a wooden tray of square white rice cakes, a bowl of oranges, and a pair of long chopsticks. Behind her on a wooden shelf stand several stacks of round white rice cakes. A large bamboo steamer sits on a low wooden stand to the right. Warm steam, soft daylight. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the rectangular wooden tray of square rice cakes becomes a round tray; (b) two more oranges are added to the bowl of oranges; (c) the lid of the bamboo steamer is shifted and tilted to one side.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "消える",
+          "label": "白い布がない",
+          "line": "白い布が、なくなりました。",
+          "box": [
+            270,
+            1235,
+            520,
+            1385
+          ],
+          "object_w": 250,
+          "src": "r1",
+          "circle": [
+            278,
+            1243,
+            512,
+            1377
+          ]
+        },
+        {
+          "id": 2,
+          "type": "増える",
+          "label": "みかんが増える",
+          "line": "はちの、みかんが、増えました。",
+          "box": [
+            450,
+            1546,
+            672,
+            1665
+          ],
+          "object_w": 222,
+          "src": "r2",
+          "circle": [
+            458,
+            1554,
+            664,
+            1657
+          ]
+        },
+        {
+          "id": 3,
+          "type": "向き",
+          "label": "せいろのふたがずれる",
+          "line": "せいろの、ふたが、ずれました。",
+          "box": [
+            1186,
+            895,
+            1754,
+            1325
+          ],
+          "object_w": 568,
+          "src": "1",
+          "circle": [
+            1194,
+            903,
+            1746,
+            1317
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r2": {
+          "crop": [
+            1050,
+            700,
+            1850,
+            1300
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: the wire basket on the front of the bicycle is removed completely, the bicycle handlebar continues naturally. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r3": {
+          "crop": [
+            850,
+            150,
+            1650,
+            750
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: the smaller round paper lantern hanging on the left becomes square-shaped (a square lantern) instead of round, same size, same white color. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r1": {
+          "crop": [
+            905,
+            1388,
+            1605,
+            2088
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the stack of paper tickets on the white table becomes about twice as tall, a much thicker stack, same paper color and same footprint. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 6,
+      "scene": "歳末の福引き",
+      "level": "中級",
+      "prompt": "Scene: a lottery booth in front of a shopping street shop at year end. A smiling elderly Japanese man in a dark coat and wool hat turns the handle of a hexagonal wooden lottery drum on a stand, standing on the pavement. At the booth table are a plain white table cloth, a wooden tray holding small colored balls, a hand bell, and a stack of plain paper tickets. Behind the booth, plain white paper lanterns hang from the shop eaves, and a bicycle leans on the wall. Dry cold daylight. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the plain white table cloth gets thick blue vertical stripes; (b) the small hand bell on the table is removed completely; (c) the stack of plain paper tickets becomes about twice as tall.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "模様",
+          "label": "クロスがしま模様",
+          "line": "机の、白いクロスが、しましまに、なりました。",
+          "box": [
+            717,
+            1497,
+            1730,
+            2088
+          ],
+          "object_w": 1013,
+          "src": "1",
+          "circle": [
+            725,
+            1505,
+            1722,
+            2080
+          ]
+        },
+        {
+          "id": 2,
+          "type": "消える",
+          "label": "自転車のかごがない",
+          "line": "自転車の、かごが、なくなりました。",
+          "box": [
+            1315,
+            888,
+            1582,
+            1103
+          ],
+          "object_w": 267,
+          "src": "r2",
+          "circle": [
+            1323,
+            896,
+            1574,
+            1095
+          ]
+        },
+        {
+          "id": 3,
+          "type": "大きさ",
+          "label": "切符が高い",
+          "line": "切符が、高く、つみあがりました。",
+          "box": [
+            1085,
+            1640,
+            1425,
+            1870
+          ],
+          "object_w": 340,
+          "src": "r1",
+          "circle": [
+            1093,
+            1648,
+            1417,
+            1862
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r2": {
+          "crop": [
+            800,
+            450,
+            1500,
+            1150
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the stack of dark lacquer boxes on the left loses its top two boxes: only three boxes remain in the stack. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r3": {
+          "crop": [
+            1400,
+            600,
+            1856,
+            1056
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the brown clay pot with a handle becomes much taller and slimmer (a tall narrow pot), same color. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 7,
+      "scene": "お煮しめの総菜屋",
+      "level": "中級",
+      "prompt": "Scene: a small Japanese delicatessen in winter selling simmered New Year dishes. A woman in a white apron and white kerchief packs simmered vegetables into a wooden tiered box behind a glass-topped counter. On the counter are three round white plates of simmered lotus root, carrots and taro, a green metal tray, and a small blue teapot. On the back shelf are four stacked wooden lacquer boxes, a bamboo basket and a clay pot. The window shows light snow. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the green metal tray becomes bright red; (b) the three round white plates become two (one plate removed); (c) the blue teapot is flipped so that its spout points the opposite way.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "色",
+          "label": "トレーが赤",
+          "line": "緑の、トレーが、赤くなりました。",
+          "box": [
+            366,
+            1527,
+            866,
+            1786
+          ],
+          "object_w": 500,
+          "src": "1",
+          "circle": [
+            374,
+            1535,
+            858,
+            1778
+          ]
+        },
+        {
+          "id": 2,
+          "type": "数",
+          "label": "重箱の数が減る",
+          "line": "重箱が、ひとつ、減りました。",
+          "box": [
+            971,
+            577,
+            1304,
+            775
+          ],
+          "object_w": 333,
+          "src": "r2",
+          "circle": [
+            979,
+            585,
+            1296,
+            767
+          ]
+        },
+        {
+          "id": 3,
+          "type": "形",
+          "label": "かめが細長い",
+          "line": "ふた付きの、かめが、細長くなりました。",
+          "box": [
+            1592,
+            696,
+            1856,
+            1040
+          ],
+          "object_w": 264,
+          "src": "r3",
+          "circle": [
+            1600,
+            704,
+            1848,
+            1032
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r2": {
+          "crop": [
+            600,
+            1250,
+            1500,
+            1925
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: add one more decorated wooden paddle with a painted portrait to the rack, so the rack holds one more paddle than before. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r2b": {
+          "crop": [
+            600,
+            1250,
+            1500,
+            1925
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: one new additional decorated wooden paddle with a painted portrait of a lady is added at the right end of the rack beside the other paddles, so there is clearly one more paddle than before. The existing paddles stay unchanged. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r2c": {
+          "crop": [
+            0,
+            700,
+            600,
+            1150
+          ],
+          "aspect": "4:3",
+          "prompt": "Edit this close-up illustration: one more small gray-white ceramic jug is added on the wooden shelf next to the existing jugs, clearly visible as an additional jug. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 8,
+      "scene": "羽子板の店先",
+      "level": "中級",
+      "prompt": "Scene: the front of a shop selling wooden battledore paddles (hagoita) at a year-end market on a winter morning. An elderly Japanese man in a gray happi coat stands behind a wooden stall counter showing a decorated paddle to a smiling woman in a navy coat. The paddles with painted ladies' portraits in colorful kimono stand in a rack on the counter; beside them is a wooden box with colorful shuttlecocks and a round tin tea canister. A cloth curtain with plain blue and white vertical stripes hangs above. Thin snow on the roof edge. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the plain blue and white striped curtain above becomes a curtain with white polka dots on blue; (b) the white ceramic jug on the left shelf gets a handle; (c) the round tin tea canister becomes about twice as large.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "模様",
+          "label": "のれんが水玉",
+          "line": "のれんが、水玉もように、なりました。",
+          "box": [
+            0,
+            42,
+            1273,
+            691
+          ],
+          "object_w": 1273,
+          "src": "1",
+          "circle": [
+            8,
+            50,
+            1265,
+            683
+          ]
+        },
+        {
+          "id": 2,
+          "type": "形",
+          "label": "つぼに取っ手",
+          "line": "白い、つぼに、取っ手が、つきました。",
+          "box": [
+            230,
+            830,
+            340,
+            1000
+          ],
+          "object_w": 170,
+          "src": "r2c",
+          "circle": [
+            238,
+            838,
+            332,
+            992
+          ]
+        },
+        {
+          "id": 3,
+          "type": "大きさ",
+          "label": "茶缶が大きい",
+          "line": "お茶の缶が、大きくなりました。",
+          "box": [
+            0,
+            1574,
+            421,
+            2073
+          ],
+          "object_w": 421,
+          "src": "1",
+          "circle": [
+            8,
+            1582,
+            413,
+            2065
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r1": {
+          "crop": [
+            820,
+            700,
+            1320,
+            1200
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the small brass bell hanging on the wooden wall becomes bright blue (same shape). Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r2": {
+          "crop": [
+            700,
+            780,
+            1300,
+            1380
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the rightmost of the three wooden ladles hanging on the wall is removed completely, and the wooden wall behind it continues naturally. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r3": {
+          "crop": [
+            520,
+            1480,
+            1120,
+            1960
+          ],
+          "aspect": "5:4",
+          "prompt": "Edit this close-up illustration: the rightmost tin can becomes striped: it gets clear blue horizontal stripes around it, same shape and size. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r4": {
+          "crop": [
+            572,
+            130,
+            1272,
+            830
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: remove the pliers hanging on the wooden pegboard wall at the upper middle, the wooden boards continue naturally with no trace of it. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r5": {
+          "crop": [
+            572,
+            130,
+            1272,
+            830
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the handles of the pliers hanging on the wooden wall get clear red and white stripes, same shape and size. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 9,
+      "scene": "金物屋の道具の壁",
+      "level": "上級",
+      "prompt": "Scene: the tool wall of a small hardware shop on a winter shopping street. An elderly Japanese shopkeeper in a dark blue apron stands at the left and hangs a small tin bucket on a hook of a wooden wall made of boards. Many small tools hang on hooks on the wall, close together and partly overlapping: three hand saws of different sizes, two hammers, a pair of pliers, a coil of thin rope, four small wooden ladles, a small brass bell and a small green metal watering can with a long spout. Below, a wooden shelf holds six small tin cans, a folded blue towel and three round wooden lids. The wall is filled with tools from edge to edge. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small brass bell on the wall becomes bright blue; (b) the rightmost of the three wooden ladles is removed completely; (c) the rightmost tin can in front gets blue stripes.",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "色",
+          "label": "鈴が青",
+          "line": "小さな、鈴が、青くなりました。",
+          "box": [
+            1029,
+            826,
+            1165,
+            1006
+          ],
+          "object_w": 136,
+          "src": "r1",
+          "circle": [
+            1037,
+            834,
+            1157,
+            998
+          ]
+        },
+        {
+          "id": 2,
+          "type": "消える",
+          "label": "ひしゃくがない",
+          "line": "木の、ひしゃくが、ひとつ、なくなりました。",
+          "box": [
+            876,
+            852,
+            1004,
+            1217
+          ],
+          "object_w": 128,
+          "src": "r2",
+          "circle": [
+            884,
+            860,
+            996,
+            1209
+          ]
+        },
+        {
+          "id": 3,
+          "type": "模様",
+          "label": "ペンチがしましま",
+          "line": "ペンチが、しましまに、なりました。",
+          "box": [
+            860,
+            320,
+            985,
+            640
+          ],
+          "object_w": 125,
+          "src": "r5",
+          "circle": [
+            868,
+            328,
+            977,
+            632
+          ]
+        }
+      ]
+    },
+    {
+      "go": "右の絵の違いを、3つ探してください。どうぞ。",
+      "answers_intro": "答えです。",
+      "hint_diff": null,
+      "content_box": [
+        0,
+        0,
+        1856,
+        2088
+      ],
+      "retries": {
+        "r1": {
+          "crop": [
+            560,
+            1250,
+            1160,
+            1730
+          ],
+          "aspect": "5:4",
+          "prompt": "Edit this close-up illustration: the small round red pin cushion gets clear white polka dots all over it, same shape and size. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r2": {
+          "crop": [
+            1300,
+            1340,
+            1856,
+            1785
+          ],
+          "aspect": "5:4",
+          "prompt": "Edit this close-up illustration: the top-left blue thread spool on the wooden rack becomes bright red thread, same shape. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r3": {
+          "crop": [
+            880,
+            220,
+            1480,
+            700
+          ],
+          "aspect": "5:4",
+          "prompt": "Edit this close-up illustration: of the glass jars of buttons on the top shelf, the rightmost jar is removed completely and the shelf continues naturally (one fewer jar). Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r4": {
+          "crop": [
+            160,
+            120,
+            860,
+            820
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: remove the top skein of yarn hanging on the wall at the left of the cabinet, the wall continues naturally with no trace of it. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        },
+        "r5": {
+          "crop": [
+            157,
+            442,
+            857,
+            1142
+          ],
+          "aspect": "1:1",
+          "prompt": "Edit this close-up illustration: the lower skein of blue-grey yarn hanging on the wall is removed so one fewer skein remains, the wall continues naturally with no trace of it. Keep everything else exactly the same, the same style and colors, and leave no ghost or smudge of the old state. No text."
+        }
+      },
+      "q": 10,
+      "scene": "小間物屋の引き出し",
+      "level": "上級",
+      "prompt": "Scene: a small haberdashery shop in winter. An elderly Japanese shopkeeper in a green cardigan sits behind a wooden counter and threads a needle. Behind her stands a tall wooden wall cabinet full of small drawers with round wooden knobs. On the top shelves there are glass jars of colorful buttons and baskets of thread spools. On the counter are a small round pin cushion, a rolled yellow tape measure, a pair of scissors, a small wooden tray of buttons, a round glass jar of buttons and a wooden rack with six spools of colored thread. Winter, soft bright daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, lanterns, curtains and signboards are plain blank; no clocks, no calendars). Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+      "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round pin cushion gets white polka dots; (b) the top-left thread spool on the wooden rack becomes bright red; (c) the five glass jars of buttons on the top shelf of the cabinet become four (the rightmost jar removed).",
+      "diffs": [
+        {
+          "id": 1,
+          "type": "模様",
+          "label": "針山が水玉",
+          "line": "針山が、水玉もように、なりました。",
+          "box": [
+            718,
+            1423,
+            882,
+            1523
+          ],
+          "object_w": 140,
+          "src": "r1",
+          "circle": [
+            726,
+            1431,
+            874,
+            1515
+          ]
+        },
+        {
+          "id": 2,
+          "type": "色",
+          "label": "糸巻きが赤",
+          "line": "糸巻きの、ひとつが、赤くなりました。",
+          "box": [
+            1500,
+            1471,
+            1580,
+            1574
+          ],
+          "object_w": 80,
+          "src": "r2",
+          "circle": [
+            1508,
+            1479,
+            1572,
+            1566
+          ]
+        },
+        {
+          "id": 3,
+          "type": "数",
+          "label": "毛糸の数が減る",
+          "line": "毛糸が、ひとつ、減りました。",
+          "box": [
+            440,
+            660,
+            575,
+            925
+          ],
+          "object_w": 135,
+          "src": "r5",
+          "circle": [
+            448,
+            668,
+            567,
+            917
+          ]
+        }
+      ]
+    }
+  ],
+  "unchiku_source": ""
+}

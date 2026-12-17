@@ -87,12 +87,16 @@ def generate_batch(jobs, model=DEFAULT_MODEL, poll=30, max_wait=6 * 3600, name="
         from concurrent.futures import ThreadPoolExecutor
         def one(kj):
             k, j = kj
-            try:
-                return str(k), generate_vertex(j["prompt"], j.get("images", ()), model, j.get("aspect", "16:9"), j.get("size", "2K"))
-            except Exception as e:
-                print(f"[gemini] Vertex の {k} は失敗：{str(e)[:200]}", flush=True)
-                return str(k), None
-        with ThreadPoolExecutor(4) as ex:
+            for attempt in range(6):      # 429（1分あたりの上限）のときは待ってやり直す（2026-12-16）
+                try:
+                    return str(k), generate_vertex(j["prompt"], j.get("images", ()), model, j.get("aspect", "16:9"), j.get("size", "2K"))
+                except Exception as e:
+                    if "429" in str(e) and attempt < 5:
+                        time.sleep(25 * (attempt + 1))
+                        continue
+                    print(f"[gemini] Vertex の {k} は失敗：{str(e)[:200]}", flush=True)
+                    return str(k), None
+        with ThreadPoolExecutor(int(os.environ.get("KOYOMI_IMAGE_WORKERS", "4"))) as ex:
             return {k: im for k, im in ex.map(one, jobs.items()) if im is not None}
     reqs = [{"request": _request(j["prompt"], j.get("images", ()), j.get("aspect", "16:9"), j.get("size", "2K"), "JPEG"),
              "metadata": {"key": str(k)}} for k, j in jobs.items()]
