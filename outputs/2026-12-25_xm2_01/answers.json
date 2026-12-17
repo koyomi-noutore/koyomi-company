@@ -49,8 +49,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 241,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
    "answers": [
     {
      "id": 1,
@@ -93,36 +93,36 @@
     {
      "id": 2,
      "type": "色",
-     "label": "くまのぬいぐるみが白い",
-     "line": "くまの、ぬいぐるみが、白くなりました。",
+     "label": "太鼓の胴が青",
+     "line": "棚の、太鼓の胴が、青くなりました。",
      "box_px": [
-      895,
-      740,
-      1125,
-      1095
+      1170,
+      295,
+      1320,
+      430
      ],
      "box_screen": [
-      463,
-      383,
-      582,
-      566
+      605,
+      153,
+      683,
+      222
      ],
      "circle_a_screen": [
-      467,
-      387,
-      578,
-      562
+      605,
+      153,
+      683,
+      222
      ],
      "circle_b_screen": [
-      467,
-      387,
-      578,
-      562
+      605,
+      153,
+      683,
+      222
      ],
-     "object_w_px": 225,
-     "object_picture_width_pct": 12.12,
-     "object_screen_width_pct": 6.06,
-     "in_level_range": true,
+     "object_w_px": 125,
+     "object_picture_width_pct": 6.73,
+     "object_screen_width_pct": 3.37,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
