@@ -1,0 +1,26 @@
+{
+ "runs": [
+  {
+   "step": "絵",
+   "detail": "pictures batch base",
+   "sec": 0.1,
+   "at": "2026-12-17T10:22:25+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base",
+   "sec": 640.4,
+   "at": "2026-12-17T11:05:53+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch base",
+   "sec": 419.4,
+   "at": "2026-12-17T11:12:52+00:00"
+  }
+ ],
+ "total_sec_by_step": {
+  "絵": 1059.9
+ },
+ "total_sec_all": 1059.9
+}

@@ -1,0 +1,13 @@
+{"time": "2026-12-17T10:28:21+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 512, "output_tokens": 1120, "total_tokens": 2063}
+{"time": "2026-12-17T10:29:14+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 520, "output_tokens": 1120, "total_tokens": 2032}
+{"time": "2026-12-17T10:32:14+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 512, "output_tokens": 1120, "total_tokens": 2017}
+{"time": "2026-12-17T10:33:06+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 523, "output_tokens": 1120, "total_tokens": 2046}
+{"time": "2026-12-17T10:38:20+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 520, "output_tokens": 1120, "total_tokens": 2026}
+{"time": "2026-12-17T10:39:11+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 522, "output_tokens": 1120, "total_tokens": 2030}
+{"time": "2026-12-17T10:40:27+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 512, "output_tokens": 1120, "total_tokens": 1969}
+{"time": "2026-12-17T10:41:21+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 506, "output_tokens": 1120, "total_tokens": 2018}
+{"time": "2026-12-17T10:42:10+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 520, "output_tokens": 1120, "total_tokens": 2024}
+{"time": "2026-12-17T10:43:25+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 512, "output_tokens": 1120, "total_tokens": 2010}
+{"time": "2026-12-17T10:45:06+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 540, "output_tokens": 1120, "total_tokens": 2008}
+{"time": "2026-12-17T10:46:48+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 534, "output_tokens": 1120, "total_tokens": 2014}
+{"time": "2026-12-17T10:48:05+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 523, "output_tokens": 1120, "total_tokens": 2039}

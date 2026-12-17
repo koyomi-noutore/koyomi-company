@@ -1,0 +1,508 @@
+{
+ "season": "冬",
+ "screens": {
+  "opening_title": "お正月の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "「水仙」の 別名は？",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "冬に咲く 花です",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "雪の中でも 咲くので",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "「雪中花」と 呼ばれます",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "寒い冬の 庭に",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "香りを 届けます",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "花屋の名人"
+   ],
+   [
+    "22〜29個",
+    "花束の達人"
+   ],
+   [
+    "11〜21個",
+    "お店の人気者"
+   ],
+   [
+    "0〜10個",
+    "まずは水やりから"
+   ]
+  ],
+  "ending_note": "お正月に、ゆっくり ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  },
+  "ending_style": "2026-12-01",
+  "cta_style": "2026-12-13"
+ },
+ "timeline": {
+  "total": 1179.2,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 598.6,
+   "7": 708.6,
+   "8": 818.6,
+   "9": 928.6,
+   "10": 1038.6
+  },
+  "unchiku": [
+   566.6,
+   598.6
+  ],
+  "ending": [
+   1148.6,
+   1179.2
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8,
+  "cta": [
+   557.0,
+   566.6
+  ]
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "お正月の間違い探し。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 11.1,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。",
+    "face": "smile",
+    "until": 20.6
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "つぎの問題は、画面の左から。ぜんぶまとめて見るなら、右からどうぞ。",
+    "face": "wink",
+    "until": 30.3
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ],
+  "cta": [
+   {
+    "id": "cta1",
+    "at": 0.2,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。毎朝、新しい問題が届きます。",
+    "face": "smile",
+    "until": 9.4
+   }
+  ]
+ },
+ "readings": [],
+ "voice_override": {
+  "q1_card": "1問目、やさしい。はつうりの、やおやです。",
+  "q1_ans0": "こたえです。",
+  "q2_card": "2問目、やさしい。えきでんの、えんどうです。",
+  "q2_ans0": "こたえです。",
+  "q3_card": "3問目、しょきゅう。はつぜりの、うおいちばです。",
+  "q3_ans0": "こたえです。",
+  "q4_card": "4問目、しょきゅう。かんみどころの、おしるこです。",
+  "q4_ans0": "こたえです。",
+  "q5_card": "5問目、しょきゅう。わがしやの、みせさきです。",
+  "q5_ans0": "こたえです。",
+  "q6_card": "6問目、ふつう。たけうまの、こうえんです。",
+  "q6_ans0": "こたえです。",
+  "q7_card": "7問目、ふつう。けんどうの、はつげいこです。",
+  "q7_ans0": "こたえです。",
+  "q8_card": "8問目、ふつう。くまでの、みせさきです。",
+  "q8_ans0": "こたえです。",
+  "q9_card": "9問目、じょうきゅう。はなやの、みせさきです。",
+  "q9_ans0": "こたえです。",
+  "q10_card": "10問目、じょうきゅう。しんねんの、げんかんです。",
+  "q10_ans0": "こたえです。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "thumbnail": {
+  "style": "band",
+  "question": 1,
+  "band": "black",
+  "hook": [
+   "全部",
+   "見つかる？"
+  ],
+  "std": "2026-11-30"
+ },
+ "episode": "2027-01-01_ny2_03",
+ "topics": [
+  "お正月の自然な場面"
+ ],
+ "note": "お正月スペシャル（1/1）の元の絵 3/3。全10問・新規（Vertex）。画風は案Y（水彩）＋自然な一つの場面。画像は超長尺 xlong_newyear に使う（単独では出さない）。",
+ "youtube": {
+  "title": "お正月の間違い探し 2027-01-01_ny2_03",
+  "description_file": "description.md",
+  "publish_plan": "（お正月スペシャルの元の絵。単独では出さない）"
+ },
+ "questions": [
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 1,
+   "scene": "初売りの八百屋",
+   "level": "やさしい",
+   "prompt": "Scene: a vegetable shop front on New Year's morning on a shopping street. An elderly shopkeeper in a gray apron stands behind wooden crates of white radishes, green cabbages, leeks, potatoes and carrots, weighing a bundle of leeks on a hanging scale; a woman customer in a green coat with a wicker basket waits. A plain striped awning above, a stack of empty wooden crates, a green wheelbarrow and a blue bucket beside the shop. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 2,
+   "scene": "駅伝の沿道",
+   "level": "やさしい",
+   "prompt": "Scene: a roadside on New Year's Day during a relay road race. Spectators in winter coats stand along the road holding small plain blue and green triangular flags on sticks: an elderly woman with a thermos, an elderly man, and a father with a small child on his shoulders. A runner in a plain navy sash with no bib and no number runs along the road in the middle distance, and a white support van follows. At the side of the road stand orange traffic cones, a folding chair with a blanket and a bare ginkgo tree; a small bridge in the background. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 3,
+   "scene": "初競りの魚市場",
+   "level": "初級",
+   "prompt": "Scene: a fish market hall at dawn on New Year's morning. Several workers in white rubber boots, caps and blue aprons stand around two huge whole tuna lying on a wooden pallet, one worker holds a bamboo-handled hook, another a flashlight; white plain styrofoam crates are stacked behind, a hand cart and a hanging scale stand at the right, and wet concrete floor with puddles reflects the lights. Plain gray steel pillars and a roll-up door. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 4,
+   "scene": "甘味処のお汁粉",
+   "level": "初級",
+   "prompt": "Scene: a small Japanese sweet shop on New Year's Day. At a wooden table by the window, an elderly couple in navy and green coats eat red bean soup with grilled rice cake from lacquer bowls. A woman in a white apron and headscarf carries a tray with two more bowls and a teapot from the counter. On the counter stand a glass case of sweets, a big iron kettle on a small stove, a stack of lacquer bowls and a ceramic teapot. A plain blank noren curtain hangs at the door, a round wooden stool sits at the window. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 5,
+   "scene": "和菓子屋の店先",
+   "level": "初級",
+   "prompt": "Scene: the front of a traditional sweets shop on New Year's Day. An elderly shopkeeper in a white apron and cap stands behind a glass display case of red-and-white round buns, pink and white sweets on trays and a stack of wooden gift boxes; a woman customer in a green coat holds a gift box wrapped with a blue cloth. All packages and boxes are wrapped in plain blank paper with no labels or characters. On the counter stand a brass scale, a ceramic tea set and a bamboo basket of small packages. A plain striped awning, a sliding glass door and a round stool at the side. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 6,
+   "scene": "竹馬の公園",
+   "level": "中級",
+   "prompt": "Scene: a small park on a clear New Year's day. A boy in a green padded jacket stands tall on bamboo stilts, holding the poles, while a girl in a blue coat cheers and another boy in a gray sweater plays with a spinning wooden top on the ground. An elderly man sits on a bench beside a bicycle holding a thermos. Behind: a swing set, a round sand pit with a small bucket and shovel, a bare tree, a wooden fence and a small water fountain. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 7,
+   "scene": "剣道の初稽古",
+   "level": "中級",
+   "prompt": "Scene: a wooden-floored dojo on New Year's Day. Two kendo practitioners in dark blue uniforms and full armor with face masks face each other with bamboo swords; an elderly teacher in a white top and dark blue hakama stands at the side with arms folded. Along the wall stand a wooden rack of bamboo swords, a shelf with rolled-up towels, and several armor sets with masks on stands; a big plain drum hangs on a stand at the right; a paper sliding window lets daylight in. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 8,
+   "scene": "熊手の店先",
+   "level": "中級",
+   "prompt": "Scene: a festival stall selling lucky decorated bamboo rakes on New Year's Day. A stallholder in a happi coat stands behind a wooden counter; behind him several large decorated bamboo rakes with plain gold and white ornaments, plain fans, round lucky gourds and tassels (all of them without any characters, marks or patterns of writing) hang from a bamboo frame, and smaller ones stand in a wooden stand. A customer, an elderly man in a navy coat, holds a small decorated rake. On the counter stand a tray of small clappers, a brass bell and a stack of plain blank paper bags. A bare tree and a stone lantern are behind. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    101,
+    112,
+    1757,
+    1975
+   ],
+   "q": 9,
+   "scene": "花屋の店先",
+   "level": "上級",
+   "prompt": "Scene: the front of a florist's shop on New Year's morning. A woman in a green apron arranges flowers into a blue bucket. Buckets and ceramic pots of winter flowers fill the shop front: white and yellow chrysanthemums, red nandina, pink winter peonies, small pine branches, yellow wax-bud branches, ornamental cabbages and small potted plants, partly overlapping on shelves and a wooden stand. A wooden stool holds a pair of scissors and a roll of green paper; a bicycle with a basket stands at the side. The shop front is filled with flowers and small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 10,
+   "scene": "新年の玄関",
+   "level": "上級",
+   "prompt": "Scene: the entrance hall of a Japanese house on New Year's Day. A stone floor with many pairs of shoes, boots and slippers; a wooden shoe cabinet with a vase of pine and nandina, a ceramic dish and a small ornament; an umbrella stand with three umbrellas; a coat rack with a navy coat, a gray scarf and a hat; an elderly man in a gray cardigan welcomes a guest, a woman in a green coat who holds a blue cloth-wrapped gift box and a paper bag. A small wooden stool, a wicker basket and a doormat. There are no daruma dolls. The hall is filled with small items from edge to edge. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "",
+   "diffs": []
+  }
+ ],
+ "unchiku_source": ""
+}
