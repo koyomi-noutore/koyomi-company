@@ -1,0 +1,2 @@
+{"time": "2026-12-17T11:10:26+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 640, "output_tokens": 1120, "total_tokens": 1974}
+{"time": "2026-12-17T11:11:18+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 634, "output_tokens": 1120, "total_tokens": 1953}
