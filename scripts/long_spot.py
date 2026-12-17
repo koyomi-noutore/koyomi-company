@@ -103,6 +103,17 @@ def write_used(folder_name, picks_meta):
 
 
 # ---------------------------------------------------------------- 在庫
+ALLOW_EPS = set(os.environ["KOYOMI_ALLOW_EPS"].split(",")) if os.environ.get("KOYOMI_ALLOW_EPS") else None
+POP = json.loads(os.environ.get("KOYOMI_POP", "{}"))      # 回名→視聴回数（人気の回を優先する重み）
+
+
+PER_BLOCK = int(os.environ.get("KOYOMI_PER_BLOCK", "1"))      # 同じ回の絵を1周（10問）に何問まで使うか（既定1。総集編は人気の回が少ないので2）
+EXCL_Q = set(filter(None, os.environ.get("KOYOMI_EXCLUDE_Q", "").split(",")))      # 使わない問（回名:問,…）
+FAILS = {}
+REUSE = bool(os.environ.get("KOYOMI_REUSE"))
+REUSE_PEN = float(os.environ.get("KOYOMI_REUSE") or 0)
+
+
 def _helpers():
     """ep_check の判定関数を使う（読み込みに回のフォルダの plan.json が要るので、在庫の1つを仮に指す）。"""
     if "KOYOMI_EPISODE_DIR" not in os.environ:
@@ -123,10 +134,12 @@ def pool(season=None, with_images=True):
     for d in sorted((ROOT / "outputs").iterdir()):
         if not d.is_dir() or SKIP.search(d.name) or d.name in EXCLUDE_EPS:
             continue
+        if ALLOW_EPS is not None and d.name not in ALLOW_EPS:      # 総集編：公開済みの回だけ（環境変数 KOYOMI_ALLOW_EPS＝回名,回名,…）
+            continue
         if not all((d / f).exists() for f in ("plan.json", "answers.json", "upload.json", "audit_passed")):
             continue
         P = json.loads((d / "plan.json").read_text(encoding="utf-8"))
-        if len(P["questions"]) != 10 or (season and P.get("season") != season):
+        if len(P["questions"]) not in ((5, 10) if ALLOW_EPS is not None else (10,)) or (season and P.get("season") != season):
             continue
         A_ = json.loads((d / "answers.json").read_text(encoding="utf-8"))
         for Q in P["questions"]:
@@ -153,6 +166,8 @@ def pool(season=None, with_images=True):
             qa, qb = d / f"q{Q['q']}_a.png", d / f"q{Q['q']}_b.png"
             if not (qa.exists() and qb.exists()):
                 ok = False; why.append("絵なし")
+            if f"{d.name}:{Q['q']}" in EXCL_Q:
+                continue
             rec = {"ep": d.name, "q": Q["q"], "level": Q["level"], "scene": Q["scene"], "season": P["season"], "diffs": diffs,
                    "pen": round(pen, 1), "ok": ok, "why": why, "used": (d.name, Q["q"]) in used}
             if ok and with_images and not rec["used"] and rec["pen"] <= 8:
@@ -181,7 +196,10 @@ def pick(n=30, season="冬", quota=(2, 3, 3, 2), per_ep=3, max_pen=8.0, seed=1, 
     if n % blocks_of or sum(quota) != blocks_of:
         raise SystemExit(f"n={n} は {blocks_of} の倍数、quota の合計は {blocks_of} にする：{quota}")
     nb = n // blocks_of
-    cand = [x for x in pool(season) if x["ok"] and not x["used"] and x["pen"] <= max_pen]
+    cand = [x for x in pool(season) if x["ok"] and (REUSE or not x["used"]) and x["pen"] <= max_pen]
+    for x in cand:
+        if x["used"]:
+            x["pen"] = round(x["pen"] + REUSE_PEN, 1)      # 総集編で足りない時だけ：使用済みの問は重く見て、最小限だけ重ねる
     log(f"候補 {len(cand)}問（冬優先={season}・目安外れの重み {max_pen} 以下・未使用）：" +
         " ".join(f"{lv}{sum(1 for x in cand if x['level'] == lv)}" for lv in LEVELS))
     for x in cand:
@@ -194,22 +212,23 @@ def pick(n=30, season="冬", quota=(2, 3, 3, 2), per_ep=3, max_pen=8.0, seed=1, 
         slots = [(b, lv) for b in range(nb) for lv, k in zip(LEVELS, quota) for _k in range(k)]
         rng.shuffle(slots)
         slots.sort(key=lambda s: {"やさしい": 0, "上級": 1, "初級": 2, "中級": 3}[s[1]])      # 少ない難易度から埋める
-        chosen, seen_lab, seen_obj, ep_n, ep_b, scenes, colors = [], set(), [], {}, set(), set(), {}
+        chosen, seen_lab, seen_obj, ep_n, ep_b, scenes, colors = [], set(), [], {}, {}, set(), {}
         ok = True
         for b, lv in slots:
             opts = [x for x in cand if x["level"] == lv and (x["ep"], x["q"]) not in {(c["ep"], c["q"]) for c in chosen}
-                    and ep_n.get(x["ep"], 0) < per_ep and (b, x["ep"]) not in ep_b and x["scene"] not in scenes
+                    and ep_n.get(x["ep"], 0) < per_ep and ep_b.get((b, x["ep"]), 0) < PER_BLOCK and x["scene"] not in scenes
                     and not (x["labels"] & seen_lab)
                     and colors.get(b, 0) + x["ncolor"] <= color_per_block
                     and not any(C._same_obj(o, s) for o in x["objs"] for s in seen_obj)]
             if not opts:
                 ok = False
+                FAILS[lv] = FAILS.get(lv, 0) + 1
                 break
-            opts.sort(key=lambda x: x["pen"] + rng.uniform(0, 3.0))
+            opts.sort(key=lambda x: x["pen"] - 4.0 * POP.get(x["ep"], 0) / (max(POP.values()) if POP else 1) + rng.uniform(0, 3.0))
             x = opts[0]
             chosen.append(dict(x, block=b))
             seen_lab |= x["labels"]; seen_obj += list(x["objs"]); ep_n[x["ep"]] = ep_n.get(x["ep"], 0) + 1
-            ep_b.add((b, x["ep"])); scenes.add(x["scene"]); colors[b] = colors.get(b, 0) + x["ncolor"]
+            ep_b[(b, x["ep"])] = ep_b.get((b, x["ep"]), 0) + 1; scenes.add(x["scene"]); colors[b] = colors.get(b, 0) + x["ncolor"]
         if not ok:
             continue
         allt = [d["type"] for x in chosen for d in x["diffs"]]
@@ -219,6 +238,7 @@ def pick(n=30, season="冬", quota=(2, 3, 3, 2), per_ep=3, max_pen=8.0, seed=1, 
         if best is None or score < best[0]:
             best = (score, chosen)
     if best is None:
+        log("行き詰まった難易度の回数", FAILS)
         raise SystemExit("条件を満たす選び方が見つからない（在庫が足りない）。--per-ep・--max-pen を変えるか、新しい絵を作る。")
     chosen = best[1]
     order = []
@@ -350,7 +370,7 @@ def build(folder, spec):
 
     season_kana = CE.SEASON_KANA[season]
     lines = {
-        "opening": [{"id": "op", "at": 0.0, "text": f"{season}の間違い探し、全{n}問。", "face": "smile", "until": 3.9},
+        "opening": [{"id": "op", "at": 0.0, "text": f"{spec.get('label', season)}の間違い探し、全{n}問。", "face": "smile", "until": 3.9},
                     {"id": "op2", "at": 3.9, "text": f"10問ごとに、やさしい問題へ戻ります。", "face": "wink", "until": 9.0}],
         "rule": [],
         "unchiku": [{"id": i_, "at": a, "text": tx, "face": f, "until": u} for i_, a, u, f, tx, _ in talk["lines"]],
@@ -388,7 +408,7 @@ def build(folder, spec):
     names = CE.ENDING_TITLES_BY[season][0]
     titles = [[f"{top}個", names[0][1]], [f"{mid2}〜{top - 1}個", names[1][1]], [f"{low}〜{mid2 - 1}個", names[2][1]], [f"0〜{low - 1}個", names[3][1]]]
     screens = {k: base[k] for k in ("owl_layout", "rule_overlay") if k in base}
-    screens.update({"opening_title": f"{season}の間違い探し　全{n}問", "opening_sub": "10問ごとに やさしい問題から",
+    screens.update({"opening_title": f"{spec.get('label', season)}の間違い探し　全{n}問", "opening_sub": "10問ごとに やさしい問題から",
                     "unchiku_header": talk["header"], "unchiku_slides": talk["slides"], "ending_titles": titles,
                     "ending_note": CE.ENDING_TITLES_BY[season][1], "ending_next": "ほかの間違い探しも どうぞ",
                     "ending_style": "2026-12-01", "cta_style": CTA.STYLE, "show_total": n})
@@ -397,9 +417,11 @@ def build(folder, spec):
     span = "約1時間" if 55 <= mins <= 65 else f"約{mins}分"
     titleA = f"【間違い探し】全{n}問 {span}｜高齢者の認知症予防"
     titleB = f"【間違い探し】{span}で認知症予防｜{season}の絵 全{n}問"
+    if spec.get("title"):                    # 総集編など：タイトルを spec で指定
+        titleA, titleB = spec["title"], spec.get("title_alt", titleB)
     plan = {
         "episode": folder.name, "season": season, "topics": [f"{season}の間違い探し"],
-        "note": f"超長尺（全{n}問・約{mins}分）。公開済みの10問の回の絵を使い回し（画像APIなし）。元：{sorted(srcs)}。scripts/long_spot.py で作成。サムネは{'yellow': '黄帯'}.get(spec.get('band'), '黒帯')・左右同じ絵。",
+        "note": f"超長尺（全{n}問・約{mins}分）。公開済みの10問の回の絵を使い回し（画像APIなし）。元：{sorted(srcs)}。scripts/long_spot.py で作成。サムネは{'黄帯' if spec.get('band') == 'yellow' else '黒帯'}・左右同じ絵。",
         "combined": {"sources": sorted(srcs), "order": order_note},
         "youtube": {"title": titleA, "description_file": "description.md", "publish_plan": "未定（CEOが決める）", "title_alt": titleB},
         "screens": screens, "timeline": timeline, "lines": lines, "readings": readings, "voice_override": vo,
