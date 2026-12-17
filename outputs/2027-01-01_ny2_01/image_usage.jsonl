@@ -25,3 +25,4 @@
 {"time": "2026-12-17T11:08:54+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 544, "output_tokens": 1120, "total_tokens": 2057}
 {"time": "2026-12-17T11:10:20+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 685, "output_tokens": 1120, "total_tokens": 2024}
 {"time": "2026-12-17T11:15:30+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 756, "output_tokens": 1120, "total_tokens": 2071}
+{"time": "2026-12-17T11:21:17+00:00", "model": "vertex:gemini-3-pro-image", "size": "1K", "prompt_tokens": 671, "output_tokens": 1120, "total_tokens": 2017}
