@@ -39,3 +39,11 @@
 {"time": "2026-12-17T23:05:55+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 745, "output_tokens": 1120, "total_tokens": 2116}
 {"time": "2026-12-17T23:10:49+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 724, "output_tokens": 1120, "total_tokens": 2153}
 {"time": "2026-12-17T23:14:46+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 731, "output_tokens": 1120, "total_tokens": 2086}
+{"time": "2026-12-18T11:22:26+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 723, "output_tokens": 1120, "total_tokens": 2093}
+{"time": "2026-12-18T11:22:57+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 748, "output_tokens": 1120, "total_tokens": 2113}
+{"time": "2026-12-18T11:23:33+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 735, "output_tokens": 1120, "total_tokens": 2118}
+{"time": "2026-12-18T11:24:07+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 730, "output_tokens": 1120, "total_tokens": 2083}
+{"time": "2026-12-18T11:25:29+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 726, "output_tokens": 1120, "total_tokens": 2066}
+{"time": "2026-12-18T11:28:07+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 767, "output_tokens": 1120, "total_tokens": 2128}
+{"time": "2026-12-18T11:30:17+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 748, "output_tokens": 1120, "total_tokens": 2140}
+{"time": "2026-12-18T11:32:39+00:00", "model": "vertex:gemini-3-pro-image", "size": "2K", "prompt_tokens": 738, "output_tokens": 1120, "total_tokens": 2131}

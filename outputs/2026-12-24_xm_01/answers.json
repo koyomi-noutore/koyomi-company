@@ -189,32 +189,32 @@
    "answers": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "ケトルのつるがない",
-     "line": "コンロの ケトルの つるが きえています。",
+     "type": "なくなる",
+     "label": "やかんのつるがない",
+     "line": "コンロの やかんの つるが きえています。",
      "box_px": [
       60,
       750,
       350,
-      1060
+      985
      ],
      "box_screen": [
       31,
       388,
       181,
-      548
+      509
      ],
      "circle_a_screen": [
       35,
       392,
       177,
-      544
+      505
      ],
      "circle_b_screen": [
       35,
       392,
       177,
-      544
+      505
      ],
      "object_w_px": 270,
      "object_picture_width_pct": 14.55,
@@ -400,39 +400,39 @@
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "はさみの向きが反対",
-     "line": "はさみの向きが、反対になりました。",
+     "type": "なくなる",
+     "label": "テープがない",
+     "line": "座卓の テープが きえています。",
      "box_px": [
-      380,
-      1340,
-      670,
-      1510
+      640,
+      1430,
+      825,
+      1565
      ],
      "box_screen": [
-      197,
-      693,
-      347,
-      781
+      331,
+      740,
+      427,
+      809
      ],
      "circle_a_screen": [
-      201,
-      697,
-      342,
-      777
+      335,
+      744,
+      423,
+      805
      ],
      "circle_b_screen": [
-      201,
-      697,
-      342,
-      777
+      335,
+      744,
+      423,
+      805
      ],
-     "object_w_px": 230,
-     "object_picture_width_pct": 12.39,
-     "object_screen_width_pct": 6.2,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "r1m",
      "made_by": "gemini",
      "note": ""
     }
@@ -459,39 +459,39 @@
    "answers": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "ポインセチアがない",
-     "line": "たなの ポインセチアが ひとつ きえています。",
+     "type": "形",
+     "label": "かばんが丸い",
+     "line": "お母さんの かばんが まるく なりました。",
      "box_px": [
-      90,
-      590,
-      310,
-      870
+      770,
+      1040,
+      915,
+      1160
      ],
      "box_screen": [
-      47,
-      305,
-      160,
-      450
+      398,
+      538,
+      473,
+      600
      ],
      "circle_a_screen": [
-      51,
-      309,
-      156,
-      446
+      402,
+      542,
+      469,
+      596
      ],
      "circle_b_screen": [
-      51,
-      309,
-      156,
-      446
+      402,
+      542,
+      469,
+      596
      ],
-     "object_w_px": 130,
-     "object_picture_width_pct": 7.0,
-     "object_screen_width_pct": 3.5,
+     "object_w_px": 85,
+     "object_picture_width_pct": 4.58,
+     "object_screen_width_pct": 2.29,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "r2m",
      "made_by": "gemini",
      "note": ""
     },
@@ -596,7 +596,7 @@
      "id": 1,
      "type": "大きさ",
      "label": "シェフの帽子が高い",
-     "line": "パンやさんの ぼうしが たかく なっています。",
+     "line": "お店の ひとの ぼうしが たかく なっています。",
      "box_px": [
       310,
       880,
@@ -632,39 +632,39 @@
     },
     {
      "id": 2,
-     "type": "消える",
+     "type": "なくなる",
      "label": "木のトレーがない",
      "line": "たなの きの トレーが きえています。",
      "box_px": [
-      420,
-      180,
-      620,
-      340
+      405,
+      175,
+      615,
+      346
      ],
      "box_screen": [
-      217,
-      93,
-      321,
-      176
+      209,
+      91,
+      318,
+      179
      ],
      "circle_a_screen": [
-      221,
-      97,
-      317,
-      172
+      214,
+      95,
+      314,
+      175
      ],
      "circle_b_screen": [
-      221,
-      97,
-      317,
-      172
+      214,
+      95,
+      314,
+      175
      ],
      "object_w_px": 180,
      "object_picture_width_pct": 9.7,
      "object_screen_width_pct": 4.85,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "r2",
      "made_by": "gemini",
      "note": ""
     },
@@ -864,7 +864,7 @@
    "answers": [
     {
      "id": 1,
-     "type": "消える",
+     "type": "なくなる",
      "label": "屋根の鬼瓦がない",
      "line": "えきの やねの おにがわらが きえています。",
      "box_px": [
@@ -945,25 +945,25 @@
      "line": "バスていの ひさしが まるく なっています。",
      "box_px": [
       1540,
-      250,
+      240,
       1856,
       520
      ],
      "box_screen": [
       797,
-      129,
+      124,
       960,
       269
      ],
      "circle_a_screen": [
       801,
-      133,
+      128,
       956,
       265
      ],
      "circle_b_screen": [
       801,
-      133,
+      128,
       956,
       265
      ],
@@ -972,7 +972,7 @@
      "object_screen_width_pct": 7.54,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3",
+     "edit_version": "3m",
      "made_by": "gemini",
      "note": ""
     }
@@ -1000,38 +1000,38 @@
     {
      "id": 1,
      "type": "大きさ",
-     "label": "ベンチのかざり箱が大きい",
-     "line": "ベンチの うえの かざりの はこが おおきく なっています。",
+     "label": "輪かざりが短い",
+     "line": "紙の わかざりが みじかく なりました。",
      "box_px": [
-      0,
-      890,
-      410,
-      1200
+      1620,
+      135,
+      1770,
+      450
      ],
      "box_screen": [
-      0,
-      460,
-      212,
-      621
+      838,
+      70,
+      916,
+      233
      ],
      "circle_a_screen": [
-      4,
-      464,
-      208,
-      617
+      842,
+      74,
+      911,
+      229
      ],
      "circle_b_screen": [
-      4,
-      464,
-      208,
-      617
+      842,
+      74,
+      911,
+      229
      ],
-     "object_w_px": 230,
-     "object_picture_width_pct": 12.39,
-     "object_screen_width_pct": 6.2,
+     "object_w_px": 75,
+     "object_picture_width_pct": 4.04,
+     "object_screen_width_pct": 2.02,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "r2",
      "made_by": "gemini",
      "note": ""
     },
@@ -1134,39 +1134,39 @@
    "answers": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "カーテンの留めひもがない",
-     "line": "ひだりの カーテンの とめひもが きえています。",
+     "type": "増える",
+     "label": "雪の結晶が増える",
+     "line": "外の 雪の結晶が ふえています。",
      "box_px": [
-      236,
-      780,
-      342,
-      890
+      1210,
+      480,
+      1400,
+      675
      ],
      "box_screen": [
-      122,
-      403,
-      177,
-      460
+      626,
+      248,
+      724,
+      349
      ],
      "circle_a_screen": [
-      126,
-      408,
-      173,
-      456
+      630,
+      252,
+      720,
+      345
      ],
      "circle_b_screen": [
-      126,
-      408,
-      173,
-      456
+      630,
+      252,
+      720,
+      345
      ],
-     "object_w_px": 106,
-     "object_picture_width_pct": 5.71,
-     "object_screen_width_pct": 2.86,
-     "in_level_range": false,
+     "object_w_px": 134,
+     "object_picture_width_pct": 7.22,
+     "object_screen_width_pct": 3.61,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "r1m",
      "made_by": "gemini",
      "note": ""
     },
@@ -1269,7 +1269,7 @@
    "answers": [
     {
      "id": 1,
-     "type": "消える",
+     "type": "なくなる",
      "label": "ベンチのうずまきがない",
      "line": "ベンチの はしの かざりが きえています。",
      "box_px": [

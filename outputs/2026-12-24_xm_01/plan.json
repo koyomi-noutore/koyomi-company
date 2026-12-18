@@ -289,22 +289,22 @@
   "q1_ans3": "つりーの、ほしが、おおきく、なりました。",
   "q1_ans0": "こたえです。",
   "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
-  "q2_ans1": "こんろの、けとるの、つるが、きえています。",
+  "q2_ans1": "こんろの、やかんの、つるが、きえています。",
   "q2_ans2": "けーきが、おおきく、なりました。",
   "q2_ans3": "いちごの、うつわが、しまもように、なりました。",
   "q2_ans0": "こたえです。",
   "q2_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
   "q3_ans1": "ひだりの、かーてんが、みどりに、なりました。",
   "q3_ans2": "でんきすたんどが、おおきく、なりました。",
-  "q3_ans3": "はさみの、むきが、はんたいに、なりました。",
+  "q3_ans3": "ざたくの、てーぷが、きえています。",
   "q3_ans0": "こたえです。",
   "q3_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
-  "q4_ans1": "たなの、ポインセチアが、ひとつ、きえています。",
+  "q4_ans1": "おかあさんの、かばんが、まるく、なりました。",
   "q4_ans2": "ぱんやの、ひよけが、あかく、なりました。",
   "q4_ans3": "みぎの、ちいさな、つりーが、おおきく、なりました。",
   "q4_ans0": "こたえです。",
   "q4_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
-  "q5_ans1": "パンやさんの、ぼうしが、たかく、なっています。",
+  "q5_ans1": "おみせの、ひとの、ぼうしが、たかく、なっています。",
   "q5_ans2": "たなの、きの、とれーが、きえています。",
   "q5_ans3": "ツリーの、たるが、あおく、なっています。",
   "q5_ans0": "こたえです。",
@@ -319,12 +319,12 @@
   "q7_ans3": "バスていの、ひさしが、まるく、なっています。",
   "q7_ans0": "こたえです。",
   "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
-  "q8_ans1": "ベンチの、はこが、おおきく、なっています。",
+  "q8_ans1": "かみの、わかざりが、みじかく、なりました。",
   "q8_ans2": "つくえの、いろがみが、ふえています。",
   "q8_ans3": "ストーブが、みずいろに、なっています。",
   "q8_ans0": "こたえです。",
   "q8_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
-  "q9_ans1": "ひだりの、カーテンの、とめひもが、きえています。",
+  "q9_ans1": "そとの、ゆきの、けっしょうが、ふえています。",
   "q9_ans2": "ちゃいろの、はちが、しろく、なっています。",
   "q9_ans3": "みぎの、ガラスの、ろうそくが、おおきく、なっています。",
   "q9_ans0": "こたえです。",
@@ -480,14 +480,14 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "ケトルのつるがない",
-     "line": "コンロの ケトルの つるが きえています。",
+     "type": "なくなる",
+     "label": "やかんのつるがない",
+     "line": "コンロの やかんの つるが きえています。",
      "box": [
       60,
       750,
       350,
-      1060
+      985
      ],
      "object_w": 270,
      "src": "2",
@@ -495,7 +495,7 @@
       68,
       758,
       342,
-      1052
+      977
      ]
     },
     {
@@ -602,26 +602,29 @@
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "はさみの向きが反対",
-     "line": "はさみの向きが、反対になりました。",
+     "type": "なくなる",
+     "label": "テープがない",
+     "line": "座卓の テープが きえています。",
      "box": [
-      380,
-      1340,
-      670,
-      1510
+      640,
+      1430,
+      825,
+      1565
      ],
-     "object_w": 230,
-     "src": "1",
+     "object_w": 150,
+     "src": "r1m",
      "circle": [
-      388,
-      1348,
-      662,
-      1502
+      648,
+      1438,
+      817,
+      1557
      ]
     }
    ],
-   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the left one of the two blue curtains (the curtain at the left of the window) becomes green (same shape, same folds); (b) the table lamp with the cream shade at the right edge becomes about 1.4 times larger (same shape, same place, standing on the floor); (c) the pair of scissors on the table is rotated to point the opposite way, handles and blades swapped (same size, same place)."
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the left one of the two blue curtains (the curtain at the left of the window) becomes green (same shape, same folds); (b) the table lamp with the cream shade at the right edge becomes about 1.4 times larger (same shape, same place, standing on the floor); (c) the pair of scissors on the table is rotated to point the opposite way, handles and blades swapped (same size, same place).",
+   "edit_prompts": {
+    "r1": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the small roll of brown adhesive tape lying on the low wooden table, just to the right of the scissors and left of the spool of twine, is removed completely together with its loose tape end; the bare wooden table surface (same grain and color) continues exactly where it was."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -640,22 +643,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "ポインセチアがない",
-     "line": "たなの ポインセチアが ひとつ きえています。",
+     "type": "形",
+     "label": "かばんが丸い",
+     "line": "お母さんの かばんが まるく なりました。",
      "box": [
-      90,
-      590,
-      310,
-      870
+      770,
+      1040,
+      915,
+      1160
      ],
-     "object_w": 130,
-     "src": "2",
+     "object_w": 85,
+     "src": "r2m",
      "circle": [
-      98,
-      598,
-      302,
-      862
+      778,
+      1048,
+      907,
+      1152
      ]
     },
     {
@@ -701,7 +704,9 @@
    ],
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the glowing lantern hanging from the wooden bracket on the left wall (above the flower shelves) is removed completely, the bracket stays and the wall behind is plain; (b) the small teal-green awning over the small shop door on the right side of the street becomes red (same shape); (c) the small decorated Christmas tree in the wooden barrel at the right edge near the bicycle becomes about 1.4 times larger (same barrel position, same style).",
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. In the shop window at the far left, the single red poinsettia flower pot on the upper shelf (the potted plant with red leaves at the left end of the second shelf) is removed completely, leaving the bare shelf with no ghost outline; the other plants stay."
+    "2": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. In the shop window at the far left, the single red poinsettia flower pot on the upper shelf (the potted plant with red leaves at the left end of the second shelf) is removed completely, leaving the bare shelf with no ghost outline; the other plants stay.",
+    "r1": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: in the top string of round glowing light bulbs hanging across the evening sky, the fourth bulb from the left (the one at the lowest part of the sag, about 56% across and 9% down from the top edge) is removed completely, with its glow and socket; only the thin black wire continues through the plain blue evening sky. All the other bulbs stay exactly as they are.",
+    "r2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the brown rectangular handbag carried on the arm of the woman in the beige coat (at the left, next to the little girl in the green coat) becomes a round, drum-shaped brown handbag with a rounded body, same brown color, same size and the same place on her arm; the woman, her coat and the girl stay exactly the same."
    }
   },
   {
@@ -723,7 +728,7 @@
      "id": 1,
      "type": "大きさ",
      "label": "シェフの帽子が高い",
-     "line": "パンやさんの ぼうしが たかく なっています。",
+     "line": "お店の ひとの ぼうしが たかく なっています。",
      "box": [
       310,
       880,
@@ -741,22 +746,22 @@
     },
     {
      "id": 2,
-     "type": "消える",
+     "type": "なくなる",
      "label": "木のトレーがない",
      "line": "たなの きの トレーが きえています。",
      "box": [
-      420,
-      180,
-      620,
-      340
+      405,
+      175,
+      615,
+      346
      ],
      "object_w": 180,
-     "src": "3",
+     "src": "r2",
      "circle": [
-      428,
-      188,
-      612,
-      332
+      413,
+      183,
+      607,
+      338
      ]
     },
     {
@@ -783,7 +788,9 @@
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) in the glass display case at the left, on the top shelf, the whole round strawberry cake in the middle (the one with the golden doily) is removed, leaving the empty plate stand with its doily; (b) the green Christmas wreath hanging on the glass door becomes about 0.7 times smaller (same shape, still hanging from the same top point); (c) the wooden barrel that holds the Christmas tree at the right becomes painted blue (same shape, the tree stays the same).",
    "edit_prompts": {
     "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. Every change must be clearly visible. Changes: (a) the tall white chef's hat of the young baker at the left becomes about 1.35 times taller and larger (same shape, same head, same place); (b) the green Christmas wreath hanging on the glass door is removed completely, leaving the plain glass door and the hanging string removed too, with no ghost outline.",
-    "3": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. On the upper shelf of the bakery's back wall at the left, the stack of flat wooden baking trays (the pile of three flat light-wood trays at the left of the large leaning wooden board) is removed completely, leaving the bare shelf board with no ghost outline; the large wooden board and everything else stay."
+    "3": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. On the upper shelf of the bakery's back wall at the left, the stack of flat wooden baking trays (the pile of three flat light-wood trays at the left of the large leaning wooden board) is removed completely, leaving the bare shelf board with no ghost outline; the large wooden board and everything else stay.",
+    "r1": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the stack of flat wooden trays on the upper wall shelf, to the left of the large upright wooden tray with a handle, is removed completely; the plain cream wall behind it and the shelf board below continue naturally with exactly the same color, paper texture and mottling as the wall around them, with no lighter patch and no outline left.",
+    "r2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the stack of flat wooden trays on the upper wall shelf, to the left of the large upright wooden tray with a handle, is removed completely. In its place show only the wall behind it: a dim, shadowed warm brown plaster wall with soft cloudy mottling, exactly as dark and as textured as the wall just left of and above the stack (not lighter, not clean, not smooth), with the same thin vertical dark line continuing down to the shelf board. The shelf board below stays unchanged."
    }
   },
   {
@@ -881,7 +888,7 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
+     "type": "なくなる",
      "label": "屋根の鬼瓦がない",
      "line": "えきの やねの おにがわらが きえています。",
      "box": [
@@ -926,15 +933,15 @@
      "line": "バスていの ひさしが まるく なっています。",
      "box": [
       1540,
-      250,
+      240,
       1856,
       520
      ],
      "object_w": 280,
-     "src": "3",
+     "src": "3m",
      "circle": [
       1548,
-      258,
+      248,
       1848,
       512
      ]
@@ -964,21 +971,21 @@
     {
      "id": 1,
      "type": "大きさ",
-     "label": "ベンチのかざり箱が大きい",
-     "line": "ベンチの はこが おおきく なっています。",
+     "label": "輪かざりが短い",
+     "line": "紙の わかざりが みじかく なりました。",
      "box": [
-      0,
-      890,
-      410,
-      1200
+      1620,
+      135,
+      1770,
+      450
      ],
-     "object_w": 230,
-     "src": "2",
+     "object_w": 75,
+     "src": "r2",
      "circle": [
-      8,
-      898,
-      402,
-      1192
+      1628,
+      143,
+      1762,
+      442
      ]
     },
     {
@@ -1024,7 +1031,9 @@
    ],
    "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the open wooden crate full of Christmas ornament balls on the low bench at the left edge disappears completely, leaving the empty bench; (b) on the long craft table, the stack of colored paper sheets (maroon, teal, yellow) gets a fourth sheet in dark blue peeking out under them, so there are two more sheets visible than before (same table, same pencils); (c) the white kerosene heater at the right becomes light blue (same shape, the orange flame window stays).",
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. The open wooden crate full of Christmas ornament balls on the low wooden bench at the left edge becomes about 1.4 times larger (same shape, same balls inside, same place on the bench, growing a little toward the right and back)."
+    "2": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. The open wooden crate full of Christmas ornament balls on the low wooden bench at the left edge becomes about 1.4 times larger (same shape, same balls inside, same place on the bench, growing a little toward the right and back).",
+    "r1": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the vertical paper-ring chain hanging from a hook at the upper right of the room (right of the hanging pot of brushes, above the stack of folding chairs) becomes about half as long: only its upper half still hangs from the hook and the lower rings are removed completely, the plain cream wall continuing behind.",
+    "r2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: the vertical paper-ring chain hanging from a hook at the upper right of the room (right of the hanging pot of brushes, above the stack of folding chairs) becomes much shorter: only its top three rings (yellow, blue, red) still hang from the string, and all the lower rings are removed completely, the plain cream wall continuing behind. The upper three rings keep their size and colors."
    }
   },
   {
@@ -1044,23 +1053,24 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "カーテンの留めひもがない",
-     "line": "ひだりの カーテンの とめひもが きえています。",
+     "type": "増える",
+     "label": "雪の結晶が増える",
+     "line": "外の 雪の結晶が ふえています。",
      "box": [
-      236,
-      780,
-      342,
-      890
+      1210,
+      480,
+      1400,
+      675
      ],
-     "object_w": 106,
-     "src": "2",
+     "object_w": 134,
+     "src": "r1m",
      "circle": [
-      244,
-      788,
-      334,
-      882
-     ]
+      1218,
+      488,
+      1392,
+      667
+     ],
+     "context": "夜の窓の外の空に、ほかの雪と同じように降っている雪の結晶"
     },
     {
      "id": 2,
@@ -1107,7 +1117,8 @@
    "edit_prompts": {
     "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the small cream cloth tie-band holding back the LEFT curtain (at the woman's head height, left of her hair) is removed completely, so the curtain simply hangs open there with no band; (b) the SECOND glass jar candle from the left on the window sill (the jar standing just right of the first, higher jar) has its candle wax cup and flame turned red (a red tea light with a red-orange flame; the glass jar stays); the other jars stay unchanged; (c) the cream cloth tie-band holding back the RIGHT curtain (at the right edge of the picture) becomes about twice as thick and wide (same place, same color).",
     "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. Every change must be clearly visible. Changes: (a) the small terracotta clay flower pot holding the red poinsettia on the window sill becomes painted white (same shape, the plant stays); (b) the glass vase with the holly branch at the right becomes about 1.4 times taller and larger (same shape, same place on the sill).",
-    "4": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. The small glass jar candle standing at the right end of the window sill (just right of the pinecone wreath, below the holly vase) becomes about 1.5 times larger (same jar, same lit tea light, same place on the sill, growing a little toward the viewer)."
+    "4": "Edit this illustration and make exactly this change and nothing else. Keep the same outlines, colors and style. Do not move or alter any other object. The small glass jar candle standing at the right end of the window sill (just right of the pinecone wreath, below the holly vase) becomes about 1.5 times larger (same jar, same lit tea light, same place on the sill, growing a little toward the viewer).",
+    "r1": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. Change: add one more white six-pointed snowflake, same style and size as the other large snowflakes outside the window, in the dark blue night sky of the left window pane at about 53% across and 22% down from the top of the picture, clear of the other snowflakes."
    }
   },
   {
@@ -1127,7 +1138,7 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
+     "type": "なくなる",
      "label": "ベンチのうずまきがない",
      "line": "ベンチの はしの かざりが きえています。",
      "box": [
