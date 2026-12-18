@@ -282,12 +282,66 @@
   "q1_ans2": "たなの、たいこの、どうが、あおく、なりました。",
   "op": "クリスマスの、まちがいさがし。",
   "op2": "だんだん、むずかしく、なります。",
-  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
   "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
   "cta1": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。まいあさ、あたらしいもんだいがとどきます。",
   "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
   "e3": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。",
-  "e4": "つぎのもんだいは、がめんのひだりから。ぜんぶまとめてみるなら、みぎからどうぞ。"
+  "e4": "つぎのもんだいは、がめんのひだりから。ぜんぶまとめてみるなら、みぎからどうぞ。",
+  "q2_ans1": "かべの、りーすが、おおきく なりました。",
+  "q2_ans2": "そふぁの、あかい くっしょんが、なくなりました。",
+  "q2_ans3": "おもちゃの、れーるが、いっかしょ、きれています。",
+  "q3_ans1": "かべの かざりの、ほしが、ひとつ、なくなりました。",
+  "q3_ans2": "てーぶるの、かっぷが、あおく なりました。",
+  "q3_ans3": "てーぶるの、かびんが、おおきく なりました。",
+  "q4_ans1": "てんじょうの、らんぷが、おおきく なりました。",
+  "q4_ans2": "かみぶくろが、ほそながく なりました。",
+  "q4_ans3": "こーとかけの、こーとが、なくなりました。",
+  "q5_ans1": "おにわの、もんが、みどりに なりました。",
+  "q5_ans2": "まきの うえの、しーとが、なくなりました。",
+  "q5_ans3": "おじいさんの、ぼうしが、たかく なりました。",
+  "q6_ans1": "たなの、どなべの、ふたが、なくなりました。",
+  "q6_ans2": "おばあさんの もつ、びんせんが、ぴんくに なりました。",
+  "q6_ans3": "おにわの、ちょうずばちが、おおきく なりました。",
+  "q7_ans1": "たなの うえの、けーきが、なくなりました。",
+  "q7_ans2": "てーぶるの、ぽいんせちあが、しろく なりました。",
+  "q7_ans3": "かべの、がくぶちが、おおきく なりました。",
+  "q8_ans1": "まどべの、はーぶが、おおきく なりました。",
+  "q8_ans2": "こんろの、おなべが、なくなりました。",
+  "q8_ans3": "かべぎわの、まないたに、しまもようが、つきました。",
+  "q9_ans1": "ゆきの けっしょうが、ひとつ、なくなりました。",
+  "q9_ans2": "おおきな、ぽっとが、きんいろに なりました。",
+  "q9_ans3": "おさらの、くっきーが、へりました。",
+  "q10_ans1": "となかいの ぼうしの、つのが、なくなりました。",
+  "q10_ans2": "たなに、おわんが、ひとつ、ふえました。",
+  "q10_ans3": "ぴあのの うえの、しょくぶつが、おおきく なりました。",
+  "q2_card": "2問目、やさしい。おもちゃで、あそぶ、いまです。",
+  "q2_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q2_ans0": "こたえです。",
+  "q3_card": "3問目、しょきゅう。かぞくで、けーきの、しょくたくです。",
+  "q3_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q3_ans0": "こたえです。",
+  "q4_card": "4問目、しょきゅう。おじいさんと、おばあさんの、げんかんです。",
+  "q4_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q4_ans0": "こたえです。",
+  "q5_card": "5問目、しょきゅう。くりすますの、あさの、ゆきかきです。",
+  "q5_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q5_ans0": "こたえです。",
+  "q6_card": "6問目、ふつう。かーどを、よむ、えんがわです。",
+  "q6_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q6_ans0": "こたえです。",
+  "q7_card": "7問目、ふつう。きっさてんの、くりすます らんちです。",
+  "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q7_ans0": "こたえです。",
+  "q8_card": "8問目、ふつう。かたづけの、だいどころです。",
+  "q8_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q8_ans0": "こたえです。",
+  "q9_card": "9問目、じょうきゅう。こうみんかんの、くりすますかいです。",
+  "q9_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q9_ans0": "こたえです。",
+  "q10_card": "10問目、じょうきゅう。ようちえんの、はっぴょうかいです。",
+  "q10_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q10_ans0": "こたえです。"
  },
  "voice": {
   "provider": "fish",
@@ -396,6 +450,547 @@
       497,
       1497
      ]
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 2,
+   "scene": "おもちゃで遊ぶ居間",
+   "level": "やさしい",
+   "prompt": "Scene: a Japanese living room on Christmas afternoon. An elderly grandfather in a gray cardigan kneels on a carpet and builds a wooden toy railway with a boy about five in a green sweater. On the carpet: a toy wooden train with three cars, a toy robot, a basket of colorful blocks. Behind them a sofa with three cushions, a low table with a teapot and two cups, a floor lamp with a cream shade, a potted plant on a stand, curtains at a window showing a snowy yard, and a small green wreath on the wall. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "リースが大きい",
+     "line": "壁の、リースが、大きくなりました。",
+     "box": [
+      1440,
+      106,
+      1800,
+      470
+     ],
+     "object_w": 234,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "クッションがない",
+     "line": "ソファの、赤いクッションが、なくなりました。",
+     "box": [
+      120,
+      776,
+      380,
+      1040
+     ],
+     "object_w": 248,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "レールの一部がない",
+     "line": "おもちゃの、レールが、一か所、切れています。",
+     "box": [
+      1360,
+      1540,
+      1650,
+      1772
+     ],
+     "object_w": 240,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 3,
+   "scene": "家族でケーキの食卓",
+   "level": "初級",
+   "prompt": "Scene: a family dining table on Christmas afternoon. An elderly grandmother in a lilac cardigan cuts a round strawberry shortcake with a knife; a girl about eight in a yellow sweater and a boy about five hold small plates and forks; the father pours tea. On the table: the cake on a stand, a teapot, cups, a fruit bowl with apples, a glass vase with white flowers, small plates. Behind them a sideboard with a clock-free wall, a window with curtains, a paper garland of stars hung on the wall from two hooks. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "ガーランドの星がない",
+     "line": "壁の飾りの、星が、1つ、なくなりました。",
+     "box": [
+      486,
+      300,
+      622,
+      448
+     ],
+     "object_w": 100,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "カップが青",
+     "line": "テーブルの、カップが、青くなりました。",
+     "box": [
+      1100,
+      1640,
+      1280,
+      1774
+     ],
+     "object_w": 160,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "花瓶が大きい",
+     "line": "テーブルの、花瓶が、大きくなりました。",
+     "box": [
+      1520,
+      1110,
+      1856,
+      1690
+     ],
+     "object_w": 220,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 4,
+   "scene": "祖父母の家の玄関",
+   "level": "初級",
+   "prompt": "Scene: the entrance hall (genkan) of a Japanese grandparents' house on Christmas afternoon. An elderly grandmother in an apron slides open the door to greet a father carrying a large wrapped present and a paper shopping bag, with a little girl in a red coat holding his hand. In the genkan: a wooden shoe rack with shoes, an umbrella stand with two umbrellas, slippers lined at the step, a coat rack with a gray coat and a scarf, a small pot of camellia, a lantern-style lamp, snow outside. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "ランプが大きい",
+     "line": "天井の、ランプが、大きくなりました。",
+     "box": [
+      40,
+      108,
+      420,
+      560
+     ],
+     "object_w": 190,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "紙袋が細長い",
+     "line": "紙袋が、細長くなりました。",
+     "box": [
+      1096,
+      924,
+      1310,
+      1256
+     ],
+     "object_w": 170,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "コートがない",
+     "line": "コート掛けの、コートが、なくなりました。",
+     "box": [
+      1630,
+      450,
+      1856,
+      1300
+     ],
+     "object_w": 150,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 5,
+   "scene": "クリスマスの朝の雪かき",
+   "level": "初級",
+   "prompt": "Scene: a snowy front yard of a Japanese house on Christmas morning. An elderly grandfather in a padded jacket and wool hat shovels snow beside the path; a girl about seven in a blue coat pulls a small wooden sled with a bucket on it. A small wreath hangs on the front door, a mailbox at the gate, a bicycle parked under the eaves, a stack of firewood, shrubs with snow on them, a stone lantern covered with snow. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "門が緑",
+     "line": "お庭の、門が、緑になりました。",
+     "box": [
+      0,
+      570,
+      190,
+      1720
+     ],
+     "object_w": 190,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "薪のシートがない",
+     "line": "薪の上の、シートが、なくなりました。",
+     "box": [
+      1510,
+      720,
+      1856,
+      860
+     ],
+     "object_w": 170,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "帽子が高い",
+     "line": "おじいさんの、帽子が、高くなりました。",
+     "box": [
+      650,
+      640,
+      910,
+      890
+     ],
+     "object_w": 220,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 6,
+   "scene": "カードを読む縁側",
+   "level": "中級",
+   "prompt": "Scene: a sunny engawa (wooden veranda) of a Japanese house on Christmas afternoon. An elderly grandmother in a quilted vest sits on a cushion reading a plain blank greeting card, with a few more blank cards and a small basket on the wooden floor beside her. A tea tray with a teapot and two cups, a hibachi-style brazier, a potted plant, paper sliding shoji doors, a hanging bamboo blind rolled up, and a snowy garden with a persimmon tree and a stone basin visible beyond. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "ふたがない",
+     "line": "棚の、土なべの、ふたが、なくなりました。",
+     "box": [
+      540,
+      580,
+      710,
+      700
+     ],
+     "object_w": 150,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "便せんがピンク",
+     "line": "おばあさんの持つ、便せんが、ピンクになりました。",
+     "box": [
+      840,
+      1100,
+      1120,
+      1330
+     ],
+     "object_w": 250,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "手水鉢が大きい",
+     "line": "お庭の、手水鉢が、大きくなりました。",
+     "box": [
+      1310,
+      980,
+      1856,
+      1330
+     ],
+     "object_w": 320,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 7,
+   "scene": "喫茶店のクリスマスランチ",
+   "level": "中級",
+   "prompt": "Scene: a cozy Japanese coffee shop at Christmas lunchtime. An elderly couple sit at a window table eating omelet rice and salad; a waitress in an apron carries a tray with a pot of coffee; behind the wooden counter the owner uses a siphon coffee maker. On the counter: cups on a rack, a cake stand with a cake, a coffee grinder, a small potted poinsettia. On the wall: a small green wreath, framed plain pictures with no writing, pendant lamps. A coat stand with coats by the door. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "ケーキがない",
+     "line": "棚の上の、ケーキが、なくなりました。",
+     "box": [
+      510,
+      360,
+      750,
+      560
+     ],
+     "object_w": 200,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ポインセチアが白",
+     "line": "テーブルの、ポインセチアが、白くなりました。",
+     "box": [
+      1190,
+      900,
+      1400,
+      1220
+     ],
+     "object_w": 180,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "額縁が大きい",
+     "line": "壁の、額縁が、大きくなりました。",
+     "box": [
+      1250,
+      290,
+      1410,
+      570
+     ],
+     "object_w": 130,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 8,
+   "scene": "パーティーの後片付けの台所",
+   "level": "中級",
+   "prompt": "Scene: a Japanese kitchen after a Christmas party. An elderly grandmother in an apron washes dishes at the sink while her daughter dries plates with a cloth. Dish rack with plates, a big roasting pan, pots on the stove, a kettle, a cutting board with a knife, jars on a shelf, a towel hanging from a rail, a window with snow outside, a tray of leftover bread, a green wreath on the window frame. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "ハーブが大きい",
+     "line": "窓辺の、ハーブが、大きくなりました。",
+     "box": [
+      170,
+      660,
+      410,
+      910
+     ],
+     "object_w": 170,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "鍋がない",
+     "line": "コンロの、お鍋が、なくなりました。",
+     "box": [
+      1420,
+      800,
+      1680,
+      1030
+     ],
+     "object_w": 234,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "まな板にしま模様",
+     "line": "壁際の、まな板に、しま模様が、つきました。",
+     "box": [
+      760,
+      720,
+      960,
+      960
+     ],
+     "object_w": 100,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 9,
+   "scene": "公民館のクリスマス会",
+   "level": "上級",
+   "prompt": "Scene: a community center hall at a Christmas party for elderly people on Christmas afternoon. About a dozen elderly people sit at long tables with paper cups of tea and plates of cookies; a volunteer in a red Santa hat serves tea; at one side an elderly man plays an electronic keyboard; a paper chain garland and paper snowflakes hang from the ceiling by threads; a small decorated tree stands in the corner; a tea urn and a table of sweets; folding chairs, a window with snow outside. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "雪の結晶がない",
+     "line": "雪の結晶が、1つ、なくなりました。",
+     "box": [
+      1620,
+      296,
+      1760,
+      444
+     ],
+     "object_w": 115,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "ポットが金色",
+     "line": "大きな、ポットが、金色になりました。",
+     "box": [
+      70,
+      590,
+      250,
+      860
+     ],
+     "object_w": 130,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "数",
+     "label": "クッキーが減る",
+     "line": "お皿の、クッキーが、減りました。",
+     "box": [
+      1070,
+      1144,
+      1230,
+      1250
+     ],
+     "object_w": 140,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 10,
+   "scene": "幼稚園のクリスマス発表会",
+   "level": "上級",
+   "prompt": "Scene: a kindergarten Christmas performance on a small stage on Christmas morning. A group of children in reindeer headbands and bell necklaces sing on the stage; a teacher plays an upright piano at the side; the stage has a painted backdrop of snowy hills with paper stars hung from the ceiling by thread; in the front rows, grandparents and parents sit on folding chairs, one grandfather holding a video camera, one grandmother clapping; wooden stage steps, curtains tied at the sides. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "角がない",
+     "line": "トナカイの帽子の、角が、なくなりました。",
+     "box": [
+      510,
+      490,
+      670,
+      660
+     ],
+     "object_w": 120,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "増える",
+     "label": "お椀が増える",
+     "line": "棚に、お椀が、1つ、増えました。",
+     "box": [
+      1520,
+      1000,
+      1760,
+      1240
+     ],
+     "object_w": 110,
+     "src": "swap",
+     "context": "棚の白いお椀のとなり"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "植物が大きい",
+     "line": "ピアノの上の、植物が、大きくなりました。",
+     "box": [
+      1170,
+      510,
+      1320,
+      660
+     ],
+     "object_w": 130,
+     "src": "swap"
     }
    ]
   }

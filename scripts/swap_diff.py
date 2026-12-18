@@ -100,7 +100,7 @@ def main(argv):
         else:
             from gemini_image import generate
             import time, urllib.error
-            for k in range(8):      # Vertex は1分あたりの回数に上限がある（429）。待って取り直す
+            for k in range(40):      # Vertex は1分あたりの回数に上限がある（429）。待って取り直す（ほかの作業と重なると長く続く）
                 try:
                     import picture_natural_check as _NC   # 2026-11-29：物を並べる・白い背景などの指示は使わない
                     _b = _NC.prompt_problems(sw["prompt"], f"第{q}問 違い{did} の差し替え")
@@ -109,10 +109,10 @@ def main(argv):
                     ed = generate(sw["prompt"] + KEEP, images=[crop], aspect="1:1", size="1K").resize(crop.size, Image.LANCZOS)
                     break
                 except urllib.error.HTTPError as e:
-                    if e.code not in (429, 503) or k == 7:
+                    if e.code not in (429, 503) or k == 39:
                         raise
-                    print(f"[swap] {e.code}。{30 * (k + 1)}秒待つ", flush=True)
-                    time.sleep(30 * (k + 1))
+                    print(f"[swap] {e.code}。{min(30 * (k + 1), 120)}秒待つ", flush=True)
+                    time.sleep(min(30 * (k + 1), 120))
             patch.parent.mkdir(exist_ok=True)
             ed.save(patch)
             (ep / "edits" / f"q{q}_d{did}_swap.json").write_text(json.dumps({"crop": cb, "prompt": sw["prompt"], "box": sw["box"]}, ensure_ascii=False), encoding="utf-8")
@@ -166,6 +166,8 @@ def main(argv):
         n, mx = outside_diff(a, b, [x["box"] for x in PQ["diffs"]])
         AQ["outside_box_pixels_diff_gt15"], AQ["outside_box_max_distance_px"] = n, round(mx, 1)
         print(f"第{q}問 違い{did}：{old['label']} → {sw['label']}（範囲外の差 {n}画素・最大{mx:.1f}px）")
+        plan_p.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")   # 途中で止まっても進んだ分は残す
+        ans_p.write_text(json.dumps(ans, ensure_ascii=False, indent=1), encoding="utf-8")
     plan_p.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     ans_p.write_text(json.dumps(ans, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"画像の呼び出し：{calls}回")
