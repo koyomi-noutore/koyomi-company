@@ -283,7 +283,57 @@
   "q7_card": "7問目、ふつう。よるの、こうえんの、いるみねーしょんです。",
   "q8_card": "8問目、ふつう。おもちゃやの、みせさきです。",
   "q9_card": "9問目、じょうきゅう。ゆきだるまに、まふらーを、まく、にわです。",
-  "q10_card": "10問目、じょうきゅう。よるの、ばすていです。"
+  "q10_card": "10問目、じょうきゅう。よるの、ばすていです。",
+  "q1_ans1": "さんたの、べるとが、ちゃいろく、なりました。",
+  "q1_ans2": "たんすの、うえの、ふくが、いちまい、ふえています。",
+  "q1_ans3": "べっどの、ふくろが、おおきく、なりました。",
+  "q2_ans1": "べっどの、まくらが、ふたつに、なりました。",
+  "q2_ans2": "べっどの、きるとが、しまもように、なりました。",
+  "q2_ans3": "まどの、くもが、おおきく、なりました。",
+  "q3_ans1": "かべの、りーすの、りぼんが、あおく、なりました。",
+  "q3_ans2": "きのみの、こざらが、しかく、なりました。",
+  "q3_ans3": "かべの、はんまーが、きえています。",
+  "q4_ans1": "にかいの、あまどが、みどりに、なりました。",
+  "q4_ans2": "がいとうの、ひかりが、おおきく、なりました。",
+  "q4_ans3": "おんなのこの、ぼうしの、ぽんぽんが、きえています。",
+  "q5_ans1": "ゆうびんやさんの、ばいくが、あおく、なりました。",
+  "q5_ans2": "かべの、いんたーほんが、おおきく、なりました。",
+  "q5_ans3": "いしどうろうの、かさが、まるく、なりました。",
+  "q6_ans1": "たなの、みるくぴっちゃーが、きえています。",
+  "q6_ans2": "めんぼうが、しまもように、なりました。",
+  "q6_ans3": "ふらいぱんが、おおきく、なりました。",
+  "q7_ans1": "べびーかーが、あかく、なりました。",
+  "q7_ans2": "みちに、はとが、いちわ、ふえています。",
+  "q7_ans3": "みずのみばの、じゃぐちが、きえています。",
+  "q8_ans1": "ふうせんが、ひとつ、ふえています。",
+  "q8_ans2": "おとこのひとの、こーとが、ちゃいろく、なりました。",
+  "q8_ans3": "まるいすが、おおきく、なりました。",
+  "q9_ans1": "へいの、うえに、すずめが、いちわ、ふえています。",
+  "q9_ans2": "ゆきだるまの、ぼたんが、しかく、なりました。",
+  "q9_ans3": "まどべの、てーぶるの、かっぷが、おおきく、なりました。",
+  "q10_ans1": "つりーの、しろい、かざりの、たまが、あかく、なりました。",
+  "q10_ans2": "へいの、かざりあなが、おおきく、なりました。",
+  "q10_ans3": "ゆきの、あしあとが、ふえています。",
+  "q1_ans0": "こたえです。",
+  "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q2_ans0": "こたえです。",
+  "q2_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q3_ans0": "こたえです。",
+  "q3_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q4_ans0": "こたえです。",
+  "q4_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q5_ans0": "こたえです。",
+  "q5_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q6_ans0": "こたえです。",
+  "q6_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q7_ans0": "こたえです。",
+  "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q8_ans0": "こたえです。",
+  "q8_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q9_ans0": "こたえです。",
+  "q9_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q10_ans0": "こたえです。",
+  "q10_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。"
  },
  "voice": {
   "provider": "fish",
@@ -341,22 +391,69 @@
     {
      "id": 1,
      "type": "色",
-     "label": "（未定1-1）",
-     "line": ""
+     "label": "ベルトが茶色",
+     "line": "サンタのベルトがちゃいろくなりました。",
+     "box": [
+      560,
+      1130,
+      1090,
+      1320
+     ],
+     "circle": [
+      568,
+      1138,
+      1082,
+      1312
+     ],
+     "src": "1m",
+     "object_w": 480
     },
     {
      "id": 2,
-     "type": "消える",
-     "label": "（未定1-2）",
-     "line": ""
+     "type": "増える",
+     "label": "たたんだ服が増える",
+     "line": "たんすの上の服が一枚ふえています。",
+     "box": [
+      1700,
+      780,
+      1856,
+      935
+     ],
+     "circle": [
+      1708,
+      788,
+      1848,
+      927
+     ],
+     "src": "2m",
+     "object_w": 150,
+     "context": "たんすの上にかさねてある、たたんだ服"
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "（未定1-3）",
-     "line": ""
+     "label": "ふくろが大きい",
+     "line": "ベッドのふくろが大きくなりました。",
+     "box": [
+      1420,
+      1130,
+      1856,
+      1774
+     ],
+     "circle": [
+      1428,
+      1138,
+      1848,
+      1766
+     ],
+     "src": "1m",
+     "object_w": 400
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the wide black leather belt around the grandfather's red Santa jacket becomes dark brown leather (same buckle, same shape); (b) the small standing mirror in a wooden frame on top of the chest of drawers at the right side (next to the table lamp and the blue bowl) is removed completely, and the chest top and the wall continue naturally; (c) the white sack of gift boxes lying on the bed at the lower right becomes about 1.5 times larger (same place, bigger sack and gifts).",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) add one more neatly folded garment, a green folded sweater, on top of the stack of folded clothes (grey, blue and red) at the right end of the chest of drawers, so the stack has four layers; do not change anything else on the chest."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -375,23 +472,70 @@
    "diffs": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "（未定2-1）",
-     "line": ""
+     "type": "数",
+     "label": "まくらが二つ",
+     "line": "ベッドのまくらが二つになりました。",
+     "box": [
+      1180,
+      840,
+      1700,
+      1250
+     ],
+     "circle": [
+      1188,
+      848,
+      1692,
+      1242
+     ],
+     "src": "2m",
+     "object_w": 500
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "（未定2-2）",
-     "line": ""
+     "type": "模様",
+     "label": "キルトがしま",
+     "line": "ベッドのキルトがしまもようになりました。",
+     "box": [
+      300,
+      1000,
+      994,
+      1500
+     ],
+     "circle": [
+      308,
+      1008,
+      986,
+      1492
+     ],
+     "src": "2m",
+     "object_w": 500
     },
     {
      "id": 3,
-     "type": "模様",
-     "label": "（未定2-3）",
-     "line": ""
+     "type": "大きさ",
+     "label": "窓の雲が大きい",
+     "line": "窓の雲が大きくなりました。",
+     "box": [
+      244,
+      170,
+      572,
+      400
+     ],
+     "circle": [
+      252,
+      178,
+      564,
+      392
+     ],
+     "src": "3m",
+     "object_w": 300
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the large red knitted Christmas stocking held by the grandmother is turned to face the other direction (mirror-flipped: the toe points to the right instead of the left, same size and pattern); (b) a second white pillow is added on the bed, beside the existing pillow, resting naturally against the headboard; (c) the patchwork quilt on the bed gets bold horizontal stripes instead of patches (same shape, same fold).",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) a second white pillow is added on the bed, beside the existing pillow, resting naturally against the headboard; (b) the patchwork quilt on the bed becomes plain with bold horizontal stripes in the same cream, beige and light orange tones as the original (no green, no red); (c) the small wooden toy steam locomotive on the rug at the lower left becomes about 1.5 times larger, with the carriages unchanged.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the white cloud at the left half of the window sky (above the left roof, in the left window pane) becomes about 1.8 times larger and wider, still a soft white cloud in the night sky."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -410,23 +554,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "位置",
-     "label": "（未定3-1）",
-     "line": ""
+     "type": "色",
+     "label": "リボンが青",
+     "line": "かべのリースのリボンが青くなりました。",
+     "box": [
+      110,
+      700,
+      310,
+      960
+     ],
+     "circle": [
+      118,
+      708,
+      302,
+      952
+     ],
+     "src": "1m",
+     "object_w": 130
     },
     {
      "id": 2,
      "type": "形",
-     "label": "（未定3-2）",
-     "line": ""
+     "label": "小皿が四角い",
+     "line": "木の実の小皿が四角くなりました。",
+     "box": [
+      1120,
+      1400,
+      1340,
+      1560
+     ],
+     "circle": [
+      1128,
+      1408,
+      1332,
+      1552
+     ],
+     "src": "1m",
+     "object_w": 100
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "（未定3-3）",
-     "line": ""
+     "type": "なくなる",
+     "label": "ハンマーがない",
+     "line": "かべのハンマーがきえています。",
+     "box": [
+      750,
+      420,
+      900,
+      720
+     ],
+     "circle": [
+      758,
+      428,
+      892,
+      712
+     ],
+     "src": "1m",
+     "object_w": 60
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the red ribbon bow on the wall wreath at the left becomes blue; (b) the small round white dish of red berries on the table, right of the wreath being made, becomes a square white dish (same size, same berries); (c) the wooden hammer hanging on the wall in the middle (between the shelves with tools and the window) is removed completely, and the wall continues."
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -445,23 +632,69 @@
    "diffs": [
     {
      "id": 1,
-     "type": "増える",
-     "label": "（未定4-1）",
-     "line": ""
+     "type": "色",
+     "label": "雨戸が緑",
+     "line": "二階の雨戸が緑になりました。",
+     "box": [
+      1460,
+      170,
+      1625,
+      585
+     ],
+     "circle": [
+      1468,
+      178,
+      1617,
+      577
+     ],
+     "src": "1m",
+     "object_w": 140
     },
     {
      "id": 2,
      "type": "大きさ",
-     "label": "（未定4-2）",
-     "line": ""
+     "label": "街灯の光が大きい",
+     "line": "街灯の光が大きくなりました。",
+     "box": [
+      380,
+      200,
+      730,
+      610
+     ],
+     "circle": [
+      388,
+      208,
+      722,
+      602
+     ],
+     "src": "1m",
+     "object_w": 300
     },
     {
      "id": 3,
-     "type": "消える",
-     "label": "（未定4-3）",
-     "line": ""
+     "type": "なくなる",
+     "label": "帽子のぽんぽんがない",
+     "line": "女の子の帽子のぽんぽんがきえています。",
+     "box": [
+      570,
+      1360,
+      690,
+      1460
+     ],
+     "circle": [
+      578,
+      1368,
+      682,
+      1452
+     ],
+     "src": "2m",
+     "object_w": 60
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the dark brown wooden shutter doors on the upper right house (beside the lit windows) become dark green; (b) the glowing moon behind the street lamp at the upper left becomes about 1.6 times larger; (c) the thin overhead power line running from the top of the utility pole across the sky to the right is removed completely, and the night sky continues.",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the small round pom-pom on top of the girl's green knitted hat is removed completely (the hat top is a plain smooth knit dome), and the background behind it continues naturally."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -480,23 +713,69 @@
    "diffs": [
     {
      "id": 1,
-     "type": "数",
-     "label": "（未定5-1）",
-     "line": ""
+     "type": "色",
+     "label": "バイクが青",
+     "line": "郵便屋さんのバイクが青くなりました。",
+     "box": [
+      950,
+      740,
+      1480,
+      1320
+     ],
+     "circle": [
+      958,
+      748,
+      1472,
+      1312
+     ],
+     "src": "1m",
+     "object_w": 520
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "（未定5-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "インターホンが大きい",
+     "line": "かべのインターホンが大きくなりました。",
+     "box": [
+      590,
+      200,
+      760,
+      470
+     ],
+     "circle": [
+      598,
+      208,
+      752,
+      462
+     ],
+     "src": "1m",
+     "object_w": 140
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "（未定5-3）",
-     "line": ""
+     "type": "形",
+     "label": "灯籠が丸い",
+     "line": "石灯籠の笠が丸くなりました。",
+     "box": [
+      120,
+      1150,
+      530,
+      1385
+     ],
+     "circle": [
+      128,
+      1158,
+      522,
+      1377
+     ],
+     "src": "1m",
+     "object_w": 330
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the red motorbike behind the postman becomes bright blue; (b) the small grey box fixture on the wall under the eave near the top center (above the woman) is removed completely, and the wall continues; (c) the stone lantern's roof becomes round, dome-shaped instead of hexagonal (same stone).",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the small grey rectangular intercom box mounted on the cream wall under the eave near the top center, together with its small wooden mounting plate and its shadow, is removed completely; the cream wall panel and the horizontal wooden rail continue naturally behind it with no trace."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -515,23 +794,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "（未定6-1）",
-     "line": ""
+     "type": "なくなる",
+     "label": "ピッチャーがない",
+     "line": "たなのミルクピッチャーがきえています。",
+     "box": [
+      100,
+      410,
+      250,
+      590
+     ],
+     "circle": [
+      108,
+      418,
+      242,
+      582
+     ],
+     "src": "1m",
+     "object_w": 80
     },
     {
      "id": 2,
      "type": "模様",
-     "label": "（未定6-2）",
-     "line": ""
+     "label": "めん棒がしま",
+     "line": "めん棒がしまもようになりました。",
+     "box": [
+      150,
+      1500,
+      780,
+      1774
+     ],
+     "circle": [
+      158,
+      1508,
+      772,
+      1766
+     ],
+     "src": "1m",
+     "object_w": 520
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "（未定6-3）",
-     "line": ""
+     "label": "フライパンが大きい",
+     "line": "フライパンが大きくなりました。",
+     "box": [
+      580,
+      106,
+      840,
+      520
+     ],
+     "circle": [
+      588,
+      114,
+      832,
+      512
+     ],
+     "src": "1m",
+     "object_w": 200
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the white milk jug on the wooden shelf (between the stacked cups and the plates) is removed completely, and the shelf continues; (b) the wooden rolling pin lying on the table gets bold stripes (alternating dark brown bands); (c) the middle one of the three hanging frying pans (the copper one) becomes about 1.6 times larger."
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -551,22 +873,70 @@
     {
      "id": 1,
      "type": "色",
-     "label": "（未定7-1）",
-     "line": ""
+     "label": "ベビーカーが赤",
+     "line": "ベビーカーが赤くなりました。",
+     "box": [
+      190,
+      880,
+      490,
+      1240
+     ],
+     "circle": [
+      198,
+      888,
+      482,
+      1232
+     ],
+     "src": "1m",
+     "object_w": 300
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "（未定7-2）",
-     "line": ""
+     "type": "増える",
+     "label": "鳩が増える",
+     "line": "地面の鳩が一羽ふえています。",
+     "context": "公園の道に立っている、ふつうの鳩",
+     "box": [
+      1040,
+      920,
+      1210,
+      1080
+     ],
+     "circle": [
+      1048,
+      928,
+      1202,
+      1072
+     ],
+     "src": "3m",
+     "object_w": 100
     },
     {
      "id": 3,
-     "type": "数",
-     "label": "（未定7-3）",
-     "line": ""
+     "type": "なくなる",
+     "label": "蛇口がない",
+     "line": "水飲み場の蛇口がきえています。",
+     "box": [
+      1620,
+      1090,
+      1850,
+      1560
+     ],
+     "circle": [
+      1628,
+      1098,
+      1842,
+      1552
+     ],
+     "src": "1m",
+     "object_w": 200
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grey baby stroller on the left path becomes bright red (frame and hood); (b) the green thermos bottle in the grandfather's hand becomes about 1.6 times larger; (c) the small metal water tap on the white drinking fountain at the right is removed completely, and the white pedestal continues.",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grey metal round trash can standing on the path beside the bench (right of the bench, in front of the white drinking fountain) becomes about 1.5 times larger (taller and wider), still standing on the ground in the same place.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) one small grey pigeon is added, standing on the sandy path in the open area in the middle of the picture (between the woman with the stroller and the walking boy, left of the boy), with its feet on the ground and a soft shadow."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -585,23 +955,70 @@
    "diffs": [
     {
      "id": 1,
-     "type": "位置",
-     "label": "（未定8-1）",
-     "line": ""
+     "type": "増える",
+     "label": "風船が増える",
+     "line": "風船が一つふえています。",
+     "context": "束ねた風船のひもにむすばれた、ふつうの風船",
+     "box": [
+      1440,
+      170,
+      1760,
+      500
+     ],
+     "circle": [
+      1448,
+      178,
+      1752,
+      492
+     ],
+     "src": "2m",
+     "object_w": 300
     },
     {
      "id": 2,
-     "type": "増える",
-     "label": "（未定8-2）",
-     "line": ""
+     "type": "色",
+     "label": "コートが茶色",
+     "line": "男の人のコートが茶色になりました。",
+     "box": [
+      1340,
+      740,
+      1700,
+      1580
+     ],
+     "circle": [
+      1348,
+      748,
+      1692,
+      1572
+     ],
+     "src": "1m",
+     "object_w": 330
     },
     {
      "id": 3,
-     "type": "消える",
-     "label": "（未定8-3）",
-     "line": ""
+     "type": "大きさ",
+     "label": "丸椅子が大きい",
+     "line": "丸椅子が大きくなりました。",
+     "box": [
+      230,
+      1320,
+      600,
+      1740
+     ],
+     "circle": [
+      238,
+      1328,
+      592,
+      1732
+     ],
+     "src": "1m",
+     "object_w": 300
     }
-   ]
+   ],
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) one more balloon is added to the bunch of balloons at the top (a natural extra balloon tied with its own string among the others); (b) the red toy wagon at the right end of the toy train on the top shelf becomes blue; (c) the round wooden stool at the left of the counter becomes about 1.5 times larger.",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) add exactly one more balloon, a pale purple one, on the right side of the existing bunch of colorful balloons at the top, tied to the same knot with its own thin string; do not recolor, replace, remove or move any of the existing balloons (the teal balloon on the right stays)."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -620,23 +1037,71 @@
    "diffs": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "（未定9-1）",
-     "line": ""
+     "type": "増える",
+     "label": "すずめが増える",
+     "line": "塀の上のすずめが一羽ふえています。",
+     "context": "雪をかぶった塀の上にとまる、ふつうのすずめ",
+     "box": [
+      545,
+      255,
+      710,
+      395
+     ],
+     "circle": [
+      553,
+      263,
+      702,
+      387
+     ],
+     "src": "3m",
+     "object_w": 120
     },
     {
      "id": 2,
      "type": "形",
-     "label": "（未定9-2）",
-     "line": ""
+     "label": "ボタンが四角い",
+     "line": "雪だるまのボタンが四角くなりました。",
+     "box": [
+      900,
+      1340,
+      1080,
+      1774
+     ],
+     "circle": [
+      908,
+      1348,
+      1072,
+      1766
+     ],
+     "src": "1m",
+     "object_w": 70
     },
     {
      "id": 3,
-     "type": "模様",
-     "label": "（未定9-3）",
-     "line": ""
+     "type": "大きさ",
+     "label": "カップが大きい",
+     "line": "窓べのテーブルのカップが大きくなりました。",
+     "box": [
+      1640,
+      680,
+      1745,
+      765
+     ],
+     "circle": [
+      1648,
+      688,
+      1737,
+      757
+     ],
+     "src": "1m",
+     "object_w": 70
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: (a) a sparrow is added on the snowy fence; (b) the round coal buttons on the snowman's belly become square; (c) the cup on the table in the house is enlarged.",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the wooden sled leaning against the porch step (behind the grandfather, left of the little girl, in front of the wooden porch wall) becomes about 1.4 times larger, still leaning against the porch.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) add one small brown sparrow perched on the snowy top rail of the wooden fence at the left side of the picture, in the open stretch of fence between the bare persimmon tree and the middle of the picture, with its feet on the rail."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -655,23 +1120,71 @@
    "diffs": [
     {
      "id": 1,
-     "type": "大きさ",
-     "label": "（未定10-1）",
-     "line": ""
+     "type": "色",
+     "label": "ツリーのたまが赤",
+     "line": "ツリーの白い飾りの玉が赤くなりました。",
+     "box": [
+      765,
+      1000,
+      840,
+      1070
+     ],
+     "circle": [
+      773,
+      1008,
+      832,
+      1062
+     ],
+     "src": "3m",
+     "object_w": 50
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "（未定10-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "塀の飾り穴が大きい",
+     "line": "塀の飾り穴が大きくなりました。",
+     "box": [
+      1715,
+      682,
+      1845,
+      770
+     ],
+     "circle": [
+      1723,
+      690,
+      1837,
+      762
+     ],
+     "src": "3m",
+     "object_w": 110
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "（未定10-3）",
-     "line": ""
+     "type": "増える",
+     "label": "足あとが増える",
+     "line": "雪の足あとがふえています。",
+     "context": "雪の道に歩いてできた、ふつうの足あと",
+     "box": [
+      1440,
+      1425,
+      1830,
+      1570
+     ],
+     "circle": [
+      1448,
+      1433,
+      1822,
+      1562
+     ],
+     "src": "3m",
+     "object_w": 120
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: (a) a white bauble on the tree becomes red; (b) the lattice cutout in the grey wall is enlarged; (c) more boot footprints are added in the snow.",
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) add one short line of about five boot footprints, same style as the existing footprints, in the open smooth snow on the right side of the picture, to the right of the man's feet and below the bicycles, walking toward the lower right.",
+    "3": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) in the empty smooth snow on the right side of the picture, just below the base of the street lamp post and above the existing footprints, add four new clearly visible boot footprints walking in a diagonal line, drawn in the same blue-grey style and size as the existing footprints."
+   }
   }
  ],
  "unchiku_source": ""
