@@ -401,11 +401,53 @@
    "detail": "check",
    "sec": 14.2,
    "at": "2026-12-17T23:35:46+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 10",
+   "sec": 36.4,
+   "at": "2026-12-18T00:52:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:21 10",
+   "sec": 34.9,
+   "at": "2026-12-18T00:55:34+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 7",
+   "sec": 33.2,
+   "at": "2026-12-18T00:57:37+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 7.9,
+   "at": "2026-12-18T01:11:15+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 4.2,
+   "at": "2026-12-18T01:11:39+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 14.8,
+   "at": "2026-12-18T01:12:07+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 4.3,
+   "at": "2026-12-18T01:15:37+00:00"
   }
  ],
  "total_sec_by_step": {
-  "絵": 1759.4,
-  "監査（数値チェック）": 99.6
+  "絵": 1880.3,
+  "監査（数値チェック）": 114.4
  },
- "total_sec_all": 1859.0
+ "total_sec_all": 1994.7
 }

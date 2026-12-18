@@ -293,7 +293,7 @@
   "q4_ans0": "こたえです。",
   "q4_ans1": "のれんが、みじかく、なりました。",
   "q4_ans2": "うしろの、まるいすが、なくなりました。",
-  "q4_ans3": "おぼんの、おわんが、ひとつに、なりました。",
+  "q4_ans3": "かべに、つるした、ほしやさいが、ちいさく、なりました。",
   "q5_card": "5問目、しょきゅう。わがしやの、みせさきです。",
   "q5_ans0": "こたえです。",
   "q5_ans1": "おきゃくさんの、ふろしきが、あかく、なりました。",
@@ -323,7 +323,7 @@
   "q10_ans0": "こたえです。",
   "q10_ans1": "かさたてが、しかくい、かたちに、なりました。",
   "q10_ans2": "ながぐつが、たおれました。",
-  "q10_ans3": "さらが、ちいさく、なりました。"
+  "q10_ans3": "しろい、スニーカーが、なくなりました。"
  },
  "voice": {
   "provider": "fish",
@@ -385,18 +385,18 @@
      "label": "手押し車が赤",
      "line": "手押し車が、赤くなりました。",
      "box": [
-      35,
-      1275,
-      588,
+      16,
+      1256,
+      609,
       2088
      ],
      "object_w": 502,
      "src": "1",
      "circle": [
-      43,
-      1283,
-      580,
-      2080
+      21,
+      1259,
+      607,
+      2088
      ]
     },
     {
@@ -405,18 +405,18 @@
      "label": "ねぎが大きい",
      "line": "おばあさんのねぎが、大きくなりました。",
      "box": [
-      786,
-      770,
-      1373,
-      1338
+      766,
+      750,
+      1393,
+      1359
      ],
      "object_w": 536,
      "src": "1",
      "circle": [
-      794,
-      778,
-      1365,
-      1330
+      771,
+      752,
+      1390,
+      1354
      ]
     },
     {
@@ -425,18 +425,18 @@
      "label": "鍋のふたがない",
      "line": "鍋のふたが、なくなりました。",
      "box": [
-      570,
-      500,
-      775,
-      620
+      554,
+      480,
+      794,
+      637
      ],
      "object_w": 200,
      "src": "11",
      "circle": [
-      578,
-      508,
-      767,
-      612
+      572,
+      486,
+      789,
+      620
      ]
     }
    ],
@@ -478,18 +478,18 @@
      "label": "手前の旗が赤",
      "line": "手前の旗が、赤くなりました。",
      "box": [
-      1155,
-      1145,
-      1585,
-      1482
+      1136,
+      1125,
+      1605,
+      1502
      ],
      "object_w": 369,
      "src": "1",
      "circle": [
-      1163,
-      1153,
-      1577,
-      1474
+      1143,
+      1129,
+      1600,
+      1497
      ]
     },
     {
@@ -498,18 +498,18 @@
      "label": "コーンが二つ",
      "line": "コーンが、二つになりました。",
      "box": [
-      1357,
-      721,
-      1579,
-      1033
+      1338,
+      702,
+      1600,
+      1052
      ],
      "object_w": 161,
      "src": "1",
      "circle": [
-      1365,
-      729,
-      1571,
-      1025
+      1344,
+      706,
+      1597,
+      1048
      ]
     },
     {
@@ -518,18 +518,18 @@
      "label": "マフラーが無地",
      "line": "マフラーが、無地になりました。",
      "box": [
-      340,
-      1235,
-      725,
-      1495
+      321,
+      1215,
+      746,
+      1515
      ],
      "object_w": 385,
      "src": "9",
      "circle": [
-      348,
-      1243,
-      717,
-      1487
+      325,
+      1218,
+      743,
+      1508
      ]
     }
    ],
@@ -637,18 +637,18 @@
      "label": "のれんが短い",
      "line": "のれんが、短くなりました。",
      "box": [
-      919,
-      472,
-      1480,
-      790
+      900,
+      452,
+      1500,
+      810
      ],
      "object_w": 560,
      "src": "9",
      "circle": [
-      927,
-      480,
-      1472,
-      782
+      911,
+      455,
+      1498,
+      804
      ]
     },
     {
@@ -657,38 +657,38 @@
      "label": "丸いすがない",
      "line": "うしろの丸いすが、なくなりました。",
      "box": [
-      133,
-      1211,
-      521,
-      1665
+      113,
+      1194,
+      541,
+      1685
      ],
      "object_w": 317,
      "src": "1",
      "circle": [
-      141,
-      1219,
-      513,
-      1657
+      118,
+      1200,
+      534,
+      1680
      ]
     },
     {
      "id": 3,
-     "type": "数",
-     "label": "お椀が一つ",
-     "line": "お盆のお椀が、一つになりました。",
+     "type": "大きさ",
+     "label": "干し野菜が小さい",
+     "line": "壁につるした干し野菜が、小さくなりました。",
      "box": [
-      930,
-      1308,
-      1193,
-      1576
+      790,
+      225,
+      943,
+      565
      ],
-     "object_w": 192,
-     "src": "r1",
+     "object_w": 140,
+     "src": "21",
      "circle": [
-      938,
-      1316,
-      1185,
-      1568
+      793,
+      224,
+      922,
+      549
      ]
     }
    ],
@@ -702,10 +702,21 @@
      ],
      "aspect": "1:1",
      "prompt": "Edit this close-up illustration: an old woman's hands hold a wooden tray with two black-and-red bowls of red-bean soup and one small teapot. Remove exactly one of the two bowls (the bowl at the right side of the tray) completely, so that exactly one bowl and the teapot remain on the tray, and the tray surface continues naturally. Do not change the teapot, the other bowl, her hands or her clothes. Keep everything else exactly the same, same style and colors. No text."
+    },
+    "21": {
+     "crop": [
+      650,
+      170,
+      1070,
+      590
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this close-up illustration: a bundle of dried brown vegetable pods hangs from a string on the wall. Make the whole bundle clearly smaller: about half its size, shorter and thinner, still hanging from the same nail at the top with the same string. The wall behind it continues naturally. Do not change anything else. Keep everything else exactly the same, same style and colors. No text."
     }
    },
    "edit_prompts": {
-    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the dark blue noren curtain hanging at the kitchen entrance becomes much shorter: it ends at about half of its previous length."
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the dark blue noren curtain hanging at the kitchen entrance becomes much shorter: it ends at about half of its previous length.",
+    "20": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the bundle of dried vegetables hanging from a string on the wall at the left of the blue noren curtain becomes about half as large and shorter, same look, hanging from the same place."
    }
   },
   {
@@ -730,18 +741,18 @@
      "label": "風呂敷が赤",
      "line": "お客さんの風呂敷が、赤くなりました。",
      "box": [
-      1062,
-      1112,
-      1250,
-      1268
+      1042,
+      1092,
+      1266,
+      1288
      ],
      "object_w": 185,
      "src": "1",
      "circle": [
-      1070,
-      1120,
-      1242,
-      1260
+      1045,
+      1097,
+      1255,
+      1284
      ]
     },
     {
@@ -750,18 +761,18 @@
      "label": "頭巾がない",
      "line": "お店の人の頭巾が、なくなりました。",
      "box": [
-      524,
-      662,
-      830,
-      924
+      505,
+      643,
+      849,
+      945
      ],
      "object_w": 296,
      "src": "9",
      "circle": [
-      532,
-      670,
-      822,
-      916
+      514,
+      658,
+      843,
+      940
      ]
     },
     {
@@ -771,17 +782,17 @@
      "line": "日よけが、無地になりました。",
      "src": "2",
      "box": [
-      80,
+      61,
       0,
-      1835,
-      485
+      1850,
+      505
      ],
      "object_w": 1750,
      "circle": [
-      88,
-      8,
+      71,
+      0,
       1827,
-      477
+      500
      ]
     }
    ],
@@ -972,17 +983,17 @@
      "line": "上の扇が、逆さになりました。",
      "src": "1",
      "box": [
-      563,
-      127,
-      872,
-      549
+      544,
+      94,
+      927,
+      570
      ],
      "object_w": 309,
      "circle": [
-      571,
-      135,
-      864,
-      541
+      547,
+      109,
+      891,
+      566
      ]
     },
     {
@@ -992,17 +1003,17 @@
      "line": "枯れ木の右半分が、なくなりました。",
      "src": "9",
      "box": [
-      1290,
+      1271,
       0,
       1856,
-      460
+      481
      ],
      "object_w": 500,
      "circle": [
-      1298,
-      8,
-      1848,
-      452
+      1273,
+      0,
+      1856,
+      477
      ]
     },
     {
@@ -1012,17 +1023,17 @@
      "line": "手に持った熊手が、大きくなりました。",
      "src": "3",
      "box": [
-      580,
-      740,
-      1110,
-      1290
+      560,
+      720,
+      1131,
+      1310
      ],
      "object_w": 530,
      "circle": [
-      588,
-      748,
-      1102,
-      1282
+      564,
+      725,
+      1129,
+      1308
      ]
     }
    ],
@@ -1056,17 +1067,17 @@
      "line": "包装紙が、青くなりました。",
      "src": "2",
      "box": [
-      1318,
-      1481,
-      1671,
-      1766
+      1300,
+      1462,
+      1691,
+      1786
      ],
      "object_w": 302,
      "circle": [
-      1326,
-      1489,
-      1663,
-      1758
+      1306,
+      1469,
+      1687,
+      1777
      ]
     },
     {
@@ -1076,17 +1087,17 @@
      "line": "葉ぼたんが、三つになりました。",
      "src": "r1",
      "box": [
-      534,
-      1701,
-      771,
-      1976
+      516,
+      1685,
+      778,
+      1994
      ],
      "object_w": 170,
      "circle": [
-      542,
-      1709,
-      763,
-      1968
+      526,
+      1702,
+      779,
+      1976
      ]
     },
     {
@@ -1096,17 +1107,17 @@
      "line": "水仙が、なくなりました。",
      "src": "13",
      "box": [
-      690,
-      310,
-      880,
-      540
+      671,
+      294,
+      896,
+      560
      ],
      "object_w": 170,
      "circle": [
-      698,
-      318,
-      872,
-      532
+      676,
+      304,
+      886,
+      552
      ]
     }
    ],
@@ -1149,18 +1160,18 @@
      "label": "傘立てが四角い",
      "line": "傘立てが、四角い形になりました。",
      "box": [
-      186,
-      1242,
-      435,
-      1633
+      167,
+      1223,
+      455,
+      1653
      ],
      "object_w": 178,
      "src": "1",
      "circle": [
-      194,
-      1250,
-      427,
-      1625
+      176,
+      1228,
+      443,
+      1644
      ]
     },
     {
@@ -1170,37 +1181,37 @@
      "line": "長ぐつが、たおれました。",
      "src": "9",
      "box": [
-      959,
-      1444,
-      1346,
-      1839
+      940,
+      1425,
+      1366,
+      1934
      ],
      "object_w": 377,
      "circle": [
-      967,
-      1452,
-      1338,
-      1831
+      951,
+      1429,
+      1362,
+      1852
      ]
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "皿が小さい",
-     "line": "皿が、小さくなりました。",
+     "type": "なくなる",
+     "label": "白いスニーカーがない",
+     "line": "白いスニーカーが、なくなりました。",
      "box": [
-      575,
-      820,
-      722,
-      960
+      725,
+      1840,
+      1064,
+      2005
      ],
-     "object_w": 110,
-     "src": "15",
+     "object_w": 165,
+     "src": "22",
      "circle": [
-      583,
-      828,
-      714,
-      952
+      724,
+      1848,
+      1012,
+      2006
      ]
     }
    ],
@@ -1224,11 +1235,22 @@
      ],
      "aspect": "1:1",
      "prompt": "Edit this picture: the decorative blue-and-white plate standing upright on the cabinet becomes about half its size, a clearly smaller plate, and the cabinet top and wall behind it continue where the plate used to be. Keep everything else exactly the same: same vase, same wooden paddle, same colors and style."
+    },
+    "22": {
+     "crop": [
+      640,
+      1755,
+      1140,
+      2088
+     ],
+     "aspect": "3:2",
+     "prompt": "Edit this close-up illustration: on a stone floor there are two sneakers side by side, an upper white-grey sneaker with white laces and a lower beige sneaker with a blue stripe. Remove the upper white-grey sneaker completely (the one with the white laces and white rubber toe), so that only the lower beige sneaker with the blue stripe remains, and the gray stone floor continues naturally where the removed sneaker was. Do not change the beige sneaker, the brown boots, the geta sandals or the slippers. Leave no faint outline, ghost or smudge. Keep everything else exactly the same, same style and colors. No text."
     }
    },
    "edit_prompts": {
     "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) one of the black rubber boots standing on the entrance floor falls over and lies on its side.",
-    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the large brown ceramic pot standing on the floor at the right beside the wicker basket is removed completely, and the wooden floor continues."
+    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the large brown ceramic pot standing on the floor at the right beside the wicker basket is removed completely, and the wooden floor continues.",
+    "20": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the plain woven doormat on the wooden floor at the lower right becomes a doormat with clear dark brown and cream stripes, same shape and size."
    }
   }
  ],

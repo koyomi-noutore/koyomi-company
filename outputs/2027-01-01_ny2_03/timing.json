@@ -323,11 +323,89 @@
    "detail": "check",
    "sec": 14.5,
    "at": "2026-12-17T23:36:15+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 4",
+   "sec": 0.0,
+   "at": "2026-12-18T00:59:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 4",
+   "sec": 0.0,
+   "at": "2026-12-18T01:00:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 4",
+   "sec": 0.0,
+   "at": "2026-12-18T01:01:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 4",
+   "sec": 0.0,
+   "at": "2026-12-18T01:02:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 4",
+   "sec": 0.0,
+   "at": "2026-12-18T01:03:09+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 4",
+   "sec": 33.2,
+   "at": "2026-12-18T01:04:28+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:20 10",
+   "sec": 33.2,
+   "at": "2026-12-18T01:05:46+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures retry 4 21",
+   "sec": 27.2,
+   "at": "2026-12-18T01:06:50+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures retry 10 22",
+   "sec": 36.2,
+   "at": "2026-12-18T01:08:59+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 8.0,
+   "at": "2026-12-18T01:11:30+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 4.1,
+   "at": "2026-12-18T01:11:47+00:00"
+  },
+  {
+   "step": "監査（数値チェック）",
+   "detail": "check",
+   "sec": 15.0,
+   "at": "2026-12-18T01:12:37+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 4.2,
+   "at": "2026-12-18T01:15:41+00:00"
   }
  ],
  "total_sec_by_step": {
-  "絵": 3819.3,
-  "監査（数値チェック）": 86.7
+  "絵": 3965.4,
+  "監査（数値チェック）": 101.7
  },
- "total_sec_all": 3906.0
+ "total_sec_all": 4067.1
 }
