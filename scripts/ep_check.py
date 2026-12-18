@@ -174,6 +174,23 @@ def index_problems(out):
             continue
         for lab in re.findall(r"（([^（）]+)）", cells[4]):
             past += [(x.strip(), cells[1].strip()) for x in lab.split("・") if x.strip()]
+    # まだ公開していない回（特別回など）も outputs/*/plan.json から照らす（2026-12-18 監査：
+    # 年忘れ・お正月・12/24 との重なりが ep_check で見えず、12/25 で6問不合格）。
+    # 束ねた回（combined）は元の回で数えるので飛ばす。自分・元にした回・自分を元にする回も飛ばす。
+    for pj in sorted((idx.parent.parent / "outputs").glob("*/plan.json")):
+        d = pj.parent.name
+        if d == out.name or d in src:
+            continue
+        try:
+            p = json.loads(pj.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if p.get("combined"):
+            continue
+        for Q in p.get("questions", []):
+            for dd in Q.get("diffs", []):
+                if dd.get("label"):
+                    past.append((str(dd["label"]).strip(), f"{d} 第{Q.get('q')}問"))
     out_ = []
     for w in swaps:
         lab = str(w.get("label", ""))
