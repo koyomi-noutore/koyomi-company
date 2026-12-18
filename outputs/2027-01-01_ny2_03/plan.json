@@ -278,12 +278,12 @@
   "q1_ans0": "こたえです。",
   "q1_ans1": "ておしぐるまが、あかく、なりました。",
   "q1_ans2": "おばあさんの、ねぎが、おおきく、なりました。",
-  "q1_ans3": "かべの、まないたが、なくなりました。",
+  "q1_ans3": "なべの、ふたが、なくなりました。",
   "q2_card": "2問目、やさしい。えきでんの、えんどうです。",
   "q2_ans0": "こたえです。",
   "q2_ans1": "てまえの、はたが、あかく、なりました。",
   "q2_ans2": "こーんが、ふたつに、なりました。",
-  "q2_ans3": "すいとうが、おおきく、なりました。",
+  "q2_ans3": "マフラーが、むじに、なりました。",
   "q3_card": "3問目、しょきゅう。はつぜりの、うおいちばです。",
   "q3_ans0": "こたえです。",
   "q3_ans1": "さぎょうの、ひとの、かぎが、なくなりました。",
@@ -291,13 +291,13 @@
   "q3_ans3": "おじいさんの、エプロンが、きいろく、なりました。",
   "q4_card": "4問目、しょきゅう。かんみどころの、おしるこです。",
   "q4_ans0": "こたえです。",
-  "q4_ans1": "のれんが、みずたまに、なりました。",
+  "q4_ans1": "のれんが、みじかく、なりました。",
   "q4_ans2": "うしろの、まるいすが、なくなりました。",
   "q4_ans3": "おぼんの、おわんが、ひとつに、なりました。",
   "q5_card": "5問目、しょきゅう。わがしやの、みせさきです。",
   "q5_ans0": "こたえです。",
   "q5_ans1": "おきゃくさんの、ふろしきが、あかく、なりました。",
-  "q5_ans2": "したの、おけが、なくなりました。",
+  "q5_ans2": "おみせの、ひとの、ずきんが、なくなりました。",
   "q5_ans3": "ひよけが、むじに、なりました。",
   "q6_card": "6問目、ふつう。たけうまの、こうえんです。",
   "q6_ans0": "こたえです。",
@@ -312,18 +312,18 @@
   "q8_card": "8問目、ふつう。くまでの、みせさきです。",
   "q8_ans0": "こたえです。",
   "q8_ans1": "うえの、おうぎが、さかさに、なりました。",
-  "q8_ans2": "ひょうたんが、ひとつに、なりました。",
+  "q8_ans2": "かれきの、みぎはんぶんが、なくなりました。",
   "q8_ans3": "てに、もった、くまでが、おおきく、なりました。",
   "q9_card": "9問目、ふつう。はなやの、みせさきです。",
   "q9_ans0": "こたえです。",
   "q9_ans1": "ほうそうしが、あおく、なりました。",
   "q9_ans2": "はぼたんが、みっつに、なりました。",
-  "q9_ans3": "じょうろが、なくなりました。",
+  "q9_ans3": "すいせんが、なくなりました。",
   "q10_card": "10問目、ふつう。しんねんの、げんかんです。",
   "q10_ans0": "こたえです。",
   "q10_ans1": "かさたてが、しかくい、かたちに、なりました。",
-  "q10_ans2": "げたが、さかさに、なりました。",
-  "q10_ans3": "てぶくろが、なくなりました。"
+  "q10_ans2": "ながぐつが、たおれました。",
+  "q10_ans3": "さらが、ちいさく、なりました。"
  },
  "voice": {
   "provider": "fish",
@@ -422,24 +422,39 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "まな板がない",
-     "line": "壁のまな板が、なくなりました。",
+     "label": "鍋のふたがない",
+     "line": "鍋のふたが、なくなりました。",
      "box": [
-      559,
-      683,
-      707,
-      947
+      570,
+      500,
+      775,
+      620
      ],
-     "object_w": 77,
-     "src": "1",
+     "object_w": 200,
+     "src": "11",
      "circle": [
-      567,
-      691,
-      699,
-      939
+      578,
+      508,
+      767,
+      612
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the lid of the gray metal pot on the shelf above is removed completely, the pot is open."
+   },
+   "retries": {
+    "11": {
+     "crop": [
+      380,
+      430,
+      980,
+      880
+     ],
+     "aspect": "4:3",
+     "prompt": "Edit this picture: remove the round lid of the gray metal pot sitting on the wooden shelf completely, so the pot is open and its dark empty inside is visible; the pot's two side handles stay. Keep everything else exactly the same: same shelf, same other pots and bowls, same colors and style."
+    }
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -499,25 +514,28 @@
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "水筒が大きい",
-     "line": "水筒が、大きくなりました。",
+     "type": "模様",
+     "label": "マフラーが無地",
+     "line": "マフラーが、無地になりました。",
      "box": [
-      657,
-      1439,
-      985,
-      2021
+      340,
+      1235,
+      725,
+      1495
      ],
-     "object_w": 267,
-     "src": "1",
+     "object_w": 385,
+     "src": "9",
      "circle": [
-      665,
-      1447,
-      977,
-      2013
+      348,
+      1243,
+      717,
+      1487
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the plaid scarf around the neck of the grandmother in the front becomes a plain solid beige scarf with no plaid."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -615,22 +633,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "模様",
-     "label": "のれんが水玉",
-     "line": "のれんが、水玉になりました。",
+     "type": "形",
+     "label": "のれんが短い",
+     "line": "のれんが、短くなりました。",
      "box": [
-      945,
-      240,
-      1400,
-      745
+      919,
+      472,
+      1480,
+      790
      ],
-     "object_w": 455,
-     "src": "1",
+     "object_w": 560,
+     "src": "9",
      "circle": [
-      953,
-      248,
-      1392,
-      737
+      927,
+      480,
+      1472,
+      782
      ]
     },
     {
@@ -685,6 +703,9 @@
      "aspect": "1:1",
      "prompt": "Edit this close-up illustration: an old woman's hands hold a wooden tray with two black-and-red bowls of red-bean soup and one small teapot. Remove exactly one of the two bowls (the bowl at the right side of the tray) completely, so that exactly one bowl and the teapot remain on the tray, and the tray surface continues naturally. Do not change the teapot, the other bowl, her hands or her clothes. Keep everything else exactly the same, same style and colors. No text."
     }
+   },
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the dark blue noren curtain hanging at the kitchen entrance becomes much shorter: it ends at about half of its previous length."
    }
   },
   {
@@ -726,21 +747,21 @@
     {
      "id": 2,
      "type": "なくなる",
-     "label": "桶がない",
-     "line": "下の桶が、なくなりました。",
+     "label": "頭巾がない",
+     "line": "お店の人の頭巾が、なくなりました。",
      "box": [
-      1590,
-      1448,
-      1840,
-      1795
+      524,
+      662,
+      830,
+      924
      ],
-     "object_w": 179,
-     "src": "1",
+     "object_w": 296,
+     "src": "9",
      "circle": [
-      1598,
-      1456,
-      1832,
-      1787
+      532,
+      670,
+      822,
+      916
      ]
     },
     {
@@ -765,7 +786,8 @@
     }
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the striped fabric awning at the top (brown and cream stripes) becomes completely plain cream-colored fabric with no stripes at all, same shape and folds."
+    "2": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the striped fabric awning at the top (brown and cream stripes) becomes completely plain cream-colored fabric with no stripes at all, same shape and folds.",
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the white triangular head kerchief of the shop woman at the left is removed completely, showing her gray hair."
    }
   },
   {
@@ -965,22 +987,22 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "ひょうたんが一つ",
-     "line": "ひょうたんが、一つになりました。",
-     "src": "4",
+     "type": "なくなる",
+     "label": "枯れ木の右半分がない",
+     "line": "枯れ木の右半分が、なくなりました。",
+     "src": "9",
      "box": [
-      870,
-      110,
-      1010,
-      430
+      1290,
+      0,
+      1856,
+      460
      ],
-     "object_w": 140,
+     "object_w": 500,
      "circle": [
-      878,
-      118,
-      1002,
-      422
+      1298,
+      8,
+      1848,
+      452
      ]
     },
     {
@@ -1007,7 +1029,8 @@
    "edit_prompts": {
     "3": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the decorated rake held in the stallholder's hand becomes about 1.8 times larger (longer handle, wider head, bigger fan and tassel), still held in the same hand. Do not change anything else, including the small wooden stand and the rakes on it.",
     "4": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: two round brown gourds hang at the top of the stall; remove the right one (the gourd with the red cord hanging at the upper middle, next to the white fan) completely, so that only the left gourd remains, and the background and the bamboo bar continue naturally.",
-    "5": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the small decorated bamboo rake held by the customer at the right edge (the old woman in the navy coat) is turned upside down: the rake head with its tines now points downward and the handle points upward, still held in the same hand."
+    "5": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object. The change must be clearly visible. Change: the small decorated bamboo rake held by the customer at the right edge (the old woman in the navy coat) is turned upside down: the rake head with its tines now points downward and the handle points upward, still held in the same hand.",
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the large right-hand branch of the bare tree in the background is removed completely, so the tree has noticeably fewer branches."
    }
   },
   {
@@ -1069,21 +1092,21 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "じょうろがない",
-     "line": "じょうろが、なくなりました。",
-     "src": "2",
+     "label": "水仙がない",
+     "line": "水仙が、なくなりました。",
+     "src": "13",
      "box": [
-      500,
-      705,
-      790,
-      935
+      690,
+      310,
+      880,
+      540
      ],
-     "object_w": 285,
+     "object_w": 170,
      "circle": [
-      508,
-      713,
-      782,
-      927
+      698,
+      318,
+      872,
+      532
      ]
     }
    ],
@@ -1100,7 +1123,8 @@
     }
    },
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these three changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the roll of green wrapping paper lying on the round wooden stool at the lower right becomes bright blue (the scissors lying next to it stay exactly where they are); (b) the wooden crate at the lower left holds three round ornamental cabbages (two pink and one pale yellow-green): remove the pale yellow-green cabbage at the right end completely, so that only the two pink cabbages remain in the crate and the crate continues naturally; (c) the grey-green metal watering can at the left in the middle of the picture (standing on the shelf beside the pink flowers) is removed completely, and the shelf continues."
+    "2": "Edit this illustration and make exactly these three changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person's face. Every change must be clearly visible. Changes: (a) the roll of green wrapping paper lying on the round wooden stool at the lower right becomes bright blue (the scissors lying next to it stay exactly where they are); (b) the wooden crate at the lower left holds three round ornamental cabbages (two pink and one pale yellow-green): remove the pale yellow-green cabbage at the right end completely, so that only the two pink cabbages remain in the crate and the crate continues naturally; (c) the grey-green metal watering can at the left in the middle of the picture (standing on the shelf beside the pink flowers) is removed completely, and the shelf continues.",
+    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the potted white daffodil plant on the upper shelf at the top center-left is removed completely, the shelf and wall continue."
    }
   },
   {
@@ -1142,41 +1166,41 @@
     {
      "id": 2,
      "type": "向き",
-     "label": "下駄が逆さ",
-     "line": "下駄が、逆さになりました。",
-     "src": "r1",
+     "label": "長靴が倒れる",
+     "line": "長ぐつが、たおれました。",
+     "src": "9",
      "box": [
-      1040,
-      1777,
-      1279,
-      1921
+      959,
+      1444,
+      1346,
+      1839
      ],
-     "object_w": 168,
+     "object_w": 377,
      "circle": [
-      1048,
-      1785,
-      1271,
-      1913
+      967,
+      1452,
+      1338,
+      1831
      ]
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "手袋がない",
-     "line": "手袋が、なくなりました。",
+     "type": "大きさ",
+     "label": "皿が小さい",
+     "line": "皿が、小さくなりました。",
      "box": [
-      7,
-      1748,
-      331,
-      1943
+      575,
+      820,
+      722,
+      960
      ],
-     "object_w": 253,
-     "src": "1",
+     "object_w": 110,
+     "src": "15",
      "circle": [
-      15,
-      1756,
-      323,
-      1935
+      583,
+      828,
+      714,
+      952
      ]
     }
    ],
@@ -1190,7 +1214,21 @@
      ],
      "aspect": "3:2",
      "prompt": "Edit this close-up illustration: a pair of wooden geta sandals lies on a stone floor, the back one with a dark blue strap and the front one with a red strap. Turn ONLY the back geta (blue strap) upside down: it now lies flipped over, showing its flat bottom side with its two wooden teeth (the two raised blocks) pointing up, with no strap visible. The front geta with the red strap stays exactly as it is. Do not change the sneakers, shoes or the floor. Keep everything else exactly the same, same style and colors. No text."
+    },
+    "15": {
+     "crop": [
+      520,
+      760,
+      820,
+      1060
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this picture: the decorative blue-and-white plate standing upright on the cabinet becomes about half its size, a clearly smaller plate, and the cabinet top and wall behind it continue where the plate used to be. Keep everything else exactly the same: same vase, same wooden paddle, same colors and style."
     }
+   },
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) one of the black rubber boots standing on the entrance floor falls over and lies on its side.",
+    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the large brown ceramic pot standing on the floor at the right beside the wicker basket is removed completely, and the wooden floor continues."
    }
   }
  ],

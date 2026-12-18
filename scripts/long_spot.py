@@ -435,7 +435,10 @@ def build(folder, spec):
     blocks = [(b * 10 + 1, min(n, b * 10 + 10)) for b in range((n + 9) // 10)]
     ch = [(0.0, "オープニング")]
     for a, b in blocks:
-        ch.append((q_start[str(a)], f"第{a}問〜第{b}問（やさしい→上級）"))
+        # 2026-12-17 お正月30問の監査G-6：中身に合わせる（上級の問が無ければ「上級」と書かない）
+        lv = [Q["level"] for Q in questions[a - 1:b]]
+        top_lv = max(lv, key=lambda x: ("やさしい", "初級", "中級", "上級").index(x))
+        ch.append((q_start[str(a)], f"第{a}問〜第{b}問（やさしい→{top_lv}）"))
     ch.append((ending[0], "エンディング・今日の称号"))
     bad = [(x, y) for (x, _), (y, _) in zip(ch, ch[1:]) if y - x < 10]
     if bad:

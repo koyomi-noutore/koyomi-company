@@ -286,32 +286,32 @@
   "q2_ans3": "ピクニックの、かごが、おおきく、なりました。",
   "q3_card": "3問目、しょきゅう。はつもうでの、さんどうです。",
   "q3_ans0": "こたえです。",
-  "q3_ans1": "ほうきが、さかさに、なりました。",
+  "q3_ans1": "ほうきが、みじかく、なりました。",
   "q3_ans2": "ておしぐるまの、しゃりんが、おおきく、なりました。",
   "q3_ans3": "おばあさんの、つえが、なくなりました。",
   "q4_card": "4問目、しょきゅう。おみくじの、むすびどころです。",
   "q4_ans0": "こたえです。",
-  "q4_ans1": "かばんが、みどりに、なりました。",
+  "q4_ans1": "かばんが、むじに、なりました。",
   "q4_ans2": "おみくじの、はこと、トレイが、なくなりました。",
   "q4_ans3": "みぎの、はしらが、ふとく、なりました。",
   "q5_card": "5問目、しょきゅう。ほんでんの、まえです。",
   "q5_ans0": "こたえです。",
   "q5_ans1": "おとこの、ひとの、コートが、みどりに、なりました。",
-  "q5_ans2": "ひだりの、いしどうろうが、なくなりました。",
-  "q5_ans3": "すずが、おおきく、なりました。",
+  "q5_ans2": "しめなわの、かみが、みじかく、なりました。",
+  "q5_ans3": "いしの、みずばちが、なくなりました。",
   "q6_card": "6問目、ふつう。ししまいの、しょうてんがいです。",
   "q6_ans0": "こたえです。",
   "q6_ans1": "おんなのこの、うわぎが、きいろく、なりました。",
-  "q6_ans2": "きばこが、ひとつ、へりました。",
+  "q6_ans2": "たいこの、ばちが、なくなりました。",
   "q6_ans3": "みどりの、はちが、みずたまもように、なりました。",
   "q7_card": "7問目、ふつう。あまざけの、ふるまいです。",
   "q7_ans0": "こたえです。",
   "q7_ans1": "おぼんの、かみコップが、よっつに、なりました。",
-  "q7_ans2": "ずきんが、みずたまもように、なりました。",
-  "q7_ans3": "やかんが、なくなりました。",
-  "q8_card": "8問目、ふつう。ちょうずやです。",
+  "q7_ans2": "ニットぼうの、たまが、なくなりました。",
+  "q7_ans3": "かっぽうぎが、あおく、なりました。",
+  "q8_card": "8問目、ふつう。てみずの、ばしょです。",
   "q8_ans0": "こたえです。",
-  "q8_ans1": "ひしゃくが、さんぼんに、なりました。",
+  "q8_ans1": "みぎしたの、おちばが、なくなりました。",
   "q8_ans2": "スカーフが、あかく、なりました。",
   "q8_ans3": "てぬぐいが、たかく、なりました。",
   "q9_card": "9問目、ふつう。じゅよしょの、おまもりです。",
@@ -322,8 +322,8 @@
   "q10_card": "10問目、しょきゅう。えまの、かけどころです。",
   "q10_ans0": "こたえです。",
   "q10_ans1": "ふでが、さんぼんに、なりました。",
-  "q10_ans2": "ながぐつが、あおく、なりました。",
-  "q10_ans3": "きの、ふだの、たばが、なくなりました。"
+  "q10_ans2": "えまが、いちまい、なくなりました。",
+  "q10_ans3": "こどもの、ブーツが、みどりいろに、なりました。"
  },
  "voice": {
   "provider": "fish",
@@ -537,22 +537,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "ほうきが逆さ",
-     "line": "ほうきが、逆さになりました。",
-     "src": "2",
+     "type": "形",
+     "label": "ほうきが短い",
+     "line": "ほうきが、短くなりました。",
+     "src": "9",
      "box": [
-      0,
-      749,
-      330,
-      1512
+      120,
+      830,
+      220,
+      1030
      ],
-     "object_w": 150,
+     "object_w": 70,
      "circle": [
-      8,
-      757,
-      322,
-      1504
+      128,
+      838,
+      212,
+      1022
      ]
     },
     {
@@ -597,7 +597,8 @@
     }
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the bamboo broom leaning against the big cedar trunk at the left is turned upside down: the straw bristles are at the top and the handle end is on the ground, still leaning against the same trunk; (b) the wheel of the hand cart at the right becomes about 1.5 times larger; (c) the old woman's walking cane is removed completely (her hand is relaxed at her side) and the stone path continues naturally."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the bamboo broom leaning against the big cedar trunk at the left is turned upside down: the straw bristles are at the top and the handle end is on the ground, still leaning against the same trunk; (b) the wheel of the hand cart at the right becomes about 1.5 times larger; (c) the old woman's walking cane is removed completely (her hand is relaxed at her side) and the stone path continues naturally.",
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the straw broom leaning against the big cedar trunk at the far left becomes much shorter: its handle is only about half as long as before and the bristles stay the same, still leaning against the same trunk and standing on the ground."
    }
   },
   {
@@ -618,22 +619,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "色",
-     "label": "かばんが緑",
-     "line": "かばんが、緑になりました。",
+     "type": "模様",
+     "label": "かばんが無地",
+     "line": "かばんが、無地になりました。",
      "box": [
-      27,
-      1002,
-      336,
-      1292
+      40,
+      1000,
+      325,
+      1295
      ],
-     "object_w": 218,
-     "src": "1",
+     "object_w": 245,
+     "src": "9",
      "circle": [
-      35,
-      1010,
-      328,
-      1284
+      48,
+      1008,
+      317,
+      1287
      ]
     },
     {
@@ -676,7 +677,10 @@
       2080
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the old woman's floral patterned handbag on the wooden bench at the left becomes a plain solid beige bag with no pattern at all, same shape and size."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -716,45 +720,71 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "左の石灯籠がない",
-     "line": "左の石灯籠が、なくなりました。",
+     "type": "形",
+     "label": "紙垂が短い",
+     "line": "しめ縄の紙が、短くなりました。",
      "box": [
-      295,
-      881,
-      757,
-      1574
+      1465,
+      350,
+      1595,
+      465
      ],
-     "object_w": 371,
-     "src": "1",
+     "object_w": 100,
+     "src": "11",
      "circle": [
-      303,
-      889,
-      749,
-      1566
+      1473,
+      358,
+      1587,
+      457
      ]
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "鈴が大きい",
-     "line": "鈴が、大きくなりました。",
+     "type": "なくなる",
+     "label": "水鉢がない",
+     "line": "石の水鉢が、なくなりました。",
      "box": [
-      791,
-      0,
-      1187,
-      417
+      20,
+      1110,
+      365,
+      1500
      ],
-     "object_w": 305,
-     "src": "1",
+     "object_w": 345,
+     "src": "12",
      "circle": [
-      799,
-      8,
-      1179,
-      409
+      28,
+      1118,
+      357,
+      1492
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the right-most white zigzag paper streamer hanging from the thick shimenawa rope under the eaves is removed completely, and the wooden wall behind it continues naturally; (b) the roof of the small wooden water pavilion at the left (with the stone basin under it) becomes about 1.6 times larger, a clearly bigger roof that overhangs more, while the pillars and basin stay the same.",
+    "10": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Change: the roof of the small wooden water pavilion at the left (above the stone water basin) becomes much larger, about 1.8 times wider and thicker than before, clearly overhanging further to both sides and downward, while its pillars and the basin stay the same."
+   },
+   "retries": {
+    "11": {
+     "crop": [
+      1380,
+      120,
+      1700,
+      520
+     ],
+     "aspect": "4:5",
+     "prompt": "Edit this picture: the white zigzag paper streamer that hangs from the thick twisted straw rope becomes much shorter: only its top two zigzag segments remain, so it is about half as long as before, and the wooden frame and wall that were hidden behind its lower half are visible. Keep everything else exactly the same: same rope, same tassel, same colors and style."
+    },
+    "12": {
+     "crop": [
+      0,
+      1000,
+      520,
+      1520
+     ],
+     "aspect": "1:1",
+     "prompt": "Edit this picture: remove the rectangular stone water basin under the small wooden pavilion completely, and fill the place naturally with the ground and plants that would be behind it. Keep everything else exactly the same: same pavilion posts, same stone lantern, same colors and style. Leave no faint outline or ghost of the removed basin."
+    }
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -794,22 +824,22 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "木箱が一つ減る",
-     "line": "木箱が、一つ減りました。",
+     "type": "なくなる",
+     "label": "ばちがない",
+     "line": "太鼓のばちが、なくなりました。",
      "box": [
-      42,
-      1044,
-      443,
-      1303
+      1300,
+      470,
+      1550,
+      790
      ],
-     "object_w": 320,
-     "src": "1",
+     "object_w": 211,
+     "src": "9",
      "circle": [
-      50,
-      1052,
-      435,
-      1295
+      1308,
+      478,
+      1542,
+      782
      ]
     },
     {
@@ -832,7 +862,10 @@
       1741
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the wooden drumstick held up in the right hand of the man in the blue happi coat who plays the drum is removed completely, his hand is empty and relaxed."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -872,42 +905,42 @@
     },
     {
      "id": 2,
-     "type": "模様",
-     "label": "頭巾が水玉",
-     "line": "頭巾が、水玉もようになりました。",
+     "type": "なくなる",
+     "label": "ぽんぽんがない",
+     "line": "ニット帽の玉が、なくなりました。",
      "box": [
-      349,
-      394,
-      811,
-      730
+      1390,
+      465,
+      1555,
+      615
      ],
-     "object_w": 371,
-     "src": "1",
+     "object_w": 136,
+     "src": "9",
      "circle": [
-      357,
-      402,
-      803,
-      722
+      1398,
+      473,
+      1547,
+      607
      ]
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "やかんがない",
-     "line": "やかんが、なくなりました。",
+     "type": "色",
+     "label": "割烹着が青",
+     "line": "割烹着が、青くなりました。",
      "box": [
-      708,
-      923,
-      982,
-      1322
+      110,
+      1075,
+      630,
+      1890
      ],
-     "object_w": 183,
-     "src": "1",
+     "object_w": 481,
+     "src": "9",
      "circle": [
-      716,
-      931,
-      974,
-      1314
+      118,
+      1083,
+      622,
+      1882
      ]
     }
    ],
@@ -922,6 +955,9 @@
      "aspect": "1:1",
      "prompt": "Edit this close-up illustration: a wooden tray holds six paper cups. Remove exactly two paper cups from the tray (the two cups at the right end of the tray), completely, so that exactly four paper cups remain on the tray, and the tray surface continues naturally. Do not change the ladle, the small bowl, the folded cloth, the table, or the other four cups. Keep everything else exactly the same, same style and colors. No text."
     }
+   },
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the pom-pom on top of the brown knit beanie of the woman standing at the right is removed completely, the hat is smooth on top; (b) the white apron worn by the woman cooking at the left becomes a soft light blue apron, same shape."
    }
   },
   {
@@ -942,22 +978,30 @@
    "diffs": [
     {
      "id": 1,
-     "type": "数",
-     "label": "ひしゃくが三本",
-     "line": "ひしゃくが、三本になりました。",
-     "src": "1",
+     "type": "なくなる",
+     "label": "右下の落ち葉がない",
+     "line": "右下の落ち葉が、なくなりました。",
+     "src": "13",
      "box": [
-      340,
-      1320,
-      730,
-      1480
+      1440,
+      1400,
+      1856,
+      1960
      ],
-     "object_w": 170,
+     "object_w": 300,
      "circle": [
-      348,
-      1328,
-      722,
-      1472
+      1448,
+      1408,
+      1848,
+      1952
+     ],
+     "keep": [
+      [
+       1525,
+       1380,
+       1695,
+       1960
+      ]
      ]
     },
     {
@@ -1012,6 +1056,9 @@
      "aspect": "16:9",
      "prompt": "Edit this close-up illustration: a stone water basin with four bamboo dippers lying side by side across the bamboo pipe. Remove exactly one dipper: the upper-left-most one (the one at the far upper left end of the bamboo pipe), completely, including its handle, so that exactly three dippers remain lying on the pipe. The water and the bamboo pipe continue naturally with no trace of the removed dipper. Do not change the woman's hand, the dipper in her hand or the other three dippers. Keep everything else exactly the same, the same style and colors. No text."
     }
+   },
+   "edit_prompts": {
+    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) all the fallen brown and orange leaves lying on the stone ground at the right side are removed completely, the stones and ground continue."
    }
   },
   {
@@ -1142,45 +1189,48 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "長靴が青",
-     "line": "長靴が、青くなりました。",
+     "type": "なくなる",
+     "label": "絵馬が一枚ない",
+     "line": "絵馬が、一枚なくなりました。",
      "box": [
-      1010,
-      1882,
-      1276,
-      2084
+      735,
+      765,
+      890,
+      955
      ],
-     "object_w": 185,
-     "src": "1",
+     "object_w": 130,
+     "src": "9",
      "circle": [
-      1018,
-      1890,
-      1268,
-      2076
+      743,
+      773,
+      882,
+      947
      ]
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "木の札の束がない",
-     "line": "木の札の束が、なくなりました。",
+     "type": "色",
+     "label": "ブーツが緑",
+     "line": "子どものブーツが、緑色になりました。",
      "box": [
-      138,
-      1412,
-      692,
-      1701
+      1010,
+      1870,
+      1330,
+      2065
      ],
-     "object_w": 463,
-     "src": "1",
+     "object_w": 293,
+     "src": "9",
      "circle": [
-      146,
-      1420,
-      684,
-      1693
+      1018,
+      1878,
+      1322,
+      2057
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) one wooden ema plaque in the middle of the big plaque board (the one in the third row from the top, second from the left) is removed completely, and the bare board behind it continues; (b) the small child's brown ankle boots become bright green boots of the same shape."
+   }
   }
  ],
  "unchiku_source": ""

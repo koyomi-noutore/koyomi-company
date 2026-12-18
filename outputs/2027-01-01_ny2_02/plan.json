@@ -278,21 +278,21 @@
   "q1_ans0": "こたえです。",
   "q1_ans1": "ざぶとんが、むらさきに、なりました。",
   "q1_ans2": "かびんが、なくなりました。",
-  "q1_ans3": "まどの、そとの、まつの、えだが、みじかく、なりました。",
+  "q1_ans3": "まつの、えだが、みじかく、なりました。",
   "q2_card": "2問目、やさしい。ふくぶくろの、おちゃのまです。",
   "q2_ans0": "こたえです。",
   "q2_ans1": "ぼうしが、むらさきに、なりました。",
-  "q2_ans2": "まどの、そとの、きが、なくなりました。",
+  "q2_ans2": "まどの、そとの、きが、ふとく、なりました。",
   "q2_ans3": "たなの、どんぶりが、おおきく、なりました。",
   "q3_card": "3問目、しょきゅう。ふくわらいの、ざたくです。",
   "q3_ans0": "こたえです。",
-  "q3_ans1": "おじいさんの、かーでぃがんが、みどりに、なりました。",
+  "q3_ans1": "めかくしが、あかく、なりました。",
   "q3_ans2": "おばあさんの、ふくが、こうしもように、なりました。",
-  "q3_ans3": "ふすまの、とってが、なくなりました。",
+  "q3_ans3": "ふくわらいの、はなが、なくなりました。",
   "q4_card": "4問目、しょきゅう。かるたとりの、ざしきです。",
   "q4_ans0": "こたえです。",
-  "q4_ans1": "おとこのこの、せーたーが、あかく、なりました。",
-  "q4_ans2": "かるたの、はこが、なくなりました。",
+  "q4_ans1": "おじいさんの、セーターが、あおく、なりました。",
+  "q4_ans2": "かるたの、はこが、ちいさく、なりました。",
   "q4_ans3": "おぼんが、しかくい、かたちに、なりました。",
   "q5_card": "5問目、しょきゅう。すごろくの、ざたくです。",
   "q5_ans0": "こたえです。",
@@ -311,7 +311,7 @@
   "q7_ans3": "かけじくが、おおきく、なりました。",
   "q8_card": "8問目、ふつう。おしょうがつの、いけばなです。",
   "q8_ans0": "こたえです。",
-  "q8_ans1": "とっくりが、ふとく、なりました。",
+  "q8_ans1": "もうふが、むじに、なりました。",
   "q8_ans2": "きりふきが、なくなりました。",
   "q8_ans3": "きくの、はなが、おおきく、なりました。",
   "q9_card": "9問目、ふつう。かみだなの、おそなえです。",
@@ -319,10 +319,10 @@
   "q9_ans1": "しろい、びんが、いっぽんに、なりました。",
   "q9_ans2": "みぎの、さかきが、おおきく、なりました。",
   "q9_ans3": "ふみだいの、ぬのが、あおく、なりました。",
-  "q10_card": "10問目、ふつう。しちふくじんの、かざりだなです。",
+  "q10_card": "10問目、ふつう。しち、ふくじんの、かざりだなです。",
   "q10_ans0": "こたえです。",
-  "q10_ans1": "カーテンが、しまもように、なりました。",
-  "q10_ans2": "しちふくじんの、にんぎょうが、なくなりました。",
+  "q10_ans1": "カーテンが、みじかく、なりました。",
+  "q10_ans2": "しち、ふくじんの、にんぎょうが、なくなりました。",
   "q10_ans3": "たからぶねが、おおきく、なりました。"
  },
  "voice": {
@@ -479,22 +479,22 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "窓の外の木がない",
-     "line": "窓の外の木が、なくなりました。",
+     "type": "形",
+     "label": "窓の外の木が太い",
+     "line": "窓の外の木が、太くなりました。",
      "box": [
-      1358,
+      1350,
       0,
-      1771,
-      830
+      1780,
+      845
      ],
-     "object_w": 362,
-     "src": "1",
+     "object_w": 410,
+     "src": "14",
      "circle": [
-      1366,
+      1358,
       8,
-      1763,
-      822
+      1772,
+      837
      ]
     },
     {
@@ -517,7 +517,12 @@
       272
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the round patchwork floor cushion on the tatami at the bottom center becomes a square cushion with the same colors and pattern, about the same size.",
+    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the patterned brown quilt cover of the kotatsu (the heart-patterned blanket hanging around the low table) becomes a plain solid light beige cover without any pattern.",
+    "14": "Edit this illustration and make exactly this one change and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Change: the bare winter tree seen through the window at the right becomes much thicker, with a clearly thicker trunk and thicker branches, while the window frame and the snow stay the same."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -538,21 +543,21 @@
     {
      "id": 1,
      "type": "色",
-     "label": "おじいさんのカーディガンが緑",
-     "line": "おじいさんのカーディガンが、緑になりました。",
+     "label": "目隠しが赤",
+     "line": "目隠しが、赤くなりました。",
      "box": [
-      141,
-      918,
-      860,
-      1500
+      316,
+      756,
+      715,
+      952
      ],
-     "object_w": 668,
-     "src": "1",
+     "object_w": 380,
+     "src": "9",
      "circle": [
-      149,
-      926,
-      852,
-      1492
+      324,
+      764,
+      707,
+      944
      ]
     },
     {
@@ -578,26 +583,27 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "ふすまの取っ手がない",
-     "line": "ふすまの取っ手が、なくなりました。",
-     "src": "2",
+     "label": "福笑いの鼻がない",
+     "line": "福笑いの鼻が、なくなりました。",
+     "src": "9",
      "box": [
-      415,
-      585,
-      535,
-      690
+      750,
+      1515,
+      915,
+      1650
      ],
-     "object_w": 50,
+     "object_w": 135,
      "circle": [
-      423,
-      593,
-      527,
-      682
+      758,
+      1523,
+      907,
+      1642
      ]
     }
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grandmother's navy cardigan (the woman at the right, holding a paper mask) gets a bold checkered plaid pattern in navy and white; (b) the small round dark handle on the large white sliding door at the upper left is removed completely, leaving a smooth plain door."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the grandmother's navy cardigan (the woman at the right, holding a paper mask) gets a bold checkered plaid pattern in navy and white; (b) the small round dark handle on the large white sliding door at the upper left is removed completely, leaving a smooth plain door.",
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the white blindfold cloth tied over the grandfather's eyes becomes a bright red cloth; (b) the tan nose-shaped paper piece lying on the big white paper of the fukuwarai game is removed completely, the white paper continues."
    }
   },
   {
@@ -619,36 +625,44 @@
     {
      "id": 1,
      "type": "色",
-     "label": "男の子のセーターが赤",
-     "line": "男の子のセーターが、赤くなりました。",
-     "src": "2",
+     "label": "セーターが青",
+     "line": "おじいさんのセーターが、青くなりました。",
+     "src": "9",
      "box": [
-      1037,
-      955,
-      1452,
-      1473
+      1300,
+      1100,
+      1856,
+      1800
      ],
-     "object_w": 324,
+     "object_w": 556,
      "circle": [
-      1045,
-      963,
-      1444,
-      1465
+      1308,
+      1108,
+      1848,
+      1792
+     ],
+     "keep": [
+      [
+       1240,
+       1370,
+       1410,
+       1580
+      ]
      ]
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "かるたの箱がない",
-     "line": "かるたの箱が、なくなりました。",
-     "src": "1",
+     "type": "大きさ",
+     "label": "かるたの箱が小さい",
+     "line": "かるたの箱が、小さくなりました。",
+     "src": "13",
      "box": [
       0,
       1393,
       390,
       1709
      ],
-     "object_w": 349,
+     "object_w": 390,
      "circle": [
       8,
       1401,
@@ -678,7 +692,9 @@
     }
    ],
    "edit_prompts": {
-    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the boy's green sweater becomes bright red; (b) the open wooden box holding cards at the lower left of the floor is removed completely, and the tatami floor continues; (c) the round wooden tray with three tea cups and a teapot at the bottom center becomes a rectangular tray (the same cups and teapot stay on it)."
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object. Every change must be clearly visible. Changes: (a) the boy's green sweater becomes bright red; (b) the open wooden box holding cards at the lower left of the floor is removed completely, and the tatami floor continues; (c) the round wooden tray with three tea cups and a teapot at the bottom center becomes a rectangular tray (the same cups and teapot stay on it).",
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the gray sweater of the old man sitting at the right becomes a medium blue sweater.",
+    "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the small wooden box of karuta cards at the left edge becomes about half as large, a clearly smaller box, and the tatami floor continues where the box was."
    }
   },
   {
@@ -942,22 +958,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "形",
-     "label": "徳利が太い",
-     "line": "徳利が、太くなりました。",
+     "type": "模様",
+     "label": "毛布が無地",
+     "line": "毛布が、無地になりました。",
      "box": [
-      135,
-      1398,
-      588,
-      1940
+      1420,
+      440,
+      1840,
+      720
      ],
-     "object_w": 430,
-     "src": "1",
+     "object_w": 400,
+     "src": "9",
      "circle": [
-      143,
-      1406,
-      580,
-      1932
+      1428,
+      448,
+      1832,
+      712
      ]
     },
     {
@@ -1000,7 +1016,10 @@
       1142
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the folded plaid blanket on the shelf at the right becomes a plain solid beige blanket with no plaid pattern."
+   }
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -1102,22 +1121,22 @@
    "diffs": [
     {
      "id": 1,
-     "type": "模様",
-     "label": "カーテンがしま",
-     "line": "カーテンが、しま模様になりました。",
+     "type": "形",
+     "label": "カーテンが短い",
+     "line": "カーテンが、短くなりました。",
      "box": [
-      1263,
-      52,
-      1541,
-      821
+      1320,
+      90,
+      1530,
+      800
      ],
-     "object_w": 187,
-     "src": "1",
+     "object_w": 170,
+     "src": "11",
      "circle": [
-      1271,
-      60,
-      1533,
-      813
+      1328,
+      98,
+      1522,
+      792
      ]
     },
     {
@@ -1160,7 +1179,22 @@
       1659
      ]
     }
-   ]
+   ],
+   "edit_prompts": {
+    "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the long cream curtain at the right window becomes much shorter: it now ends at about half of its previous length, with the window visible below it."
+   },
+   "retries": {
+    "11": {
+     "crop": [
+      1150,
+      60,
+      1750,
+      860
+     ],
+     "aspect": "3:4",
+     "prompt": "Edit this picture: the tall cream curtain at the window becomes much shorter: its lower half and the tie-back band are removed, so the curtain now ends about halfway down the window, and the window glass, fence and garden that were hidden behind the lower part are visible. Keep everything else exactly the same: same woman's hair, same window frame, same colors and style."
+    }
+   }
   }
  ],
  "unchiku_source": ""

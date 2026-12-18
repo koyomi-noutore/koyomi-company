@@ -319,44 +319,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1290,
+   "outside_box_pixels_diff_gt15": 815,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "ほうきが逆さ",
-     "line": "ほうきが、逆さになりました。",
+     "type": "形",
+     "label": "ほうきが短い",
+     "line": "ほうきが、短くなりました。",
      "box_px": [
-      0,
-      749,
-      330,
-      1512
+      120,
+      830,
+      220,
+      1030
      ],
      "box_screen": [
-      0,
-      387,
-      171,
-      782
+      62,
+      429,
+      114,
+      533
      ],
      "circle_a_screen": [
-      4,
-      392,
-      167,
-      778
+      66,
+      433,
+      110,
+      529
      ],
      "circle_b_screen": [
-      4,
-      392,
-      167,
-      778
+      66,
+      433,
+      110,
+      529
      ],
-     "object_w_px": 150,
-     "object_picture_width_pct": 8.08,
-     "object_screen_width_pct": 4.04,
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -454,44 +454,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 894,
+   "outside_box_pixels_diff_gt15": 1013,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "かばんが緑",
-     "line": "かばんが、緑になりました。",
+     "type": "模様",
+     "label": "かばんが無地",
+     "line": "かばんが、無地になりました。",
      "box_px": [
-      27,
-      1002,
-      336,
-      1292
+      40,
+      1000,
+      325,
+      1295
      ],
      "box_screen": [
-      14,
-      518,
-      174,
-      668
+      21,
+      517,
+      168,
+      670
      ],
      "circle_a_screen": [
-      18,
-      522,
-      170,
-      664
+      25,
+      521,
+      164,
+      666
      ],
      "circle_b_screen": [
-      18,
-      522,
-      170,
-      664
+      25,
+      521,
+      164,
+      666
      ],
-     "object_w_px": 218,
-     "object_picture_width_pct": 11.75,
-     "object_screen_width_pct": 5.87,
-     "in_level_range": true,
+     "object_w_px": 245,
+     "object_picture_width_pct": 13.2,
+     "object_screen_width_pct": 6.6,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -589,8 +589,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1307,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 1410,
+   "outside_box_max_distance_px": 12.0,
    "answers": [
     {
      "id": 1,
@@ -632,77 +632,77 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "左の石灯籠がない",
-     "line": "左の石灯籠が、なくなりました。",
+     "type": "形",
+     "label": "紙垂が短い",
+     "line": "しめ縄の紙が、短くなりました。",
      "box_px": [
-      295,
-      881,
-      757,
-      1574
+      1465,
+      350,
+      1595,
+      465
      ],
      "box_screen": [
-      153,
-      456,
-      392,
-      814
+      758,
+      181,
+      825,
+      241
      ],
      "circle_a_screen": [
-      157,
-      460,
-      387,
-      810
+      762,
+      185,
+      821,
+      236
      ],
      "circle_b_screen": [
-      157,
-      460,
-      387,
-      810
+      762,
+      185,
+      821,
+      236
      ],
-     "object_w_px": 371,
-     "object_picture_width_pct": 19.99,
-     "object_screen_width_pct": 9.99,
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "11",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "鈴が大きい",
-     "line": "鈴が、大きくなりました。",
+     "type": "なくなる",
+     "label": "水鉢がない",
+     "line": "石の水鉢が、なくなりました。",
      "box_px": [
-      791,
-      0,
-      1187,
-      417
+      20,
+      1110,
+      365,
+      1500
      ],
      "box_screen": [
-      409,
-      0,
-      614,
-      216
+      10,
+      574,
+      189,
+      776
      ],
      "circle_a_screen": [
-      413,
-      4,
-      610,
-      212
+      14,
+      578,
+      185,
+      772
      ],
      "circle_b_screen": [
-      413,
-      4,
-      610,
-      212
+      14,
+      578,
+      185,
+      772
      ],
-     "object_w_px": 305,
-     "object_picture_width_pct": 16.43,
-     "object_screen_width_pct": 8.22,
+     "object_w_px": 345,
+     "object_picture_width_pct": 18.59,
+     "object_screen_width_pct": 9.29,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "12",
      "made_by": "gemini",
      "note": ""
     }
@@ -724,7 +724,7 @@
     2034
    ],
    "scale_to_screen": 0.54545,
-   "outside_box_pixels_diff_gt15": 323,
+   "outside_box_pixels_diff_gt15": 725,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -767,77 +767,77 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "長靴が青",
-     "line": "長靴が、青くなりました。",
+     "type": "なくなる",
+     "label": "絵馬が一枚ない",
+     "line": "絵馬が、一枚なくなりました。",
      "box_px": [
-      1010,
-      1882,
-      1276,
-      2084
+      735,
+      765,
+      890,
+      955
      ],
      "box_screen": [
-      520,
-      997,
-      665,
-      1107
+      370,
+      388,
+      455,
+      491
      ],
      "circle_a_screen": [
-      525,
-      1001,
-      661,
-      1103
+      375,
+      392,
+      451,
+      487
      ],
      "circle_b_screen": [
-      525,
-      1001,
-      661,
-      1103
+      375,
+      392,
+      451,
+      487
      ],
-     "object_w_px": 185,
-     "object_picture_width_pct": 10.51,
-     "object_screen_width_pct": 5.26,
-     "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.39,
+     "object_screen_width_pct": 3.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "木の札の束がない",
-     "line": "木の札の束が、なくなりました。",
+     "type": "色",
+     "label": "ブーツが緑",
+     "line": "子どものブーツが、緑色になりました。",
      "box_px": [
-      138,
-      1412,
-      692,
-      1701
+      1010,
+      1870,
+      1330,
+      2065
      ],
      "box_screen": [
-      45,
-      741,
-      347,
-      898
+      520,
+      991,
+      695,
+      1097
      ],
      "circle_a_screen": [
-      49,
-      745,
-      343,
-      894
+      525,
+      995,
+      691,
+      1093
      ],
      "circle_b_screen": [
-      49,
-      745,
-      343,
-      894
+      525,
+      995,
+      691,
+      1093
      ],
-     "object_w_px": 463,
-     "object_picture_width_pct": 26.31,
-     "object_screen_width_pct": 13.15,
+     "object_w_px": 293,
+     "object_picture_width_pct": 16.65,
+     "object_screen_width_pct": 8.32,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "in_safe_y": false,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     }
@@ -859,7 +859,7 @@
     1983
    ],
    "scale_to_screen": 0.57485,
-   "outside_box_pixels_diff_gt15": 548,
+   "outside_box_pixels_diff_gt15": 738,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
@@ -902,39 +902,39 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "木箱が一つ減る",
-     "line": "木箱が、一つ減りました。",
+     "type": "なくなる",
+     "label": "ばちがない",
+     "line": "太鼓のばちが、なくなりました。",
      "box_px": [
-      42,
-      1044,
-      443,
-      1303
+      1300,
+      470,
+      1550,
+      790
      ],
      "box_screen": [
-      -29,
-      540,
-      201,
-      689
+      694,
+      210,
+      838,
+      394
      ],
      "circle_a_screen": [
-      -25,
-      545,
-      197,
-      685
+      698,
+      215,
+      833,
+      390
      ],
      "circle_b_screen": [
-      -25,
-      545,
-      197,
-      685
+      698,
+      215,
+      833,
+      390
      ],
-     "object_w_px": 320,
-     "object_picture_width_pct": 19.16,
-     "object_screen_width_pct": 9.58,
+     "object_w_px": 211,
+     "object_picture_width_pct": 12.63,
+     "object_screen_width_pct": 6.32,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,8 +994,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 381,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 932,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
@@ -1037,77 +1037,77 @@
     },
     {
      "id": 2,
-     "type": "模様",
-     "label": "頭巾が水玉",
-     "line": "頭巾が、水玉もようになりました。",
+     "type": "なくなる",
+     "label": "ぽんぽんがない",
+     "line": "ニット帽の玉が、なくなりました。",
      "box_px": [
-      349,
-      394,
-      811,
-      730
+      1390,
+      465,
+      1555,
+      615
      ],
      "box_screen": [
-      181,
-      204,
-      419,
-      378
+      719,
+      241,
+      804,
+      318
      ],
      "circle_a_screen": [
-      185,
-      208,
-      415,
-      373
+      723,
+      245,
+      800,
+      314
      ],
      "circle_b_screen": [
-      185,
-      208,
-      415,
-      373
+      723,
+      245,
+      800,
+      314
      ],
-     "object_w_px": 371,
-     "object_picture_width_pct": 19.99,
-     "object_screen_width_pct": 9.99,
+     "object_w_px": 136,
+     "object_picture_width_pct": 7.33,
+     "object_screen_width_pct": 3.66,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "やかんがない",
-     "line": "やかんが、なくなりました。",
+     "type": "色",
+     "label": "割烹着が青",
+     "line": "割烹着が、青くなりました。",
      "box_px": [
-      708,
-      923,
-      982,
-      1322
+      110,
+      1075,
+      630,
+      1890
      ],
      "box_screen": [
-      366,
-      477,
-      508,
-      684
+      57,
+      556,
+      326,
+      978
      ],
      "circle_a_screen": [
-      370,
-      482,
-      504,
-      680
+      61,
+      560,
+      322,
+      973
      ],
      "circle_b_screen": [
-      370,
-      482,
-      504,
-      680
+      61,
+      560,
+      322,
+      973
      ],
-     "object_w_px": 183,
-     "object_picture_width_pct": 9.86,
-     "object_screen_width_pct": 4.93,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "object_w_px": 481,
+     "object_picture_width_pct": 25.92,
+     "object_screen_width_pct": 12.96,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     }
@@ -1129,44 +1129,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 837,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 310,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "数",
-     "label": "ひしゃくが三本",
-     "line": "ひしゃくが、三本になりました。",
+     "type": "なくなる",
+     "label": "右下の落ち葉がない",
+     "line": "右下の落ち葉が、なくなりました。",
      "box_px": [
-      340,
-      1320,
-      730,
-      1480
+      1440,
+      1400,
+      1856,
+      1960
      ],
      "box_screen": [
-      176,
-      683,
-      378,
-      766
+      745,
+      724,
+      960,
+      1014
      ],
      "circle_a_screen": [
-      180,
-      687,
-      373,
-      761
+      749,
+      728,
+      956,
+      1010
      ],
      "circle_b_screen": [
-      180,
-      687,
-      373,
-      761
+      749,
+      728,
+      956,
+      1010
      ],
-     "object_w_px": 170,
-     "object_picture_width_pct": 9.16,
-     "object_screen_width_pct": 4.58,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "13",
      "made_by": "gemini",
      "note": ""
     },
@@ -1534,8 +1534,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 534,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 321,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
@@ -1577,39 +1577,39 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "窓の外の木がない",
-     "line": "窓の外の木が、なくなりました。",
+     "type": "形",
+     "label": "窓の外の木が太い",
+     "line": "窓の外の木が、太くなりました。",
      "box_px": [
-      1358,
+      1350,
       0,
-      1771,
-      830
+      1780,
+      845
      ],
      "box_screen": [
-      702,
+      698,
       0,
-      916,
-      429
+      921,
+      437
      ],
      "circle_a_screen": [
-      707,
+      702,
       4,
-      912,
-      425
+      917,
+      433
      ],
      "circle_b_screen": [
-      707,
+      702,
       4,
-      912,
-      425
+      917,
+      433
      ],
-     "object_w_px": 362,
-     "object_picture_width_pct": 19.5,
-     "object_screen_width_pct": 9.75,
+     "object_w_px": 410,
+     "object_picture_width_pct": 22.09,
+     "object_screen_width_pct": 11.05,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "14",
      "made_by": "gemini",
      "note": ""
     },
@@ -1669,44 +1669,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 585,
+   "outside_box_pixels_diff_gt15": 328,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
      "type": "色",
-     "label": "おじいさんのカーディガンが緑",
-     "line": "おじいさんのカーディガンが、緑になりました。",
+     "label": "目隠しが赤",
+     "line": "目隠しが、赤くなりました。",
      "box_px": [
-      141,
-      918,
-      860,
-      1500
+      316,
+      756,
+      715,
+      952
      ],
      "box_screen": [
-      73,
-      475,
-      445,
-      776
+      163,
+      391,
+      370,
+      492
      ],
      "circle_a_screen": [
-      77,
-      479,
-      441,
-      772
+      168,
+      395,
+      366,
+      488
      ],
      "circle_b_screen": [
-      77,
-      479,
-      441,
-      772
+      168,
+      395,
+      366,
+      488
      ],
-     "object_w_px": 668,
-     "object_picture_width_pct": 35.99,
-     "object_screen_width_pct": 18.0,
+     "object_w_px": 380,
+     "object_picture_width_pct": 20.47,
+     "object_screen_width_pct": 10.24,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -1751,38 +1751,38 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "ふすまの取っ手がない",
-     "line": "ふすまの取っ手が、なくなりました。",
+     "label": "福笑いの鼻がない",
+     "line": "福笑いの鼻が、なくなりました。",
      "box_px": [
-      415,
-      585,
-      535,
-      690
+      750,
+      1515,
+      915,
+      1650
      ],
      "box_screen": [
-      215,
-      303,
-      277,
-      357
+      388,
+      784,
+      473,
+      853
      ],
      "circle_a_screen": [
-      219,
-      307,
-      273,
-      353
+      392,
+      788,
+      469,
+      849
      ],
      "circle_b_screen": [
-      219,
-      307,
-      273,
-      353
+      392,
+      788,
+      469,
+      849
      ],
-     "object_w_px": 50,
-     "object_picture_width_pct": 2.69,
-     "object_screen_width_pct": 1.35,
+     "object_w_px": 135,
+     "object_picture_width_pct": 7.27,
+     "object_screen_width_pct": 3.64,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     }
@@ -1804,52 +1804,52 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 538,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 263,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
      "type": "色",
-     "label": "男の子のセーターが赤",
-     "line": "男の子のセーターが、赤くなりました。",
+     "label": "セーターが青",
+     "line": "おじいさんのセーターが、青くなりました。",
      "box_px": [
-      1037,
-      955,
-      1452,
-      1473
+      1300,
+      1100,
+      1856,
+      1800
      ],
      "box_screen": [
-      536,
-      494,
-      751,
-      762
+      672,
+      569,
+      960,
+      931
      ],
      "circle_a_screen": [
-      541,
-      498,
-      747,
-      758
+      677,
+      573,
+      956,
+      927
      ],
      "circle_b_screen": [
-      541,
-      498,
-      747,
-      758
+      677,
+      573,
+      956,
+      927
      ],
-     "object_w_px": 324,
-     "object_picture_width_pct": 17.46,
-     "object_screen_width_pct": 8.73,
+     "object_w_px": 556,
+     "object_picture_width_pct": 29.96,
+     "object_screen_width_pct": 14.98,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "2",
+     "in_safe_y": false,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "かるたの箱がない",
-     "line": "かるたの箱が、なくなりました。",
+     "type": "大きさ",
+     "label": "かるたの箱が小さい",
+     "line": "かるたの箱が、小さくなりました。",
      "box_px": [
       0,
       1393,
@@ -1874,12 +1874,12 @@
       198,
       880
      ],
-     "object_w_px": 349,
-     "object_picture_width_pct": 18.8,
-     "object_screen_width_pct": 9.4,
+     "object_w_px": 390,
+     "object_picture_width_pct": 21.01,
+     "object_screen_width_pct": 10.51,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "13",
      "made_by": "gemini",
      "note": ""
     },
@@ -2344,44 +2344,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 2169,
+   "outside_box_pixels_diff_gt15": 1912,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "形",
-     "label": "徳利が太い",
-     "line": "徳利が、太くなりました。",
+     "type": "模様",
+     "label": "毛布が無地",
+     "line": "毛布が、無地になりました。",
      "box_px": [
-      135,
-      1398,
-      588,
-      1940
+      1420,
+      440,
+      1840,
+      720
      ],
      "box_screen": [
-      70,
-      723,
-      304,
-      1003
+      734,
+      228,
+      952,
+      372
      ],
      "circle_a_screen": [
-      74,
-      727,
-      300,
-      999
+      739,
+      232,
+      948,
+      368
      ],
      "circle_b_screen": [
-      74,
-      727,
-      300,
-      999
+      739,
+      232,
+      948,
+      368
      ],
-     "object_w_px": 430,
-     "object_picture_width_pct": 23.17,
-     "object_screen_width_pct": 11.58,
+     "object_w_px": 400,
+     "object_picture_width_pct": 21.55,
+     "object_screen_width_pct": 10.78,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -2614,44 +2614,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 557,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 436,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "模様",
-     "label": "カーテンがしま",
-     "line": "カーテンが、しま模様になりました。",
+     "type": "形",
+     "label": "カーテンが短い",
+     "line": "カーテンが、短くなりました。",
      "box_px": [
-      1263,
-      52,
-      1541,
-      821
+      1320,
+      90,
+      1530,
+      800
      ],
      "box_screen": [
-      653,
-      27,
-      797,
-      425
+      683,
+      47,
+      791,
+      414
      ],
      "circle_a_screen": [
-      657,
-      31,
-      793,
-      421
+      687,
+      51,
+      787,
+      410
      ],
      "circle_b_screen": [
-      657,
-      31,
-      793,
-      421
+      687,
+      51,
+      787,
+      410
      ],
-     "object_w_px": 187,
-     "object_picture_width_pct": 10.08,
-     "object_screen_width_pct": 5.04,
-     "in_level_range": false,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
+     "in_level_range": true,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "11",
      "made_by": "gemini",
      "note": ""
     },
@@ -2749,7 +2749,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1702,
+   "outside_box_pixels_diff_gt15": 1688,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -2831,38 +2831,38 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "まな板がない",
-     "line": "壁のまな板が、なくなりました。",
+     "label": "鍋のふたがない",
+     "line": "鍋のふたが、なくなりました。",
      "box_px": [
-      559,
-      683,
-      707,
-      947
+      570,
+      500,
+      775,
+      620
      ],
      "box_screen": [
-      289,
-      353,
-      366,
-      490
+      295,
+      259,
+      401,
+      321
      ],
      "circle_a_screen": [
-      293,
-      357,
-      362,
-      486
+      299,
+      263,
+      397,
+      317
      ],
      "circle_b_screen": [
-      293,
-      357,
-      362,
-      486
+      299,
+      263,
+      397,
+      317
      ],
-     "object_w_px": 77,
-     "object_picture_width_pct": 4.15,
-     "object_screen_width_pct": 2.07,
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "11",
      "made_by": "gemini",
      "note": ""
     }
@@ -2884,7 +2884,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 822,
+   "outside_box_pixels_diff_gt15": 1317,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -2965,39 +2965,39 @@
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "水筒が大きい",
-     "line": "水筒が、大きくなりました。",
+     "type": "模様",
+     "label": "マフラーが無地",
+     "line": "マフラーが、無地になりました。",
      "box_px": [
-      657,
-      1439,
-      985,
-      2021
+      340,
+      1235,
+      725,
+      1495
      ],
      "box_screen": [
-      340,
-      744,
-      509,
-      1045
+      176,
+      639,
+      375,
+      773
      ],
      "circle_a_screen": [
-      344,
-      748,
-      505,
-      1041
+      180,
+      643,
+      371,
+      769
      ],
      "circle_b_screen": [
-      344,
-      748,
-      505,
-      1041
+      180,
+      643,
+      371,
+      769
      ],
-     "object_w_px": 267,
-     "object_picture_width_pct": 14.39,
-     "object_screen_width_pct": 7.19,
-     "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "object_w_px": 385,
+     "object_picture_width_pct": 20.74,
+     "object_screen_width_pct": 10.37,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     }
@@ -3154,44 +3154,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 976,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 533,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "模様",
-     "label": "のれんが水玉",
-     "line": "のれんが、水玉になりました。",
+     "type": "形",
+     "label": "のれんが短い",
+     "line": "のれんが、短くなりました。",
      "box_px": [
-      945,
-      240,
-      1400,
-      745
+      919,
+      472,
+      1480,
+      790
      ],
      "box_screen": [
-      489,
-      124,
-      724,
-      385
+      475,
+      244,
+      766,
+      409
      ],
      "circle_a_screen": [
-      493,
-      128,
-      720,
-      381
+      479,
+      248,
+      761,
+      404
      ],
      "circle_b_screen": [
-      493,
-      128,
-      720,
-      381
+      479,
+      248,
+      761,
+      404
      ],
-     "object_w_px": 455,
-     "object_picture_width_pct": 24.52,
-     "object_screen_width_pct": 12.26,
+     "object_w_px": 560,
+     "object_picture_width_pct": 30.17,
+     "object_screen_width_pct": 15.09,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -3289,7 +3289,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 992,
+   "outside_box_pixels_diff_gt15": 1025,
    "outside_box_max_distance_px": 12.0,
    "answers": [
     {
@@ -3333,38 +3333,38 @@
     {
      "id": 2,
      "type": "なくなる",
-     "label": "桶がない",
-     "line": "下の桶が、なくなりました。",
+     "label": "頭巾がない",
+     "line": "お店の人の頭巾が、なくなりました。",
      "box_px": [
-      1590,
-      1448,
-      1840,
-      1795
+      524,
+      662,
+      830,
+      924
      ],
      "box_screen": [
-      822,
-      749,
-      952,
-      928
+      271,
+      342,
+      429,
+      478
      ],
      "circle_a_screen": [
-      827,
-      753,
-      948,
-      924
+      275,
+      347,
+      425,
+      474
      ],
      "circle_b_screen": [
-      827,
-      753,
-      948,
-      924
+      275,
+      347,
+      425,
+      474
      ],
-     "object_w_px": 179,
-     "object_picture_width_pct": 9.64,
-     "object_screen_width_pct": 4.82,
+     "object_w_px": 296,
+     "object_picture_width_pct": 15.95,
+     "object_screen_width_pct": 7.97,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -3694,8 +3694,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1652,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 2031,
+   "outside_box_max_distance_px": 12.0,
    "answers": [
     {
      "id": 1,
@@ -3737,39 +3737,39 @@
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "ひょうたんが一つ",
-     "line": "ひょうたんが、一つになりました。",
+     "type": "なくなる",
+     "label": "木の枝がない",
+     "line": "木の枝が、なくなりました。",
      "box_px": [
-      870,
-      110,
-      1010,
-      430
+      1290,
+      0,
+      1856,
+      460
      ],
      "box_screen": [
-      450,
-      57,
-      522,
-      222
+      667,
+      0,
+      960,
+      238
      ],
      "circle_a_screen": [
-      454,
-      61,
-      518,
-      218
+      671,
+      4,
+      956,
+      234
      ],
      "circle_b_screen": [
-      454,
-      61,
-      518,
-      218
+      671,
+      4,
+      956,
+      234
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
+     "object_w_px": 500,
+     "object_picture_width_pct": 26.94,
+     "object_screen_width_pct": 13.47,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "4",
+     "in_safe_y": false,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -3829,8 +3829,8 @@
     1975
    ],
    "scale_to_screen": 0.57971,
-   "outside_box_pixels_diff_gt15": 815,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 205,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -3911,38 +3911,38 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "じょうろがない",
-     "line": "じょうろが、なくなりました。",
+     "label": "水仙がない",
+     "line": "水仙が、なくなりました。",
      "box_px": [
-      500,
-      705,
-      790,
-      935
+      690,
+      310,
+      880,
+      540
      ],
      "box_screen": [
-      231,
-      344,
-      399,
-      477
+      341,
+      115,
+      452,
+      248
      ],
      "circle_a_screen": [
-      236,
-      348,
-      395,
-      472
+      346,
+      119,
+      447,
+      243
      ],
      "circle_b_screen": [
-      236,
-      348,
-      395,
-      472
+      346,
+      119,
+      447,
+      243
      ],
-     "object_w_px": 285,
-     "object_picture_width_pct": 17.21,
-     "object_screen_width_pct": 8.61,
+     "object_w_px": 170,
+     "object_picture_width_pct": 10.27,
+     "object_screen_width_pct": 5.13,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "13",
      "made_by": "gemini",
      "note": ""
     }
@@ -3964,8 +3964,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 402,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 447,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
@@ -4008,76 +4008,76 @@
     {
      "id": 2,
      "type": "向き",
-     "label": "下駄が逆さ",
-     "line": "下駄が、逆さになりました。",
+     "label": "長靴が倒れる",
+     "line": "長ぐつが、たおれました。",
      "box_px": [
-      1040,
-      1777,
-      1279,
-      1921
+      959,
+      1444,
+      1346,
+      1839
      ],
      "box_screen": [
-      538,
-      919,
-      662,
-      994
+      496,
+      747,
+      696,
+      951
      ],
      "circle_a_screen": [
-      542,
-      923,
-      657,
-      989
+      500,
+      751,
+      692,
+      947
      ],
      "circle_b_screen": [
-      542,
-      923,
-      657,
-      989
+      500,
+      751,
+      692,
+      947
      ],
-     "object_w_px": 168,
-     "object_picture_width_pct": 9.05,
-     "object_screen_width_pct": 4.53,
-     "in_level_range": true,
+     "object_w_px": 377,
+     "object_picture_width_pct": 20.31,
+     "object_screen_width_pct": 10.16,
+     "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "r1",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "手袋がない",
-     "line": "手袋が、なくなりました。",
+     "type": "大きさ",
+     "label": "皿が小さい",
+     "line": "皿が、小さくなりました。",
      "box_px": [
-      7,
-      1748,
-      331,
-      1943
+      575,
+      820,
+      722,
+      960
      ],
      "box_screen": [
-      4,
-      904,
-      171,
-      1005
+      297,
+      424,
+      373,
+      497
      ],
      "circle_a_screen": [
-      8,
-      908,
-      167,
-      1001
+      302,
+      428,
+      369,
+      492
      ],
      "circle_b_screen": [
-      8,
-      908,
-      167,
-      1001
+      302,
+      428,
+      369,
+      492
      ],
-     "object_w_px": 253,
-     "object_picture_width_pct": 13.63,
-     "object_screen_width_pct": 6.82,
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "15",
      "made_by": "gemini",
      "note": ""
     }

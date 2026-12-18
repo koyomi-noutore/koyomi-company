@@ -184,8 +184,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 534,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 321,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
@@ -227,39 +227,39 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "窓の外の木がない",
-     "line": "窓の外の木が、なくなりました。",
+     "type": "形",
+     "label": "窓の外の木が太い",
+     "line": "窓の外の木が、太くなりました。",
      "box_px": [
-      1358,
+      1350,
       0,
-      1771,
-      830
+      1780,
+      845
      ],
      "box_screen": [
-      702,
+      698,
       0,
-      916,
-      429
+      921,
+      437
      ],
      "circle_a_screen": [
-      707,
+      702,
       4,
-      912,
-      425
+      917,
+      433
      ],
      "circle_b_screen": [
-      707,
+      702,
       4,
-      912,
-      425
+      917,
+      433
      ],
-     "object_w_px": 362,
-     "object_picture_width_pct": 19.5,
-     "object_screen_width_pct": 9.75,
+     "object_w_px": 410,
+     "object_picture_width_pct": 22.09,
+     "object_screen_width_pct": 11.05,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "14",
      "made_by": "gemini",
      "note": ""
     },
@@ -319,44 +319,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 585,
+   "outside_box_pixels_diff_gt15": 328,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
      "type": "色",
-     "label": "おじいさんのカーディガンが緑",
-     "line": "おじいさんのカーディガンが、緑になりました。",
+     "label": "目隠しが赤",
+     "line": "目隠しが、赤くなりました。",
      "box_px": [
-      141,
-      918,
-      860,
-      1500
+      316,
+      756,
+      715,
+      952
      ],
      "box_screen": [
-      73,
-      475,
-      445,
-      776
+      163,
+      391,
+      370,
+      492
      ],
      "circle_a_screen": [
-      77,
-      479,
-      441,
-      772
+      168,
+      395,
+      366,
+      488
      ],
      "circle_b_screen": [
-      77,
-      479,
-      441,
-      772
+      168,
+      395,
+      366,
+      488
      ],
-     "object_w_px": 668,
-     "object_picture_width_pct": 35.99,
-     "object_screen_width_pct": 18.0,
+     "object_w_px": 380,
+     "object_picture_width_pct": 20.47,
+     "object_screen_width_pct": 10.24,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -401,38 +401,38 @@
     {
      "id": 3,
      "type": "なくなる",
-     "label": "ふすまの取っ手がない",
-     "line": "ふすまの取っ手が、なくなりました。",
+     "label": "福笑いの鼻がない",
+     "line": "福笑いの鼻が、なくなりました。",
      "box_px": [
-      415,
-      585,
-      535,
-      690
+      750,
+      1515,
+      915,
+      1650
      ],
      "box_screen": [
-      215,
-      303,
-      277,
-      357
+      388,
+      784,
+      473,
+      853
      ],
      "circle_a_screen": [
-      219,
-      307,
-      273,
-      353
+      392,
+      788,
+      469,
+      849
      ],
      "circle_b_screen": [
-      219,
-      307,
-      273,
-      353
+      392,
+      788,
+      469,
+      849
      ],
-     "object_w_px": 50,
-     "object_picture_width_pct": 2.69,
-     "object_screen_width_pct": 1.35,
+     "object_w_px": 135,
+     "object_picture_width_pct": 7.27,
+     "object_screen_width_pct": 3.64,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     }
@@ -454,52 +454,52 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 538,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 263,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
      "type": "色",
-     "label": "男の子のセーターが赤",
-     "line": "男の子のセーターが、赤くなりました。",
+     "label": "セーターが青",
+     "line": "おじいさんのセーターが、青くなりました。",
      "box_px": [
-      1037,
-      955,
-      1452,
-      1473
+      1300,
+      1100,
+      1856,
+      1800
      ],
      "box_screen": [
-      536,
-      494,
-      751,
-      762
+      672,
+      569,
+      960,
+      931
      ],
      "circle_a_screen": [
-      541,
-      498,
-      747,
-      758
+      677,
+      573,
+      956,
+      927
      ],
      "circle_b_screen": [
-      541,
-      498,
-      747,
-      758
+      677,
+      573,
+      956,
+      927
      ],
-     "object_w_px": 324,
-     "object_picture_width_pct": 17.46,
-     "object_screen_width_pct": 8.73,
+     "object_w_px": 556,
+     "object_picture_width_pct": 29.96,
+     "object_screen_width_pct": 14.98,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "2",
+     "in_safe_y": false,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "かるたの箱がない",
-     "line": "かるたの箱が、なくなりました。",
+     "type": "大きさ",
+     "label": "かるたの箱が小さい",
+     "line": "かるたの箱が、小さくなりました。",
      "box_px": [
       0,
       1393,
@@ -524,12 +524,12 @@
       198,
       880
      ],
-     "object_w_px": 349,
-     "object_picture_width_pct": 18.8,
-     "object_screen_width_pct": 9.4,
+     "object_w_px": 390,
+     "object_picture_width_pct": 21.01,
+     "object_screen_width_pct": 10.51,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "13",
      "made_by": "gemini",
      "note": ""
     },
@@ -994,44 +994,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 2169,
+   "outside_box_pixels_diff_gt15": 1912,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "形",
-     "label": "徳利が太い",
-     "line": "徳利が、太くなりました。",
+     "type": "模様",
+     "label": "毛布が無地",
+     "line": "毛布が、無地になりました。",
      "box_px": [
-      135,
-      1398,
-      588,
-      1940
+      1420,
+      440,
+      1840,
+      720
      ],
      "box_screen": [
-      70,
-      723,
-      304,
-      1003
+      734,
+      228,
+      952,
+      372
      ],
      "circle_a_screen": [
-      74,
-      727,
-      300,
-      999
+      739,
+      232,
+      948,
+      368
      ],
      "circle_b_screen": [
-      74,
-      727,
-      300,
-      999
+      739,
+      232,
+      948,
+      368
      ],
-     "object_w_px": 430,
-     "object_picture_width_pct": 23.17,
-     "object_screen_width_pct": 11.58,
+     "object_w_px": 400,
+     "object_picture_width_pct": 21.55,
+     "object_screen_width_pct": 10.78,
      "in_level_range": false,
-     "in_safe_y": false,
-     "edit_version": "1",
+     "in_safe_y": true,
+     "edit_version": "9",
      "made_by": "gemini",
      "note": ""
     },
@@ -1264,44 +1264,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 557,
-   "outside_box_max_distance_px": 11.0,
+   "outside_box_pixels_diff_gt15": 436,
+   "outside_box_max_distance_px": 8.0,
    "answers": [
     {
      "id": 1,
-     "type": "模様",
-     "label": "カーテンがしま",
-     "line": "カーテンが、しま模様になりました。",
+     "type": "形",
+     "label": "カーテンが短い",
+     "line": "カーテンが、短くなりました。",
      "box_px": [
-      1263,
-      52,
-      1541,
-      821
+      1320,
+      90,
+      1530,
+      800
      ],
      "box_screen": [
-      653,
-      27,
-      797,
-      425
+      683,
+      47,
+      791,
+      414
      ],
      "circle_a_screen": [
-      657,
-      31,
-      793,
-      421
+      687,
+      51,
+      787,
+      410
      ],
      "circle_b_screen": [
-      657,
-      31,
-      793,
-      421
+      687,
+      51,
+      787,
+      410
      ],
-     "object_w_px": 187,
-     "object_picture_width_pct": 10.08,
-     "object_screen_width_pct": 5.04,
-     "in_level_range": false,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
+     "in_level_range": true,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "11",
      "made_by": "gemini",
      "note": ""
     },
