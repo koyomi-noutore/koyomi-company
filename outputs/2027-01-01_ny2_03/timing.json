@@ -413,11 +413,29 @@
    "detail": "check",
    "sec": 14.2,
    "at": "2026-12-18T02:24:10+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures batch edit:30 10",
+   "sec": 33.8,
+   "at": "2026-12-18T11:18:57+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 10.4,
+   "at": "2026-12-18T11:20:58+00:00"
+  },
+  {
+   "step": "絵",
+   "detail": "pictures answers",
+   "sec": 4.2,
+   "at": "2026-12-18T11:22:18+00:00"
   }
  ],
  "total_sec_by_step": {
-  "絵": 3969.0,
+  "絵": 4017.4,
   "監査（数値チェック）": 115.9
  },
- "total_sec_all": 4084.9
+ "total_sec_all": 4133.3
 }

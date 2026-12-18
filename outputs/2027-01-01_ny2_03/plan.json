@@ -323,7 +323,7 @@
   "q10_ans0": "こたえです。",
   "q10_ans1": "かさたてが、しかくい、かたちに、なりました。",
   "q10_ans2": "ながぐつが、たおれました。",
-  "q10_ans3": "しろい、スニーカーが、なくなりました。"
+  "q10_ans3": "ひだりの、ガラスどが、しまもように、なりました。"
  },
  "voice": {
   "provider": "fish",
@@ -1184,7 +1184,7 @@
       940,
       1425,
       1366,
-      1934
+      1875
      ],
      "object_w": 377,
      "circle": [
@@ -1196,22 +1196,22 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "白いスニーカーがない",
-     "line": "白いスニーカーが、なくなりました。",
+     "type": "模様",
+     "label": "ガラス戸がしま模様",
+     "line": "左のガラス戸が、しま模様になりました。",
      "box": [
-      725,
-      1840,
-      1064,
-      2005
+      0,
+      110,
+      350,
+      1014
      ],
-     "object_w": 165,
-     "src": "22",
+     "object_w": 350,
+     "src": "30",
      "circle": [
-      724,
-      1848,
-      1012,
-      2006
+      8,
+      118,
+      342,
+      1006
      ]
     }
    ],
@@ -1250,7 +1250,8 @@
    "edit_prompts": {
     "9": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) one of the black rubber boots standing on the entrance floor falls over and lies on its side.",
     "13": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the large brown ceramic pot standing on the floor at the right beside the wicker basket is removed completely, and the wooden floor continues.",
-    "20": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the plain woven doormat on the wooden floor at the lower right becomes a doormat with clear dark brown and cream stripes, same shape and size."
+    "20": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the plain woven doormat on the wooden floor at the lower right becomes a doormat with clear dark brown and cream stripes, same shape and size.",
+    "30": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Do not move any other object and do not change any person. Every change must be clearly visible. Changes: (a) the glass panes in the upper part of the tall sliding glass door at the far left become frosted glass with clear vertical white and pale blue stripes, while the wooden frames stay exactly the same."
    }
   }
  ],

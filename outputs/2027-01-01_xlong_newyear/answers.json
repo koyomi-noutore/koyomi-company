@@ -4014,13 +4014,13 @@
       940,
       1425,
       1366,
-      1934
+      1875
      ],
      "box_screen": [
       486,
       737,
       707,
-      1000
+      970
      ],
      "circle_a_screen": [
       492,
@@ -4045,39 +4045,39 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "白いスニーカーがない",
-     "line": "白いスニーカーが、なくなりました。",
+     "type": "模様",
+     "label": "ガラス戸がしま模様",
+     "line": "左のガラス戸が、しま模様になりました。",
      "box_px": [
-      725,
-      1840,
-      1064,
-      2005
+      0,
+      110,
+      350,
+      1014
      ],
      "box_screen": [
-      375,
-      952,
-      550,
-      1037
+      0,
+      57,
+      181,
+      524
      ],
      "circle_a_screen": [
-      374,
-      956,
-      523,
-      1038
+      4,
+      61,
+      177,
+      520
      ],
      "circle_b_screen": [
-      374,
-      956,
-      523,
-      1038
+      4,
+      61,
+      177,
+      520
      ],
-     "object_w_px": 165,
-     "object_picture_width_pct": 8.89,
-     "object_screen_width_pct": 4.45,
-     "in_level_range": true,
-     "in_safe_y": false,
-     "edit_version": "22",
+     "object_w_px": 350,
+     "object_picture_width_pct": 18.86,
+     "object_screen_width_pct": 9.43,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "30",
      "made_by": "gemini",
      "note": ""
     }
