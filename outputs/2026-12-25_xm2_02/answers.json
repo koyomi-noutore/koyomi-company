@@ -55,37 +55,37 @@
     {
      "id": 1,
      "type": "色",
-     "label": "コートが黄色",
-     "line": "女の子の コートが、黄色に なりました。",
+     "label": "長靴が赤",
+     "line": "ベンチの 下の 長靴が、赤く なりました。",
      "box_px": [
-      770,
-      1320,
-      1050,
-      1520
+      1525,
+      1605,
+      1790,
+      1830
      ],
      "box_screen": [
-      398,
-      683,
-      543,
-      786
+      789,
+      830,
+      926,
+      947
      ],
      "circle_a_screen": [
-      398,
-      683,
-      543,
-      786
+      789,
+      830,
+      926,
+      947
      ],
      "circle_b_screen": [
-      398,
-      683,
-      543,
-      786
+      789,
+      830,
+      926,
+      947
      ],
-     "object_w_px": 270,
-     "object_picture_width_pct": 14.55,
-     "object_screen_width_pct": 7.27,
+     "object_w_px": 230,
+     "object_picture_width_pct": 12.39,
+     "object_screen_width_pct": 6.2,
      "in_level_range": true,
-     "in_safe_y": true,
+     "in_safe_y": false,
      "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
@@ -96,32 +96,32 @@
      "label": "雪だるまが大きい",
      "line": "雪だるまが、大きく なりました。",
      "box_px": [
-      1380,
-      380,
+      1420,
+      280,
       1856,
-      960
+      880
      ],
      "box_screen": [
-      714,
-      197,
+      734,
+      145,
       960,
-      497
+      455
      ],
      "circle_a_screen": [
-      714,
-      197,
+      734,
+      145,
       960,
-      497
+      455
      ],
      "circle_b_screen": [
-      714,
-      197,
+      734,
+      145,
       960,
-      497
+      455
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
+     "object_w_px": 340,
+     "object_picture_width_pct": 18.32,
+     "object_screen_width_pct": 9.16,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -267,34 +267,34 @@
      "id": 3,
      "type": "大きさ",
      "label": "ドライフラワーが大きい",
-     "line": "たなの ドライフラワーが、大きく なりました。",
+     "line": "棚の ドライフラワーが、大きく なりました。",
      "box_px": [
-      20,
-      580,
-      230,
-      780
+      0,
+      596,
+      340,
+      800
      ],
      "box_screen": [
-      10,
-      300,
-      119,
-      403
+      0,
+      308,
+      176,
+      414
      ],
      "circle_a_screen": [
-      10,
-      300,
-      119,
-      403
+      0,
+      308,
+      176,
+      414
      ],
      "circle_b_screen": [
-      10,
-      300,
-      119,
-      403
+      0,
+      308,
+      176,
+      414
      ],
-     "object_w_px": 140,
-     "object_picture_width_pct": 7.54,
-     "object_screen_width_pct": 3.77,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -634,34 +634,34 @@
      "id": 2,
      "type": "なくなる",
      "label": "ボトルがない",
-     "line": "たなの ボトルが、なくなりました。",
+     "line": "棚の ボトルが、なくなりました。",
      "box_px": [
-      1530,
-      260,
+      1498,
+      225,
       1856,
-      450
+      492
      ],
      "box_screen": [
-      791,
-      134,
+      775,
+      116,
       960,
-      233
+      254
      ],
      "circle_a_screen": [
-      791,
-      134,
+      775,
+      116,
       960,
-      233
+      254
      ],
      "circle_b_screen": [
-      791,
-      134,
+      775,
+      116,
       960,
-      233
+      254
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
+     "object_w_px": 340,
+     "object_picture_width_pct": 18.32,
+     "object_screen_width_pct": 9.16,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -1135,36 +1135,36 @@
     {
      "id": 1,
      "type": "色",
-     "label": "お茶碗が赤",
-     "line": "おばあさんの お茶わんが、赤く なりました。",
+     "label": "つるした星が青",
+     "line": "つるした 星が、青く なりました。",
      "box_px": [
-      1280,
-      1530,
-      1450,
-      1690
+      255,
+      225,
+      375,
+      345
      ],
      "box_screen": [
-      662,
-      791,
-      750,
-      874
+      132,
+      116,
+      194,
+      178
      ],
      "circle_a_screen": [
-      662,
-      791,
-      750,
-      874
+      132,
+      116,
+      194,
+      178
      ],
      "circle_b_screen": [
-      662,
-      791,
-      750,
-      874
+      132,
+      116,
+      194,
+      178
      ],
-     "object_w_px": 148,
-     "object_picture_width_pct": 7.97,
-     "object_screen_width_pct": 3.99,
-     "in_level_range": true,
+     "object_w_px": 90,
+     "object_picture_width_pct": 4.85,
+     "object_screen_width_pct": 2.42,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1214,33 +1214,33 @@
      "label": "花が小さい",
      "line": "テーブルの 花が、小さく なりました。",
      "box_px": [
-      1470,
-      830,
-      1640,
-      985
+      1450,
+      790,
+      1680,
+      1010
      ],
      "box_screen": [
-      760,
-      429,
-      848,
-      509
+      750,
+      409,
+      869,
+      522
      ],
      "circle_a_screen": [
-      760,
-      429,
-      848,
-      509
+      750,
+      409,
+      869,
+      522
      ],
      "circle_b_screen": [
-      760,
-      429,
-      848,
-      509
+      750,
+      409,
+      869,
+      522
      ],
-     "object_w_px": 135,
-     "object_picture_width_pct": 7.27,
-     "object_screen_width_pct": 3.64,
-     "in_level_range": true,
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1345,36 +1345,36 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "水差しがない",
-     "line": "たなの 水さしが、なくなりました。",
+     "type": "形",
+     "label": "棚の布の山が高い",
+     "line": "棚の 布の山が、高く なりました。",
      "box_px": [
-      1620,
-      200,
-      1710,
-      310
+      1270,
+      300,
+      1420,
+      490
      ],
      "box_screen": [
-      838,
-      103,
-      884,
-      160
+      657,
+      155,
+      734,
+      253
      ],
      "circle_a_screen": [
-      838,
-      103,
-      884,
-      160
+      657,
+      155,
+      734,
+      253
      ],
      "circle_b_screen": [
-      838,
-      103,
-      884,
-      160
+      657,
+      155,
+      734,
+      253
      ],
-     "object_w_px": 60,
-     "object_picture_width_pct": 3.23,
-     "object_screen_width_pct": 1.62,
+     "object_w_px": 105,
+     "object_picture_width_pct": 5.66,
+     "object_screen_width_pct": 2.83,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
