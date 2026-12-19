@@ -130,39 +130,39 @@
         },
         {
           "id": 3,
-          "type": "増える",
-          "label": "ちょうちんが増える",
-          "line": "ちょうちんが、ひとつ、増えました。",
+          "type": "大きさ",
+          "label": "奥の日よけが大きい",
+          "line": "奥の、日よけが、大きくなりました。",
           "box_px": [
-            242,
-            37,
-            607,
-            384
+            986,
+            547,
+            1454,
+            955
           ],
           "box_screen": [
-            125,
-            19,
-            314,
-            199
+            510,
+            283,
+            752,
+            494
           ],
           "circle_a_screen": [
-            129,
-            23,
-            309,
-            195
+            510,
+            283,
+            752,
+            494
           ],
           "circle_b_screen": [
-            129,
-            23,
-            309,
-            195
+            510,
+            283,
+            752,
+            494
           ],
-          "object_w_px": 320,
-          "object_picture_width_pct": 17.24,
-          "object_screen_width_pct": 8.62,
-          "in_level_range": false,
-          "in_safe_y": false,
-          "edit_version": "r3",
+          "object_w_px": 270,
+          "object_picture_width_pct": 14.55,
+          "object_screen_width_pct": 7.27,
+          "in_level_range": true,
+          "in_safe_y": true,
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         }
@@ -230,7 +230,7 @@
           "id": 2,
           "type": "なくなる",
           "label": "だいだいがない",
-          "line": "だいだいが、なくなりました。",
+          "line": "だいだいが、うつわごと、なくなりました。",
           "box_px": [
             376,
             1046,
@@ -330,28 +330,28 @@
           "label": "松の器が赤",
           "line": "松の器が、赤くなりました。",
           "box_px": [
-            1222,
+            1207,
             1125,
             1490,
-            1448
+            1463
           ],
           "box_screen": [
-            632,
+            624,
             582,
             771,
-            749
+            757
           ],
           "circle_a_screen": [
-            637,
+            629,
             586,
             767,
-            745
+            753
           ],
           "circle_b_screen": [
-            637,
+            629,
             586,
             767,
-            745
+            753
           ],
           "object_w_px": 239,
           "object_picture_width_pct": 12.88,
@@ -402,37 +402,37 @@
         },
         {
           "id": 3,
-          "type": "数",
-          "label": "ほうきが増える",
-          "line": "ほうきが、ふえました。",
+          "type": "大きさ",
+          "label": "赤い実が大きい",
+          "line": "赤い実が、大きくなりました。",
           "box_px": [
-            1476,
-            684,
-            1797,
-            1595
+            317,
+            626,
+            695,
+            894
           ],
           "box_screen": [
-            763,
-            354,
-            929,
-            825
+            164,
+            324,
+            359,
+            462
           ],
           "circle_a_screen": [
-            763,
-            354,
-            929,
-            825
+            164,
+            324,
+            359,
+            462
           ],
           "circle_b_screen": [
-            763,
-            354,
-            929,
-            825
+            164,
+            324,
+            359,
+            462
           ],
-          "object_w_px": 200,
-          "object_picture_width_pct": 10.78,
-          "object_screen_width_pct": 5.39,
-          "in_level_range": true,
+          "object_w_px": 240,
+          "object_picture_width_pct": 12.93,
+          "object_screen_width_pct": 6.47,
+          "in_level_range": false,
           "in_safe_y": true,
           "edit_version": "swap",
           "made_by": "gemini",
@@ -598,39 +598,39 @@
       "answers": [
         {
           "id": 1,
-          "type": "なくなる",
-          "label": "白い布がない",
-          "line": "白い布が、なくなりました。",
+          "type": "色",
+          "label": "白い布が青",
+          "line": "白い布が、青くなりました。",
           "box_px": [
-            251,
-            1216,
-            541,
-            1406
+            227,
+            1197,
+            585,
+            1425
           ],
           "box_screen": [
-            130,
-            629,
-            280,
-            727
+            117,
+            619,
+            303,
+            737
           ],
           "circle_a_screen": [
-            134,
-            633,
-            276,
-            723
+            117,
+            619,
+            303,
+            737
           ],
           "circle_b_screen": [
-            134,
-            633,
-            276,
-            723
+            117,
+            619,
+            303,
+            737
           ],
-          "object_w_px": 250,
-          "object_picture_width_pct": 13.47,
-          "object_screen_width_pct": 6.73,
+          "object_w_px": 260,
+          "object_picture_width_pct": 14.01,
+          "object_screen_width_pct": 7.0,
           "in_level_range": false,
           "in_safe_y": true,
-          "edit_version": "r1",
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         },
@@ -1146,28 +1146,28 @@
           "label": "鈴が青",
           "line": "小さな、鈴が、青くなりました。",
           "box_px": [
-            1013,
+            998,
             806,
             1185,
-            1025
+            1040
           ],
           "box_screen": [
-            524,
+            516,
             417,
             613,
-            530
+            538
           ],
           "circle_a_screen": [
-            528,
+            520,
             421,
             608,
-            526
+            534
           ],
           "circle_b_screen": [
-            528,
+            520,
             421,
             608,
-            526
+            534
           ],
           "object_w_px": 136,
           "object_picture_width_pct": 7.33,
@@ -2034,39 +2034,39 @@
         },
         {
           "id": 3,
-          "type": "増える",
-          "label": "箱が増える",
-          "line": "木の、まるい箱が、ひとつ、増えました。",
+          "type": "向き",
+          "label": "戸だなの戸が開く",
+          "line": "戸だなの、戸が、開きました。",
           "box_px": [
-            1333,
-            1187,
+            1584,
+            707,
             1856,
-            1547
+            1207
           ],
           "box_screen": [
-            689,
-            614,
+            819,
+            366,
             960,
-            800
+            624
           ],
           "circle_a_screen": [
-            694,
-            618,
-            956,
-            796
+            819,
+            366,
+            960,
+            624
           ],
           "circle_b_screen": [
-            694,
-            618,
-            956,
-            796
+            819,
+            366,
+            960,
+            624
           ],
-          "object_w_px": 487,
-          "object_picture_width_pct": 26.24,
-          "object_screen_width_pct": 13.12,
+          "object_w_px": 240,
+          "object_picture_width_pct": 12.93,
+          "object_screen_width_pct": 6.47,
           "in_level_range": false,
           "in_safe_y": true,
-          "edit_version": "r3",
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         }
@@ -2370,26 +2370,26 @@
           "label": "おもちが減る",
           "line": "お皿の、おもちが、ふたつ、減りました。",
           "box_px": [
-            733,
-            1607,
+            718,
+            1592,
             1026,
             1760
           ],
           "box_screen": [
-            379,
-            831,
+            371,
+            823,
             531,
             910
           ],
           "circle_a_screen": [
-            384,
-            835,
+            376,
+            827,
             527,
             906
           ],
           "circle_b_screen": [
-            384,
-            835,
+            376,
+            827,
             527,
             906
           ],
@@ -2638,39 +2638,39 @@
       "answers": [
         {
           "id": 1,
-          "type": "増える",
-          "label": "調味料入れが増える",
-          "line": "調味料入れが、ひとつ、増えました。",
+          "type": "大きさ",
+          "label": "茶せんが大きい",
+          "line": "かべの、茶せんが、大きくなりました。",
           "box_px": [
-            1069,
-            1349,
-            1219,
-            1515
+            1127,
+            104,
+            1375,
+            514
           ],
           "box_screen": [
-            553,
-            698,
-            631,
-            784
+            583,
+            54,
+            711,
+            266
           ],
           "circle_a_screen": [
-            557,
-            702,
-            627,
-            780
+            583,
+            45,
+            711,
+            266
           ],
           "circle_b_screen": [
-            557,
-            702,
-            627,
-            780
+            583,
+            45,
+            711,
+            266
           ],
-          "object_w_px": 111,
-          "object_picture_width_pct": 5.98,
-          "object_screen_width_pct": 2.99,
-          "in_level_range": false,
+          "object_w_px": 130,
+          "object_picture_width_pct": 7.0,
+          "object_screen_width_pct": 3.5,
+          "in_level_range": true,
           "in_safe_y": true,
-          "edit_version": "r1",
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         },
@@ -2914,28 +2914,28 @@
           "label": "時計が四角い",
           "line": "かべの、時計が、四角くなりました。",
           "box_px": [
-            680,
+            665,
             0,
             942,
-            194
+            209
           ],
           "box_screen": [
-            352,
+            344,
             0,
             487,
-            100
+            108
           ],
           "circle_a_screen": [
-            356,
+            348,
             4,
             483,
-            95
+            103
           ],
           "circle_b_screen": [
-            356,
+            348,
             4,
             483,
-            95
+            103
           ],
           "object_w_px": 223,
           "object_picture_width_pct": 12.02,
@@ -2986,37 +2986,37 @@
         },
         {
           "id": 3,
-          "type": "数",
-          "label": "おかしが減る",
-          "line": "お菓子が、減りました。",
+          "type": "なくなる",
+          "label": "額がない",
+          "line": "額縁が、なくなりました。",
           "box_px": [
-            967,
-            1487,
-            1314,
-            1664
+            0,
+            728,
+            189,
+            988
           ],
           "box_screen": [
-            500,
-            769,
-            680,
-            861
+            0,
+            377,
+            98,
+            511
           ],
           "circle_a_screen": [
-            500,
-            769,
-            680,
-            861
+            0,
+            377,
+            98,
+            511
           ],
           "circle_b_screen": [
-            500,
-            769,
-            680,
-            861
+            0,
+            377,
+            98,
+            511
           ],
-          "object_w_px": 260,
-          "object_picture_width_pct": 14.01,
-          "object_screen_width_pct": 7.0,
-          "in_level_range": true,
+          "object_w_px": 160,
+          "object_picture_width_pct": 8.62,
+          "object_screen_width_pct": 4.31,
+          "in_level_range": false,
           "in_safe_y": true,
           "edit_version": "swap",
           "made_by": "gemini",
@@ -3088,28 +3088,28 @@
           "label": "カーディガンがピンク",
           "line": "おばあさんの、カーディガンが、ピンクに、なりました。",
           "box_px": [
-            296,
+            281,
             650,
             1040,
-            1488
+            1503
           ],
           "box_screen": [
-            153,
+            145,
             336,
             538,
-            770
+            777
           ],
           "circle_a_screen": [
-            157,
+            149,
             340,
             533,
-            766
+            773
           ],
           "circle_b_screen": [
-            157,
+            149,
             340,
             533,
-            766
+            773
           ],
           "object_w_px": 699,
           "object_picture_width_pct": 37.66,
@@ -3258,39 +3258,39 @@
         },
         {
           "id": 3,
-          "type": "増える",
-          "label": "まきが増える",
-          "line": "まきが、ひとつ、増えました。",
+          "type": "大きさ",
+          "label": "まきの束が大きい",
+          "line": "まきの、束が、大きくなりました。",
           "box_px": [
-            1409,
-            1126,
-            1578,
-            1259
+            1366,
+            785,
+            1734,
+            1355
           ],
           "box_screen": [
-            729,
-            582,
-            816,
-            651
+            707,
+            406,
+            897,
+            701
           ],
           "circle_a_screen": [
-            733,
-            586,
-            812,
-            647
+            707,
+            406,
+            897,
+            701
           ],
           "circle_b_screen": [
-            733,
-            586,
-            812,
-            647
+            707,
+            406,
+            897,
+            701
           ],
-          "object_w_px": 131,
-          "object_picture_width_pct": 7.06,
-          "object_screen_width_pct": 3.53,
-          "in_level_range": false,
+          "object_w_px": 220,
+          "object_picture_width_pct": 11.85,
+          "object_screen_width_pct": 5.93,
+          "in_level_range": true,
           "in_safe_y": true,
-          "edit_version": "r3",
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         }
@@ -3322,26 +3322,26 @@
           "label": "ストーブがない",
           "line": "ストーブが、なくなりました。",
           "box_px": [
-            1482,
-            1561,
+            1467,
+            1546,
             1856,
             2063
           ],
           "box_screen": [
-            767,
-            807,
+            759,
+            800,
             960,
             1067
           ],
           "circle_a_screen": [
-            771,
-            811,
+            763,
+            804,
             956,
             1063
           ],
           "circle_b_screen": [
-            771,
-            811,
+            763,
+            804,
             956,
             1063
           ],
@@ -3363,25 +3363,25 @@
             473,
             1093,
             1511,
-            1847
+            1862
           ],
           "box_screen": [
             245,
             565,
             782,
-            955
+            963
           ],
           "circle_a_screen": [
             249,
             569,
             778,
-            951
+            959
           ],
           "circle_b_screen": [
             249,
             569,
             778,
-            951
+            959
           ],
           "object_w_px": 991,
           "object_picture_width_pct": 53.39,
@@ -3999,37 +3999,37 @@
         {
           "id": 1,
           "type": "色",
-          "label": "まきじゃくが赤",
-          "line": "まきじゃくが、赤くなりました。",
+          "label": "ふでたてが青",
+          "line": "ふでたてが、青くなりました。",
           "box_px": [
-            600,
-            1887,
-            914,
-            2088
+            0,
+            137,
+            164,
+            354
           ],
           "box_screen": [
-            310,
-            976,
-            473,
-            1080
+            0,
+            71,
+            85,
+            183
           ],
           "circle_a_screen": [
-            310,
-            976,
-            473,
-            1080
+            0,
+            71,
+            85,
+            183
           ],
           "circle_b_screen": [
-            310,
-            976,
-            473,
-            1080
+            0,
+            71,
+            85,
+            183
           ],
-          "object_w_px": 135,
-          "object_picture_width_pct": 7.27,
-          "object_screen_width_pct": 3.64,
-          "in_level_range": true,
-          "in_safe_y": false,
+          "object_w_px": 110,
+          "object_picture_width_pct": 5.93,
+          "object_screen_width_pct": 2.96,
+          "in_level_range": false,
+          "in_safe_y": true,
           "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
@@ -4042,26 +4042,26 @@
           "box_px": [
             100,
             1667,
-            447,
-            1926
+            462,
+            1941
           ],
           "box_screen": [
             52,
             862,
-            231,
-            996
+            239,
+            1004
           ],
           "circle_a_screen": [
             56,
             866,
-            227,
-            992
+            235,
+            1000
           ],
           "circle_b_screen": [
             56,
             866,
-            227,
-            992
+            235,
+            1000
           ],
           "object_w_px": 140,
           "object_picture_width_pct": 7.54,
@@ -4176,26 +4176,26 @@
           "label": "ほおかむりが赤",
           "line": "ほおかむりが、赤く、なりました。",
           "box_px": [
-            1012,
-            381,
+            997,
+            366,
             1397,
             674
           ],
           "box_screen": [
-            523,
-            197,
+            516,
+            189,
             723,
             349
           ],
           "circle_a_screen": [
-            527,
-            201,
+            520,
+            193,
             719,
             345
           ],
           "circle_b_screen": [
-            527,
-            201,
+            520,
+            193,
             719,
             345
           ],
@@ -4618,39 +4618,39 @@
         },
         {
           "id": 3,
-          "type": "増える",
-          "label": "ぶんちんが増える",
-          "line": "ぶんちんが、ひとつ、増えました。",
+          "type": "向き",
+          "label": "ぶんちんの向きが反対",
+          "line": "文鎮の、向きが、反対になりました。",
           "box_px": [
-            1197,
-            1573,
-            1535,
-            1802
+            265,
+            1448,
+            444,
+            1675
           ],
           "box_screen": [
-            619,
-            814,
-            794,
-            932
+            137,
+            749,
+            230,
+            866
           ],
           "circle_a_screen": [
-            623,
-            818,
-            789,
-            928
+            137,
+            749,
+            230,
+            866
           ],
           "circle_b_screen": [
-            623,
-            818,
-            789,
-            928
+            137,
+            749,
+            230,
+            866
           ],
-          "object_w_px": 299,
-          "object_picture_width_pct": 16.11,
-          "object_screen_width_pct": 8.05,
+          "object_w_px": 140,
+          "object_picture_width_pct": 7.54,
+          "object_screen_width_pct": 3.77,
           "in_level_range": false,
-          "in_safe_y": false,
-          "edit_version": "r3",
+          "in_safe_y": true,
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         }
@@ -4683,25 +4683,25 @@
           "line": "クランプが、しましまに、なりました。",
           "box_px": [
             1142,
-            1623,
+            1621,
             1386,
             1920
           ],
           "box_screen": [
             591,
-            839,
+            838,
             717,
             993
           ],
           "circle_a_screen": [
             591,
-            839,
+            838,
             717,
             993
           ],
           "circle_b_screen": [
             591,
-            839,
+            838,
             717,
             993
           ],
@@ -4720,25 +4720,25 @@
           "label": "かなづちが大きい",
           "line": "かなづちが、大きくなりました。",
           "box_px": [
-            1270,
+            1255,
             1448,
             1574,
             1633
           ],
           "box_screen": [
-            657,
+            649,
             749,
             814,
             845
           ],
           "circle_a_screen": [
-            661,
+            653,
             753,
             810,
             841
           ],
           "circle_b_screen": [
-            661,
+            653,
             753,
             810,
             841
@@ -5672,33 +5672,33 @@
           "label": "たき火の火が青い",
           "line": "たき火の、火が、青くなりました。",
           "box_px": [
-            845,
-            1545,
-            1276,
-            1917
+            870,
+            1564,
+            1220,
+            1923
           ],
           "box_screen": [
-            437,
-            799,
-            660,
-            992
+            450,
+            809,
+            631,
+            995
           ],
           "circle_a_screen": [
-            437,
-            799,
-            660,
-            992
+            450,
+            809,
+            631,
+            995
           ],
           "circle_b_screen": [
-            437,
-            799,
-            660,
-            992
+            450,
+            809,
+            631,
+            995
           ],
-          "object_w_px": 260,
-          "object_picture_width_pct": 14.01,
-          "object_screen_width_pct": 7.0,
-          "in_level_range": true,
+          "object_w_px": 330,
+          "object_picture_width_pct": 17.78,
+          "object_screen_width_pct": 8.89,
+          "in_level_range": false,
           "in_safe_y": false,
           "edit_version": "swap",
           "made_by": "gemini",
@@ -5978,39 +5978,39 @@
         },
         {
           "id": 3,
-          "type": "増える",
-          "label": "ゆずが増える",
-          "line": "お湯に、ゆずが、ひとつ、増えました。",
+          "type": "大きさ",
+          "label": "蛇口の水が太い",
+          "line": "蛇口の、水が、太くなりました。",
           "box_px": [
-            494,
-            1459,
-            694,
-            1599
+            27,
+            1187,
+            274,
+            1456
           ],
           "box_screen": [
-            256,
-            755,
-            359,
-            827
+            14,
+            614,
+            142,
+            753
           ],
           "circle_a_screen": [
-            260,
-            760,
-            355,
-            823
+            14,
+            614,
+            142,
+            753
           ],
           "circle_b_screen": [
-            260,
-            760,
-            355,
-            823
+            14,
+            614,
+            142,
+            753
           ],
-          "object_w_px": 157,
-          "object_picture_width_pct": 8.46,
-          "object_screen_width_pct": 4.23,
+          "object_w_px": 160,
+          "object_picture_width_pct": 8.62,
+          "object_screen_width_pct": 4.31,
           "in_level_range": false,
           "in_safe_y": true,
-          "edit_version": "r3",
+          "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
         }
@@ -6044,25 +6044,25 @@
           "box_px": [
             340,
             1003,
-            587,
+            597,
             1273
           ],
           "box_screen": [
             176,
             519,
-            304,
+            309,
             658
           ],
           "circle_a_screen": [
             176,
             519,
-            304,
+            309,
             658
           ],
           "circle_b_screen": [
             176,
             519,
-            304,
+            309,
             658
           ],
           "object_w_px": 200,
@@ -6178,28 +6178,28 @@
           "label": "おきゃくさんがいない",
           "line": "右の、お客さんが、いなくなりました。",
           "box_px": [
-            1570,
+            1555,
             850,
             1856,
-            1493
+            1508
           ],
           "box_screen": [
-            812,
+            804,
             440,
             960,
-            772
+            780
           ],
           "circle_a_screen": [
-            817,
+            809,
             444,
             956,
-            768
+            776
           ],
           "circle_b_screen": [
-            817,
+            809,
             444,
             956,
-            768
+            776
           ],
           "object_w_px": 250,
           "object_picture_width_pct": 13.47,
@@ -6310,38 +6310,38 @@
       "answers": [
         {
           "id": 1,
-          "type": "増える",
-          "label": "犬が増える",
-          "line": "犬が、ふえました。",
+          "type": "向き",
+          "label": "木箱のふたが開く",
+          "line": "木箱の、ふたが、開きました。",
           "box_px": [
-            0,
-            1774,
-            413,
-            2088
+            1215,
+            1234,
+            1856,
+            1515
           ],
           "box_screen": [
-            0,
-            918,
-            214,
-            1080
+            628,
+            638,
+            960,
+            784
           ],
           "circle_a_screen": [
-            0,
-            918,
-            214,
-            1080
+            628,
+            638,
+            960,
+            784
           ],
           "circle_b_screen": [
-            0,
-            918,
-            214,
-            1080
+            628,
+            638,
+            960,
+            784
           ],
-          "object_w_px": 170,
-          "object_picture_width_pct": 9.16,
-          "object_screen_width_pct": 4.58,
-          "in_level_range": true,
-          "in_safe_y": false,
+          "object_w_px": 540,
+          "object_picture_width_pct": 29.09,
+          "object_screen_width_pct": 14.55,
+          "in_level_range": false,
+          "in_safe_y": true,
           "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
@@ -6354,26 +6354,26 @@
           "box_px": [
             938,
             864,
-            1252,
-            1429
+            1262,
+            1440
           ],
           "box_screen": [
             485,
             447,
-            648,
-            739
+            653,
+            745
           ],
           "circle_a_screen": [
             490,
             451,
-            644,
-            735
+            649,
+            741
           ],
           "circle_b_screen": [
             490,
             451,
-            644,
-            735
+            649,
+            741
           ],
           "object_w_px": 290,
           "object_picture_width_pct": 15.62,
@@ -6446,38 +6446,38 @@
       "answers": [
         {
           "id": 1,
-          "type": "増える",
-          "label": "つばきが増える",
-          "line": "つばきが、ふえました。",
+          "type": "模様",
+          "label": "ちょうちんがしましま",
+          "line": "ちょうちんが、しましまに、なりました。",
           "box_px": [
-            686,
-            1734,
-            993,
-            2014
+            407,
+            286,
+            774,
+            654
           ],
           "box_screen": [
-            355,
-            897,
-            514,
-            1042
+            211,
+            148,
+            400,
+            338
           ],
           "circle_a_screen": [
-            355,
-            897,
-            514,
-            1042
+            211,
+            148,
+            400,
+            338
           ],
           "circle_b_screen": [
-            355,
-            897,
-            514,
-            1042
+            211,
+            148,
+            400,
+            338
           ],
-          "object_w_px": 170,
-          "object_picture_width_pct": 9.16,
-          "object_screen_width_pct": 4.58,
-          "in_level_range": true,
-          "in_safe_y": false,
+          "object_w_px": 260,
+          "object_picture_width_pct": 14.01,
+          "object_screen_width_pct": 7.0,
+          "in_level_range": false,
+          "in_safe_y": true,
           "edit_version": "swap",
           "made_by": "gemini",
           "note": ""
@@ -6724,26 +6724,26 @@
           "box_px": [
             1306,
             956,
-            1459,
-            1224
+            1481,
+            1248
           ],
           "box_screen": [
             676,
             494,
-            755,
-            633
+            766,
+            646
           ],
           "circle_a_screen": [
             680,
             498,
-            751,
-            629
+            762,
+            642
           ],
           "circle_b_screen": [
             680,
             498,
-            751,
-            629
+            762,
+            642
           ],
           "object_w_px": 110,
           "object_picture_width_pct": 5.93,
@@ -6756,36 +6756,36 @@
         },
         {
           "id": 2,
-          "type": "増える",
-          "label": "ふくろうが増える",
-          "line": "ふくろうが、ふえました。",
+          "type": "大きさ",
+          "label": "ほうきが大きい",
+          "line": "ほうきが、大きくなりました。",
           "box_px": [
-            0,
-            1366,
-            434,
-            1656
+            1436,
+            1076,
+            1693,
+            1447
           ],
           "box_screen": [
-            0,
-            707,
-            224,
-            857
+            743,
+            557,
+            876,
+            748
           ],
           "circle_a_screen": [
-            0,
-            707,
-            224,
-            857
+            743,
+            557,
+            876,
+            748
           ],
           "circle_b_screen": [
-            0,
-            707,
-            224,
-            857
+            743,
+            557,
+            876,
+            748
           ],
-          "object_w_px": 135,
-          "object_picture_width_pct": 7.27,
-          "object_screen_width_pct": 3.64,
+          "object_w_px": 120,
+          "object_picture_width_pct": 6.47,
+          "object_screen_width_pct": 3.23,
           "in_level_range": true,
           "in_safe_y": true,
           "edit_version": "swap",
