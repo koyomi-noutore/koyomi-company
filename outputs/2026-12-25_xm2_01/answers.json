@@ -267,30 +267,30 @@
      "id": 3,
      "type": "形",
      "label": "レールの一部がない",
-     "line": "おもちゃの、レールが、一か所、切れています。",
+     "line": "おもちゃの、レールが、いっか所、とぎれました。",
      "box_px": [
-      1360,
-      1540,
-      1650,
-      1772
+      1400,
+      1640,
+      1600,
+      1774
      ],
      "box_screen": [
-      703,
-      797,
-      853,
-      917
+      724,
+      848,
+      828,
+      918
      ],
      "circle_a_screen": [
-      703,
-      797,
-      853,
-      917
+      724,
+      848,
+      828,
+      918
      ],
      "circle_b_screen": [
-      703,
-      797,
-      853,
-      917
+      724,
+      848,
+      828,
+      918
      ],
      "object_w_px": 240,
      "object_picture_width_pct": 12.93,
@@ -671,36 +671,36 @@
     {
      "id": 3,
      "type": "形",
-     "label": "帽子が高い",
-     "line": "おじいさんの、帽子が、高くなりました。",
+     "label": "バケツが細長い",
+     "line": "そりの、バケツが、ほそながく なりました。",
      "box_px": [
-      650,
-      640,
-      910,
-      890
+      1330,
+      1320,
+      1530,
+      1530
      ],
      "box_screen": [
-      336,
-      331,
-      471,
-      460
+      688,
+      683,
+      791,
+      791
      ],
      "circle_a_screen": [
-      336,
-      331,
-      471,
-      460
+      688,
+      683,
+      791,
+      791
      ],
      "circle_b_screen": [
-      336,
-      331,
-      471,
-      460
+      688,
+      683,
+      791,
+      791
      ],
-     "object_w_px": 220,
-     "object_picture_width_pct": 11.85,
-     "object_screen_width_pct": 5.93,
-     "in_level_range": true,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -730,31 +730,31 @@
     {
      "id": 1,
      "type": "なくなる",
-     "label": "ふたがない",
-     "line": "棚の、土なべの、ふたが、なくなりました。",
+     "label": "壺がない",
+     "line": "たなの、つぼが、なくなりました。",
      "box_px": [
-      540,
-      580,
-      710,
-      700
+      430,
+      505,
+      600,
+      690
      ],
      "box_screen": [
-      279,
-      300,
-      367,
-      362
+      222,
+      261,
+      310,
+      357
      ],
      "circle_a_screen": [
-      279,
-      300,
-      367,
-      362
+      222,
+      261,
+      310,
+      357
      ],
      "circle_b_screen": [
-      279,
-      300,
-      367,
-      362
+      222,
+      261,
+      310,
+      357
      ],
      "object_w_px": 150,
      "object_picture_width_pct": 8.08,
@@ -1038,35 +1038,35 @@
     {
      "id": 2,
      "type": "なくなる",
-     "label": "鍋がない",
-     "line": "コンロの、お鍋が、なくなりました。",
+     "label": "天板がない",
+     "line": "シンクの となりの、てんばんが、なくなりました。",
      "box_px": [
-      1420,
+      270,
+      1230,
       800,
-      1680,
-      1030
+      1530
      ],
      "box_screen": [
-      734,
+      140,
+      636,
       414,
-      869,
-      533
+      791
      ],
      "circle_a_screen": [
-      734,
+      140,
+      636,
       414,
-      869,
-      533
+      791
      ],
      "circle_b_screen": [
-      734,
+      140,
+      636,
       414,
-      869,
-      533
+      791
      ],
-     "object_w_px": 234,
-     "object_picture_width_pct": 12.61,
-     "object_screen_width_pct": 6.3,
+     "object_w_px": 480,
+     "object_picture_width_pct": 25.86,
+     "object_screen_width_pct": 12.93,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -1173,36 +1173,36 @@
     {
      "id": 2,
      "type": "色",
-     "label": "ポットが金色",
-     "line": "大きな、ポットが、金色になりました。",
+     "label": "お菓子のうつわが青",
+     "line": "おかしの うつわが、あおく なりました。",
      "box_px": [
-      70,
-      590,
-      250,
-      860
+      225,
+      725,
+      365,
+      835
      ],
      "box_screen": [
-      36,
-      305,
-      129,
-      445
+      116,
+      375,
+      189,
+      432
      ],
      "circle_a_screen": [
-      36,
-      305,
-      129,
-      445
+      116,
+      375,
+      189,
+      432
      ],
      "circle_b_screen": [
-      36,
-      305,
-      129,
-      445
+      116,
+      375,
+      189,
+      432
      ],
-     "object_w_px": 130,
-     "object_picture_width_pct": 7.0,
-     "object_screen_width_pct": 3.5,
-     "in_level_range": true,
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1307,37 +1307,37 @@
     },
     {
      "id": 2,
-     "type": "増える",
-     "label": "お椀が増える",
-     "line": "棚に、お椀が、1つ、増えました。",
+     "type": "模様",
+     "label": "お皿にしま模様",
+     "line": "たなの、おさらに、しまもようが、つきました。",
      "box_px": [
-      1520,
-      1000,
-      1760,
-      1240
+      1555,
+      1190,
+      1715,
+      1345
      ],
      "box_screen": [
-      786,
-      517,
-      910,
-      641
+      804,
+      616,
+      887,
+      696
      ],
      "circle_a_screen": [
-      786,
-      517,
-      910,
-      641
+      804,
+      616,
+      887,
+      696
      ],
      "circle_b_screen": [
-      786,
-      517,
-      910,
-      641
+      804,
+      616,
+      887,
+      696
      ],
-     "object_w_px": 110,
-     "object_picture_width_pct": 5.93,
-     "object_screen_width_pct": 2.96,
-     "in_level_range": false,
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
