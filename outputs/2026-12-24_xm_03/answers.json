@@ -1307,78 +1307,78 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "牛乳のグラスが細長い",
-     "line": "牛乳のグラスが、細長くなりました。",
+     "type": "大きさ",
+     "label": "牛乳のグラスの牛乳が半分",
+     "line": "グラスの牛乳が、半分になりました。",
      "box_px": [
-      20,
-      1400,
-      204,
-      1614
+      56,
+      1482,
+      158,
+      1590
      ],
      "box_screen": [
-      10,
-      724,
-      106,
-      835
+      29,
+      767,
+      82,
+      822
      ],
      "circle_a_screen": [
-      14,
-      728,
-      101,
-      831
+      33,
+      771,
+      78,
+      818
      ],
      "circle_b_screen": [
-      14,
-      728,
-      101,
-      831
+      33,
+      771,
+      78,
+      818
      ],
      "object_w_px": 95,
      "object_picture_width_pct": 5.12,
      "object_screen_width_pct": 2.56,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1m",
-     "made_by": "gemini",
+     "edit_version": "manual",
+     "made_by": "program",
      "note": ""
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "観葉植物の葉が大きい",
-     "line": "観葉植物の葉が、大きくなりました。",
+     "type": "形",
+     "label": "観葉植物の葉に虫食い",
+     "line": "観葉植物の葉に、虫食いができました。",
      "box_px": [
-      610,
-      548,
-      764,
-      664
+      676,
+      604,
+      728,
+      644
      ],
      "box_screen": [
-      316,
-      283,
-      395,
-      343
+      350,
+      312,
+      377,
+      333
      ],
      "circle_a_screen": [
-      320,
-      288,
-      391,
-      339
+      354,
+      317,
+      372,
+      329
      ],
      "circle_b_screen": [
-      320,
-      288,
-      391,
-      339
+      354,
+      317,
+      372,
+      329
      ],
      "object_w_px": 75,
      "object_picture_width_pct": 4.04,
      "object_screen_width_pct": 2.02,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1m",
-     "made_by": "gemini",
+     "edit_version": "manual",
+     "made_by": "program",
      "note": ""
     }
    ]

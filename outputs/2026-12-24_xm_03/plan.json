@@ -330,8 +330,8 @@
   "q7_ans0": "こたえです。",
   "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
   "q10_ans1": "くつしたの、つまさきが、しまもように、なりました。",
-  "q10_ans2": "ぎゅうにゅうの、ぐらすが、ほそながく、なりました。",
-  "q10_ans3": "かんようしょくぶつの、はが、おおきく、なりました。",
+  "q10_ans2": "グラスの、ぎゅうにゅうが、はんぶんに、なりました。",
+  "q10_ans3": "かんようしょくぶつの、はっぱに、むしくいが、できました。",
   "q10_ans0": "こたえです。",
   "q10_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。"
  },
@@ -449,7 +449,7 @@
      "object_w": 280
     }
    ],
-   "edit_prompt": "Manual compose: quilt patch recolor, spray cap scale, rug stripes"
+   "edit_prompt": "Manual compose: quilt patch recolor, spray cap scale, stencil polka dots"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -1073,7 +1073,7 @@
      "object_w": 28
     }
    ],
-   "edit_prompt": "Manual compose: candy cane flip, teapot stripes, nutcracker beard stretch"
+   "edit_prompt": "Manual compose: candy cane flip, snow globe house scale, tall book"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -1112,46 +1112,46 @@
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "牛乳のグラスが細長い",
-     "line": "牛乳のグラスが、細長くなりました。",
+     "type": "大きさ",
+     "label": "牛乳のグラスの牛乳が半分",
+     "line": "グラスの牛乳が、半分になりました。",
      "box": [
-      20,
-      1400,
-      204,
-      1614
+      56,
+      1482,
+      158,
+      1590
      ],
+     "object_w": 95,
+     "src": "manual",
      "circle": [
-      28,
-      1408,
-      196,
-      1606
-     ],
-     "src": "1m",
-     "object_w": 95
+      64,
+      1490,
+      150,
+      1582
+     ]
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "観葉植物の葉が大きい",
-     "line": "観葉植物の葉が、大きくなりました。",
+     "type": "形",
+     "label": "観葉植物の葉に虫食い",
+     "line": "観葉植物の葉に、虫食いができました。",
      "box": [
-      610,
-      548,
-      764,
-      664
+      676,
+      604,
+      728,
+      644
      ],
+     "object_w": 75,
+     "src": "manual",
      "circle": [
-      618,
-      556,
-      756,
-      656
-     ],
-     "src": "1m",
-     "object_w": 75
+      684,
+      612,
+      720,
+      636
+     ]
     }
    ],
-   "edit_prompt": "Manual compose: stocking toe stripes, milk glass scale, lamp cord stretch"
+   "edit_prompt": "Manual compose: stocking toe stripes, milk level lowered, leaf hole"
   }
  ],
  "unchiku_source": ""
