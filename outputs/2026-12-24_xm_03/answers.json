@@ -131,36 +131,36 @@
     {
      "id": 3,
      "type": "模様",
-     "label": "ラグがしま",
-     "line": "ラグが、しま模様になりました。",
+     "label": "型紙が水玉",
+     "line": "型紙が、水玉模様になりました。",
      "box_px": [
-      1110,
-      1688,
-      1580,
-      1774
+      915,
+      590,
+      1210,
+      1100
      ],
      "box_screen": [
-      574,
-      873,
-      817,
-      918
+      473,
+      305,
+      626,
+      569
      ],
      "circle_a_screen": [
-      578,
-      877,
-      813,
-      913
+      477,
+      309,
+      622,
+      565
      ],
      "circle_b_screen": [
-      578,
-      877,
-      813,
-      913
+      477,
+      309,
+      622,
+      565
      ],
-     "object_w_px": 470,
-     "object_picture_width_pct": 25.32,
-     "object_screen_width_pct": 12.66,
-     "in_level_range": false,
+     "object_w_px": 280,
+     "object_picture_width_pct": 15.09,
+     "object_screen_width_pct": 7.54,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "1m",
      "made_by": "gemini",
@@ -1172,36 +1172,36 @@
     },
     {
      "id": 2,
-     "type": "模様",
-     "label": "ティーポットがしま",
-     "line": "ティーポットが、しま模様になりました。",
+     "type": "大きさ",
+     "label": "雪の家が大きい",
+     "line": "雪だまの中の家が、大きくなりました。",
      "box_px": [
-      20,
-      1034,
-      152,
-      1222
+      1336,
+      1578,
+      1490,
+      1730
      ],
      "box_screen": [
-      10,
-      535,
-      79,
-      632
+      691,
+      816,
+      771,
+      895
      ],
      "circle_a_screen": [
-      14,
-      539,
-      74,
-      628
+      695,
+      820,
+      767,
+      891
      ],
      "circle_b_screen": [
-      14,
-      539,
-      74,
-      628
+      695,
+      820,
+      767,
+      891
      ],
-     "object_w_px": 130,
-     "object_picture_width_pct": 7.0,
-     "object_screen_width_pct": 3.5,
+     "object_w_px": 115,
+     "object_picture_width_pct": 6.2,
+     "object_screen_width_pct": 3.1,
      "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "1m",
@@ -1211,35 +1211,35 @@
     {
      "id": 3,
      "type": "形",
-     "label": "くるみ割りのひげが長い",
-     "line": "くるみ割り人形のひげが、長くなりました。",
+     "label": "棚の本が背高い",
+     "line": "棚の本が、1冊だけ、背が高くなりました。",
      "box_px": [
-      1610,
-      1468,
-      1670,
-      1580
+      100,
+      436,
+      152,
+      634
      ],
      "box_screen": [
-      833,
-      759,
-      864,
-      817
+      52,
+      226,
+      79,
+      328
      ],
      "circle_a_screen": [
-      837,
-      763,
-      860,
-      813
+      56,
+      230,
+      74,
+      324
      ],
      "circle_b_screen": [
-      837,
-      763,
-      860,
-      813
+      56,
+      230,
+      74,
+      324
      ],
-     "object_w_px": 45,
-     "object_picture_width_pct": 2.42,
-     "object_screen_width_pct": 1.21,
+     "object_w_px": 28,
+     "object_picture_width_pct": 1.51,
+     "object_screen_width_pct": 0.75,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "1m",
@@ -1274,27 +1274,27 @@
      "line": "靴下のつま先が、しま模様になりました。",
      "box_px": [
       136,
-      908,
+      906,
       234,
-      998
+      996
      ],
      "box_screen": [
       70,
-      470,
+      469,
       121,
-      516
+      515
      ],
      "circle_a_screen": [
       74,
-      474,
+      473,
       117,
-      512
+      511
      ],
      "circle_b_screen": [
       74,
-      474,
+      473,
       117,
-      512
+      511
      ],
      "object_w_px": 85,
      "object_picture_width_pct": 4.58,
@@ -1307,37 +1307,37 @@
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "牛乳のグラスが大きい",
-     "line": "牛乳のグラスが、大きくなりました。",
+     "type": "形",
+     "label": "牛乳のグラスが細長い",
+     "line": "牛乳のグラスが、細長くなりました。",
      "box_px": [
-      24,
-      1408,
-      200,
-      1610
+      20,
+      1400,
+      204,
+      1614
      ],
      "box_screen": [
-      12,
-      728,
-      103,
-      833
+      10,
+      724,
+      106,
+      835
      ],
      "circle_a_screen": [
-      17,
-      732,
-      99,
-      829
+      14,
+      728,
+      101,
+      831
      ],
      "circle_b_screen": [
-      17,
-      732,
-      99,
-      829
+      14,
+      728,
+      101,
+      831
      ],
-     "object_w_px": 133,
-     "object_picture_width_pct": 7.17,
-     "object_screen_width_pct": 3.58,
-     "in_level_range": true,
+     "object_w_px": 95,
+     "object_picture_width_pct": 5.12,
+     "object_screen_width_pct": 2.56,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "1m",
      "made_by": "gemini",
@@ -1345,36 +1345,36 @@
     },
     {
      "id": 3,
-     "type": "形",
-     "label": "電気スタンドのひもが長い",
-     "line": "電気スタンドのひもが、長くなりました。",
+     "type": "大きさ",
+     "label": "観葉植物の葉が大きい",
+     "line": "観葉植物の葉が、大きくなりました。",
      "box_px": [
-      572,
-      372,
-      626,
-      600
+      610,
+      548,
+      764,
+      664
      ],
      "box_screen": [
-      296,
-      192,
-      324,
-      310
+      316,
+      283,
+      395,
+      343
      ],
      "circle_a_screen": [
-      300,
-      197,
       320,
-      306
+      288,
+      391,
+      339
      ],
      "circle_b_screen": [
-      300,
-      197,
       320,
-      306
+      288,
+      391,
+      339
      ],
-     "object_w_px": 30,
-     "object_picture_width_pct": 1.62,
-     "object_screen_width_pct": 0.81,
+     "object_w_px": 75,
+     "object_picture_width_pct": 4.04,
+     "object_screen_width_pct": 2.02,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "1m",
