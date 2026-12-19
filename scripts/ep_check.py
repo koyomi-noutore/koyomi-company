@@ -88,7 +88,11 @@ def _same_obj(a, b):
     if a == b:
         return True
     short, long_ = sorted((a, b), key=len)
-    if len(short) < 2 or short not in long_:
+    if len(short) == 1:
+        # 漢字1字の物（布・実）は、長い方が「形容詞・動詞＋その字」で終わるときだけ同じ物（「白い布」「赤い実」「小さな箱」「舞う葉」。2026-12-19 監査 xlong_ny）。
+        # 「干し柿」「すり鉢」「手押し車」「ごみ箱」「花火」のような1語の名前は別の物として数える（誤検知を増やさない）
+        return bool(re.fullmatch(r"[\u4e00-\u9fff々]", short)) and len(long_) >= 3 and long_.endswith(short) and long_[-2] in "いなうるた"
+    if short not in long_:
         return False
     if re.fullmatch(r"[ぁ-ん]{1,3}", short):   # 「まり」と「かたまり」、「うさぎ」と「雪うさぎ」のような、ひらがなの短い語の含み合いは別の物（2026-11-29）
         return False
