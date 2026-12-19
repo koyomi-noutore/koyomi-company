@@ -283,7 +283,57 @@
   "q7_card": "7問目、ふつう。さんたぼうを、かぶる、きっさてんです。",
   "q8_card": "8問目、ふつう。にわの、でんしょくを、てんけんする、よるです。",
   "q9_card": "9問目、じょうきゅう。つりーの、ねもとの、ぷれぜんとです。",
-  "q10_card": "10問目、じょうきゅう。ねしずまった、あとの、りびんぐです。"
+  "q10_card": "10問目、じょうきゅう。ねしずまった、あとの、りびんぐです。",
+  "q1_ans1": "きるとの、いちまいが、ちゃいろに、なりました。",
+  "q1_ans2": "すぷれーの、ふたが、おおきく、なりました。",
+  "q1_ans3": "らぐが、しまもように、なりました。",
+  "q1_ans0": "こたえです。",
+  "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q2_ans1": "こんろの、なべが、あおく、なりました。",
+  "q2_ans2": "ふぉーくの、むきが、さかさに、なりました。",
+  "q2_ans3": "なぷきんが、ちいさく、なりました。",
+  "q2_ans0": "こたえです。",
+  "q2_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q3_ans1": "はさみが、むらさきに、なりました。",
+  "q3_ans2": "かざりの、まつぼっくりが、おおきく、なりました。",
+  "q3_ans3": "わんぴーすが、みずたまもように、なりました。",
+  "q3_ans0": "こたえです。",
+  "q3_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q4_ans1": "まどの、あかりが、あおく、なりました。",
+  "q4_ans2": "きゃたつが、しまもように、なりました。",
+  "q4_ans3": "いけがきの、ゆきの、かたまりが、おおきく、なりました。",
+  "q4_ans0": "こたえです。",
+  "q4_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q5_ans1": "かべに、かかった、ぬのが、みどりに、なりました。",
+  "q5_ans2": "しきぼうが、ながく、なりました。",
+  "q5_ans3": "かべの、いたが、ふとく、なりました。",
+  "q5_ans0": "こたえです。",
+  "q5_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q6_ans1": "どあの、とっては、きんいろに、なりました。",
+  "q6_ans2": "てんじょうの、しょうめいが、おおきく、なりました。",
+  "q6_ans3": "げんかんの、まっとが、しまもように、なりました。",
+  "q6_ans0": "こたえです。",
+  "q6_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q8_ans1": "きの、でんしょくが、あおく、なりました。",
+  "q8_ans2": "じょうろが、しまもように、なりました。",
+  "q8_ans3": "とびいしが、ひとつ、なくなりました。",
+  "q8_ans0": "こたえです。",
+  "q8_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q9_ans1": "つりーの、すてっきの、むきが、ぎゃくに、なりました。",
+  "q9_ans2": "てぃーぽっとが、しまもように、なりました。",
+  "q9_ans3": "くるみわり、にんぎょうの、ひげが、ながく、なりました。",
+  "q9_ans0": "こたえです。",
+  "q9_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q7_ans1": "がらすの、ようきが、ほそながく、なりました。",
+  "q7_ans2": "まどべの、でんきゅうが、おおきく、なりました。",
+  "q7_ans3": "いすの、せもたれが、しまもように、なりました。",
+  "q7_ans0": "こたえです。",
+  "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q10_ans1": "くつしたの、つまさきが、しまもように、なりました。",
+  "q10_ans2": "ぎゅうにゅうの、ぐらすが、おおきく、なりました。",
+  "q10_ans3": "でんきすたんどの、ひもが、ながく、なりました。",
+  "q10_ans0": "こたえです。",
+  "q10_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。"
  },
  "voice": {
   "provider": "fish",
@@ -341,22 +391,65 @@
     {
      "id": 1,
      "type": "色",
-     "label": "（未定1-1）",
-     "line": ""
+     "label": "キルトの一枚が茶色",
+     "line": "キルトの一枚が、茶色になりました。",
+     "box": [
+      1645,
+      928,
+      1742,
+      1018
+     ],
+     "circle": [
+      1653,
+      936,
+      1734,
+      1010
+     ],
+     "src": "1m",
+     "object_w": 97
     },
     {
      "id": 2,
-     "type": "消える",
-     "label": "（未定1-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "スプレーのふたが大きい",
+     "line": "スプレーのふたが、大きくなりました。",
+     "box": [
+      358,
+      1120,
+      485,
+      1250
+     ],
+     "circle": [
+      366,
+      1128,
+      477,
+      1242
+     ],
+     "src": "1m",
+     "object_w": 100
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "（未定1-3）",
-     "line": ""
+     "type": "模様",
+     "label": "ラグがしま",
+     "line": "ラグが、しま模様になりました。",
+     "box": [
+      1110,
+      1688,
+      1580,
+      1774
+     ],
+     "circle": [
+      1118,
+      1696,
+      1572,
+      1766
+     ],
+     "src": "1m",
+     "object_w": 470
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: quilt patch recolor, spray cap scale, rug stripes"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -375,23 +468,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "向き",
-     "label": "（未定2-1）",
-     "line": ""
+     "type": "色",
+     "label": "鍋が青い",
+     "line": "コンロの鍋が、青くなりました。",
+     "box": [
+      1122,
+      718,
+      1262,
+      822
+     ],
+     "circle": [
+      1130,
+      726,
+      1254,
+      814
+     ],
+     "src": "1m",
+     "object_w": 125
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "（未定2-2）",
-     "line": ""
+     "type": "向き",
+     "label": "フォークがさかさま",
+     "line": "フォークの向きが、さかさになりました。",
+     "box": [
+      958,
+      1550,
+      1158,
+      1668
+     ],
+     "circle": [
+      966,
+      1558,
+      1150,
+      1660
+     ],
+     "src": "1m",
+     "object_w": 190
     },
     {
      "id": 3,
-     "type": "模様",
-     "label": "（未定2-3）",
-     "line": ""
+     "type": "大きさ",
+     "label": "ナプキンが小さい",
+     "line": "ナプキンが、小さくなりました。",
+     "box": [
+      376,
+      1330,
+      612,
+      1452
+     ],
+     "circle": [
+      384,
+      1338,
+      604,
+      1444
+     ],
+     "src": "1m",
+     "object_w": 230
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: stove pot recolor, fork rotate, napkin shrink"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -410,23 +546,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "位置",
-     "label": "（未定3-1）",
-     "line": ""
+     "type": "色",
+     "label": "はさみが紫",
+     "line": "はさみが、紫になりました。",
+     "box": [
+      352,
+      1376,
+      606,
+      1504
+     ],
+     "circle": [
+      360,
+      1384,
+      598,
+      1496
+     ],
+     "src": "1m",
+     "object_w": 250
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "（未定3-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "飾りの松ぼっくりが大きい",
+     "line": "飾りの松ぼっくりが、大きくなりました。",
+     "box": [
+      1172,
+      786,
+      1286,
+      926
+     ],
+     "circle": [
+      1180,
+      794,
+      1278,
+      918
+     ],
+     "src": "1m",
+     "object_w": 110
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "（未定3-3）",
-     "line": ""
+     "type": "模様",
+     "label": "ワンピースが水玉",
+     "line": "ワンピースが、水玉模様になりました。",
+     "box": [
+      1028,
+      1598,
+      1388,
+      1774
+     ],
+     "circle": [
+      1036,
+      1606,
+      1380,
+      1766
+     ],
+     "src": "1m",
+     "object_w": 350
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: scissors recolor, pine cone scale, dress dots"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -445,23 +624,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "増える",
-     "label": "（未定4-1）",
-     "line": ""
+     "type": "色",
+     "label": "窓の明かりが青",
+     "line": "窓の明かりが、青くなりました。",
+     "box": [
+      130,
+      262,
+      376,
+      552
+     ],
+     "circle": [
+      138,
+      270,
+      368,
+      544
+     ],
+     "src": "1m",
+     "object_w": 246
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "（未定4-2）",
-     "line": ""
+     "type": "模様",
+     "label": "脚立がしま",
+     "line": "脚立が、しま模様になりました。",
+     "box": [
+      892,
+      1052,
+      1268,
+      1412
+     ],
+     "circle": [
+      900,
+      1060,
+      1260,
+      1404
+     ],
+     "src": "1m",
+     "object_w": 340
     },
     {
      "id": 3,
-     "type": "消える",
-     "label": "（未定4-3）",
-     "line": ""
+     "type": "大きさ",
+     "label": "生垣の雪が大きい",
+     "line": "生垣の雪のかたまりが、大きくなりました。",
+     "box": [
+      1636,
+      1490,
+      1768,
+      1575
+     ],
+     "circle": [
+      1644,
+      1498,
+      1760,
+      1567
+     ],
+     "src": "1m",
+     "object_w": 130
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: window recolor, ladder stripes, hedge snow scale"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -480,23 +702,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "数",
-     "label": "（未定5-1）",
-     "line": ""
+     "type": "色",
+     "label": "壁の布が緑",
+     "line": "壁にかかった布が、緑になりました。",
+     "box": [
+      520,
+      252,
+      856,
+      732
+     ],
+     "circle": [
+      528,
+      260,
+      848,
+      724
+     ],
+     "src": "1m",
+     "object_w": 290
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "（未定5-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "指揮棒が長い",
+     "line": "指揮棒が、長くなりました。",
+     "box": [
+      1166,
+      560,
+      1290,
+      790
+     ],
+     "circle": [
+      1174,
+      568,
+      1282,
+      782
+     ],
+     "src": "1m",
+     "object_w": 130
     },
     {
      "id": 3,
-     "type": "向き",
-     "label": "（未定5-3）",
-     "line": ""
+     "type": "形",
+     "label": "壁の板が太い",
+     "line": "壁の板が、太くなりました。",
+     "box": [
+      1562,
+      266,
+      1816,
+      392
+     ],
+     "circle": [
+      1570,
+      274,
+      1808,
+      384
+     ],
+     "src": "1m",
+     "object_w": 250
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: banner recolor, baton scale, rail vertical stretch"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -515,23 +780,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "消える",
-     "label": "（未定6-1）",
-     "line": ""
+     "type": "色",
+     "label": "ドアの取っ手が金色",
+     "line": "ドアの取っ手が、金色になりました。",
+     "box": [
+      214,
+      758,
+      350,
+      850
+     ],
+     "circle": [
+      222,
+      766,
+      342,
+      842
+     ],
+     "src": "1m",
+     "object_w": 130
     },
     {
      "id": 2,
-     "type": "模様",
-     "label": "（未定6-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "天井の照明が大きい",
+     "line": "天井の照明が、大きくなりました。",
+     "box": [
+      830,
+      146,
+      1176,
+      250
+     ],
+     "circle": [
+      838,
+      154,
+      1168,
+      242
+     ],
+     "src": "1m",
+     "object_w": 346
     },
     {
      "id": 3,
-     "type": "大きさ",
-     "label": "（未定6-3）",
-     "line": ""
+     "type": "模様",
+     "label": "マットがしま",
+     "line": "玄関のマットが、しま模様になりました。",
+     "box": [
+      584,
+      1474,
+      1336,
+      1616
+     ],
+     "circle": [
+      592,
+      1482,
+      1328,
+      1608
+     ],
+     "src": "1m",
+     "object_w": 750
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: handle gold, ceiling light scale, mat stripes; base: calendar painted out of the wall"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -546,27 +854,70 @@
    "q": 7,
    "scene": "サンタ帽をかぶる喫茶店",
    "level": "中級",
-   "prompt": "Scene: a small old-fashioned Japanese coffee shop on the evening of December 24th. The owner, a gray-haired man in a white shirt and black apron, wearing a red Santa hat, pours coffee behind a wooden counter; a customer, an elderly woman in a navy coat, sits at the counter with a slice of cake; a siphon coffee maker, cups on shelves, a small decorated tree on the counter, a string of lights over the window, two tables with chairs, a coat stand, snow outside. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "prompt": "Scene: a small old-fashioned Japanese coffee shop on the evening of December 24th. The owner, a gray-haired man in a white shirt and black apron, wearing a red Santa hat, pours coffee behind a wooden counter; a customer, an elderly woman in a navy coat, sits at the counter with a slice of cake; a siphon coffee maker, plain cups and kettles on open shelves (no coffee bean bags, no jars with labels, no menu board, no framed pictures), a small decorated tree on the counter, a string of lights over the window, two tables with chairs, a coat stand, snow outside. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
    "diffs": [
     {
      "id": 1,
-     "type": "色",
-     "label": "（未定7-1）",
-     "line": ""
+     "type": "形",
+     "label": "ガラスの容器が細長い",
+     "line": "ガラスの容器が、細長くなりました。",
+     "box": [
+      40,
+      200,
+      160,
+      432
+     ],
+     "circle": [
+      48,
+      208,
+      152,
+      424
+     ],
+     "src": "1m",
+     "object_w": 110
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "（未定7-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "窓の電球が大きい",
+     "line": "窓辺の電球が、大きくなりました。",
+     "box": [
+      1210,
+      246,
+      1300,
+      360
+     ],
+     "circle": [
+      1218,
+      254,
+      1292,
+      352
+     ],
+     "src": "1m",
+     "object_w": 70
     },
     {
      "id": 3,
-     "type": "数",
-     "label": "（未定7-3）",
-     "line": ""
+     "type": "模様",
+     "label": "椅子の背もたれがしま",
+     "line": "椅子の背もたれが、しま模様になりました。",
+     "box": [
+      498,
+      1534,
+      842,
+      1724
+     ],
+     "circle": [
+      506,
+      1542,
+      834,
+      1716
+     ],
+     "src": "1m",
+     "object_w": 330
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: glass server stretch, window bulb scale, chair back stripes"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -585,23 +936,66 @@
    "diffs": [
     {
      "id": 1,
-     "type": "位置",
-     "label": "（未定8-1）",
-     "line": ""
+     "type": "色",
+     "label": "木の電飾が青",
+     "line": "木の電飾が、青くなりました。",
+     "box": [
+      694,
+      200,
+      1388,
+      1236
+     ],
+     "circle": [
+      702,
+      208,
+      1380,
+      1228
+     ],
+     "src": "1m",
+     "object_w": 690
     },
     {
      "id": 2,
-     "type": "増える",
-     "label": "（未定8-2）",
-     "line": ""
+     "type": "模様",
+     "label": "じょうろがしま",
+     "line": "じょうろが、しま模様になりました。",
+     "box": [
+      50,
+      1130,
+      236,
+      1304
+     ],
+     "circle": [
+      58,
+      1138,
+      228,
+      1296
+     ],
+     "src": "1m",
+     "object_w": 186
     },
     {
      "id": 3,
-     "type": "消える",
-     "label": "（未定8-3）",
-     "line": ""
+     "type": "なくなる",
+     "label": "飛び石がない",
+     "line": "飛び石が、ひとつ、なくなりました。",
+     "box": [
+      492,
+      1672,
+      724,
+      1768
+     ],
+     "circle": [
+      500,
+      1680,
+      716,
+      1760
+     ],
+     "src": "1m",
+     "object_w": 200
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: tree lights recolor, watering can stripes, stepping stone removed"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -616,27 +1010,70 @@
    "q": 9,
    "scene": "ツリーの根もとのプレゼント",
    "level": "上級",
-   "prompt": "Scene: the corner of a Japanese living room at night on December 24th with a tall decorated tree glowing with lights. Around the base of the tree are several wrapped gifts of different sizes with plain ribbons; a grandfather in a cardigan sits in an armchair at the left reading a plain-covered book, a grandmother in a blue cardigan places one more gift under the tree; a side table with a tea set, a rug, a floor cushion, a curtain with night outside, a fireplace-like stove with a kettle. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "prompt": "Scene: the corner of a Japanese living room at night on December 24th with a tall decorated tree glowing with lights. Around the base of the tree are a few wrapped gifts with plain ribbons, a small wooden toy train with three cars on the rug, a wooden nutcracker soldier doll standing on the rug, and a glass snow globe with a plain little house inside; a grandfather in a cardigan sits in an armchair at the left reading a plain-covered book, a grandmother in a blue cardigan places one more gift under the tree; a side table with a tea set and a small brass hand bell, a rug, a floor cushion, a curtain with night outside, a fireplace-like stove with a kettle. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
    "diffs": [
     {
      "id": 1,
      "type": "向き",
-     "label": "（未定9-1）",
-     "line": ""
+     "label": "ステッキが逆向き",
+     "line": "ツリーのステッキの向きが、逆になりました。",
+     "box": [
+      1518,
+      384,
+      1610,
+      512
+     ],
+     "circle": [
+      1526,
+      392,
+      1602,
+      504
+     ],
+     "src": "1m",
+     "object_w": 92
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "（未定9-2）",
-     "line": ""
+     "type": "模様",
+     "label": "ティーポットがしま",
+     "line": "ティーポットが、しま模様になりました。",
+     "box": [
+      20,
+      1034,
+      152,
+      1222
+     ],
+     "circle": [
+      28,
+      1042,
+      144,
+      1214
+     ],
+     "src": "1m",
+     "object_w": 130
     },
     {
      "id": 3,
-     "type": "模様",
-     "label": "（未定9-3）",
-     "line": ""
+     "type": "形",
+     "label": "くるみ割りのひげが長い",
+     "line": "くるみ割り人形のひげが、長くなりました。",
+     "box": [
+      1610,
+      1468,
+      1670,
+      1580
+     ],
+     "circle": [
+      1618,
+      1476,
+      1662,
+      1572
+     ],
+     "src": "1m",
+     "object_w": 45
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: candy cane flip, teapot stripes, nutcracker beard stretch"
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -651,27 +1088,70 @@
    "q": 10,
    "scene": "寝静まったあとのリビング",
    "level": "上級",
-   "prompt": "Scene: a quiet Japanese living room late on the night of December 24th, only the tree lights and a floor lamp on. A mother in a gray cardigan and a father in a navy sweater kneel on the rug quietly wrapping the last gift and tying a ribbon; a plate with cookies and a glass of milk on a side table, a stocking hung at the bookshelf, a sofa with a blanket, scissors and tape and wrapping paper on the rug, curtains, a small wall shelf with books. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
+   "prompt": "Scene: a quiet Japanese living room late on the night of December 24th, only the tree lights and a floor lamp on. A mother in a gray cardigan and a father in a navy sweater kneel on the rug quietly wrapping the last gift and tying a ribbon; a plate with cookies and a glass of milk on a side table, a stocking hung at the bookshelf, a sofa with a blanket, a wooden toy car, a spinning top and a small music box with a lid on the rug, wrapping paper rolls on the rug, curtains, a small wall shelf with books. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural and warm-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals.",
    "diffs": [
     {
      "id": 1,
-     "type": "大きさ",
-     "label": "（未定10-1）",
-     "line": ""
+     "type": "模様",
+     "label": "靴下のつま先がしま",
+     "line": "靴下のつま先が、しま模様になりました。",
+     "box": [
+      136,
+      908,
+      234,
+      998
+     ],
+     "circle": [
+      144,
+      916,
+      226,
+      990
+     ],
+     "src": "1m",
+     "object_w": 85
     },
     {
      "id": 2,
-     "type": "数",
-     "label": "（未定10-2）",
-     "line": ""
+     "type": "大きさ",
+     "label": "牛乳のグラスが大きい",
+     "line": "牛乳のグラスが、大きくなりました。",
+     "box": [
+      24,
+      1408,
+      200,
+      1610
+     ],
+     "circle": [
+      32,
+      1416,
+      192,
+      1602
+     ],
+     "src": "1m",
+     "object_w": 133
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "（未定10-3）",
-     "line": ""
+     "type": "形",
+     "label": "電気スタンドのひもが長い",
+     "line": "電気スタンドのひもが、長くなりました。",
+     "box": [
+      572,
+      372,
+      626,
+      600
+     ],
+     "circle": [
+      580,
+      380,
+      618,
+      592
+     ],
+     "src": "1m",
+     "object_w": 30
     }
-   ]
+   ],
+   "edit_prompt": "Manual compose: stocking toe stripes, milk glass scale, lamp cord stretch"
   }
  ],
  "unchiku_source": ""
