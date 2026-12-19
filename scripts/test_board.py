@@ -1,6 +1,7 @@
 """テストの記録と集計（2026-12-19 定例の決定・マーケティング部）。knowledge/tests.md のテストを判定するための数字を作る。
 
   python3 scripts/test_board.py            # departments/analytics/tests/board_<今日>.md と .csv を作る
+  python3 scripts/test_board.py before <動画ID> ...   # サムネ・タイトルを変える前の7日分の数字を1行で出す（tests.md に貼る。T1の反省）
 
 記録（1本1行。手で書かず、作った時の記録から自動で読む）：
   長尺：フックの言葉・絵の型（場面全体／1つの物／文字カード）・帯の色・タイトルの型
@@ -31,6 +32,17 @@ OUT = ROOT / "departments" / "analytics" / "tests"
 MIN_N, MIN_IMP, WIN = 3, 3000, 1.5   # 判定の条件：1案3本以上・表示3,000以上・1.5倍以上の差（knowledge/tests.md）
 
 
+def clean_rows(f):
+    """Studio の書き出しを読む。先頭の BOM と、列名・値の前後の空白を取る（2026-12-19 事業部長の指示）。"""
+    with f.open(encoding="utf-8-sig") as fh:
+        return [{(k or "").strip().lstrip("\ufeff"): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(fh)]
+
+
+def head_of(f):
+    with f.open(encoding="utf-8-sig") as fh:
+        return [h.strip().lstrip("\ufeff") for h in next(csv.reader(fh), [])]
+
+
 def num(x):
     try:
         return float(str(x).replace(",", "").replace("%", ""))
@@ -43,8 +55,7 @@ def studio_tables():
     out = []
     for d in sorted((p for p in STUDIO.iterdir() if p.is_dir()), reverse=True):
         for f in sorted(d.glob("*.csv")):
-            with f.open(encoding="utf-8-sig") as fh:
-                head = next(csv.reader(fh), [])
+            head = head_of(f)
             if "コンテンツ" in head and any("インプレッション" in h for h in head) and "日付" not in head:
                 out.append(f)
     return out
@@ -53,8 +64,7 @@ def studio_tables():
 def traffic_table():
     """流入元別の表（列「トラフィック ソース」と「コンテンツ」）。無ければ None。"""
     for f in sorted(STUDIO.rglob("*.csv"), reverse=True):
-        with f.open(encoding="utf-8-sig") as fh:
-            head = next(csv.reader(fh), [])
+        head = head_of(f)
         if any("トラフィック" in h for h in head) and "コンテンツ" in head:
             return f
     return None
@@ -147,11 +157,10 @@ def main():
     st = {}
     viewed_col = None
     if tabs:
-        with tabs[0].open(encoding="utf-8-sig") as fh:
-            rd = csv.DictReader(fh)
-            viewed_col = next((h for h in rd.fieldnames if "スワイプ" in h or "視聴した割合" in h), None)
-            for r in rd:
-                st[r["コンテンツ"].strip()] = r
+        rows = clean_rows(tabs[0])
+        viewed_col = next((h for h in (rows[0] if rows else {}) if "スワイプ" in h or "視聴した割合" in h or "視聴を継続" in h), None)
+        for r in rows:
+            st[r["コンテンツ"]] = r
     tr = traffic_table()
     fmap = folders()
     longs, shorts = [], []
@@ -198,7 +207,7 @@ def main():
     L += ["", "## 2. ショート", "",
           f"- 見た割合（スワイプされなかった割合）：{'Studio の列「' + viewed_col + '」' if viewed_col else '**Studio の表にこの列が無い**（Studio の詳細 → ショートの「視聴した割合」を書き出して studio/ に置く）'}。",
           "- 最後まで見た割合：API に無いので、平均視聴率で代わりにした（100%を超えるのはループ再生）。", "",
-          "| 要素 | 案 | 本数 | 再生 | 平均視聴率（再生で重み） | 登録/1,000再生 | 見た割合 |", "|---|---|---|---|---|---|---|"]
+          "| 要素 | 案 | 本数 | 再生 | 平均視聴率（再生で重み） | 登録/1,000再生 | 見た割合（1本ずつの平均） |", "|---|---|---|---|---|---|---|"]
     for key in ("形式", "冒頭", "題名の型"):
         g = defaultdict(lambda: {"n": 0, "v": 0.0, "pv": 0.0, "s": 0.0, "w": []})
         for r in shorts:
@@ -222,5 +231,30 @@ def main():
     print(f"書きました: departments/analytics/tests/board_{today}.md（長尺{len(longs)}・ショート{len(shorts)}）")
 
 
+def before(ids):
+    """変える前の数字：再生・平均視聴時間は Analytics API の直近7日（video_daily）。表示回数・クリック率は Studio の表
+    （*_7d のフォルダがあればそれ＝7日、無ければ最新の28日の表で、そう書く）。"""
+    vd = sorted(DAILY.glob("*_video_daily.csv"))[-1]
+    rows = list(csv.DictReader(vd.open(encoding="utf-8")))
+    last = max(r["day"] for r in rows)
+    days = sorted({r["day"] for r in rows})[-7:]
+    tabs = studio_tables()
+    t7 = [f for f in tabs if "_7d" in f.parent.name]
+    tab = (t7 or tabs or [None])[0]
+    st = {r["コンテンツ"]: r for r in clean_rows(tab)} if tab else {}
+    span = "7日" if t7 else "28日（7日の表が無い）"
+    print(f"| 動画ID | 再生（{days[0]}〜{last}） | 平均視聴時間 | 表示回数（Studio {span}・{tab.parent.name if tab else 'なし'}） | クリック率 |")
+    print("|---|---|---|---|---|")
+    for vid in ids:
+        rr = [r for r in rows if r["video"] == vid and r["day"] in days]
+        v = sum(num(r["views"]) or 0 for r in rr)
+        avd = sum((num(r["averageViewDuration"]) or 0) * (num(r["views"]) or 0) for r in rr) / v if v else 0
+        s = st.get(vid, {})
+        print(f"| `{vid}` | {v:,.0f} | {int(avd) // 60}:{int(avd) % 60:02d} | {s.get('サムネイルのインプレッション', '—') or '—'} | {(s.get('サムネイルのクリック率 (%)') or '—') + ('%' if s.get('サムネイルのクリック率 (%)') else '')} |")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "before":
+        before(sys.argv[2:])
+    else:
+        main()

@@ -143,12 +143,15 @@ def studio_latest():
             f = d / name
             if f.exists():
                 out = {}
-                with f.open(encoding="utf-8-sig") as fh:
-                    for row in csv.DictReader(fh):
-                        vid = row.get("コンテンツ", "")
-                        if vid and vid != "合計":
-                            out[vid] = {"imp": row.get("サムネイルのインプレッション", ""),
-                                        "ctr": row.get("サムネイルのクリック率 (%)", "")}
+                with f.open(encoding="utf-8-sig") as fh:   # Studio の書き出しは先頭に BOM が付く。列名・値の前後の空白も取る
+                    rows = [{(k or "").strip().lstrip("\ufeff"): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(fh)]
+                if not rows or "コンテンツ" not in rows[0] or "サムネイルのインプレッション" not in rows[0]:
+                    continue   # Studio の表ではない CSV は飛ばす
+                for row in rows:
+                    vid = row.get("コンテンツ", "")
+                    if vid and vid != "合計":
+                        out[vid] = {"imp": row.get("サムネイルのインプレッション", ""),
+                                    "ctr": row.get("サムネイルのクリック率 (%)", "")}
                 try:
                     when = date.fromisoformat(d.name[:10])
                 except ValueError:
