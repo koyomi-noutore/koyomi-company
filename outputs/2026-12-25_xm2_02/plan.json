@@ -1,0 +1,986 @@
+{
+ "season": "冬",
+ "screens": {
+  "opening_title": "クリスマスの間違い探し　全30問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "「ポインセチア」の 赤いところ",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "じつは 何でしょう？",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "花びらではなく",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "葉が 色づいたものです",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "本当の花は",
+      960,
+      330,
+      100,
+      [
+       40,
+       90,
+       140
+      ],
+      6
+     ],
+     [
+      "中心の 小さな黄色い粒",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "サンタの名人"
+   ],
+   [
+    "22〜29個",
+    "トナカイの達人"
+   ],
+   [
+    "11〜21個",
+    "ケーキの人気者"
+   ],
+   [
+    "0〜10個",
+    "まずはツリーから"
+   ]
+  ],
+  "ending_note": "クリスマスに、ゆっくり ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  },
+  "ending_style": "2026-12-01",
+  "cta_style": "2026-12-13",
+  "show_total": 30
+ },
+ "timeline": {
+  "total": 1179.2,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 598.6,
+   "7": 708.6,
+   "8": 818.6,
+   "9": 928.6,
+   "10": 1038.6
+  },
+  "unchiku": [
+   566.6,
+   598.6
+  ],
+  "ending": [
+   1148.6,
+   1179.2
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8,
+  "cta": [
+   557.0,
+   566.6
+  ]
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "クリスマスの間違い探し。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 11.1,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。",
+    "face": "smile",
+    "until": 20.6
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "つぎの問題は、画面の左から。ぜんぶまとめて見るなら、右からどうぞ。",
+    "face": "wink",
+    "until": 30.3
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ],
+  "cta": [
+   {
+    "id": "cta1",
+    "at": 0.2,
+    "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。毎朝、新しい問題が届きます。",
+    "face": "smile",
+    "until": 9.4
+   }
+  ]
+ },
+ "readings": [],
+ "voice_override": {
+  "op": "クリスマスの、まちがいさがし。",
+  "op2": "だんだん、むずかしく、なります。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。",
+  "cta1": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。まいあさ、あたらしいもんだいがとどきます。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "スマホのユーチューブで、こよみせんせいとさがして、とうろくしてくださいね。",
+  "e4": "つぎのもんだいは、がめんのひだりから。ぜんぶまとめてみるなら、みぎからどうぞ。",
+  "q1_card": "1問目、やさしい。こうえんの、そりあそびです。",
+  "q1_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q1_ans0": "こたえです。",
+  "q2_card": "2問目、やさしい。かぞくしゃしんを、とる、いまです。",
+  "q2_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q2_ans0": "こたえです。",
+  "q3_card": "3問目、しょきゅう。かせんじきの、さんぽみちです。",
+  "q3_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q3_ans0": "こたえです。",
+  "q4_card": "4問目、しょきゅう。でいさーびすの、かーどづくりです。",
+  "q4_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q4_ans0": "こたえです。",
+  "q5_card": "5問目、しょきゅう。びよういんの、あさです。",
+  "q5_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q5_ans0": "こたえです。",
+  "q6_card": "6問目、ふつう。ほてるの、ろびーです。",
+  "q6_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q6_ans0": "こたえです。",
+  "q7_card": "7問目、ふつう。おんがくきょうしつです。",
+  "q7_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q7_ans0": "こたえです。",
+  "q8_card": "8問目、ふつう。じどうかんの、こうさくしつです。",
+  "q8_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q8_ans0": "こたえです。",
+  "q9_card": "9問目、じょうきゅう。しせつの、しょくどうです。",
+  "q9_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q9_ans0": "こたえです。",
+  "q10_card": "10問目、じょうきゅう。しゅげいきょうしつの、けいとの、てーぶるです。",
+  "q10_go": "みぎの、えの、ちがいを、みっつ、さがしてください。どうぞ。",
+  "q10_ans0": "こたえです。",
+  "q1_ans1": "おんなのこの こーとが、きいろに なりました。",
+  "q1_ans2": "ゆきだるまが、おおきく なりました。",
+  "q1_ans3": "こうえんの がいとうが、なくなりました。",
+  "q2_ans1": "おんなのこの わんぴーすが、あかく なりました。",
+  "q2_ans2": "さんきゃくの かめらが、なくなりました。",
+  "q2_ans3": "たなの どらいふらわーが、おおきく なりました。",
+  "q3_ans1": "おとこのこの じゃけっとが、あかく なりました。",
+  "q3_ans2": "べんちの ひざかけが、なくなりました。",
+  "q3_ans3": "みちばたの いしの はしらが、おおきく なりました。",
+  "q4_ans1": "みぎの とだなの とびらが、ひらきました。",
+  "q4_ans2": "かべの かみの わかざりが、なくなりました。",
+  "q4_ans3": "てーぶるの かみの たばが、たかく なりました。",
+  "q5_ans1": "こてーぶるの かごが、まるく なりました。",
+  "q5_ans2": "たなの ぼとるが、なくなりました。",
+  "q5_ans3": "しだの はちうえが、おおきく なりました。",
+  "q6_ans1": "だいしゃの すーつけーすが、みどりに なりました。",
+  "q6_ans2": "かさたての かさが、いっぽん へりました。",
+  "q6_ans3": "ふろんとの はなたばが、おおきく なりました。",
+  "q7_ans1": "てーぶるの りこーだーが、あかく なりました。",
+  "q7_ans2": "てーぶるの たんばりんが、なくなりました。",
+  "q7_ans3": "みぎの ふめんだいが、ひくく なりました。",
+  "q8_ans1": "まどべの ほんに、みずたまもようが、つきました。",
+  "q8_ans2": "てーぶるの はさみが、なくなりました。",
+  "q8_ans3": "てーぶるの のりが、おおきく なりました。",
+  "q9_ans1": "おばあさんの おちゃわんが、あかく なりました。",
+  "q9_ans2": "おさらの ちきんが、なくなりました。",
+  "q9_ans3": "てーぶるの はなが、ちいさく なりました。",
+  "q10_ans1": "まどの かーてんが、あおく なりました。",
+  "q10_ans2": "てーぶるの はりやまが、おおきく なりました。",
+  "q10_ans3": "たなの みずさしが、なくなりました。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "thumbnail": {
+  "style": "band",
+  "question": 1,
+  "band": "yellow",
+  "hook": [
+   "クリスマス",
+   "の難問！"
+  ],
+  "std": "2026-11-30"
+ },
+ "episode": "2026-12-25_xm2_02",
+ "topics": [
+  "クリスマス当日の自然な場面"
+ ],
+ "note": "クリスマス特別回（12/25）の元の絵 1/3。全10問・新規（Vertex）。画風は案Y（水彩）＋自然な一つの場面。超長尺 xlong_xmas に使う（単独では出さない）。",
+ "youtube": {
+  "title": "クリスマスの間違い探し 2026-12-25_xm2_01",
+  "description_file": "description.md",
+  "publish_plan": "（クリスマス特別回の元の絵。単独では出さない）"
+ },
+ "questions": [
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 1,
+   "scene": "公園のそり遊び",
+   "level": "やさしい",
+   "prompt": "Scene: a snowy city park hill on Christmas morning. An elderly grandfather in a padded coat and wool hat pulls a wooden sled with a little girl in a red scarf sitting on it; a boy about six in a yellow jacket pushes a red plastic sled; a grandmother in a long coat holds a thermos and a paper cup on a wooden park bench at the side. A snow-covered pine tree, a small snowman with a bucket hat, a wooden fence, a lamp post, snowy bushes and a pair of boots left beside the bench. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "コートが黄色",
+     "line": "女の子の コートが、黄色に なりました。",
+     "box": [
+      770,
+      1320,
+      1050,
+      1520
+     ],
+     "object_w": 270,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "雪だるまが大きい",
+     "line": "雪だるまが、大きく なりました。",
+     "box": [
+      1380,
+      380,
+      1856,
+      960
+     ],
+     "object_w": 300,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "街灯がない",
+     "line": "公園の 街灯が、なくなりました。",
+     "box": [
+      740,
+      110,
+      880,
+      780
+     ],
+     "object_w": 100,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 2,
+   "scene": "家族写真を撮る居間",
+   "level": "やさしい",
+   "prompt": "Scene: a Japanese living room on Christmas afternoon. A family poses on a sofa for a photo: an elderly grandmother and grandfather, a mother and a girl about seven in a green dress; the father sets up a camera on a tripod in front of them. Behind them a decorated Christmas tree with plain ornaments, a wall with a framed plain landscape painting, a floor lamp, a sideboard with a vase of flowers and a teapot, curtains at a window with snow outside, a round rug. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ワンピースが赤",
+     "line": "女の子の ワンピースが、赤く なりました。",
+     "box": [
+      640,
+      1170,
+      840,
+      1470
+     ],
+     "object_w": 165,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "カメラがない",
+     "line": "三脚の カメラが、なくなりました。",
+     "box": [
+      1150,
+      1050,
+      1380,
+      1200
+     ],
+     "object_w": 190,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "ドライフラワーが大きい",
+     "line": "たなの ドライフラワーが、大きく なりました。",
+     "box": [
+      20,
+      580,
+      230,
+      780
+     ],
+     "object_w": 140,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 3,
+   "scene": "河川敷の朝の散歩道",
+   "level": "初級",
+   "prompt": "Scene: a riverside walking path on a cold sunny Christmas morning with a thin layer of snow. An elderly couple in warm coats and scarves walk slowly arm in arm; a boy about eight in a blue jacket rides a small bicycle behind them; on the side a wooden bench, a gravel path, a metal railing along the river, a small wooden bridge, bare trees, a stone marker, a thermos on the bench and a basket of tangerines beside it. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ジャケットが赤",
+     "line": "男の子の ジャケットが、赤く なりました。",
+     "box": [
+      1360,
+      760,
+      1620,
+      1040
+     ],
+     "object_w": 220,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "ひざかけがない",
+     "line": "ベンチの ひざかけが、なくなりました。",
+     "box": [
+      170,
+      1100,
+      450,
+      1310
+     ],
+     "object_w": 250,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "石柱が大きい",
+     "line": "道ばたの 石の はしらが、大きく なりました。",
+     "box": [
+      1560,
+      1290,
+      1830,
+      1774
+     ],
+     "object_w": 220,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 4,
+   "scene": "デイサービスのカード作り",
+   "level": "初級",
+   "prompt": "Scene: a bright day-service room for seniors on Christmas day. Five elderly people sit around a large table making Christmas cards from colored paper, scissors, glue sticks and star stickers; a young staff member in a green apron helps one of them. On the table: baskets of colored paper, a jar of pencils, plain blank finished cards, cups of tea. Behind them a window with snow outside, a small Christmas tree on a shelf, a paper chain on the wall. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "戸棚の扉が開く",
+     "line": "右の 戸だなの とびらが、ひらきました。",
+     "box": [
+      1594,
+      190,
+      1856,
+      650
+     ],
+     "object_w": 300,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "紙の輪かざりがない",
+     "line": "かべの 紙の わかざりが、なくなりました。",
+     "box": [
+      840,
+      106,
+      1398,
+      395
+     ],
+     "object_w": 560,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "紙の束が高い",
+     "line": "テーブルの 紙の たばが、高く なりました。",
+     "box": [
+      1040,
+      1150,
+      1250,
+      1370
+     ],
+     "object_w": 195,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 5,
+   "scene": "朝の美容院",
+   "level": "初級",
+   "prompt": "Scene: a small neighborhood hair salon on Christmas morning. An elderly woman in a salon cape sits in a chair facing a big mirror while a hairdresser in a black apron combs her silver hair; another customer sits under a hair dryer in the back; shelves with towels in baskets, hair brushes and combs in a tray, plain unlabeled bottles, a potted plant, a small wreath on the mirror, a window with snow outside, a waiting sofa with a low table. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "かごが丸い",
+     "line": "小テーブルの かごが、丸く なりました。",
+     "box": [
+      1530,
+      1130,
+      1840,
+      1290
+     ],
+     "object_w": 300,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "ボトルがない",
+     "line": "たなの ボトルが、なくなりました。",
+     "box": [
+      1530,
+      260,
+      1856,
+      450
+     ],
+     "object_w": 300,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "シダの鉢植えが大きい",
+     "line": "シダの はちうえが、大きく なりました。",
+     "box": [
+      520,
+      360,
+      1010,
+      830
+     ],
+     "object_w": 440,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 6,
+   "scene": "ホテルのロビー",
+   "level": "中級",
+   "prompt": "Scene: a quiet hotel lobby in a hot-spring town on Christmas afternoon. An elderly couple sit on a sofa near a large decorated Christmas tree; a hotel clerk in a vest stands behind a wooden reception counter with a bell and a vase of flowers; a bellboy pushes a luggage cart with two suitcases; a wall with a plain painting, a big window with snow outside, an umbrella stand, a rug, floor lamps. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "スーツケースが緑",
+     "line": "台車の スーツケースが、緑に なりました。",
+     "box": [
+      1170,
+      1200,
+      1480,
+      1430
+     ],
+     "object_w": 290,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "かさが減る",
+     "line": "かさたての かさが、1本 へりました。",
+     "box": [
+      70,
+      1430,
+      340,
+      1700
+     ],
+     "object_w": 230,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "花束が大きい",
+     "line": "フロントの 花たばが、大きく なりました。",
+     "box": [
+      900,
+      520,
+      1160,
+      880
+     ],
+     "object_w": 215,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 7,
+   "scene": "音楽教室",
+   "level": "中級",
+   "prompt": "Scene: a small music classroom for seniors on Christmas day. An elderly woman plays a xylophone and an elderly man shakes maracas; a teacher plays a guitar; a tambourine, a drum, a triangle and a recorder lie on a table; stacked chairs, a window with snow outside, a small Christmas tree with plain ornaments, a potted plant, music stands with blank sheets, a carpet. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "リコーダーが赤",
+     "line": "テーブルの リコーダーが、赤く なりました。",
+     "box": [
+      1010,
+      930,
+      1250,
+      1070
+     ],
+     "object_w": 220,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "タンバリンがない",
+     "line": "テーブルの タンバリンが、なくなりました。",
+     "box": [
+      10,
+      930,
+      330,
+      1110
+     ],
+     "object_w": 220,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "譜面台が低い",
+     "line": "右の ふめんだいが、低く なりました。",
+     "box": [
+      1640,
+      540,
+      1856,
+      1330
+     ],
+     "object_w": 215,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 8,
+   "scene": "児童館の工作室",
+   "level": "中級",
+   "prompt": "Scene: a children's center craft room on Christmas morning. Children and two elderly volunteers make paper decorations at a long table: paper stars, colored paper chains, a cardboard Christmas tree; jars of crayons and scissors, rolls of ribbon, glue sticks; shelves with baskets of toys, a window with snow outside, a small rug, coat hooks with children's coats and hats along the wall. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "本に水玉",
+     "line": "まどべの 本に、水玉もようが、つきました。",
+     "box": [
+      270,
+      615,
+      470,
+      775
+     ],
+     "object_w": 200,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "ハサミがない",
+     "line": "テーブルの ハサミが、なくなりました。",
+     "box": [
+      760,
+      1575,
+      1060,
+      1745
+     ],
+     "object_w": 250,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "のりが大きい",
+     "line": "テーブルの のりが、大きく なりました。",
+     "box": [
+      1500,
+      1060,
+      1600,
+      1250
+     ],
+     "object_w": 60,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 9,
+   "scene": "老人ホームの食堂のクリスマスランチ",
+   "level": "上級",
+   "prompt": "Scene: the dining hall of a nursing home on Christmas lunchtime. Elderly residents sit at several round tables with plates of roast chicken, rice and soup, while staff in aprons serve; a decorated Christmas tree in the corner, paper stars hanging from the ceiling, a serving cart with a teapot and cups, a window with snow outside, vases with flowers on each table, a wall with plain framed pictures. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "お茶碗が赤",
+     "line": "おばあさんの お茶わんが、赤く なりました。",
+     "box": [
+      1280,
+      1530,
+      1450,
+      1690
+     ],
+     "object_w": 148,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "チキンがない",
+     "line": "おさらの チキンが、なくなりました。",
+     "box": [
+      455,
+      1070,
+      610,
+      1175
+     ],
+     "object_w": 140,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "花が小さい",
+     "line": "テーブルの 花が、小さく なりました。",
+     "box": [
+      1470,
+      830,
+      1640,
+      985
+     ],
+     "object_w": 135,
+     "src": "swap"
+    }
+   ]
+  },
+  {
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "answers_intro": "答えです。",
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "q": 10,
+   "scene": "手芸教室の毛糸のテーブル",
+   "level": "上級",
+   "prompt": "Scene: a handicraft classroom for seniors on Christmas day. Elderly women knit and sew around a big table covered with balls of yarn in baskets, knitting needles, a small sewing machine, fabric pieces, a pincushion, scissors and a tape measure; a finished knitted Christmas stocking and a small knitted tree; shelves with fabric rolls, a window with snow outside, a teacher helping one student, a small heater. Soft natural winter daylight. Everything rests on a table, shelf, floor, counter, bench or the ground, or hangs from a visible hook, rope or rail. No letters, labels, numbers or writing anywhere (price tags, boxes, bags, papers, banners, signs, cards and plaques are plain blank; no clocks, no calendars). There are no notices, name boards, paper slips, scrolls with brush writing or carved characters anywhere: every board, slip, stone, basin, lantern and plaque is completely plain and blank. Keep the light natural daylight-white; any red or orange is only a small accent; clothes are blue, navy, gray, green or brown. No animals. There are no books with covers or text anywhere; any card or paper is plain and blank.",
+   "edit_prompt": "",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "カーテンが青",
+     "line": "まどの カーテンが、青く なりました。",
+     "box": [
+      640,
+      106,
+      800,
+      600
+     ],
+     "object_w": 130,
+     "src": "swap"
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "針山が大きい",
+     "line": "テーブルの 針山が、大きく なりました。",
+     "box": [
+      505,
+      1200,
+      640,
+      1330
+     ],
+     "object_w": 115,
+     "src": "swap"
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "水差しがない",
+     "line": "たなの 水さしが、なくなりました。",
+     "box": [
+      1620,
+      200,
+      1710,
+      310
+     ],
+     "object_w": 60,
+     "src": "swap"
+    }
+   ]
+  }
+ ],
+ "unchiku_source": ""
+}
