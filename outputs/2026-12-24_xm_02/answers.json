@@ -535,39 +535,39 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "帽子のぽんぽんがない",
-     "line": "女の子の帽子のぽんぽんがきえています。",
+     "type": "向き",
+     "label": "電柱の札のしまが横",
+     "line": "電柱の札のしまが横むきになりました。",
      "box_px": [
-      570,
-      1360,
-      690,
-      1460
+      338,
+      1098,
+      408,
+      1236
      ],
      "box_screen": [
-      295,
-      703,
-      357,
-      755
+      175,
+      568,
+      211,
+      639
      ],
      "circle_a_screen": [
-      299,
-      708,
-      353,
-      751
+      179,
+      572,
+      207,
+      635
      ],
      "circle_b_screen": [
-      299,
-      708,
-      353,
-      751
+      179,
+      572,
+      207,
+      635
      ],
-     "object_w_px": 60,
-     "object_picture_width_pct": 3.23,
-     "object_screen_width_pct": 1.62,
+     "object_w_px": 50,
+     "object_picture_width_pct": 2.69,
+     "object_screen_width_pct": 1.35,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2m",
+     "edit_version": "5m",
      "made_by": "gemini",
      "note": ""
     }
@@ -1134,39 +1134,39 @@
    "answers": [
     {
      "id": 1,
-     "type": "増える",
-     "label": "柿の実が増える",
-     "line": "柿の木の実が一つふえています。",
+     "type": "模様",
+     "label": "シャベルの柄がしま",
+     "line": "シャベルの柄がしまもようになりました。",
      "box_px": [
-      315,
-      232,
-      380,
-      296
+      60,
+      905,
+      250,
+      1300
      ],
      "box_screen": [
-      163,
-      120,
-      197,
-      153
+      31,
+      468,
+      129,
+      672
      ],
      "circle_a_screen": [
-      167,
-      124,
-      192,
-      149
+      35,
+      472,
+      125,
+      668
      ],
      "circle_b_screen": [
-      167,
-      124,
-      192,
-      149
+      35,
+      472,
+      125,
+      668
      ],
-     "object_w_px": 40,
-     "object_picture_width_pct": 2.16,
-     "object_screen_width_pct": 1.08,
+     "object_w_px": 60,
+     "object_picture_width_pct": 3.23,
+     "object_screen_width_pct": 1.62,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "4m",
+     "edit_version": "5m",
      "made_by": "gemini",
      "note": ""
     },

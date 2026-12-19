@@ -295,7 +295,7 @@
   "q3_ans3": "かべの、はんまーが、きえています。",
   "q4_ans1": "にかいの、あまどが、みどりに、なりました。",
   "q4_ans2": "おじいさんの、まふらーが、ながく、なりました。",
-  "q4_ans3": "おんなのこの、ぼうしの、ぽんぽんが、きえています。",
+  "q4_ans3": "でんちゅうの、ふだの、しまが、よこむきに、なりました。",
   "q5_ans1": "ゆうびんやさんの、ばいくが、あおく、なりました。",
   "q5_ans2": "かべの、いんたーほんが、おおきく、なりました。",
   "q5_ans3": "おばあさんの、えぷろんが、みずたまもように、なりました。",
@@ -308,7 +308,7 @@
   "q8_ans1": "ふうせんが、ひとつ、ふえています。",
   "q8_ans2": "おとこのひとの、こーとが、ちゃいろく、なりました。",
   "q8_ans3": "しろい、くまの、ぬいぐるみが、おおきく、なりました。",
-  "q9_ans1": "かきの、きの、みが、ひとつ、ふえています。",
+  "q9_ans1": "しゃべるの、えが、しまもように、なりました。",
   "q9_ans2": "ゆきだるまの、ぼたんが、しかく、なりました。",
   "q9_ans3": "まどべの、てーぶるの、かっぷが、おおきく、なりました。",
   "q10_ans1": "つりーの、しろい、かざりの、たまが、あかく、なりました。",
@@ -668,26 +668,26 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "帽子のぽんぽんがない",
-     "line": "女の子の帽子のぽんぽんがきえています。",
+     "type": "向き",
+     "label": "電柱の札のしまが横",
+     "line": "電柱の札のしまが横むきになりました。",
      "box": [
-      570,
-      1360,
-      690,
-      1460
+      338,
+      1098,
+      408,
+      1236
      ],
      "circle": [
-      578,
-      1368,
-      682,
-      1452
+      346,
+      1106,
+      400,
+      1228
      ],
-     "src": "2m",
-     "object_w": 60
+     "src": "5m",
+     "object_w": 50
     }
    ],
-   "edit_prompt": "Manual compose: (a) shutters recolored; (b) the scarf tail lengthened; (c) the hat pompom removed."
+   "edit_prompt": "Manual compose: (a) shutters recolored; (b) the scarf tail lengthened; (c) the pole plate stripes turned horizontal."
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
@@ -1020,24 +1020,23 @@
    "diffs": [
     {
      "id": 1,
-     "type": "増える",
-     "label": "柿の実が増える",
-     "line": "柿の木の実が一つふえています。",
+     "type": "模様",
+     "label": "シャベルの柄がしま",
+     "line": "シャベルの柄がしまもようになりました。",
      "box": [
-      315,
-      232,
-      380,
-      296
+      60,
+      905,
+      250,
+      1300
      ],
      "circle": [
-      323,
-      240,
-      372,
-      288
+      68,
+      913,
+      242,
+      1292
      ],
-     "src": "4m",
-     "object_w": 40,
-     "context": "柿の木の枝に、ふつうにぶら下がる柿の実"
+     "src": "5m",
+     "object_w": 60
     },
     {
      "id": 2,
@@ -1080,7 +1079,7 @@
      "object_w": 70
     }
    ],
-   "edit_prompt": "Manual compose: (a) a persimmon added; (b) coal buttons squared; (c) cup enlarged."
+   "edit_prompt": "Manual compose: (a) the shovel handle striped; (b) coal buttons squared; (c) cup enlarged."
   },
   {
    "go": "右の絵の違いを、3つ探してください。どうぞ。",
