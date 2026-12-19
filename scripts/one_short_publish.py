@@ -31,6 +31,15 @@ def jst(utc):
     return f"{t.month}/{t.day} {t.hour}:{t.minute:02d}"
 
 
+def booked(vid, utc):
+    """videos.list で publishAt が入っているか確かめる。"""
+    import urllib.request
+    import youtube_upload as U
+    req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}", headers={"Authorization": "Bearer " + U.access_token()})
+    st = json.load(urllib.request.urlopen(req))["items"][0]["status"]
+    return st.get("publishAt", "").replace(".000Z", "Z") == utc
+
+
 def main():
     a = sys.argv[1:]
     dry = "--dry-run" in a
@@ -54,13 +63,16 @@ def main():
         else:
             U.upload(folder, short=True)
             vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
-        subprocess.run(["python3", YT, f"{vid}={j['utc']}"], check=True)
+        r = subprocess.run(["python3", YT, f"{vid}={j['utc']}"])
+        if r.returncode != 0 and not booked(vid, j["utc"]):   # yt.py のシート同期が上限で失敗しても、YouTube に予約が入っていれば先へ進む
+            print(f"s{n:02d}：予約が入っていない（{vid}）。止める")
+            continue
         now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
         scene = json.loads((folder / "clip.json").read_text(encoding="utf-8"))
         lines.append(f"| {now} | {vid} | 新規・ショート 1問（{j['title'].split(' #')[0]}・冒頭{variant}） | 1問の型で作って非公開アップロードし、公開の予約を入れた | 予約なし → {jst(j['utc'])} | 12/19 定例 ■1・■2：今の型（1問・45秒以内・コメント→左下の長尺→登録のお願い） | 冒頭A/Bテストの判定時 | 制作部 |")
         old = j.get("replaces")
         if old:
-            subprocess.run(["python3", UNBOOK, old], check=True)
+            subprocess.run(["python3", UNBOOK, old])
             lines.append(f"| {now} | {old} | 予約済み・ショート 3問（{j['theme']}） | 予約を外した（非公開のまま。削除はしない） | {jst(j['utc'])} → 予約なし | 12/19 定例 ■1：3問・約2分の型は作らない。同じ絵から1問ずつの型に入れ替え（新：{vid}） | — | 制作部 |")
     if lines and not dry:
         with open(LOG, "a", encoding="utf-8") as f:

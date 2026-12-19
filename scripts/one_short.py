@@ -33,9 +33,10 @@ WHITE, YELLOW = C.WHITE, C.YELLOW
 
 
 class One(C.Clip):
-    def __init__(self, *a, variant="A", think=None, **k):
+    def __init__(self, *a, variant="A", think=None, voicefix=None, **k):
         super().__init__(*a, **k)
         self.variant = variant
+        self.voicefix = voicefix or {}   # {"q7_ans1": ["声に渡す文", "字幕"]}：声の聞き違いを直す（監査 2026-12-19）
         self.think_override = think      # 答えの声が長い問題だけ、45秒に収めるため考える時間を短くする（--think 秒）
 
     def build_timeline(self):
@@ -58,7 +59,11 @@ class One(C.Clip):
         cur = solve + max(1.6, d0 + 0.6)
         for i, dif in enumerate(Q["diffs"]):
             line = dif.get("short_line", dif["line"])
-            self.say(f"q{q}_ans{i + 1}", T.to_voice(f"q{q}_ans{i + 1}", line), cur, line)
+            lid = f"q{q}_ans{i + 1}"
+            vtxt = T.to_voice(lid, line)
+            if lid in self.voicefix:
+                vtxt, line = self.voicefix[lid]
+            self.say(lid, vtxt, cur, line)
             dd = self.voices[-1]["dur"]
             seg["ans"].append(round(cur, 2))
             cur += max(2.6, dd + 0.6)
@@ -182,7 +187,8 @@ def main():
     name, q = pos[2].split("=")
     c = One(S, V, A, T, ep, out_parent / name, name, [int(q)],
             {"long_id": opts["long-id"], "long_title": "", "theme": opts["theme"], "title": opts["title"]},
-            variant=opts.get("variant", "A"), think=float(opts["think"]) if opts.get("think") else None)
+            variant=opts.get("variant", "A"), think=float(opts["think"]) if opts.get("think") else None,
+            voicefix=json.loads(opts["voicefix"]) if opts.get("voicefix") else None)
     c.build_timeline()
     c.audio()
     c.video()
