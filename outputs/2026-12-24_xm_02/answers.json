@@ -228,38 +228,38 @@
     {
      "id": 2,
      "type": "模様",
-     "label": "キルトがしま",
-     "line": "ベッドのキルトがしまもようになりました。",
+     "label": "ズボンがしま",
+     "line": "男の子のパジャマのズボンがしまもようになりました。",
      "box_px": [
-      300,
-      1000,
-      994,
-      1500
+      1062,
+      1592,
+      1292,
+      1774
      ],
      "box_screen": [
-      155,
-      517,
-      514,
-      776
+      549,
+      823,
+      668,
+      918
      ],
      "circle_a_screen": [
-      159,
-      521,
-      510,
-      772
+      553,
+      828,
+      664,
+      913
      ],
      "circle_b_screen": [
-      159,
-      521,
-      510,
-      772
+      553,
+      828,
+      664,
+      913
      ],
-     "object_w_px": 500,
-     "object_picture_width_pct": 26.94,
-     "object_screen_width_pct": 13.47,
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     },
@@ -497,39 +497,39 @@
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "街灯の光が大きい",
-     "line": "街灯の光が大きくなりました。",
+     "type": "形",
+     "label": "マフラーが長い",
+     "line": "おじいさんのマフラーが長くなりました。",
      "box_px": [
-      380,
-      200,
-      730,
-      610
+      1228,
+      1325,
+      1350,
+      1612
      ],
      "box_screen": [
-      197,
-      103,
-      378,
-      316
+      635,
+      685,
+      698,
+      834
      ],
      "circle_a_screen": [
-      201,
-      108,
-      373,
-      311
+      639,
+      689,
+      694,
+      830
      ],
      "circle_b_screen": [
-      201,
-      108,
-      373,
-      311
+      639,
+      689,
+      694,
+      830
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     },
@@ -670,39 +670,39 @@
     },
     {
      "id": 3,
-     "type": "形",
-     "label": "灯籠が丸い",
-     "line": "石灯籠の笠が丸くなりました。",
+     "type": "模様",
+     "label": "エプロンが水玉",
+     "line": "おばあさんのエプロンが水玉もようになりました。",
      "box_px": [
-      120,
-      1150,
-      530,
-      1385
+      518,
+      1044,
+      672,
+      1256
      ],
      "box_screen": [
-      62,
-      595,
-      274,
-      716
+      268,
+      540,
+      348,
+      650
      ],
      "circle_a_screen": [
-      66,
-      599,
-      270,
-      712
+      272,
+      544,
+      343,
+      646
      ],
      "circle_b_screen": [
-      66,
-      599,
-      270,
-      712
+      272,
+      544,
+      343,
+      646
      ],
-     "object_w_px": 330,
-     "object_picture_width_pct": 17.78,
-     "object_screen_width_pct": 8.89,
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     }
@@ -940,39 +940,39 @@
     },
     {
      "id": 3,
-     "type": "なくなる",
-     "label": "蛇口がない",
-     "line": "水飲み場の蛇口がきえています。",
+     "type": "模様",
+     "label": "ごみ箱がしま",
+     "line": "ごみ箱がしまもようになりました。",
      "box_px": [
-      1620,
-      1090,
-      1850,
-      1560
+      1356,
+      1385,
+      1565,
+      1645
      ],
      "box_screen": [
-      838,
-      564,
-      957,
-      807
+      701,
+      716,
+      809,
+      851
      ],
      "circle_a_screen": [
-      842,
-      568,
-      953,
-      803
+      706,
+      721,
+      805,
+      847
      ],
      "circle_b_screen": [
-      842,
-      568,
-      953,
-      803
+      706,
+      721,
+      805,
+      847
      ],
      "object_w_px": 200,
      "object_picture_width_pct": 10.78,
      "object_screen_width_pct": 5.39,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     }
@@ -1076,38 +1076,38 @@
     {
      "id": 3,
      "type": "大きさ",
-     "label": "丸椅子が大きい",
-     "line": "丸椅子が大きくなりました。",
+     "label": "白いくまのぬいぐるみが大きい",
+     "line": "白いくまのぬいぐるみが大きくなりました。",
      "box_px": [
-      230,
-      1320,
-      600,
-      1740
+      706,
+      380,
+      922,
+      632
      ],
      "box_screen": [
-      119,
-      683,
-      310,
-      900
+      365,
+      197,
+      477,
+      327
      ],
      "circle_a_screen": [
-      123,
-      687,
-      306,
-      896
+      369,
+      201,
+      473,
+      323
      ],
      "circle_b_screen": [
-      123,
-      687,
-      306,
-      896
+      369,
+      201,
+      473,
+      323
      ],
-     "object_w_px": 300,
-     "object_picture_width_pct": 16.16,
-     "object_screen_width_pct": 8.08,
-     "in_level_range": false,
+     "object_w_px": 180,
+     "object_picture_width_pct": 9.7,
+     "object_screen_width_pct": 4.85,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     }
@@ -1135,38 +1135,38 @@
     {
      "id": 1,
      "type": "増える",
-     "label": "すずめが増える",
-     "line": "塀の上のすずめが一羽ふえています。",
+     "label": "柿の実が増える",
+     "line": "柿の木の実が一つふえています。",
      "box_px": [
-      545,
-      255,
-      710,
-      395
+      315,
+      232,
+      380,
+      296
      ],
      "box_screen": [
-      282,
-      132,
-      367,
-      204
+      163,
+      120,
+      197,
+      153
      ],
      "circle_a_screen": [
-      286,
-      136,
-      363,
-      200
+      167,
+      124,
+      192,
+      149
      ],
      "circle_b_screen": [
-      286,
-      136,
-      363,
-      200
+      167,
+      124,
+      192,
+      149
      ],
-     "object_w_px": 120,
-     "object_picture_width_pct": 6.47,
-     "object_screen_width_pct": 3.23,
-     "in_level_range": true,
+     "object_w_px": 40,
+     "object_picture_width_pct": 2.16,
+     "object_screen_width_pct": 1.08,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     },
@@ -1307,39 +1307,39 @@
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "塀の飾り穴が大きい",
-     "line": "塀の飾り穴が大きくなりました。",
+     "type": "向き",
+     "label": "塀の飾り穴が逆さま",
+     "line": "塀の飾り穴が上下さかさまになりました。",
      "box_px": [
-      1715,
-      682,
-      1845,
-      770
+      1738,
+      698,
+      1824,
+      752
      ],
      "box_screen": [
-      887,
-      353,
-      954,
-      398
+      899,
+      361,
+      943,
+      389
      ],
      "circle_a_screen": [
-      891,
-      357,
-      950,
-      394
+      903,
+      365,
+      939,
+      385
      ],
      "circle_b_screen": [
-      891,
-      357,
-      950,
-      394
+      903,
+      365,
+      939,
+      385
      ],
-     "object_w_px": 110,
-     "object_picture_width_pct": 5.93,
-     "object_screen_width_pct": 2.96,
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "3m",
+     "edit_version": "4m",
      "made_by": "gemini",
      "note": ""
     },
