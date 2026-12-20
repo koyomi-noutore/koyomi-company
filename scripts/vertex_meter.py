@@ -250,7 +250,7 @@ def audit():
     bad = []
     for base in (ROOT / "scripts", ROOT / "labs"):
         for p in base.rglob("*.py") if base.exists() else []:
-            if p.name == "vertex_meter.py":
+            if p.name == "vertex_meter.py" or "tests" in p.parts:   # テストは偽の呼び出しをわざと書いている
                 continue
             for n, ln in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
                 code = ln.split("#")[0]
