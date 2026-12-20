@@ -9,7 +9,7 @@
 部品は scripts/clip_shorts.py（Clip）と scripts/ep_short.py をそのまま使う。
 
 使い方（1本ずつ別のプロセスで実行する。回ごとに環境変数 KOYOMI_EPISODE_DIR を切り替えるため）：
-  python3 scripts/one_short.py build <回のフォルダ> <出力フォルダ> <名前>=<問> --long-id ID --theme "冬の動物園 全10問" --title "題名" [--variant A|B] [--work 作業の親フォルダ]
+  python3 scripts/one_short.py build <回のフォルダ> <出力フォルダ> <名前>=<問> --long-id ID --theme "冬の動物園 全10問" --title "題名" [--variant A|B] [--hook "クリスマスの1問" --tag クリスマス] [--work 作業の親フォルダ]
 """
 import json
 import os
@@ -72,9 +72,9 @@ class One(C.Clip):
         t = seg["end"]
         # 終わり：① コメント ② 左下の長尺 ③ 登録のお願い（最後）
         d1 = self.say("cm", COMMENT_VOICE, t + 0.2, "いくつ見つかったか、コメントで教えてね。")
-        l1 = max(2.4, d1 + 0.4)
+        l1 = max(2.4, d1 + 0.45)
         d2 = self.say("lk", LINK_VOICE, t + l1 + 0.2, "続きは長い動画で。左下をクリック。")
-        l2 = max(3.0, d2 + 0.4)
+        l2 = max(3.0, d2 + 0.45)
         d3 = self.say("rg", REG_VOICE[0], t + l1 + l2 + 0.2, REG_VOICE[1])
         l3 = max(2.2, d3 + 0.3)
         self.outro_kinds = ("cm", "lk", "rg")
@@ -101,10 +101,13 @@ class One(C.Clip):
             if self.variant == "B":
                 fout = max(0.0, (seg["veil"] - t) / 0.5) if t >= seg["veil"] - 0.5 else 1.0
                 base = self.circles(self.pairs[seg["q"]].copy(), seg["q"], ())
-                return S.veil(base, [("3つ見つけたら", 130, WHITE), ("天才！", 170, YELLOW)], fout), None
+                lines = [("3つ見つけたら", 130, WHITE), ("天才！", 170, YELLOW)]
+                if self.info.get("hook"):    # 季節のテーマの一言（2026-12-21 事業部長）。A の3行目と同じ橙の小さい行
+                    lines.append((self.info["hook"], min(104, 780 // len(self.info["hook"])), C.ORANGE))
+                return S.veil(base, lines, fout), None
             fout = max(0.0, (seg["veil"] - t) / 0.5) if t >= seg["veil"] - 0.5 else 1.0
             base = self.circles(self.pairs[seg["q"]].copy(), seg["q"], ())
-            return S.veil(base, [("違いは3つ", 170, YELLOW), ("見つけられますか？", 104, WHITE), ("1問で脳トレ", 110, C.ORANGE)], fout), None
+            return S.veil(base, [("違いは3つ", 170, YELLOW), ("見つけられますか？", 104, WHITE), (self.info.get("hook") or "1問で脳トレ", min(110, 780 // len(self.info.get("hook") or "1問で脳トレ")), C.ORANGE)], fout), None
         # 幕が消えたあとは、問題の絵（赤丸なし）→ 答え合わせ
         q = seg["q"]
         shown = tuple(i for i, a in enumerate(seg["ans"]) if t >= a)
@@ -133,6 +136,8 @@ class One(C.Clip):
                 "こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。\n\n"
                 "【クレジット】\n音声：Fish Audio\n\n#Shorts #間違い探し #脳トレ #頭の体操")
         tags = "脳トレ, 間違い探し, 頭の体操, 冬の間違い探し, シニア 脳トレ, ショート, こよみ先生"
+        if info.get("tag"):
+            tags = info["tag"] + ", " + tags
         md = (f"# {self.PQ[q]['scene']} 1問ショート 投稿用メタデータ（元の長尺の第{q}問・冒頭{self.variant}）\n\n"
               f"- 長尺：https://youtu.be/{info['long_id']}（関連動画はCEOがStudioで設定する。APIでは設定できない）\n\n"
               f"## タイトル\n```\n{title}\n```\n\n## 説明欄\n```\n{desc}\n```\n\n## タグ\n```\n{tags}\n```\n")
@@ -186,7 +191,8 @@ def main():
     import ep_timeline as T
     name, q = pos[2].split("=")
     c = One(S, V, A, T, ep, out_parent / name, name, [int(q)],
-            {"long_id": opts["long-id"], "long_title": "", "theme": opts["theme"], "title": opts["title"]},
+            {"long_id": opts["long-id"], "long_title": "", "theme": opts["theme"], "title": opts["title"],
+             "hook": opts.get("hook"), "tag": opts.get("tag")},
             variant=opts.get("variant", "A"), think=float(opts["think"]) if opts.get("think") else None,
             voicefix=json.loads(opts["voicefix"]) if opts.get("voicefix") else None)
     c.plan_voices()      # 作り直す行の一覧と KOYOMI_ONLY_LINES の確認（2026-12-20）
