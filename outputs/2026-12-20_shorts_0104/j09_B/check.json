@@ -1,0 +1,53 @@
+{
+ "duration": 41.73,
+ "size": [
+  1080,
+  1920
+ ],
+ "questions": [
+  1
+ ],
+ "levels": [
+  "やさしい"
+ ],
+ "voice": {
+  "intro": {
+   "clipped": 0,
+   "rms_db": -15.2
+  },
+  "tap": {
+   "clipped": 0,
+   "rms_db": -15.0
+  },
+  "q1_ans0": {
+   "clipped": 0,
+   "rms_db": -14.3
+  },
+  "q1_ans1": {
+   "clipped": 0,
+   "rms_db": -15.3
+  },
+  "q1_ans2": {
+   "clipped": 0,
+   "rms_db": -15.0
+  },
+  "q1_ans3": {
+   "clipped": 0,
+   "rms_db": -15.4
+  },
+  "cm": {
+   "clipped": 0,
+   "rms_db": -15.7
+  },
+  "lk": {
+   "clipped": 0,
+   "rms_db": -15.2
+  },
+  "rg": {
+   "clipped": 0,
+   "rms_db": -15.4
+  }
+ },
+ "problems": [],
+ "variant": "B"
+}
