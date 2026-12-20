@@ -10,7 +10,7 @@ make_episode.py の short（作る）・short-check（数値チェック）・sh
   0秒から出題（冒頭で声の問いかけ）→ solve 秒で時間切れ →「答えです」→ 赤丸を1つずつ（上下の絵の両方）→ 長尺への案内（こよみ先生が小さく登場）
 成果物：<回>/short/video.mp4（git管理外）・timeline.json・description.md、作業：<作業>/short/
 """
-import json, math, subprocess, sys, wave
+import json, math, os, subprocess, sys, wave
 from functools import lru_cache
 from pathlib import Path
 import numpy as np
@@ -54,6 +54,20 @@ SUB = "short"
 VARIANT = 1
 
 
+# 冒頭テスト①（2026-12-20 CEO承認）：環境変数 KOYOMI_INTRO=B で冒頭だけB（最初から2枚の絵＋「3つ見つけたら天才！」、声「3つ、見つけられますか？」。one_short.py --variant B と同じ）。
+# KOYOMI_OUT=<フォルダ> で、書き出し先を <回>/short の代わりにそのフォルダにする（今のAの動画を上書きしない）。長さ・問題・最後・BGMは変えない。
+INTRO_B = ("3つ、見つけられますか？", "3つ、見つけられますか？")   # (声の字幕, 画面の字幕)
+INTRO_B_VOICE = "みっつ、みつけられますか。"          # one_short.py の INTRO_B と同じ読み
+
+
+def is_b():
+    return os.environ.get("KOYOMI_INTRO", "A") == "B"
+
+
+def outdir(ep):
+    return Path(os.environ["KOYOMI_OUT"]) if os.environ.get("KOYOMI_OUT") else Path(ep) / SUB
+
+
 def apply_season():
     """間違い探しのショートの背景（左右のすき間）と絵の枠を、その長尺と同じ季節の色にする。
     季節の決め方：環境変数 KOYOMI_THEME > plan.json の theme > plan.json の season > 「冬」（winter_A）。"""
@@ -77,6 +91,10 @@ def cfg():
     sh = plan().get("shorts")
     if sh:
         c.update(sh[VARIANT - 1])
+    if is_b():
+        c["intro"] = INTRO_B[1]
+    if os.environ.get("KOYOMI_NO_TAP") == "1":   # 「2回タップ」の声が入る前（2026-11-25 より前）に作った今の動画と同じにする（B の作り直し用）
+        c["tap"] = False
     return c
 
 
@@ -112,7 +130,7 @@ def lines(ep):
     end_at = a0 + 1.6 + c["answer_gap"] * len(Q["diffs"]) + 0.4
     L.append(("s_end", end_at + 0.4, c["end"]))
     total = round(end_at + c["end_len"], 1)
-    out = [(lid, t, s, TAP_VOICE if lid == "s_tap" else T.to_voice(lid, s)) for lid, t, s in L]
+    out = [(lid, t, s, TAP_VOICE if lid == "s_tap" else INTRO_B_VOICE if (lid == "s_intro" and is_b()) else T.to_voice(lid, s)) for lid, t, s in L]
     left = [(lid, "".join(T.KANJI.findall(vt))) for lid, t, s, vt in out if T.KANJI.search(vt)]
     if left:   # 読み間違いゼロ（2026-11-15）：声に渡す文に漢字を残さない
         raise SystemExit(f"ショートの声に渡す文に漢字が残っている：{left}（plan.json の readings に読みを足す）")
@@ -164,7 +182,7 @@ def voice_stats(work):
 
 def remux(ep, work):
     """絵はそのままで、音だけを作り直した mix.wav に入れ替える（動画の映像は再エンコードしない）。"""
-    out = Path(ep) / SUB
+    out = outdir(ep)
     tmp = out / "video_newaudio.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "video.mp4"), "-i", str(Path(work) / SUB / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
@@ -343,7 +361,10 @@ def render(t):
             d.ellipse((bx - 26, by - 26, bx + 26, by + 26), fill=RED, outline=(255, 255, 255), width=3)
             d.text((bx, by + 1), str(i + 1), font=font(34), fill=(255, 255, 255), anchor="mm")
     # 最初：暗い幕と、ど真ん中の大きな文字（数秒で消す）
-    if t < INTRO_VEIL:
+    if t < INTRO_VEIL and is_b():
+        k = 1.0 if t < INTRO_VEIL - 0.5 else max(0.0, (INTRO_VEIL - t) / 0.5)
+        im = veil(im, [("3つ見つけたら", 130, (255, 255, 255)), ("天才！", 170, (255, 214, 0))], k)
+    elif t < INTRO_VEIL:
         k = 1.0 if t < INTRO_VEIL - 0.5 else max(0.0, (INTRO_VEIL - t) / 0.5)
         im = veil(im, [("違いは3つ", 170, (255, 214, 0)), ("見つけられますか？", 104, (255, 255, 255)),
                        (c.get("hook", HOOK), 110, (255, 160, 120))], k)   # 訴求の一言は1.3倍（2026-11-18 CEO：1.2〜1.5倍に）
@@ -364,7 +385,7 @@ def render(t):
 
 def video(ep, work, fontp):
     setup(ep, work, fontp)
-    out = Path(ep) / SUB; out.mkdir(exist_ok=True)
+    out = outdir(ep); out.mkdir(parents=True, exist_ok=True)
     total = CTX["total"]
     tmp = Path(work) / SUB / "video_noaudio.mp4"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -433,7 +454,7 @@ def safe_check(ep, work, fontp=None):
         if bad and name not in seen:
             seen.add(name)
             problems.append(f"{name} が{'・'.join(bad)}にかかる（{x0:.0f},{y0:.0f}〜{x1:.0f},{y1:.0f}）")
-    out = Path(ep) / SUB
+    out = outdir(ep)
     out.mkdir(parents=True, exist_ok=True)
     for t, nm in ((ti, "phone_intro.png"), (tq, "phone_question.png"), (te, "phone_end.png")):
         phone_mock(frames[t]).save(out / nm)
@@ -442,7 +463,7 @@ def safe_check(ep, work, fontp=None):
 
 def check(ep, work):
     """数値チェック：大きさ・長さ（15〜45秒）・声が枠に収まるか・画面の作り（safe_check：文字とこよみ先生が端と時刻の帯にかからない、絵が中央）。"""
-    out = Path(ep) / SUB
+    out = outdir(ep)
     problems = []
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height", "-of", "json",
                         str(out / "video.mp4")], capture_output=True, text=True, check=True)
@@ -489,4 +510,4 @@ def description(ep):
     tags = "脳トレ, 間違い探し, 頭の体操, 秋の間違い探し, シニア 脳トレ, ショート, こよみ先生"
     md = (f"# {plan()['episode']} ショート{VARIANT} 投稿用メタデータ（第{c['question']}問 {Q['scene']}）\n\n- 長尺：{up['url']}（関連動画はCEOがStudioで設定する。APIでは設定できない）\n\n"
           f"## タイトル\n```\n{title}\n```\n\n## 説明欄\n```\n{desc}\n```\n\n## タグ\n```\n{tags}\n```\n")
-    (Path(ep) / SUB / "description.md").write_text(md, encoding="utf-8")
+    (outdir(ep) / "description.md").write_text(md, encoding="utf-8")

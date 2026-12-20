@@ -59,6 +59,10 @@ class Clip:
         self.AQ = {q["q"]: q for q in json.loads((self.ep / "answers.json").read_text(encoding="utf-8"))["questions"]}
         self._cache = {}
 
+    @staticmethod
+    def intro_b():
+        return os.environ.get("KOYOMI_INTRO", "A") == "B"
+
     # ---------- 声 ----------
     def tts(self, lid, text):
         """声を作る（同じ文なら作り直さない）。voice_<lid>.wav と、隣に {"voice_text"} の json（文字起こしの確認用）。"""
@@ -94,6 +98,8 @@ class Clip:
             intro = f"{n}問目。違いは3つです。見つけられますか。" if k == 0 else f"{n}問目。違いは3つです。"
             vt = (f"{MON}もんめ。ちがいは、みっつです。みつけられますか。" if k == 0
                   else f"{MON}もんめ。ちがいは、みっつです。")
+            if k == 0 and self.intro_b():   # 冒頭テスト①のB（2026-12-20 CEO承認。1問だけのショート）：one_short.py --variant B と同じ声・字幕
+                vt, intro = "みっつ、みつけられますか。", "3つ、見つけられますか？"
             d_intro = self.tts(f"c{n}_intro", vt)
             veil = max(CLIP_INTRO_MIN if k == 0 else Q_VEIL, 0.3 + d_intro + 0.5)
             think = THINK[Q["level"]]
@@ -249,7 +255,9 @@ class Clip:
             fin = 1.0 if seg["k"] == 0 else min(1.0, lt / 0.2)
             fout = max(0.0, (seg["veil"] - lt) / 0.5) if lt >= seg["veil"] - 0.5 else 1.0
             base = self.circles(self.pairs[q].copy(), q, ())
-            if seg["k"] == 0:
+            if seg["k"] == 0 and self.intro_b():
+                lines = [("3つ見つけたら", 130, WHITE), ("天才！", 170, YELLOW)]
+            elif seg["k"] == 0:
                 lines = [("違いは3つ", 170, YELLOW), ("見つけられますか？", 104, WHITE), (HOOK if len(self.qs) > 1 else "1問で脳トレ", 110, ORANGE)]
             else:
                 lines = [(f"{seg['k'] + 1}問目", 170, YELLOW), ("違いは3つ", 130, WHITE)]
