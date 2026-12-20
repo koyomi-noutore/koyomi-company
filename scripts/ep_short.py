@@ -131,6 +131,9 @@ def lines(ep):
     L.append(("s_end", end_at + 0.4, c["end"]))
     total = round(end_at + c["end_len"], 1)
     out = [(lid, t, s, TAP_VOICE if lid == "s_tap" else INTRO_B_VOICE if (lid == "s_intro" and is_b()) else T.to_voice(lid, s)) for lid, t, s in L]
+    fix = json.loads(os.environ.get("KOYOMI_LINEFIX", "{}"))   # {"s_ans2": ["声に渡す文", "字幕"]}：聞き違い・読み間違いの行だけ言い方を変える（B の取り直し。2026-12-20 監査 G-2）
+    if fix:
+        out = [(lid, t, fix[lid][1], fix[lid][0]) if lid in fix else (lid, t, s, vt) for lid, t, s, vt in out]
     left = [(lid, "".join(T.KANJI.findall(vt))) for lid, t, s, vt in out if T.KANJI.search(vt)]
     if left:   # 読み間違いゼロ（2026-11-15）：声に渡す文に漢字を残さない
         raise SystemExit(f"ショートの声に渡す文に漢字が残っている：{left}（plan.json の readings に読みを足す）")
@@ -158,7 +161,8 @@ def voice(ep, work):
         nxt = L[i + 1][1] if i + 1 < len(L) else total
         if lid == "s_intro":
             nxt = cfg()["solve"]
-        res.append({"id": lid, "start": t0, "dur": round(dur, 2), "slot": round(nxt - t0, 2), "fits": t0 + dur <= nxt,
+        res.append({"id": lid, "start": t0, "dur": round(dur, 2), "slot": round(nxt - t0, 2), "fits": t0 + dur + (0.25 if lid.startswith("s_ans") and lid != "s_ans0" else 0) <= nxt,   # 答えの行は次の行との間を0.4秒以上あける（dur には後ろの無音0.15秒が入るので、0.25秒の余裕で実際の間が0.4秒）（監査 G-1、2026-12-20）
+                    
                     "subtitle": sub, "voice_text": vt})
     vj.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res

@@ -26,7 +26,7 @@
   {
    "id": "s_intro",
    "start": 0.3,
-   "dur": 2.3,
+   "dur": 1.88,
    "slot": 24.7,
    "fits": true,
    "subtitle": "3つ、見つけられますか？",
@@ -35,7 +35,7 @@
   {
    "id": "s_ans0",
    "start": 25.0,
-   "dur": 0.82,
+   "dur": 0.81,
    "slot": 1.6,
    "fits": true,
    "subtitle": "答えです。",
@@ -44,25 +44,25 @@
   {
    "id": "s_ans1",
    "start": 26.6,
-   "dur": 3.33,
+   "dur": 2.91,
    "slot": 3.3,
-   "fits": false,
+   "fits": true,
    "subtitle": "マフラーのしま模様が、水玉になりました。",
    "voice_text": "マフラーのしまもようが、みずたまになりました。"
   },
   {
    "id": "s_ans2",
    "start": 29.900000000000002,
-   "dur": 2.78,
+   "dur": 2.73,
    "slot": 3.3,
    "fits": true,
-   "subtitle": "棚の毛糸玉が、1つ減りました。",
-   "voice_text": "たなのけいとだまが、ひとつへりました。"
+   "subtitle": "棚の毛糸玉が、1つ足りません。",
+   "voice_text": "たなのけいとだまが、ひとつ、たりません。"
   },
   {
    "id": "s_ans3",
    "start": 33.2,
-   "dur": 2.15,
+   "dur": 2.34,
    "slot": 4.1,
    "fits": true,
    "subtitle": "帽子が、黄色くなりました。",
@@ -71,7 +71,7 @@
   {
    "id": "s_end",
    "start": 37.3,
-   "dur": 5.92,
+   "dur": 6.15,
    "slot": 7.6,
    "fits": true,
    "subtitle": "いくつ見つかったか、コメントで教えてくださいね。左下から、続きもどうぞ。",

@@ -124,7 +124,7 @@ class Clip:
         # 1問だけのショート（60秒以内。2026-12-14）は、最後の2〜3秒が登録のお願い（先に「全10問は左下」）。3問の形は今までどおり（登録→全10問）
         self.outro_kinds = ("all", "reg") if len(self.qs) == 1 else ("reg", "all")
         LINE = {"reg": ("reg", REG_VOICE, "「こよみ先生」で探して、チャンネル登録してね。", 3.0, 0.4),
-                "all": ("all", ALL_VOICE, "全10問は、左下からどうぞ。", 3.6, 1.0)}
+                "all": ("all", os.environ.get("KOYOMI_ALL_VOICE", ALL_VOICE), "全10問は、左下からどうぞ。", 3.6, 1.0)}
         ids = []
         tt = t
         for kind in self.outro_kinds:
@@ -329,7 +329,8 @@ class Clip:
         return res
 
     def write_meta(self):
-        info = self.info
+        info = dict(self.info)
+        info["theme"] = re.sub(r"\s*全\d+問$", "", info["theme"])   # 「全10問」が説明欄・見出しで重なる（監査 G-2、2026-12-20）。--theme に「全10問」を付けても1回だけ
         n = int(self.name[-1])
         circ = "①②③"[n - 1]
         one = len(self.qs) == 1
