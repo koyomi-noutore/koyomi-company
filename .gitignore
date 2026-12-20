@@ -237,3 +237,5 @@ outputs/2026-12-19_shorts/*/video.mp4
 
 # 作業ファイル（声・動画の部品・フォント）。再起動で消えない場所（2026-12-20 CEO）。scripts/koyomi_paths.py
 .work/
+outputs/2026-12-20_shorts_0104/*/video.mp4
+outputs/2026-12-26_ab_B/*/video.mp4
