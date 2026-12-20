@@ -7,7 +7,9 @@
  "thumbnail": true,
  "short": true,
  "category": "27",
- "playlists": [],
+ "playlists": [
+  "1分間違い探し｜毎日1分脳トレ"
+ ],
  "thumbnail_note": "0:00 の画面（thumb0.jpg、動画の最初の1コマ）を thumbnails.set で設定",
- "publishAt": null
+ "publishAt": "2026-12-31T08:00:00Z"
 }

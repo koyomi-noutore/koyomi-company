@@ -92,6 +92,8 @@ def add(pid, vid, tok, top=False):
 def targets(folder, short):
     """その動画が入る再生リストの key。folder は outputs/<日付_回>/ または その下の short*/。間違い探しの回だけ。"""
     ep = Path(folder).resolve()
+    if short and re.match(r"\d{4}-\d{2}-\d{2}_(shorts(_\d+)?|ab_B)$", ep.parent.name):   # 1問ショート（one_short.py の sNN_A/B・j01_B など。2026-12-20：A も空だった原因）
+        return ["short"]
     if ep.name.startswith("short"):
         ep = ep.parent
     if re.match(r"\d{4}-\d{2}-\d{2}_(mushi|mlong|xlong_mushi)_\d+$", ep.name):   # 虫めがねクイズのショート（2026-11-25 CEO：専用の再生リスト）・長尺 mlong（2026-11-30 同じ再生リスト）
