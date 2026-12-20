@@ -88,7 +88,7 @@ def problems(P, strict=False):
         if dup:
             probs.append(f"第{q}問：同じ種類が2つ以上（{dup}。3つは別の種類にする）")
     n = sum(allt.values())
-    lim = 7 * max(1, round(n / 30)) if n >= 28 else max(1, n // 4)      # 30の違い（10問）あたり色7つまで。超長尺（30問＝90の違い）は21つまで
+    lim = max(7, (7 * n) // 30) if n >= 28 else max(1, n // 4)      # 30の違い（10問）あたり色7つまで。超長尺（30問＝90の違い）は21つまで。端数は切り捨て（44問＝132の違いは30つまで。2026-12-20 CEO承認）
     if len(rows) > 10:        # 超長尺（2026-12-15）：10問ごとの区切りでも、色は7つまで（10問の決まりをそのまま各区切りに当てる）
         for b in range(0, len(rows), 10):
             nc = sum(1 for _q, ds in rows[b:b + 10] for _l, t, _g in ds if t == "色")
