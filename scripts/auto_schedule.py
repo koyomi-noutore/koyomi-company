@@ -133,6 +133,8 @@ def book(vid, short, folder, dry=False):
     body = {"id": vid, "status": {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}}
     body["status"].update(privacyStatus="private", publishAt=t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     r = SS.call("https://www.googleapis.com/youtube/v3/videos?part=status", tok, body, "PUT")
+    if short:   # 2026-12-20：予約のあと、YouTube 上のサムネが0秒目と一致しているか確かめる。一致しなければ予約を外して止める
+        preflight.gate_scheduled_thumb(vid, folder)
     return r["status"].get("publishAt") and t.isoformat()
 
 

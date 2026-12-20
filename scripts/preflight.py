@@ -21,7 +21,12 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
      （text_long.py・mushi_long.py の build が書く）。⑩もアップロードのときだけ（在庫のサムネ・タイトル・予約では止めない）
 ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
 
+  ⑪ ショートは予約のあと、YouTube 上のサムネ（snippet.thumbnails の中央の縦長）が thumb0.jpg（どれが違う系は thumb_same.jpg）と
+     縮小して一致しているか確かめる（gate_scheduled_thumb。auto_schedule.book と one_short_publish から。2026-12-20 事業部長）。
+     一致しなければ、サムネを1回設定し直して見直し、なお一致しなければ予約を外して止める（非公開のまま）。
+
 使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
+       python3 scripts/preflight.py --scheduled-shorts [--since 2026-12-23] [--unbook]   # 予約中のショートを全部⑪で確かめる
 """
 import json
 import re
@@ -239,6 +244,141 @@ def endscreen_problems(folder):
     return ["⑥" + x for x in probs]
 
 
+# ---------- ⑪ ショートの予約のあと：YouTube 上のサムネが0秒目と一致しているか（2026-12-20 事業部長） ----------
+YT_THUMB_LIMIT = 6.0   # 108x192 に縮めた平均の色の差。一致なら 0.5〜3.3、一致していないものは 19 以上（実測 2026-12-20）
+
+
+def expected_short_thumb(folder):
+    """そのショートのサムネとして設定するはずの画像：どれが違う系は thumb_same.jpg、ほかは thumb0.jpg。"""
+    import short_thumb0 as ST
+    folder = Path(folder)
+    return folder / ("thumb_same.jpg" if ST.is_same_kind(folder) else "thumb0.jpg")
+
+
+def _small(im, centre=False):
+    from PIL import Image  # noqa: F401
+    im = im.convert("RGB")
+    if centre:   # YouTube はショートのサムネを 16:9 の中央に縦長で置く。中央の 9:16 だけを見る
+        w, h = im.size
+        cw = round(h * 9 / 16)
+        x = (w - cw) // 2
+        im = im.crop((x, 0, x + cw, h))
+    return im.resize((108, 192))
+
+
+def _imgdiff(a, b):
+    from PIL import ImageChops, ImageStat
+    return round(sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3, 2)
+
+
+def youtube_thumb_diff(video_id, folder):
+    """(差, 説明)。YouTube の snippet.thumbnails でいちばん大きい画像を取り、設定するはずの画像と比べる。比べられなければ差は None。"""
+    import io
+    import urllib.request
+    from PIL import Image
+    folder = Path(folder)
+    exp = expected_short_thumb(folder)
+    if not exp.exists():
+        return None, f"{exp.name} が無い（short_thumb0.py render／setsame で作る）"
+    from youtube_upload import access_token
+    req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={video_id}",
+                                 headers={"Authorization": "Bearer " + access_token()})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        items = json.load(r)["items"]
+    if not items:
+        return None, f"YouTube に動画 {video_id} が無い"
+    th = items[0]["snippet"].get("thumbnails", {})
+    if not th:
+        return None, "YouTube にサムネが無い"
+    best = max(th.values(), key=lambda x: x.get("width", 0))
+    yt = _small(Image.open(io.BytesIO(urllib.request.urlopen(best["url"], timeout=60).read())), centre=True)
+    d = _imgdiff(yt, _small(Image.open(exp)))
+    note = f"{exp.name} との差 {d}"
+    t0 = folder / "thumb0.jpg"
+    if exp.name == "thumb_same.jpg" and t0.exists():   # どれが違う系：違う方を含む0秒目より、含まない絵に近いこと
+        d0 = _imgdiff(yt, _small(Image.open(t0)))
+        note += f"（違う方を含む thumb0.jpg との差 {d0}）"
+        if d0 < d - 0.3:
+            return YT_THUMB_LIMIT + 1, note + "：違う方が写っているほうに近い"
+    return d, note
+
+
+def thumb_online_problems(video_id, folder):
+    d, note = youtube_thumb_diff(video_id, folder)
+    if d is None:
+        return [f"⑪YouTube のサムネを確かめられない：{note}"]
+    if d > YT_THUMB_LIMIT:
+        return [f"⑪YouTube 上のサムネが0秒目（または thumb_same）と一致しない：{note}（上限 {YT_THUMB_LIMIT}）"]
+    return []
+
+
+def gate_scheduled_thumb(video_id, folder, retry=True):
+    """予約のあとの確認（auto_schedule.book と one_short_publish から）。一致しなければ、サムネを1回だけ設定し直して見直し、
+    それでも一致しなければ予約を外して（非公開のまま）止める。"""
+    import time
+    P = thumb_online_problems(video_id, folder)
+    if P and retry:
+        from youtube_upload import access_token, set_thumbnail
+        try:
+            set_thumbnail(video_id, expected_short_thumb(folder), access_token(), short=True, folder=folder)
+        except BaseException as e:   # noqa: BLE001
+            P.append(f"⑪サムネの設定し直しに失敗：{str(e)[:150]}")
+        for _ in range(3):
+            time.sleep(10)
+            P2 = thumb_online_problems(video_id, folder)
+            if not P2:
+                print(f"⑪サムネ：設定し直して一致 {video_id}")
+                return
+        P += P2
+    if P:
+        unbook(video_id)
+        raise SystemExit(f"予約を外して止めました（非公開のまま・{video_id}。scripts/preflight.py ⑪）：\n  " + "\n  ".join(P))
+    print(f"⑪サムネ：YouTube 上のサムネは0秒目と一致 {video_id}")
+
+
+def unbook(video_id):
+    """予約（publishAt）を外す。非公開のまま。"""
+    import schedule_sync as SS
+    from youtube_upload import access_token
+    v = SS.youtube_videos([video_id])[video_id]["status"]
+    body = {"id": video_id, "status": {k: v[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in v}}
+    body["status"]["privacyStatus"] = "private"
+    SS.call("https://www.googleapis.com/youtube/v3/videos?part=status", access_token(), body, "PUT")
+
+
+def scan_scheduled_shorts(since=None, do_unbook=False):
+    """予約中のショート（長尺でないもの）を全部、⑪で確かめる。since は日付（JST）。(合格数, 不合格の一覧, 照合画像なしの一覧) を返す。"""
+    import datetime as dt
+    import schedule_sync as SS
+    folders = {}
+    for f in (Path(__file__).resolve().parent.parent).glob("outputs/**/upload.json"):
+        try:
+            folders[json.loads(f.read_text(encoding="utf-8")).get("video_id")] = f.parent
+        except Exception:
+            pass
+    vs = SS.youtube_videos()
+    ok, bad, skipped = 0, [], []
+    for vid, v in sorted(vs.items(), key=lambda kv: str(kv[1]["status"].get("publishAt"))):
+        st, t = SS.state(v)
+        if st != "予約" or SS.kind(v) == "長尺" or (since and t.date() < since):
+            continue
+        f = folders.get(vid)
+        if f is None:
+            bad.append((vid, t, "動画のフォルダが見つからない"))
+            continue
+        if not expected_short_thumb(f).exists() and not (f / "video.mp4").exists():   # 虫めがね：元の絵が無く描き直せない。目で確かめる
+            skipped.append((vid, t, "照合する画像が無い（虫めがね。元の絵が無く描き直せない）"))
+            continue
+        P = thumb_online_problems(vid, f)
+        if P:
+            bad.append((vid, t, P[0]))
+            if do_unbook:
+                unbook(vid)
+        else:
+            ok += 1
+    return ok, bad, skipped
+
+
 def gate(folder, action="upload", thumb=None, short=False):
     P = check(folder, action, thumb, short)
     print(f"出口の確認（{action}）：{'合格' if not P else '不合格'} {folder}" + ("" if short else f"  サムネ={thumb or Path(folder) / 'thumbnail.jpg'}"))
@@ -255,6 +395,16 @@ def gate_thumb_only(thumb):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--scheduled-shorts" in a:
+        import datetime as _dt
+        since = _dt.date.fromisoformat(a[a.index("--since") + 1]) if "--since" in a else None
+        okn, bad, skipped = scan_scheduled_shorts(since, "--unbook" in a)
+        print(f"⑪予約中のショート：一致 {okn} 本／不一致 {len(bad)} 本／照合画像なし {len(skipped)} 本")
+        for vid, t, why in bad:
+            print(f"  不一致 {vid} {t:%m/%d %H:%M} {why}")
+        for vid, t, why in skipped:
+            print(f"  照合なし {vid} {t:%m/%d %H:%M} {why}")
+        sys.exit(1 if bad else 0)
     short = "--short" in a
     th = a[a.index("--thumb") + 1] if "--thumb" in a else None
     pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--thumb")]
