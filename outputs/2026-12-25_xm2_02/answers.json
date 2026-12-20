@@ -266,36 +266,36 @@
     {
      "id": 3,
      "type": "大きさ",
-     "label": "ドライフラワーが大きい",
-     "line": "棚の ドライフラワーが、大きく なりました。",
+     "label": "ドライフラワーが小さい",
+     "line": "棚の ドライフラワーが、小さく なりました。",
      "box_px": [
-      0,
-      596,
-      340,
-      800
+      33,
+      587,
+      271,
+      782
      ],
      "box_screen": [
-      0,
-      308,
-      176,
-      414
+      17,
+      304,
+      140,
+      404
      ],
      "circle_a_screen": [
-      0,
-      308,
-      176,
-      414
+      17,
+      304,
+      140,
+      404
      ],
      "circle_b_screen": [
-      0,
-      308,
-      176,
-      414
+      17,
+      304,
+      140,
+      404
      ],
-     "object_w_px": 170,
-     "object_picture_width_pct": 9.16,
-     "object_screen_width_pct": 4.58,
-     "in_level_range": false,
+     "object_w_px": 225,
+     "object_picture_width_pct": 12.12,
+     "object_screen_width_pct": 6.06,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -632,36 +632,36 @@
     },
     {
      "id": 2,
-     "type": "なくなる",
-     "label": "ボトルがない",
-     "line": "棚の ボトルが、なくなりました。",
+     "type": "向き",
+     "label": "ポンプの向きが反対",
+     "line": "ボトルの ポンプが、反対向きに なりました。",
      "box_px": [
-      1498,
-      225,
-      1856,
-      492
+      1500,
+      258,
+      1584,
+      458
      ],
      "box_screen": [
-      775,
-      116,
-      960,
-      254
+      776,
+      133,
+      819,
+      237
      ],
      "circle_a_screen": [
-      775,
-      116,
-      960,
-      254
+      776,
+      133,
+      819,
+      237
      ],
      "circle_b_screen": [
-      775,
-      116,
-      960,
-      254
+      776,
+      133,
+      819,
+      237
      ],
-     "object_w_px": 340,
-     "object_picture_width_pct": 18.32,
-     "object_screen_width_pct": 9.16,
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
      "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
@@ -1211,36 +1211,36 @@
     {
      "id": 3,
      "type": "大きさ",
-     "label": "花が小さい",
-     "line": "テーブルの 花が、小さく なりました。",
+     "label": "額縁が小さい",
+     "line": "かべの 額縁が、小さく なりました。",
      "box_px": [
-      1450,
-      790,
-      1680,
-      1010
+      1312,
+      276,
+      1500,
+      522
      ],
      "box_screen": [
-      750,
-      409,
-      869,
-      522
+      679,
+      143,
+      776,
+      270
      ],
      "circle_a_screen": [
-      750,
-      409,
-      869,
-      522
+      679,
+      143,
+      776,
+      270
      ],
      "circle_b_screen": [
-      750,
-      409,
-      869,
-      522
+      679,
+      143,
+      776,
+      270
      ],
-     "object_w_px": 100,
-     "object_picture_width_pct": 5.39,
-     "object_screen_width_pct": 2.69,
-     "in_level_range": false,
+     "object_w_px": 132,
+     "object_picture_width_pct": 7.11,
+     "object_screen_width_pct": 3.56,
+     "in_level_range": true,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
