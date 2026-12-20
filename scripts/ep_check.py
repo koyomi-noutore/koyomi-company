@@ -92,7 +92,12 @@ def _same_obj(a, b):
         return False
     if re.fullmatch(r"[ぁ-ん]{1,3}", short):   # 「まり」と「かたまり」、「うさぎ」と「雪うさぎ」のような、ひらがなの短い語の含み合いは別の物（2026-11-29）
         return False
+    if (short, long_) in _NOT_SAME:   # 含んでいても別の物（2026-12-20 12/24 クリスマス30問：パン／フライパン）
+        return False
     return long_.startswith(short) or long_.endswith(short)
+
+
+_NOT_SAME = {("パン", "フライパン"), ("パン", "ジーパン"), ("かさ", "かさぶた")}
 
 
 def repeat_problems():
