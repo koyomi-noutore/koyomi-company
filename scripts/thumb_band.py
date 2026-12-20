@@ -269,7 +269,8 @@ def std_bottom_top():
 def std_finish(T, out, kind, band, hook, bottom, extra=None):
     """帯と下の段を描いて保存し、<サムネ>.text.json（文字の箱・種類）を書く。kind＝"spot"（間違い探し）か "quiz"（文字クイズ）。"""
     d = ImageDraw.Draw(T)
-    rec = {"size": [1280, 720], "std": "2026-11-30", "kind": kind, "band": band, "hook": list(hook), "bottom_text": bottom}
+    rec = {"size": [1280, 720], "std": "2026-11-30", "kind": kind, "band": band, "hook": list(hook), "bottom_text": bottom,
+           "pic_type": (extra or {}).get("pic_type") or {"spot": "場面全体", "quiz": "文字カード"}.get(kind, "1つの物")}   # 絵の型（knowledge/tests.md）
     rec.update(std_band(d, band, hook))
     bb = std_bottom(d, bottom)
     rec["bottom_box"] = bb
