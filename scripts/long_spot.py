@@ -195,9 +195,15 @@ def _objs(C, d):
 def pick(n=30, season="冬", quota=(2, 3, 3, 2), per_ep=3, max_pen=8.0, seed=1, tries=4000, blocks_of=10, color_per_block=7):
     """在庫から n 問を選ぶ。戻り：[(元の回, 元の問)] を出題の順（10問ごとに やさしい→上級）で。"""
     C, DT = _helpers()
-    if n % blocks_of or sum(quota) != blocks_of:
-        raise SystemExit(f"n={n} は {blocks_of} の倍数、quota の合計は {blocks_of} にする：{quota}")
-    nb = n // blocks_of
+    if quota and isinstance(quota[0], (tuple, list)):      # 2026-12-21 総集編16問用：周ごとの quota のリスト（例：[(2,3,3,2),(1,2,2,1)]＝10問＋6問）
+        quotas = [tuple(q) for q in quota]
+        if sum(sum(q) for q in quotas) != n:
+            raise SystemExit(f"quota の合計が n={n} と合わない：{quotas}")
+    else:
+        if n % blocks_of or sum(quota) != blocks_of:
+            raise SystemExit(f"n={n} は {blocks_of} の倍数、quota の合計は {blocks_of} にする：{quota}")
+        quotas = [tuple(quota)] * (n // blocks_of)
+    nb = len(quotas)
     cand = [x for x in pool(season) if x["ok"] and (REUSE or not x["used"]) and x["pen"] <= max_pen]
     for x in cand:
         if x["used"]:
@@ -211,7 +217,7 @@ def pick(n=30, season="冬", quota=(2, 3, 3, 2), per_ep=3, max_pen=8.0, seed=1, 
     rng = random.Random(seed)
     best = None
     for _ in range(tries):
-        slots = [(b, lv) for b in range(nb) for lv, k in zip(LEVELS, quota) for _k in range(k)]
+        slots = [(b, lv) for b in range(nb) for lv, k in zip(LEVELS, quotas[b]) for _k in range(k)]
         rng.shuffle(slots)
         slots.sort(key=lambda s: {"やさしい": 0, "上級": 1, "初級": 2, "中級": 3}[s[1]])      # 少ない難易度から埋める
         chosen, seen_lab, seen_obj, ep_n, ep_b, scenes, colors = [], set(), [], {}, {}, set(), {}
@@ -220,7 +226,7 @@ def pick(n=30, season="冬", quota=(2, 3, 3, 2), per_ep=3, max_pen=8.0, seed=1, 
             opts = [x for x in cand if x["level"] == lv and (x["ep"], x["q"]) not in {(c["ep"], c["q"]) for c in chosen}
                     and ep_n.get(x["ep"], 0) < per_ep and ep_b.get((b, x["ep"]), 0) < PER_BLOCK and x["scene"] not in scenes
                     and not (x["labels"] & seen_lab)
-                    and colors.get(b, 0) + x["ncolor"] <= color_per_block
+                    and colors.get(b, 0) + x["ncolor"] <= round(color_per_block * sum(quotas[b]) / 10)
                     and not any(C._same_obj(o, s) for o in x["objs"] for s in seen_obj)]
             if not opts:
                 ok = False
