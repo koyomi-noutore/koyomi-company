@@ -1,7 +1,7 @@
 """コメント返信の仕組み（2026-12-17 CEO決定。社則4章「コメントへの対応」）。
 
 Googleスプレッドシート「こよみ_コメント返信」（ID は scripts/comment_sheet.json）に、YouTube の新しいコメントを足し、
-こよみ先生としての返信の下書きを AI（Vertex の Gemini・安いモデル）で書く。CEO が「送る」に✓を付けた行だけを、
+こよみ先生としての返信の下書きは **Claude（作業するエージェント）が書く**（2026-12-21 社則7-2：Gemini など外部AIは使わない）。CEO が「送る」に✓を付けた行だけを、
 翌朝に comments.insert で送る。「CEOの返信」に書いてあれば、そちらを送る。
 
   タブ「返信」 A 受付日時 / B 動画 / C コメントID / D 書いた人 / E コメント / F 返信の下書き（AI）
@@ -19,9 +19,11 @@ Googleスプレッドシート「こよみ_コメント返信」（ID は script
 
 使い方:
   python3 scripts/comment_replies.py setup             # 見出し・書式（初回だけ。何度実行しても同じ）
-  python3 scripts/comment_replies.py fetch             # 直近3日の新しいコメントを足して下書き（--days N / --all）
+  python3 scripts/comment_replies.py fetch             # 直近3日の新しいコメントをシートに足す（下書きは空。--days N / --all）
+  python3 scripts/comment_replies.py pending           # 下書きが空の行を、書き方の決まり（社則4章・お手本）つきで出す（Claude が読む）
+  python3 scripts/comment_replies.py apply <json>      # Claude が書いた下書き [{"id":コメントID,"kind":種類,"draft":下書き}] をシートに入れる
   python3 scripts/comment_replies.py send [--dry-run]  # ✓の行を送る
-  python3 scripts/comment_replies.py daily             # 毎朝：send → fetch（どちらかが失敗しても、もう一方は動かす）
+  python3 scripts/comment_replies.py daily             # 毎朝：send → fetch（どちらかが失敗しても、もう一方は動かす）。下書きは Claude が pending→apply で入れる
   python3 scripts/comment_replies.py scope             # 今の認証で送れるか（youtube.force-ssl の有無）
 """
 import argparse
@@ -46,7 +48,6 @@ HEAD = ["受付日時", "動画", "コメントID", "書いた人", "コメン�
 KINDS = ["お礼", "答え合わせ", "意見", "質問", "その他"]
 WIDTHS = [120, 220, 110, 130, 320, 340, 300, 70, 120, 90]
 CEO_TAG = "【CEO判断】"
-MODEL = "gemini-3.5-flash"   # 安いモデル（transcribe_check と同じ。Vertex の無料クレジット）
 YT = "https://www.googleapis.com/youtube/v3/"
 SHEETS = "https://sheets.googleapis.com/v4/spreadsheets/"
 FORCE_SSL = "https://www.googleapis.com/auth/youtube.force-ssl"
@@ -174,10 +175,7 @@ def video_titles(tok, ids):
     return got
 
 
-PROMPT = """あなたはYouTubeチャンネル「こよみ先生のまいにち脳トレ」の案内役「こよみ先生」（暦にくわしい、やさしいふくろうの先生。一人称は「わたし」）です。
-視聴者はシニアとその家族、介護施設のスタッフです。下のコメント一つずつに、チャンネルとしての返信の下書きを書いてください。
-
-決まり（必ず守る）：
+RULES = """決まり（必ず守る）：
 - 丁寧語・敬語で、1〜2文。短く、あたたかく。視聴者をほめる。間違いを責めない。絵文字は使わないか、1つまで。
 - 効果を約束しない（「認知症予防」「脳が若返る」「効果」「改善」など健康・医学の言葉を使わない。「頭の体操」はよい）。
 - リンク・URL・他の動画の名前を書かない。
@@ -195,44 +193,54 @@ PROMPT = """あなたはYouTubeチャンネル「こよみ先生のまいにち�
 - 意見：簡単すぎ・難しい・要望など
 - 質問：問いかけ
 - その他：上のどれでもない（意味のわからないもの、スパムなど）
+"""
 
-{guide}
-
-コメント（JSON）：
-{items}
-
-答えは JSON の配列だけ。各要素は {{"id": コメントID, "kind": 種類, "draft": 返信の下書き}}。"""
+PENDING_NOTE = "答えは JSON の配列だけ。各要素は {\"id\": コメントID, \"kind\": 種類, \"draft\": 返信の下書き}。"
 
 
-def draft_replies(items):
-    from gemini_image import generate_content
-    guide = GUIDE.read_text(encoding="utf-8") if GUIDE.exists() else ""
-    guide = "お手本と追加の決まり（knowledge/comment-replies.md）：\n" + guide[-6000:] if guide else ""
-    body = {"contents": [{"parts": [{"text": PROMPT.format(guide=guide, items=json.dumps(
-        [{"id": c["id"], "video": c["title"], "comment": c["text"]} for c in items], ensure_ascii=False))}]}],
-            "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}
-    import time
-    for i in range(5):
-        try:
-            res = generate_content(MODEL, body, timeout=120)
-            break
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or i == 4:
-                raise
-            time.sleep(15 * (i + 1))
-    text = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
-    got = {d["id"]: d for d in json.loads(text)}
-    out = {}
-    for c in items:
-        d = got.get(c["id"], {})
-        draft = (d.get("draft") or "").strip()
+def ng_check(draft):
+    """決まりの言葉・リンクが混じったら、送る前に必ずCEOに見てもらう（頭に【CEO判断】）。"""
+    draft = (draft or "").strip()
+    if not draft:
+        return CEO_TAG + "（下書きを作れませんでした）"
+    if not draft.startswith(CEO_TAG) and any(w in draft for w in NG_WORDS):
+        return CEO_TAG + draft
+    return draft
+
+
+def pending():
+    """下書きが空の行を出す。Claude が RULES とお手本を読み、下書きを書いて apply で入れる。"""
+    sid, stok = sheet_id(), sheets_token()
+    todo = []
+    for i, r in enumerate(rows(sid, stok)):
+        r = r + [""] * (10 - len(r))
+        if r[2] and not r[5].strip():
+            todo.append({"id": r[2], "video": re.sub(r'^=HYPERLINK\(".*?","(.*)"\)$', r"\1", r[1]), "comment": r[4]})
+    guide = GUIDE.read_text(encoding="utf-8")[-6000:] if GUIDE.exists() else ""
+    print("あなたは「こよみ先生」（暦にくわしい、やさしいふくろうの先生。一人称は「わたし」）として、チャンネルの返信の下書きを書く。\n")
+    print(RULES + "\n\nお手本と追加の決まり（knowledge/comment-replies.md）：\n" + guide + "\n")
+    print(f"下書きが要るコメント {len(todo)} 件：\n" + json.dumps(todo, ensure_ascii=False, indent=1) + "\n\n" + PENDING_NOTE)
+    return todo
+
+
+def apply(path):
+    """Claude が書いた下書きをシートの F（返信の下書き）と J（種類）に入れる。空の行にだけ入れる。"""
+    sid, stok = sheet_id(), sheets_token()
+    got = {d["id"]: d for d in json.loads(Path(path).read_text(encoding="utf-8"))}
+    data, n = [], 0
+    for i, r in enumerate(rows(sid, stok)):
+        r = r + [""] * (10 - len(r))
+        d = got.get(r[2])
+        if not d or r[5].strip():
+            continue
         kind = d.get("kind") if d.get("kind") in KINDS else "その他"
-        if not draft:
-            draft = CEO_TAG + "（下書きを作れませんでした）"
-        elif not draft.startswith(CEO_TAG) and any(w in draft for w in NG_WORDS):
-            draft = CEO_TAG + draft   # 決まりの言葉・リンクが混じったら、送る前に必ずCEOに見てもらう
-        out[c["id"]] = (kind, draft)
-    return out
+        data.append({"range": f"'{TAB}'!F{i + 2}", "values": [[lit(ng_check(d.get("draft")))]]})
+        data.append({"range": f"'{TAB}'!J{i + 2}", "values": [[kind]]})
+        n += 1
+    if data:
+        call(SHEETS + sid + "/values:batchUpdate", stok, {"valueInputOption": "USER_ENTERED", "data": data})
+    print(f"下書きを {n} 件、シートに入れました")
+    return n
 
 
 def fetch(days=3, all_=False):
@@ -248,12 +256,9 @@ def fetch(days=3, all_=False):
     titles = video_titles(ytok, [c["video"] for c in new])
     for c in new:
         c["title"] = titles.get(c["video"], c["video"])
-    drafts = {}
-    for i in range(0, len(new), 40):
-        drafts.update(draft_replies(new[i:i + 40]))
     vals = []
     for c in new:
-        kind, draft = drafts[c["id"]]
+        kind, draft = "", ""   # 下書きは Claude が pending → apply で入れる（外部AIは使わない）
         link = f"https://www.youtube.com/watch?v={c['video']}&lc={c['id']}"
         title = c["title"].replace('"', '""')
         vals.append([c["time"].strftime("%Y-%m-%d %H:%M"), f'=HYPERLINK("{link}","{title}")', lit(c["id"]), lit(c["author"]),
@@ -266,7 +271,7 @@ def fetch(days=3, all_=False):
     call(SHEETS + sid + ":batchUpdate", stok, {"requests": [{"setDataValidation": {
         "range": {"sheetId": gid, "startRowIndex": first, "endRowIndex": first + len(vals), "startColumnIndex": 7, "endColumnIndex": 8},
         "rule": {"condition": {"type": "BOOLEAN"}}}}]})
-    print(f"コメントを {len(vals)} 件足しました（うち{CEO_TAG} {sum(1 for v in vals if v[5].startswith(chr(39) + CEO_TAG))} 件）")
+    print(f"コメントを {len(vals)} 件足しました（下書き待ち。Claude が pending → apply で入れる）")
     return len(vals)
 
 
@@ -341,9 +346,10 @@ def daily():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["setup", "fetch", "send", "daily", "scope"])
+    ap.add_argument("cmd", choices=["setup", "fetch", "send", "daily", "scope", "pending", "apply"])
     ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--all", action="store_true", help="fetch：期間を区切らず、未返信のコメントを全部")
+    ap.add_argument("file", nargs="?", help="apply：下書きの JSON")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.cmd == "setup":
@@ -352,6 +358,10 @@ def main():
         fetch(a.days, a.all)
     elif a.cmd == "send":
         send(a.dry_run)
+    elif a.cmd == "pending":
+        pending()
+    elif a.cmd == "apply":
+        apply(a.file)
     elif a.cmd == "daily":
         sys.exit(0 if daily() else 1)
     else:
