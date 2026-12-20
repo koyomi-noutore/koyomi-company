@@ -2,10 +2,13 @@
 
 使い方：python3 scripts/kakushie_ai.py <out> <工程>
   gen <n>      … 絵を n 枚、バッチ1回でまとめて生成する（<out>/cand_<i>.png）。画像APIの回数は n 回。
-  locate <i>   … 候補 i の絵で、画像AI（文字で答えるモデル）に5つの物の位置を答えさせる（<out>/cand_<i>_loc.json）
-  sheet        … 候補ぜんぶに、AIが答えた位置の丸を付けて並べた一覧（<out>/candidates_sheet.jpg）
+  locate <i>   … 候補 i の5つの位置の数値チェック。Claude が一覧画像（sheet の格子つき）を1回見て書いた <out>/cand_<i>_loc.json
+               （{"items":[{"label":"柿","box_2d":[ymin,xmin,ymax,xmax]}, ...]  0〜1000 の正規化座標）を読み、
+               大きさ（幅の6〜12%）・端から8%以上内側・5つ全部ある・重ならない、をプログラムで確かめて box_px を足す。
+               ファイルが無いときは、書き方の見本（cand_<i>_loc.template.json）を出して止まる。Gemini などの外部AIは使わない（社則7-2）。
+  sheet        … 候補ぜんぶを並べた一覧（格子つき。位置があれば丸も）（<out>/candidates_sheet.jpg）。Claude が1回だけ目で見る
   make <i>     … 候補 i を採用：puzzle.png・answer.png・screen.png・answer_screen.png・answers.json・video.mp4
-キーは環境変数 GEMINI_API_KEY からだけ読む。
+絵を作る呼び出し（gen・blend）は scripts/vertex_meter.py を通る（絵のモデルだけ・月の上限あり）。
 """
 import json, os, subprocess, sys
 from pathlib import Path
@@ -69,7 +72,6 @@ def crop_89(im):
 def gen(out, n):
     import gemini_image as G
     os.environ.setdefault("KOYOMI_IMAGE_USAGE_LOG", str(out / "image_usage.jsonl"))
-    G.USAGE_LOG = os.environ["KOYOMI_IMAGE_USAGE_LOG"]
     have = sorted(out.glob("cand_*.png"))
     start = len([p for p in have if p.stem.count("_") == 1])
     jobs = {f"cand_{start + i}": {"prompt": PROMPT, "aspect": "4:5", "size": "2K"} for i in range(n)}
@@ -96,7 +98,7 @@ STRENGTH = {"blend_mid": "as a thin line, about as dark as the surrounding textu
 def blend(out, i):
     """候補 i を元に、隠れ方を2段階で描き直す（バッチ1回・2枚）。"""
     import gemini_image as G
-    G.USAGE_LOG = str(out / "image_usage.jsonl")
+    os.environ.setdefault("KOYOMI_IMAGE_USAGE_LOG", str(out / "image_usage.jsonl"))
     src = Image.open(out / f"cand_{i}.png").convert("RGB")
     jobs = {k: {"prompt": BLEND.format(strength=v), "images": [src], "aspect": "4:5", "size": "2K"} for k, v in STRENGTH.items()}
     (out / "prompt_blend.txt").write_text("\n\n".join(f"[{k}]\n" + j["prompt"] for k, j in jobs.items()), encoding="utf-8")
@@ -106,28 +108,39 @@ def blend(out, i):
 
 
 def locate(out, i):
-    """位置は、文字で答えるモデル（gemini-2.5-flash）に聞く。画像の生成ではない。"""
-    import base64, io, urllib.request
+    """位置の数値チェック（外部AIは使わない）。位置そのものは、Claude が一覧画像を見て cand_<i>_loc.json に書く。"""
+    lp = out / f"cand_{i}_loc.json"
     im = Image.open(out / f"cand_{i}.png").convert("RGB")
-    buf = io.BytesIO(); im.save(buf, "JPEG", quality=92)
-    body = {"contents": [{"parts": [{"text": LOCATE}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
-    model = os.environ.get("KAKUSHIE_LOCATE_MODEL", "gemini-3.5-flash")
-    from gemini_image import generate_content  # 2026-11-24：Vertex 経由に統一
-    res = generate_content(model, body)
-    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
-    data = json.loads(txt)
     W, H = im.size
+    if not lp.exists():
+        tpl = {"items": [{"label": it["name"], "box_2d": [0, 0, 0, 0]} for it in ITEMS], "text_in_picture": False}
+        (out / f"cand_{i}_loc.template.json").write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
+        raise SystemExit(f"{lp.name} がありません。sheet の一覧（格子つき）を1回見て、{lp.name} を書いてください（見本：cand_{i}_loc.template.json）")
+    rec = json.loads(lp.read_text(encoding="utf-8"))
+    data, problems = rec["items"], []
+    names = [it["name"] for it in ITEMS]
+    got = [d["label"] for d in data]
+    for n in names:
+        if got.count(n) != 1:
+            problems.append(f"{n} が {got.count(n)} 個")
     for d in data:
-        if "box_2d" in d:
-            y0, x0, y1, x1 = d["box_2d"]
-            d["box_px"] = [round(x0 * W / 1000), round(y0 * H / 1000), round(x1 * W / 1000), round(y1 * H / 1000)]
-    rec = {"model": model, "usage": res.get("usageMetadata", {}), "items": data}
-    (out / f"cand_{i}_loc.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-    with open(out / "image_usage.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({"model": model, "kind": "locate", "key": f"cand_{i}", **{k: rec["usage"].get(k) for k in ("promptTokenCount", "candidatesTokenCount", "totalTokenCount")}}) + "\n")
-    for d in data:
-        print(d)
+        y0, x0, y1, x1 = d["box_2d"]
+        d["box_px"] = [round(x0 * W / 1000), round(y0 * H / 1000), round(x1 * W / 1000), round(y1 * H / 1000)]
+        wpct = (d["box_px"][2] - d["box_px"][0]) / W * 100
+        if not 6 <= wpct <= 12:
+            problems.append(f"{d['label']} の幅が {wpct:.1f}%（6〜12% の外）")
+        if min(x0, y0, 1000 - x1, 1000 - y1) < 80:
+            problems.append(f"{d['label']} が端から8%以内")
+    for a_ in range(len(data)):
+        for b_ in range(a_ + 1, len(data)):
+            A, B = data[a_]["box_px"], data[b_]["box_px"]
+            if min(A[2], B[2]) > max(A[0], B[0]) and min(A[3], B[3]) > max(A[1], B[1]):
+                problems.append(f"{data[a_]['label']} と {data[b_]['label']} が重なる")
+    if rec.get("text_in_picture"):
+        problems.append("絵の中に文字・数字がある")
+    rec.update(model="claude（一覧画像を目で確認）", problems=problems)
+    lp.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("数値チェック：" + ("OK" if not problems else "要確認 " + " / ".join(problems)))
 
 
 def font(s, p=FONT):
@@ -161,6 +174,12 @@ def sheet(out):
         if lp.exists():
             items = [d for d in json.loads(lp.read_text(encoding="utf-8"))["items"] if "box_px" in d]
             im = circles(im, items)
+        if not lp.exists():     # 位置を書くための格子（0〜1000。100ごと）
+            g = ImageDraw.Draw(im)
+            for v in range(0, 1000, 100):
+                x, y = v * im.width / 1000, v * im.height / 1000
+                g.line((x, 0, x, im.height), fill=(255, 255, 255), width=2); g.line((0, y, im.width, y), fill=(255, 255, 255), width=2)
+                g.text((x + 4, 4), str(v), font=font(26), fill=(255, 0, 0)); g.text((4, y + 4), str(v), font=font(26), fill=(255, 0, 0))
         im = im.resize((640, 720))
         ImageDraw.Draw(im).text((10, 10), p.stem, font=font(40), fill=(255, 0, 0), stroke_width=3, stroke_fill=(255, 255, 255))
         tiles.append(im)
@@ -214,7 +233,7 @@ def make(out, i):
     circles(pic, items).save(out / "answer.png")
     screen(pic, items).save(out / "screen.png")
     screen(circles(pic, items), items, answer=True).save(out / "answer_screen.png")
-    (out / "answers.json").write_text(json.dumps({"source": f"cand_{i}.png", "image_size": pic.size, "located_by": json.loads((out / f"cand_{i}_loc.json").read_text(encoding="utf-8"))["model"], "items": items},
+    (out / "answers.json").write_text(json.dumps({"source": f"cand_{i}.png", "image_size": pic.size, "located_by": json.loads((out / f"cand_{i}_loc.json").read_text(encoding="utf-8")).get("model", "claude"), "items": items},
                                                  ensure_ascii=False, indent=1), encoding="utf-8")
     # 試作動画 30秒：出題 20秒（のこり秒の表示）→ 答え 10秒（1つずつ丸が出る）
     fr = out / "_frames"; fr.mkdir(exist_ok=True)
