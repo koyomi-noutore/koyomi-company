@@ -1,0 +1,4087 @@
+{
+ "screen": {
+  "size": [
+   1920,
+   1080
+  ],
+  "picture_size_on_screen": [
+   960,
+   1080
+  ],
+  "safe_y_on_screen": [
+   54,
+   918
+  ],
+  "level_range_pct_of_screen_width": {
+   "やさしい": [
+    6.0,
+    8.0
+   ],
+   "初級": [
+    5.0,
+    6.0
+   ],
+   "中級": [
+    4.0,
+    5.0
+   ],
+   "上級": [
+    3.0,
+    4.0
+   ]
+  }
+ },
+ "note": "box_px・circle_px は 8:9 に切り抜いた高解像度の絵（qN_a.png、1856×2088）のピクセル。content_px はそのうち画面に出す範囲（白いふちを除いた8:9）。*_screen は画面の上での座標（右の絵は x に960を足す）。object_screen_width_pct は、変わる物そのものの幅を画面幅で割った値（難易度の基準）。object_picture_width_pct は片方の絵の幅で割った値（参考）。",
+ "questions": [
+  {
+   "q": 1,
+   "scene": "ツリーを飾る居間",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "クッションが青",
+     "line": "クッションが、青くなりました。",
+     "box_px": [
+      1560,
+      1180,
+      1830,
+      1620
+     ],
+     "box_screen": [
+      807,
+      610,
+      947,
+      838
+     ],
+     "circle_a_screen": [
+      811,
+      614,
+      942,
+      834
+     ],
+     "circle_b_screen": [
+      811,
+      614,
+      942,
+      834
+     ],
+     "object_w_px": 230,
+     "object_picture_width_pct": 12.39,
+     "object_screen_width_pct": 6.2,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "セーターがしま",
+     "line": "おばあさんのセーターが、しまもようになりました。",
+     "box_px": [
+      340,
+      780,
+      900,
+      1230
+     ],
+     "box_screen": [
+      176,
+      403,
+      466,
+      636
+     ],
+     "circle_a_screen": [
+      180,
+      408,
+      461,
+      632
+     ],
+     "circle_b_screen": [
+      180,
+      408,
+      461,
+      632
+     ],
+     "object_w_px": 480,
+     "object_picture_width_pct": 25.86,
+     "object_screen_width_pct": 12.93,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "4",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "ツリーの星が大きい",
+     "line": "ツリーの星が、大きくなりました。",
+     "box_px": [
+      725,
+      185,
+      955,
+      480
+     ],
+     "box_screen": [
+      375,
+      96,
+      494,
+      248
+     ],
+     "circle_a_screen": [
+      379,
+      100,
+      490,
+      244
+     ],
+     "circle_b_screen": [
+      379,
+      100,
+      490,
+      244
+     ],
+     "object_w_px": 128,
+     "object_picture_width_pct": 6.9,
+     "object_screen_width_pct": 3.45,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 2,
+   "scene": "ケーキを作る台所",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "やかんのつるがない",
+     "line": "コンロの やかんの つるが きえています。",
+     "box_px": [
+      60,
+      750,
+      350,
+      985
+     ],
+     "box_screen": [
+      31,
+      388,
+      181,
+      509
+     ],
+     "circle_a_screen": [
+      35,
+      392,
+      177,
+      505
+     ],
+     "circle_b_screen": [
+      35,
+      392,
+      177,
+      505
+     ],
+     "object_w_px": 270,
+     "object_picture_width_pct": 14.55,
+     "object_screen_width_pct": 7.27,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "ケーキが大きい",
+     "line": "ケーキが、大きくなりました。",
+     "box_px": [
+      490,
+      1210,
+      910,
+      1510
+     ],
+     "box_screen": [
+      253,
+      626,
+      471,
+      781
+     ],
+     "circle_a_screen": [
+      258,
+      630,
+      467,
+      777
+     ],
+     "circle_b_screen": [
+      258,
+      630,
+      467,
+      777
+     ],
+     "object_w_px": 340,
+     "object_picture_width_pct": 18.32,
+     "object_screen_width_pct": 9.16,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "いちごの器がしま",
+     "line": "いちごの器が、しまもようになりました。",
+     "box_px": [
+      1110,
+      1080,
+      1420,
+      1300
+     ],
+     "box_screen": [
+      574,
+      559,
+      734,
+      672
+     ],
+     "circle_a_screen": [
+      578,
+      563,
+      730,
+      668
+     ],
+     "circle_b_screen": [
+      578,
+      563,
+      730,
+      668
+     ],
+     "object_w_px": 270,
+     "object_picture_width_pct": 14.55,
+     "object_screen_width_pct": 7.27,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 3,
+   "scene": "プレゼントを包む部屋",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "カーテンが緑",
+     "line": "左のカーテンが、緑になりました。",
+     "box_px": [
+      1020,
+      110,
+      1440,
+      900
+     ],
+     "box_screen": [
+      528,
+      57,
+      745,
+      466
+     ],
+     "circle_a_screen": [
+      532,
+      61,
+      741,
+      461
+     ],
+     "circle_b_screen": [
+      532,
+      61,
+      741,
+      461
+     ],
+     "object_w_px": 420,
+     "object_picture_width_pct": 22.63,
+     "object_screen_width_pct": 11.31,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "スタンドが大きい",
+     "line": "電気スタンドが、大きくなりました。",
+     "box_px": [
+      1628,
+      800,
+      1856,
+      1420
+     ],
+     "box_screen": [
+      842,
+      414,
+      960,
+      734
+     ],
+     "circle_a_screen": [
+      846,
+      418,
+      956,
+      730
+     ],
+     "circle_b_screen": [
+      846,
+      418,
+      956,
+      730
+     ],
+     "object_w_px": 210,
+     "object_picture_width_pct": 11.31,
+     "object_screen_width_pct": 5.66,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "テープがない",
+     "line": "座卓の テープが きえています。",
+     "box_px": [
+      640,
+      1430,
+      825,
+      1565
+     ],
+     "box_screen": [
+      331,
+      740,
+      427,
+      809
+     ],
+     "circle_a_screen": [
+      335,
+      744,
+      423,
+      805
+     ],
+     "circle_b_screen": [
+      335,
+      744,
+      423,
+      805
+     ],
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "r1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 4,
+   "scene": "イルミネーションの商店街",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "かばんが丸い",
+     "line": "お母さんの かばんが まるく なりました。",
+     "box_px": [
+      770,
+      1040,
+      915,
+      1160
+     ],
+     "box_screen": [
+      398,
+      538,
+      473,
+      600
+     ],
+     "circle_a_screen": [
+      402,
+      542,
+      469,
+      596
+     ],
+     "circle_b_screen": [
+      402,
+      542,
+      469,
+      596
+     ],
+     "object_w_px": 85,
+     "object_picture_width_pct": 4.58,
+     "object_screen_width_pct": 2.29,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "r2m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "日よけが赤",
+     "line": "パン屋の日よけが、赤くなりました。",
+     "box_px": [
+      1140,
+      600,
+      1390,
+      850
+     ],
+     "box_screen": [
+      590,
+      310,
+      719,
+      440
+     ],
+     "circle_a_screen": [
+      594,
+      314,
+      715,
+      436
+     ],
+     "circle_b_screen": [
+      594,
+      314,
+      715,
+      436
+     ],
+     "object_w_px": 230,
+     "object_picture_width_pct": 12.39,
+     "object_screen_width_pct": 6.2,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "右のツリーが大きい",
+     "line": "右の小さなツリーが、大きくなりました。",
+     "box_px": [
+      1640,
+      1020,
+      1856,
+      1700
+     ],
+     "box_screen": [
+      848,
+      528,
+      960,
+      879
+     ],
+     "circle_a_screen": [
+      852,
+      532,
+      956,
+      875
+     ],
+     "circle_b_screen": [
+      852,
+      532,
+      956,
+      875
+     ],
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 5,
+   "scene": "ケーキ屋の店先",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "シェフの帽子が高い",
+     "line": "お店の ひとの ぼうしが たかく なっています。",
+     "box_px": [
+      310,
+      880,
+      620,
+      1260
+     ],
+     "box_screen": [
+      160,
+      455,
+      321,
+      652
+     ],
+     "circle_a_screen": [
+      164,
+      459,
+      317,
+      648
+     ],
+     "circle_b_screen": [
+      164,
+      459,
+      317,
+      648
+     ],
+     "object_w_px": 280,
+     "object_picture_width_pct": 15.09,
+     "object_screen_width_pct": 7.54,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "木のトレーがない",
+     "line": "たなの きの トレーが きえています。",
+     "box_px": [
+      405,
+      175,
+      615,
+      346
+     ],
+     "box_screen": [
+      209,
+      91,
+      318,
+      179
+     ],
+     "circle_a_screen": [
+      214,
+      95,
+      314,
+      175
+     ],
+     "circle_b_screen": [
+      214,
+      95,
+      314,
+      175
+     ],
+     "object_w_px": 180,
+     "object_picture_width_pct": 9.7,
+     "object_screen_width_pct": 4.85,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "r2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "たるが青",
+     "line": "ツリーの たるが あおく なっています。",
+     "box_px": [
+      1590,
+      1160,
+      1850,
+      1400
+     ],
+     "box_screen": [
+      822,
+      600,
+      957,
+      724
+     ],
+     "circle_a_screen": [
+      827,
+      604,
+      953,
+      720
+     ],
+     "circle_b_screen": [
+      827,
+      604,
+      953,
+      720
+     ],
+     "object_w_px": 260,
+     "object_picture_width_pct": 14.01,
+     "object_screen_width_pct": 7.0,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 6,
+   "scene": "チキンを焼く台所",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "サラダのボウルが大きい",
+     "line": "左のサラダのボウルが、大きくなりました。",
+     "box_px": [
+      90,
+      740,
+      430,
+      970
+     ],
+     "box_screen": [
+      47,
+      383,
+      222,
+      502
+     ],
+     "circle_a_screen": [
+      51,
+      387,
+      218,
+      498
+     ],
+     "circle_b_screen": [
+      51,
+      387,
+      218,
+      498
+     ],
+     "object_w_px": 320,
+     "object_picture_width_pct": 17.24,
+     "object_screen_width_pct": 8.62,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "パンが二つになる",
+     "line": "かごのパンが、二つになりました。",
+     "box_px": [
+      940,
+      520,
+      1250,
+      740
+     ],
+     "box_screen": [
+      486,
+      269,
+      647,
+      383
+     ],
+     "circle_a_screen": [
+      490,
+      273,
+      642,
+      379
+     ],
+     "circle_b_screen": [
+      490,
+      273,
+      642,
+      379
+     ],
+     "object_w_px": 290,
+     "object_picture_width_pct": 15.62,
+     "object_screen_width_pct": 7.81,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "テーブルが白",
+     "line": "丸いテーブルの天板が、白くなりました。",
+     "box_px": [
+      1420,
+      1070,
+      1856,
+      1400
+     ],
+     "box_screen": [
+      734,
+      553,
+      960,
+      724
+     ],
+     "circle_a_screen": [
+      739,
+      558,
+      956,
+      720
+     ],
+     "circle_b_screen": [
+      739,
+      558,
+      956,
+      720
+     ],
+     "object_w_px": 430,
+     "object_picture_width_pct": 23.17,
+     "object_screen_width_pct": 11.58,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 7,
+   "scene": "雪の降る駅前",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "屋根の鬼瓦がない",
+     "line": "えきの やねの おにがわらが きえています。",
+     "box_px": [
+      200,
+      110,
+      345,
+      225
+     ],
+     "box_screen": [
+      103,
+      57,
+      178,
+      116
+     ],
+     "circle_a_screen": [
+      108,
+      61,
+      174,
+      112
+     ],
+     "circle_b_screen": [
+      108,
+      61,
+      174,
+      112
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "ツリーの柵が高い",
+     "line": "ツリーの ねもとの さくが たかく なっています。",
+     "box_px": [
+      930,
+      690,
+      1200,
+      880
+     ],
+     "box_screen": [
+      481,
+      357,
+      621,
+      455
+     ],
+     "circle_a_screen": [
+      485,
+      361,
+      617,
+      451
+     ],
+     "circle_b_screen": [
+      485,
+      361,
+      617,
+      451
+     ],
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "バス停のひさしが丸い",
+     "line": "バスていの ひさしが まるく なっています。",
+     "box_px": [
+      1540,
+      240,
+      1856,
+      520
+     ],
+     "box_screen": [
+      797,
+      124,
+      960,
+      269
+     ],
+     "circle_a_screen": [
+      801,
+      128,
+      956,
+      265
+     ],
+     "circle_b_screen": [
+      801,
+      128,
+      956,
+      265
+     ],
+     "object_w_px": 280,
+     "object_picture_width_pct": 15.09,
+     "object_screen_width_pct": 7.54,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "3m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 8,
+   "scene": "子ども会のクリスマス準備",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "大きさ",
+     "label": "輪かざりが短い",
+     "line": "紙の わかざりが みじかく なりました。",
+     "box_px": [
+      1620,
+      135,
+      1770,
+      450
+     ],
+     "box_screen": [
+      838,
+      70,
+      916,
+      233
+     ],
+     "circle_a_screen": [
+      842,
+      74,
+      911,
+      229
+     ],
+     "circle_b_screen": [
+      842,
+      74,
+      911,
+      229
+     ],
+     "object_w_px": 75,
+     "object_picture_width_pct": 4.04,
+     "object_screen_width_pct": 2.02,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "r2",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "色紙が増える",
+     "line": "つくえの いろがみが ふえています。",
+     "box_px": [
+      860,
+      1250,
+      1160,
+      1500
+     ],
+     "box_screen": [
+      445,
+      647,
+      600,
+      776
+     ],
+     "circle_a_screen": [
+      449,
+      651,
+      596,
+      772
+     ],
+     "circle_b_screen": [
+      449,
+      651,
+      596,
+      772
+     ],
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "ストーブが水色",
+     "line": "ストーブが みずいろに なっています。",
+     "box_px": [
+      1470,
+      945,
+      1790,
+      1410
+     ],
+     "box_screen": [
+      760,
+      489,
+      926,
+      729
+     ],
+     "circle_a_screen": [
+      764,
+      493,
+      922,
+      725
+     ],
+     "circle_b_screen": [
+      764,
+      493,
+      922,
+      725
+     ],
+     "object_w_px": 320,
+     "object_picture_width_pct": 17.24,
+     "object_screen_width_pct": 8.62,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 9,
+   "scene": "窓辺のキャンドル",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "増える",
+     "label": "雪の結晶が増える",
+     "line": "外の 雪の結晶が ふえています。",
+     "box_px": [
+      1210,
+      480,
+      1400,
+      675
+     ],
+     "box_screen": [
+      626,
+      248,
+      724,
+      349
+     ],
+     "circle_a_screen": [
+      630,
+      252,
+      720,
+      345
+     ],
+     "circle_b_screen": [
+      630,
+      252,
+      720,
+      345
+     ],
+     "object_w_px": 134,
+     "object_picture_width_pct": 7.22,
+     "object_screen_width_pct": 3.61,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "r1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "テラコッタの鉢が白",
+     "line": "ちゃいろの はちが しろく なっています。",
+     "box_px": [
+      740,
+      1110,
+      910,
+      1265
+     ],
+     "box_screen": [
+      383,
+      574,
+      471,
+      654
+     ],
+     "circle_a_screen": [
+      387,
+      578,
+      467,
+      650
+     ],
+     "circle_b_screen": [
+      387,
+      578,
+      467,
+      650
+     ],
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "3",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "右のろうそくが大きい",
+     "line": "みぎの ガラスの ろうそくが おおきく なっています。",
+     "box_px": [
+      1400,
+      1360,
+      1640,
+      1680
+     ],
+     "box_screen": [
+      724,
+      703,
+      848,
+      869
+     ],
+     "circle_a_screen": [
+      728,
+      708,
+      844,
+      865
+     ],
+     "circle_b_screen": [
+      728,
+      708,
+      844,
+      865
+     ],
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "4",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 10,
+   "scene": "夜の教会の前",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "ベンチのうずまきがない",
+     "line": "ベンチの はしの かざりが きえています。",
+     "box_px": [
+      150,
+      1440,
+      400,
+      1640
+     ],
+     "box_screen": [
+      78,
+      745,
+      207,
+      848
+     ],
+     "circle_a_screen": [
+      82,
+      749,
+      203,
+      844
+     ],
+     "circle_b_screen": [
+      82,
+      749,
+      203,
+      844
+     ],
+     "object_w_px": 145,
+     "object_picture_width_pct": 7.81,
+     "object_screen_width_pct": 3.91,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "向き",
+     "label": "まるい窓の十字がななめ",
+     "line": "まるい まどの じゅうじが ななめに なっています。",
+     "box_px": [
+      820,
+      215,
+      980,
+      365
+     ],
+     "box_screen": [
+      424,
+      111,
+      507,
+      189
+     ],
+     "circle_a_screen": [
+      428,
+      115,
+      503,
+      185
+     ],
+     "circle_b_screen": [
+      428,
+      115,
+      503,
+      185
+     ],
+     "object_w_px": 120,
+     "object_picture_width_pct": 6.47,
+     "object_screen_width_pct": 3.23,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "プレゼントが大きい",
+     "line": "おとこの ひとの プレゼントが おおきく なっています。",
+     "box_px": [
+      1610,
+      1020,
+      1835,
+      1255
+     ],
+     "box_screen": [
+      833,
+      528,
+      949,
+      649
+     ],
+     "circle_a_screen": [
+      837,
+      532,
+      945,
+      645
+     ],
+     "circle_b_screen": [
+      837,
+      532,
+      945,
+      645
+     ],
+     "object_w_px": 145,
+     "object_picture_width_pct": 7.81,
+     "object_screen_width_pct": 3.91,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 11,
+   "scene": "サンタの衣装を着る祖父",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ベルトが茶色",
+     "line": "サンタのベルトがちゃいろくなりました。",
+     "box_px": [
+      560,
+      1130,
+      1090,
+      1320
+     ],
+     "box_screen": [
+      290,
+      584,
+      564,
+      683
+     ],
+     "circle_a_screen": [
+      294,
+      589,
+      560,
+      679
+     ],
+     "circle_b_screen": [
+      294,
+      589,
+      560,
+      679
+     ],
+     "object_w_px": 480,
+     "object_picture_width_pct": 25.86,
+     "object_screen_width_pct": 12.93,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "増える",
+     "label": "たたんだ服が増える",
+     "line": "たんすの上の服が一枚ふえています。",
+     "box_px": [
+      1700,
+      780,
+      1856,
+      935
+     ],
+     "box_screen": [
+      879,
+      403,
+      960,
+      484
+     ],
+     "circle_a_screen": [
+      883,
+      408,
+      956,
+      479
+     ],
+     "circle_b_screen": [
+      883,
+      408,
+      956,
+      479
+     ],
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "ふくろが大きい",
+     "line": "ベッドのふくろが大きくなりました。",
+     "box_px": [
+      1420,
+      1130,
+      1856,
+      1774
+     ],
+     "box_screen": [
+      734,
+      584,
+      960,
+      918
+     ],
+     "circle_a_screen": [
+      739,
+      589,
+      956,
+      913
+     ],
+     "circle_b_screen": [
+      739,
+      589,
+      956,
+      913
+     ],
+     "object_w_px": 400,
+     "object_picture_width_pct": 21.55,
+     "object_screen_width_pct": 10.78,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 12,
+   "scene": "靴下をつるす寝室",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "数",
+     "label": "まくらが二つ",
+     "line": "ベッドのまくらが二つになりました。",
+     "box_px": [
+      1180,
+      840,
+      1700,
+      1250
+     ],
+     "box_screen": [
+      610,
+      434,
+      879,
+      647
+     ],
+     "circle_a_screen": [
+      614,
+      439,
+      875,
+      642
+     ],
+     "circle_b_screen": [
+      614,
+      439,
+      875,
+      642
+     ],
+     "object_w_px": 500,
+     "object_picture_width_pct": 26.94,
+     "object_screen_width_pct": 13.47,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "ズボンがしま",
+     "line": "男の子のズボンがしまもようになりました。",
+     "box_px": [
+      1062,
+      1592,
+      1292,
+      1774
+     ],
+     "box_screen": [
+      549,
+      823,
+      668,
+      918
+     ],
+     "circle_a_screen": [
+      553,
+      828,
+      664,
+      913
+     ],
+     "circle_b_screen": [
+      553,
+      828,
+      664,
+      913
+     ],
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "4m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "窓の雲が大きい",
+     "line": "窓の雲が大きくなりました。",
+     "box_px": [
+      244,
+      170,
+      572,
+      400
+     ],
+     "box_screen": [
+      126,
+      88,
+      296,
+      207
+     ],
+     "circle_a_screen": [
+      130,
+      92,
+      292,
+      203
+     ],
+     "circle_b_screen": [
+      130,
+      92,
+      292,
+      203
+     ],
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "3m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 13,
+   "scene": "リースを作る作業台",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "リボンが青",
+     "line": "かべのリースのリボンが青くなりました。",
+     "box_px": [
+      110,
+      700,
+      310,
+      960
+     ],
+     "box_screen": [
+      57,
+      362,
+      160,
+      497
+     ],
+     "circle_a_screen": [
+      61,
+      366,
+      156,
+      492
+     ],
+     "circle_b_screen": [
+      61,
+      366,
+      156,
+      492
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "小皿が四角い",
+     "line": "木の実の小皿が四角くなりました。",
+     "box_px": [
+      1120,
+      1400,
+      1340,
+      1560
+     ],
+     "box_screen": [
+      579,
+      724,
+      693,
+      807
+     ],
+     "circle_a_screen": [
+      583,
+      728,
+      689,
+      803
+     ],
+     "circle_b_screen": [
+      583,
+      728,
+      689,
+      803
+     ],
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "ハンマーがない",
+     "line": "かべのハンマーがきえています。",
+     "box_px": [
+      750,
+      420,
+      900,
+      720
+     ],
+     "box_screen": [
+      388,
+      217,
+      466,
+      372
+     ],
+     "circle_a_screen": [
+      392,
+      221,
+      461,
+      368
+     ],
+     "circle_b_screen": [
+      392,
+      221,
+      461,
+      368
+     ],
+     "object_w_px": 60,
+     "object_picture_width_pct": 3.23,
+     "object_screen_width_pct": 1.62,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 14,
+   "scene": "ツリーを運ぶ雪の帰り道",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "雨戸が緑",
+     "line": "二階の雨戸が緑になりました。",
+     "box_px": [
+      1460,
+      170,
+      1625,
+      585
+     ],
+     "box_screen": [
+      755,
+      88,
+      841,
+      303
+     ],
+     "circle_a_screen": [
+      759,
+      92,
+      836,
+      298
+     ],
+     "circle_b_screen": [
+      759,
+      92,
+      836,
+      298
+     ],
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "マフラーが長い",
+     "line": "おじいさんのマフラーが長くなりました。",
+     "box_px": [
+      1228,
+      1325,
+      1350,
+      1612
+     ],
+     "box_screen": [
+      635,
+      685,
+      698,
+      834
+     ],
+     "circle_a_screen": [
+      639,
+      689,
+      694,
+      830
+     ],
+     "circle_b_screen": [
+      639,
+      689,
+      694,
+      830
+     ],
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "4m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "電柱の札のしまが横",
+     "line": "電柱の札のしまが横むきになりました。",
+     "box_px": [
+      338,
+      1098,
+      408,
+      1236
+     ],
+     "box_screen": [
+      175,
+      568,
+      211,
+      639
+     ],
+     "circle_a_screen": [
+      179,
+      572,
+      207,
+      635
+     ],
+     "circle_b_screen": [
+      179,
+      572,
+      207,
+      635
+     ],
+     "object_w_px": 50,
+     "object_picture_width_pct": 2.69,
+     "object_screen_width_pct": 1.35,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "5m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 15,
+   "scene": "プレゼントを届ける郵便屋さん",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "バイクが青",
+     "line": "郵便屋さんのバイクが青くなりました。",
+     "box_px": [
+      950,
+      740,
+      1480,
+      1320
+     ],
+     "box_screen": [
+      491,
+      383,
+      766,
+      683
+     ],
+     "circle_a_screen": [
+      496,
+      387,
+      761,
+      679
+     ],
+     "circle_b_screen": [
+      496,
+      387,
+      761,
+      679
+     ],
+     "object_w_px": 520,
+     "object_picture_width_pct": 28.02,
+     "object_screen_width_pct": 14.01,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "インターホンが大きい",
+     "line": "かべのインターホンが大きくなりました。",
+     "box_px": [
+      590,
+      200,
+      760,
+      470
+     ],
+     "box_screen": [
+      305,
+      103,
+      393,
+      243
+     ],
+     "circle_a_screen": [
+      309,
+      108,
+      389,
+      239
+     ],
+     "circle_b_screen": [
+      309,
+      108,
+      389,
+      239
+     ],
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "エプロンが水玉",
+     "line": "おばあさんのエプロンが水玉もようになりました。",
+     "box_px": [
+      518,
+      1044,
+      672,
+      1256
+     ],
+     "box_screen": [
+      268,
+      540,
+      348,
+      650
+     ],
+     "circle_a_screen": [
+      272,
+      544,
+      343,
+      646
+     ],
+     "circle_b_screen": [
+      272,
+      544,
+      343,
+      646
+     ],
+     "object_w_px": 140,
+     "object_picture_width_pct": 7.54,
+     "object_screen_width_pct": 3.77,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "4m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 16,
+   "scene": "クッキーの型抜きをする食卓",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "なくなる",
+     "label": "ピッチャーがない",
+     "line": "たなのミルクピッチャーがきえています。",
+     "box_px": [
+      100,
+      410,
+      250,
+      590
+     ],
+     "box_screen": [
+      52,
+      212,
+      129,
+      305
+     ],
+     "circle_a_screen": [
+      56,
+      216,
+      125,
+      301
+     ],
+     "circle_b_screen": [
+      56,
+      216,
+      125,
+      301
+     ],
+     "object_w_px": 80,
+     "object_picture_width_pct": 4.31,
+     "object_screen_width_pct": 2.16,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "めん棒がしま",
+     "line": "めん棒がしまもようになりました。",
+     "box_px": [
+      150,
+      1500,
+      780,
+      1774
+     ],
+     "box_screen": [
+      78,
+      776,
+      403,
+      918
+     ],
+     "circle_a_screen": [
+      82,
+      780,
+      399,
+      913
+     ],
+     "circle_b_screen": [
+      82,
+      780,
+      399,
+      913
+     ],
+     "object_w_px": 520,
+     "object_picture_width_pct": 28.02,
+     "object_screen_width_pct": 14.01,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "フライパンが大きい",
+     "line": "フライパンが大きくなりました。",
+     "box_px": [
+      580,
+      106,
+      840,
+      520
+     ],
+     "box_screen": [
+      300,
+      55,
+      434,
+      269
+     ],
+     "circle_a_screen": [
+      304,
+      59,
+      430,
+      265
+     ],
+     "circle_b_screen": [
+      304,
+      59,
+      430,
+      265
+     ],
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 17,
+   "scene": "夜の公園のイルミネーション",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ベビーカーが赤",
+     "line": "ベビーカーが赤くなりました。",
+     "box_px": [
+      190,
+      880,
+      490,
+      1240
+     ],
+     "box_screen": [
+      98,
+      455,
+      253,
+      641
+     ],
+     "circle_a_screen": [
+      102,
+      459,
+      249,
+      637
+     ],
+     "circle_b_screen": [
+      102,
+      459,
+      249,
+      637
+     ],
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "増える",
+     "label": "鳩が増える",
+     "line": "地面の鳩が一羽ふえています。",
+     "box_px": [
+      1040,
+      920,
+      1210,
+      1080
+     ],
+     "box_screen": [
+      538,
+      476,
+      626,
+      559
+     ],
+     "circle_a_screen": [
+      542,
+      480,
+      622,
+      554
+     ],
+     "circle_b_screen": [
+      542,
+      480,
+      622,
+      554
+     ],
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "3m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "ごみ箱がしま",
+     "line": "ごみ箱がしまもようになりました。",
+     "box_px": [
+      1356,
+      1385,
+      1565,
+      1645
+     ],
+     "box_screen": [
+      701,
+      716,
+      809,
+      851
+     ],
+     "circle_a_screen": [
+      706,
+      721,
+      805,
+      847
+     ],
+     "circle_b_screen": [
+      706,
+      721,
+      805,
+      847
+     ],
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "4m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 18,
+   "scene": "おもちゃ屋の店先",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "増える",
+     "label": "風船が増える",
+     "line": "風船が一つふえています。",
+     "box_px": [
+      1440,
+      170,
+      1760,
+      500
+     ],
+     "box_screen": [
+      745,
+      88,
+      910,
+      259
+     ],
+     "circle_a_screen": [
+      749,
+      92,
+      906,
+      254
+     ],
+     "circle_b_screen": [
+      749,
+      92,
+      906,
+      254
+     ],
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "2m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "コートが茶色",
+     "line": "男の人のコートが茶色になりました。",
+     "box_px": [
+      1340,
+      740,
+      1700,
+      1580
+     ],
+     "box_screen": [
+      693,
+      383,
+      879,
+      817
+     ],
+     "circle_a_screen": [
+      697,
+      387,
+      875,
+      813
+     ],
+     "circle_b_screen": [
+      697,
+      387,
+      875,
+      813
+     ],
+     "object_w_px": 330,
+     "object_picture_width_pct": 17.78,
+     "object_screen_width_pct": 8.89,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "白いくまのぬいぐるみが大きい",
+     "line": "白いくまのぬいぐるみが大きくなりました。",
+     "box_px": [
+      706,
+      380,
+      922,
+      632
+     ],
+     "box_screen": [
+      365,
+      197,
+      477,
+      327
+     ],
+     "circle_a_screen": [
+      369,
+      201,
+      473,
+      323
+     ],
+     "circle_b_screen": [
+      369,
+      201,
+      473,
+      323
+     ],
+     "object_w_px": 180,
+     "object_picture_width_pct": 9.7,
+     "object_screen_width_pct": 4.85,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "4m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 19,
+   "scene": "雪だるまにマフラーを巻く庭",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "シャベルの柄がしま",
+     "line": "シャベルの柄がしまもようになりました。",
+     "box_px": [
+      60,
+      905,
+      250,
+      1300
+     ],
+     "box_screen": [
+      31,
+      468,
+      129,
+      672
+     ],
+     "circle_a_screen": [
+      35,
+      472,
+      125,
+      668
+     ],
+     "circle_b_screen": [
+      35,
+      472,
+      125,
+      668
+     ],
+     "object_w_px": 60,
+     "object_picture_width_pct": 3.23,
+     "object_screen_width_pct": 1.62,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "5m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "ボタンが四角い",
+     "line": "雪だるまのボタンが四角くなりました。",
+     "box_px": [
+      900,
+      1340,
+      1080,
+      1774
+     ],
+     "box_screen": [
+      466,
+      693,
+      559,
+      918
+     ],
+     "circle_a_screen": [
+      470,
+      697,
+      554,
+      913
+     ],
+     "circle_b_screen": [
+      470,
+      697,
+      554,
+      913
+     ],
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "カップが大きい",
+     "line": "窓べのテーブルのカップが大きくなりました。",
+     "box_px": [
+      1640,
+      680,
+      1745,
+      765
+     ],
+     "box_screen": [
+      848,
+      352,
+      903,
+      396
+     ],
+     "circle_a_screen": [
+      852,
+      356,
+      898,
+      392
+     ],
+     "circle_b_screen": [
+      852,
+      356,
+      898,
+      392
+     ],
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 20,
+   "scene": "夜のバス停",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ツリーのたまが赤",
+     "line": "ツリーの白い飾りの玉が赤くなりました。",
+     "box_px": [
+      765,
+      1000,
+      840,
+      1070
+     ],
+     "box_screen": [
+      396,
+      517,
+      434,
+      553
+     ],
+     "circle_a_screen": [
+      400,
+      521,
+      430,
+      549
+     ],
+     "circle_b_screen": [
+      400,
+      521,
+      430,
+      549
+     ],
+     "object_w_px": 50,
+     "object_picture_width_pct": 2.69,
+     "object_screen_width_pct": 1.35,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "3m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "向き",
+     "label": "塀の飾り穴が逆さま",
+     "line": "塀の飾り穴が上下さかさまになりました。",
+     "box_px": [
+      1738,
+      698,
+      1824,
+      752
+     ],
+     "box_screen": [
+      899,
+      361,
+      943,
+      389
+     ],
+     "circle_a_screen": [
+      903,
+      365,
+      939,
+      385
+     ],
+     "circle_b_screen": [
+      903,
+      365,
+      939,
+      385
+     ],
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "4m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "増える",
+     "label": "足あとが増える",
+     "line": "雪の足あとがふえています。",
+     "box_px": [
+      1440,
+      1425,
+      1830,
+      1570
+     ],
+     "box_screen": [
+      745,
+      737,
+      947,
+      812
+     ],
+     "circle_a_screen": [
+      749,
+      741,
+      942,
+      808
+     ],
+     "circle_b_screen": [
+      749,
+      741,
+      942,
+      808
+     ],
+     "object_w_px": 120,
+     "object_picture_width_pct": 6.47,
+     "object_screen_width_pct": 3.23,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "3m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 21,
+   "scene": "窓にスノースプレーをふく",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "キルトの一枚が茶色",
+     "line": "キルトの一枚が、茶色になりました。",
+     "box_px": [
+      1645,
+      928,
+      1742,
+      1018
+     ],
+     "box_screen": [
+      851,
+      480,
+      901,
+      527
+     ],
+     "circle_a_screen": [
+      855,
+      484,
+      897,
+      522
+     ],
+     "circle_b_screen": [
+      855,
+      484,
+      897,
+      522
+     ],
+     "object_w_px": 97,
+     "object_picture_width_pct": 5.23,
+     "object_screen_width_pct": 2.61,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "スプレーのふたが大きい",
+     "line": "スプレーのふたが、大きくなりました。",
+     "box_px": [
+      358,
+      1120,
+      485,
+      1250
+     ],
+     "box_screen": [
+      185,
+      579,
+      251,
+      647
+     ],
+     "circle_a_screen": [
+      189,
+      583,
+      247,
+      642
+     ],
+     "circle_b_screen": [
+      189,
+      583,
+      247,
+      642
+     ],
+     "object_w_px": 100,
+     "object_picture_width_pct": 5.39,
+     "object_screen_width_pct": 2.69,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "型紙が水玉",
+     "line": "型紙が、水玉模様になりました。",
+     "box_px": [
+      915,
+      590,
+      1210,
+      1100
+     ],
+     "box_screen": [
+      473,
+      305,
+      626,
+      569
+     ],
+     "circle_a_screen": [
+      477,
+      309,
+      622,
+      565
+     ],
+     "circle_b_screen": [
+      477,
+      309,
+      622,
+      565
+     ],
+     "object_w_px": 280,
+     "object_picture_width_pct": 15.09,
+     "object_screen_width_pct": 7.54,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 22,
+   "scene": "ごちそうの食器を並べる食卓",
+   "level": "やさしい",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "鍋が青い",
+     "line": "コンロの鍋が、青くなりました。",
+     "box_px": [
+      1122,
+      718,
+      1262,
+      822
+     ],
+     "box_screen": [
+      580,
+      371,
+      653,
+      425
+     ],
+     "circle_a_screen": [
+      584,
+      376,
+      649,
+      421
+     ],
+     "circle_b_screen": [
+      584,
+      376,
+      649,
+      421
+     ],
+     "object_w_px": 125,
+     "object_picture_width_pct": 6.73,
+     "object_screen_width_pct": 3.37,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "向き",
+     "label": "フォークがさかさま",
+     "line": "フォークの向きが、さかさになりました。",
+     "box_px": [
+      958,
+      1550,
+      1158,
+      1668
+     ],
+     "box_screen": [
+      496,
+      802,
+      599,
+      863
+     ],
+     "circle_a_screen": [
+      500,
+      806,
+      595,
+      859
+     ],
+     "circle_b_screen": [
+      500,
+      806,
+      595,
+      859
+     ],
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "ナプキンが小さい",
+     "line": "ナプキンが、小さくなりました。",
+     "box_px": [
+      376,
+      1330,
+      612,
+      1452
+     ],
+     "box_screen": [
+      194,
+      688,
+      317,
+      751
+     ],
+     "circle_a_screen": [
+      199,
+      692,
+      312,
+      747
+     ],
+     "circle_b_screen": [
+      199,
+      692,
+      312,
+      747
+     ],
+     "object_w_px": 230,
+     "object_picture_width_pct": 12.39,
+     "object_screen_width_pct": 6.2,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 23,
+   "scene": "手作りオーナメントの工作机",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "はさみが紫",
+     "line": "はさみが、紫になりました。",
+     "box_px": [
+      352,
+      1376,
+      606,
+      1504
+     ],
+     "box_screen": [
+      182,
+      712,
+      313,
+      778
+     ],
+     "circle_a_screen": [
+      186,
+      716,
+      309,
+      774
+     ],
+     "circle_b_screen": [
+      186,
+      716,
+      309,
+      774
+     ],
+     "object_w_px": 250,
+     "object_picture_width_pct": 13.47,
+     "object_screen_width_pct": 6.73,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "飾りの松ぼっくりが大きい",
+     "line": "飾りの松ぼっくりが、大きくなりました。",
+     "box_px": [
+      1172,
+      786,
+      1286,
+      926
+     ],
+     "box_screen": [
+      606,
+      407,
+      665,
+      479
+     ],
+     "circle_a_screen": [
+      610,
+      411,
+      661,
+      475
+     ],
+     "circle_b_screen": [
+      610,
+      411,
+      661,
+      475
+     ],
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "ワンピースが水玉",
+     "line": "ワンピースが、水玉模様になりました。",
+     "box_px": [
+      1028,
+      1598,
+      1388,
+      1774
+     ],
+     "box_screen": [
+      532,
+      827,
+      718,
+      918
+     ],
+     "circle_a_screen": [
+      536,
+      831,
+      714,
+      913
+     ],
+     "circle_b_screen": [
+      536,
+      831,
+      714,
+      913
+     ],
+     "object_w_px": 350,
+     "object_picture_width_pct": 18.86,
+     "object_screen_width_pct": 9.43,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 24,
+   "scene": "玄関に飾りをかける",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "窓の明かりが青",
+     "line": "窓の明かりが、青くなりました。",
+     "box_px": [
+      130,
+      262,
+      376,
+      552
+     ],
+     "box_screen": [
+      67,
+      136,
+      194,
+      286
+     ],
+     "circle_a_screen": [
+      71,
+      140,
+      190,
+      281
+     ],
+     "circle_b_screen": [
+      71,
+      140,
+      190,
+      281
+     ],
+     "object_w_px": 246,
+     "object_picture_width_pct": 13.25,
+     "object_screen_width_pct": 6.63,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "脚立がしま",
+     "line": "脚立が、しま模様になりました。",
+     "box_px": [
+      892,
+      1052,
+      1268,
+      1412
+     ],
+     "box_screen": [
+      461,
+      544,
+      656,
+      730
+     ],
+     "circle_a_screen": [
+      466,
+      548,
+      652,
+      726
+     ],
+     "circle_b_screen": [
+      466,
+      548,
+      652,
+      726
+     ],
+     "object_w_px": 340,
+     "object_picture_width_pct": 18.32,
+     "object_screen_width_pct": 9.16,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "大きさ",
+     "label": "生垣の雪が大きい",
+     "line": "生垣の雪のかたまりが、大きくなりました。",
+     "box_px": [
+      1636,
+      1490,
+      1768,
+      1575
+     ],
+     "box_screen": [
+      846,
+      771,
+      914,
+      815
+     ],
+     "circle_a_screen": [
+      850,
+      775,
+      910,
+      811
+     ],
+     "circle_b_screen": [
+      850,
+      775,
+      910,
+      811
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 25,
+   "scene": "聖歌隊の練習",
+   "level": "初級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "壁の布が緑",
+     "line": "壁にかかった布が、緑になりました。",
+     "box_px": [
+      520,
+      252,
+      856,
+      732
+     ],
+     "box_screen": [
+      269,
+      130,
+      443,
+      379
+     ],
+     "circle_a_screen": [
+      273,
+      134,
+      439,
+      374
+     ],
+     "circle_b_screen": [
+      273,
+      134,
+      439,
+      374
+     ],
+     "object_w_px": 290,
+     "object_picture_width_pct": 15.62,
+     "object_screen_width_pct": 7.81,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "指揮棒が長い",
+     "line": "指揮棒が、長くなりました。",
+     "box_px": [
+      1166,
+      560,
+      1290,
+      790
+     ],
+     "box_screen": [
+      603,
+      290,
+      667,
+      409
+     ],
+     "circle_a_screen": [
+      607,
+      294,
+      663,
+      404
+     ],
+     "circle_b_screen": [
+      607,
+      294,
+      663,
+      404
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "壁の板が太い",
+     "line": "壁の板が、太くなりました。",
+     "box_px": [
+      1562,
+      266,
+      1816,
+      392
+     ],
+     "box_screen": [
+      808,
+      138,
+      939,
+      203
+     ],
+     "circle_a_screen": [
+      812,
+      142,
+      935,
+      199
+     ],
+     "circle_b_screen": [
+      812,
+      142,
+      935,
+      199
+     ],
+     "object_w_px": 250,
+     "object_picture_width_pct": 13.47,
+     "object_screen_width_pct": 6.73,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 26,
+   "scene": "家族を迎える玄関",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ドアの取っ手が金色",
+     "line": "ドアの取っ手が、金色になりました。",
+     "box_px": [
+      214,
+      758,
+      350,
+      850
+     ],
+     "box_screen": [
+      111,
+      392,
+      181,
+      440
+     ],
+     "circle_a_screen": [
+      115,
+      396,
+      177,
+      436
+     ],
+     "circle_b_screen": [
+      115,
+      396,
+      177,
+      436
+     ],
+     "object_w_px": 130,
+     "object_picture_width_pct": 7.0,
+     "object_screen_width_pct": 3.5,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "天井の照明が大きい",
+     "line": "天井の照明が、大きくなりました。",
+     "box_px": [
+      830,
+      146,
+      1176,
+      250
+     ],
+     "box_screen": [
+      429,
+      76,
+      608,
+      129
+     ],
+     "circle_a_screen": [
+      433,
+      80,
+      604,
+      125
+     ],
+     "circle_b_screen": [
+      433,
+      80,
+      604,
+      125
+     ],
+     "object_w_px": 346,
+     "object_picture_width_pct": 18.64,
+     "object_screen_width_pct": 9.32,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "マットがしま",
+     "line": "玄関のマットが、しま模様になりました。",
+     "box_px": [
+      584,
+      1474,
+      1336,
+      1616
+     ],
+     "box_screen": [
+      302,
+      762,
+      691,
+      836
+     ],
+     "circle_a_screen": [
+      306,
+      767,
+      687,
+      832
+     ],
+     "circle_b_screen": [
+      306,
+      767,
+      687,
+      832
+     ],
+     "object_w_px": 750,
+     "object_picture_width_pct": 40.41,
+     "object_screen_width_pct": 20.2,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 27,
+   "scene": "サンタ帽をかぶる喫茶店",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "ガラスの容器が細長い",
+     "line": "ガラスの容器が、細長くなりました。",
+     "box_px": [
+      40,
+      200,
+      160,
+      432
+     ],
+     "box_screen": [
+      21,
+      103,
+      83,
+      223
+     ],
+     "circle_a_screen": [
+      25,
+      108,
+      79,
+      219
+     ],
+     "circle_b_screen": [
+      25,
+      108,
+      79,
+      219
+     ],
+     "object_w_px": 110,
+     "object_picture_width_pct": 5.93,
+     "object_screen_width_pct": 2.96,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "窓の電球が大きい",
+     "line": "窓辺の電球が、大きくなりました。",
+     "box_px": [
+      1210,
+      246,
+      1300,
+      360
+     ],
+     "box_screen": [
+      626,
+      127,
+      672,
+      186
+     ],
+     "circle_a_screen": [
+      630,
+      131,
+      668,
+      182
+     ],
+     "circle_b_screen": [
+      630,
+      131,
+      668,
+      182
+     ],
+     "object_w_px": 70,
+     "object_picture_width_pct": 3.77,
+     "object_screen_width_pct": 1.89,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "模様",
+     "label": "椅子の背もたれがしま",
+     "line": "椅子の背もたれが、しま模様になりました。",
+     "box_px": [
+      498,
+      1534,
+      842,
+      1724
+     ],
+     "box_screen": [
+      258,
+      793,
+      436,
+      892
+     ],
+     "circle_a_screen": [
+      262,
+      798,
+      431,
+      888
+     ],
+     "circle_b_screen": [
+      262,
+      798,
+      431,
+      888
+     ],
+     "object_w_px": 330,
+     "object_picture_width_pct": 17.78,
+     "object_screen_width_pct": 8.89,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 28,
+   "scene": "庭の電飾を点検する",
+   "level": "中級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "木の電飾が青",
+     "line": "木の電飾が、青くなりました。",
+     "box_px": [
+      694,
+      200,
+      1388,
+      1236
+     ],
+     "box_screen": [
+      359,
+      103,
+      718,
+      639
+     ],
+     "circle_a_screen": [
+      363,
+      108,
+      714,
+      635
+     ],
+     "circle_b_screen": [
+      363,
+      108,
+      714,
+      635
+     ],
+     "object_w_px": 690,
+     "object_picture_width_pct": 37.18,
+     "object_screen_width_pct": 18.59,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "じょうろがしま",
+     "line": "じょうろが、しま模様になりました。",
+     "box_px": [
+      50,
+      1130,
+      236,
+      1304
+     ],
+     "box_screen": [
+      26,
+      584,
+      122,
+      674
+     ],
+     "circle_a_screen": [
+      30,
+      589,
+      118,
+      670
+     ],
+     "circle_b_screen": [
+      30,
+      589,
+      118,
+      670
+     ],
+     "object_w_px": 186,
+     "object_picture_width_pct": 10.02,
+     "object_screen_width_pct": 5.01,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "なくなる",
+     "label": "飛び石がない",
+     "line": "飛び石が、ひとつ、なくなりました。",
+     "box_px": [
+      492,
+      1672,
+      724,
+      1768
+     ],
+     "box_screen": [
+      254,
+      865,
+      374,
+      914
+     ],
+     "circle_a_screen": [
+      259,
+      869,
+      370,
+      910
+     ],
+     "circle_b_screen": [
+      259,
+      869,
+      370,
+      910
+     ],
+     "object_w_px": 200,
+     "object_picture_width_pct": 10.78,
+     "object_screen_width_pct": 5.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 29,
+   "scene": "ツリーの根もとのプレゼント",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "ステッキが逆向き",
+     "line": "ツリーのステッキの向きが、逆になりました。",
+     "box_px": [
+      1518,
+      384,
+      1610,
+      512
+     ],
+     "box_screen": [
+      785,
+      199,
+      833,
+      265
+     ],
+     "circle_a_screen": [
+      789,
+      203,
+      829,
+      261
+     ],
+     "circle_b_screen": [
+      789,
+      203,
+      829,
+      261
+     ],
+     "object_w_px": 92,
+     "object_picture_width_pct": 4.96,
+     "object_screen_width_pct": 2.48,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "雪の家が大きい",
+     "line": "雪だまの中の家が、大きくなりました。",
+     "box_px": [
+      1336,
+      1578,
+      1490,
+      1730
+     ],
+     "box_screen": [
+      691,
+      816,
+      771,
+      895
+     ],
+     "circle_a_screen": [
+      695,
+      820,
+      767,
+      891
+     ],
+     "circle_b_screen": [
+      695,
+      820,
+      767,
+      891
+     ],
+     "object_w_px": 115,
+     "object_picture_width_pct": 6.2,
+     "object_screen_width_pct": 3.1,
+     "in_level_range": true,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "棚の本が背高い",
+     "line": "棚の本が、1冊だけ、背が高くなりました。",
+     "box_px": [
+      100,
+      436,
+      152,
+      634
+     ],
+     "box_screen": [
+      52,
+      226,
+      79,
+      328
+     ],
+     "circle_a_screen": [
+      56,
+      230,
+      74,
+      324
+     ],
+     "circle_b_screen": [
+      56,
+      230,
+      74,
+      324
+     ],
+     "object_w_px": 28,
+     "object_picture_width_pct": 1.51,
+     "object_screen_width_pct": 0.75,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "q": 30,
+   "scene": "寝静まったあとのリビング",
+   "level": "上級",
+   "hint_diff": null,
+   "image_size": [
+    1856,
+    2088
+   ],
+   "content_px": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "scale_to_screen": 0.51724,
+   "outside_box_pixels_diff_gt15": 0,
+   "outside_box_max_distance_px": 0.0,
+   "answers": [
+    {
+     "id": 1,
+     "type": "模様",
+     "label": "靴下のつま先がしま",
+     "line": "靴下のつま先が、しま模様になりました。",
+     "box_px": [
+      136,
+      906,
+      234,
+      996
+     ],
+     "box_screen": [
+      70,
+      469,
+      121,
+      515
+     ],
+     "circle_a_screen": [
+      74,
+      473,
+      117,
+      511
+     ],
+     "circle_b_screen": [
+      74,
+      473,
+      117,
+      511
+     ],
+     "object_w_px": 85,
+     "object_picture_width_pct": 4.58,
+     "object_screen_width_pct": 2.29,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1m",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "牛乳のグラスの牛乳が半分",
+     "line": "グラスの牛乳が、半分になりました。",
+     "box_px": [
+      56,
+      1482,
+      158,
+      1590
+     ],
+     "box_screen": [
+      29,
+      767,
+      82,
+      822
+     ],
+     "circle_a_screen": [
+      33,
+      771,
+      78,
+      818
+     ],
+     "circle_b_screen": [
+      33,
+      771,
+      78,
+      818
+     ],
+     "object_w_px": 95,
+     "object_picture_width_pct": 5.12,
+     "object_screen_width_pct": 2.56,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "manual",
+     "made_by": "program",
+     "note": ""
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "観葉植物の葉に虫食い",
+     "line": "観葉植物の葉に、虫食いの穴があきました。",
+     "box_px": [
+      676,
+      604,
+      728,
+      644
+     ],
+     "box_screen": [
+      350,
+      312,
+      377,
+      333
+     ],
+     "circle_a_screen": [
+      354,
+      317,
+      372,
+      329
+     ],
+     "circle_b_screen": [
+      354,
+      317,
+      372,
+      329
+     ],
+     "object_w_px": 75,
+     "object_picture_width_pct": 4.04,
+     "object_screen_width_pct": 2.02,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "manual",
+     "made_by": "program",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
