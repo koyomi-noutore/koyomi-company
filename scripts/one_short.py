@@ -189,6 +189,7 @@ def main():
             {"long_id": opts["long-id"], "long_title": "", "theme": opts["theme"], "title": opts["title"]},
             variant=opts.get("variant", "A"), think=float(opts["think"]) if opts.get("think") else None,
             voicefix=json.loads(opts["voicefix"]) if opts.get("voicefix") else None)
+    c.plan_voices()      # 作り直す行の一覧と KOYOMI_ONLY_LINES の確認（2026-12-20）
     c.build_timeline()
     c.audio()
     c.video()

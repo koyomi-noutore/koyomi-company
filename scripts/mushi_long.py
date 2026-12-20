@@ -12,6 +12,8 @@
 右に「この○○ なーんだ？」。考える時間のあと「わかったかな？」→ 覆いを右下からペロッとめくる → 「正解は○○」。
 難しさで虫めがねの大きさを変える（problem.json の lens＝正方形に対する直径の割合。やさしい0.36・ふつう0.30・むずかしい0.25）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, math, re, subprocess, sys
 from pathlib import Path
 
@@ -30,7 +32,7 @@ W, H, FPS = TL.W, TL.H, TL.FPS
 S = 600
 SX, SY = (W - S) // 2, 215
 M.S = S                                  # peel_square・magnifier の大きさをこの画面に合わせる
-WORK = Path.home() / ".cache/koyomi/mushi_long"
+WORK = WORK_ROOT / "mushi_long"
 T.WORK = WORK
 LEVELS = ["やさしい", "ふつう", "むずかしい"]
 STEP = 0.1                               # 考える時間のコマの長さ（虫めがねの動き）

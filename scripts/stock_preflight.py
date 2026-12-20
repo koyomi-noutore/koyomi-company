@@ -5,6 +5,8 @@
 ショートのサムネは0秒目の画面なので②の左右・右下は対象外（入っているかだけ、手元の thumb0.jpg と比べる）。
 使い方：python3 scripts/stock_preflight.py [出力md]   → 表を書く（既定 departments/production/2026-11-29_preflight_stock.md）
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json
 import sys
 import urllib.request
@@ -19,7 +21,7 @@ import thumb_badge_check as Tb
 from PIL import Image, ImageChops, ImageStat
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "departments/production/2026-11-29_preflight_stock.md"
-TMP = Path.home() / ".cache" / "koyomi" / "stock_thumbs"
+TMP = WORK_ROOT / "stock_thumbs"
 TMP.mkdir(parents=True, exist_ok=True)
 
 

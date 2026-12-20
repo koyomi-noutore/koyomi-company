@@ -7,11 +7,13 @@
 使い方：python3 scripts/thumb_band.py <回のフォルダ> <問> <上①の強調語> <上①の残り> <C用：上②の強調語,上②の残り  または  下②（例：難問！,間違いさがし）> [出力フォルダ名=ab]
   例：python3 scripts/thumb_band.py outputs/2026-11-22_017 1 70代 の認知症予防 10分で,頭の体操
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter, ImageStat
 
-F = str(Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf")
+F = str(WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf")
 K, WT, Y, R = (0, 0, 0), (255, 255, 255), (255, 214, 0), (230, 30, 30)
 BADGE_W, BADGE_H = 0.25, 0.20   # 右下の角（動画の長さの表示）。ここに文字を置かない（2026-11-28 CEO決定）
 

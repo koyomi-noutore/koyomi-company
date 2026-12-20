@@ -20,6 +20,8 @@ thumbnails.set でサムネに設定する。動画ファイル（git管理外�
   差（平均の色の差）が LIMIT を超えたら「不一致」で設定しない。確認画像の無いものは「照合なし」（all では設定しない）。
 季節の色は、問題の季節 → 冬 → 秋 → winter_A〜C の順に試し、いちばん近いものを使う（作ったときの --season が残っていないため）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, os, re, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat
@@ -34,7 +36,7 @@ BUILTIN = {"text_001": ("T", "pref"), "text_002": ("T", "cross"), "text_003": ("
 
 
 def ensure_font():
-    nb = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
+    nb = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
     if not nb.exists():
         nb.parents[2].mkdir(parents=True, exist_ok=True)
         subprocess.run(["npm", "pack", "--silent", "@expo-google-fonts/noto-sans-jp@0.4.4"], cwd=nb.parents[2], stdout=subprocess.DEVNULL, check=True)
@@ -76,7 +78,7 @@ def render_ep(folder, season):
         base.paste(pics[s], (S.PX, y))
         ImageDraw.Draw(base).rectangle((S.PX - 4, y - 4, S.PX + S.PW + 3, y + S.PH + 3), outline=S.FRAME, width=4)
     S.CTX["base"] = base
-    S.CTX["bold"] = str(Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf")
+    S.CTX["bold"] = str(WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf")
     im = S.render(0.0)
     ref = folder / "phone_intro.png"
     return im, (S.phone_mock(im), Image.open(ref)) if ref.exists() else None

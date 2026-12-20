@@ -10,6 +10,8 @@
       古い動画と同じにして、予約（publishAt＝--at か古い動画の予約日時）を入れる。古い動画は YouTube から削除し
       （CEO許可 2026-12-01・この作業に限る）、予定表は「削除」、logs/video_changes.md に新旧IDを書く。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import datetime as dt
 import json
 import os
@@ -311,7 +313,7 @@ def read_audio(video, t0, t1, out):
 
 def encode(folder, old, e0, tail_frames, tail_mix, total_new, sr):
     """本編（古い動画の 0〜e0、映像も音もそのまま）＋新しい終わり（tail_frames は (画像, 秒) の列）を1本にする。"""
-    work = Path.home() / ".cache/koyomi/replace_ending" / folder.name
+    work = WORK_ROOT / "replace_ending" / folder.name
     work.mkdir(parents=True, exist_ok=True)
     lst = []
     for i, (im, d) in enumerate(tail_frames):
@@ -358,7 +360,7 @@ def tail_text(folder, P, kind):
         if "おつかれさまでした" in ln[0]:
             ln[0] = ln[0].replace("、おつかれさまでした。", "。").replace("おつかれさまでした。", "")
             ln[1] = ln[1].replace("おつかれさまでした。", "").replace("、。", "。")
-    vdir = Path.home() / ".cache/koyomi/replace_ending_voice" / folder.name
+    vdir = WORK_ROOT / "replace_ending_voice" / folder.name
     vdir.mkdir(parents=True, exist_ok=True)
     import ep_audio as A
     xs = [(sub, voice_wav(vt, vdir / f"end{j + 1}_{__import__('hashlib').sha1(vt.encode()).hexdigest()[:10]}.wav")) for j, (sub, vt) in enumerate(lines)]
@@ -415,7 +417,7 @@ def tail_spot(folder):
     e0 = P["timeline"]["ending"][0]
     total_new = P["timeline"]["ending"][1]
     vo = P.get("voice_override", {})
-    vdir = Path.home() / ".cache/koyomi/replace_ending_voice" / folder.name
+    vdir = WORK_ROOT / "replace_ending_voice" / folder.name
     vdir.mkdir(parents=True, exist_ok=True)
     import ep_audio as A
     voices, subs = [], []
@@ -430,7 +432,7 @@ def tail_spot(folder):
     title_end = total_new - e0 - ES.DURATION
     js = folder / "_subs.json"
     js.write_text(json.dumps({"subs": subs, "e0": e0, "title_end": title_end}, ensure_ascii=False), encoding="utf-8")
-    out = Path.home() / ".cache/koyomi/replace_ending" / (folder.name + "_title")
+    out = WORK_ROOT / "replace_ending" / (folder.name + "_title")
     out.mkdir(parents=True, exist_ok=True)
     r = subprocess.run([sys.executable, __file__, "_title", str(folder), str(js), str(out)], capture_output=True, text=True)
     js.unlink()
@@ -467,7 +469,7 @@ def _title(folder, js, out):
     folder = Path(folder)
     os.environ["KOYOMI_EPISODE_DIR"] = str(folder)
     J = json.loads(Path(js).read_text(encoding="utf-8"))
-    work = Path.home() / ".cache/koyomi" / folder.name
+    work = WORK_ROOT / folder.name
     work.mkdir(parents=True, exist_ok=True)
     import make_episode as M
     fontp = M.setup(work)
@@ -490,7 +492,7 @@ def records(folder):
     エンディングの行（もう使っていない台詞）は「差し替え済み」に書きかえる（時刻の文が記録に残って preflight が止まらないように）。"""
     import re
     folder = Path(folder)
-    vdir = Path.home() / ".cache/koyomi/replace_ending_voice" / folder.name
+    vdir = WORK_ROOT / "replace_ending_voice" / folder.name
     wavs = sorted(vdir.glob("*.wav"))
     for w in wavs:
         j = w.with_suffix(".json")

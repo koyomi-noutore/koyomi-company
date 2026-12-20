@@ -10,6 +10,8 @@ make_episode.py の short（作る）・short-check（数値チェック）・sh
   0秒から出題（冒頭で声の問いかけ）→ solve 秒で時間切れ →「答えです」→ 赤丸を1つずつ（上下の絵の両方）→ 長尺への案内（こよみ先生が小さく登場）
 成果物：<回>/short/video.mp4（git管理外）・timeline.json・description.md、作業：<作業>/short/
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, math, os, subprocess, sys, wave
 from functools import lru_cache
 from pathlib import Path
@@ -141,16 +143,30 @@ def lines(ep):
 
 
 # ---------- 声 ----------
-def voice(ep, work):
+def plan_regen(ep, work, force=()):
+    """作り直しになる行（声は作らない）。(作り直す行, 全部の行)。force の行は必ず作り直す。"""
+    vd = Path(work) / SUB
+    vj = vd / "voice.json"
+    old = {v["id"]: v for v in json.loads(vj.read_text(encoding="utf-8"))} if vj.exists() else {}
+    L, _, _ = lines(ep)
+    regen = [lid for lid, t0, sub, vt in L
+             if lid in force or not ((vd / f"voice_{lid}.wav").exists() and old.get(lid, {}).get("voice_text") == vt)]
+    return regen, [x[0] for x in L]
+
+
+def voice(ep, work, force=(), allow_full=False):
+    """force：必ず作り直す行。KOYOMI_ONLY_LINES か force にある行以外が作り直しになりそうなら、1行も作らずに止める（ep_voice.guard）。"""
     import ep_voice as V
     vd = Path(work) / SUB; vd.mkdir(parents=True, exist_ok=True)
+    regen, allv = plan_regen(ep, work, force)
+    V.guard(f"ショートの声 {vd}", regen, allv, explicit=force, finished=(outdir(ep) / "video.mp4").exists(), allow_full=allow_full)
     vj = vd / "voice.json"
     old = {v["id"]: v for v in json.loads(vj.read_text(encoding="utf-8"))} if vj.exists() else {}
     L, end_at, total = lines(ep)
     res = []
     for i, (lid, t0, sub, vt) in enumerate(L):
         wav = vd / f"voice_{lid}.wav"
-        if wav.exists() and old.get(lid, {}).get("voice_text") == vt:
+        if lid not in force and wav.exists() and old.get(lid, {}).get("voice_text") == vt:
             dur = old[lid]["dur"]
         else:
             dur = V.tts_line(vt, wav)
@@ -264,7 +280,7 @@ def setup(ep, work, fontp):
     CTX["base"] = base
     # 幕の上の大きな文字は太い角ゴシック（Noto Sans JP Black）。CEOが「とても読みやすい」と評価した第8回・第9回のショートと同じ。
     # （サムネは 2026-11-18 夜から Zen Maru Gothic Bold。ショートの書体は変えていない）
-    nb = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
+    nb = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
     if not nb.exists():
         subprocess.run(["npm", "pack", "--silent", "@expo-google-fonts/noto-sans-jp@0.4.4"], cwd=nb.parents[2], stdout=subprocess.DEVNULL)
         for t_ in nb.parents[2].glob("noto*.tgz"):

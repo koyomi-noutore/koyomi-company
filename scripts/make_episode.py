@@ -5,7 +5,7 @@
 
   回のフォルダ：outputs/YYYY-MM-DD_<回番号>/（plan.json と description.md を置く）
   作業フォルダ：途中のファイル（元の絵の原寸・描き直し・声・フォント・こよみ先生の絵・動画の部品）。
-                省略すると ~/.cache/koyomi/<回のフォルダ名>/。成果物フォルダには残さない（社則6章）。
+                省略すると .work/<回のフォルダ名>/。成果物フォルダには残さない（社則6章）。
 
 手順（ふつうは all → check → 監査 → upload の順）:
   setup                       フォント（npm の Zen Maru Gothic, OFL）とこよみ先生の6表情のPNGを作業フォルダに用意する
@@ -46,6 +46,8 @@
 
 費用の記録：画像APIは <回>/image_usage.jsonl、声は <作業>/voice/usage.jsonl に自動で残る。cost.md は制作部が書く。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT, work_dir   # 作業ファイルの置き場所（2026-12-20）
 import json
 import os
 import subprocess
@@ -142,6 +144,15 @@ def voice(work, ids, ep=None):
     over = [r["id"] for r in res if not r["fits"]]
     gaps = V.gap_problems(res)
     log(f"声：{len(res)}セリフ、枠を超えたもの {over or 'なし'}、間が0.4秒未満 {gaps or 'なし'}")
+    if over or gaps:    # 2026-12-20 CEO：声が枠に収まらない・間が0.4秒未満は止める（blocking）。文を直すか枠を広げてから作り直す
+        raise SystemExit(f"止める：声が枠に収まらない {over}／間が0.4秒未満 {gaps}")
+
+
+def _voice_block(problems):
+    """ショートの check：声が枠に収まらない・間が0.4秒未満は止める（2026-12-20 CEO）。"""
+    bad = [p for p in problems if "声が枠" in p or "間が0.4" in p or "声が重なる" in p]
+    if bad:
+        raise SystemExit("止める：" + " / ".join(bad))
 
 
 def audio(work):
@@ -257,7 +268,7 @@ def main():
     step, args = argv[1], argv[2:]
     os.environ["KOYOMI_EPISODE_DIR"] = str(ep)
     os.environ.setdefault("KOYOMI_IMAGE_USAGE_LOG", str(ep / "image_usage.jsonl"))
-    work = work or Path.home() / ".cache" / "koyomi" / ep.name
+    work = work or work_dir(ep.name)
     work.mkdir(parents=True, exist_ok=True)
     if step == "log-time":     # 監査など、スクリプトの外の工程の時間を記録する：log-time <工程> <秒>
         record_time(ep, args[0], float(args[1]), "手で記録")
@@ -352,20 +363,18 @@ def run_step(ep, work, step, args):
             S.description(ep)
         r = S.check(ep, work)
         log(f"ショートの数値チェック：{r['duration']}秒 {r['size']} {'問題なし' if not r['problems'] else r['problems']}")
+        _voice_block(r["problems"])
         log(f"一覧画像：{S.contact_sheet(ep, work, font, work / S.SUB / 'sheet.png')}")
     elif step == "short-voice":
         import ep_short as S
         vd = work / "short"
-        vs = json.loads((vd / "voice.json").read_text(encoding="utf-8"))
-        for v in vs:
-            if not args or v["id"] in args:
-                (vd / f"voice_{v['id']}.wav").unlink(missing_ok=True)
-        res = S.voice(ep, work)
+        res = S.voice(ep, work, force=args or [x[0] for x in S.lines(ep)[0]], allow_full=not args)   # 行を書いたときは、その行だけ作る（ほかが作り直しになるなら止まる）。書かないときは全部（2026-12-20）
         log(f"ショートの声：{len(res)}セリフ、枠を超えたもの {[r['id'] for r in res if not r['fits']] or 'なし'}")
         S.audio(ep, work)
         log(f"音を入れ替えた：{S.remux(ep, work)}")
         r = S.check(ep, work)
         log(f"ショートの数値チェック：{r['duration']}秒 {'問題なし' if not r['problems'] else r['problems']}")
+        _voice_block(r["problems"])
         log(f"声：{r['voice']}")
     elif step == "short-upload":
         import ep_short as S

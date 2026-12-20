@@ -318,8 +318,8 @@ def numeric(out_dir, work):
         res = json.loads(vj.read_text(encoding="utf-8"))
         over = [v["id"] for v in res if not v["fits"]]
         if over:
-            problems.append(f"声が枠に収まらない：{over}")
-        problems += [f"間が0.4秒未満：{g}" for g in V.gap_problems(res)]
+            blocking.append(f"声が枠に収まらない：{over}")      # 2026-12-20 CEO：blocking（check で止める）
+        blocking += [f"間が0.4秒未満：{g}" for g in V.gap_problems(res)]
     else:
         problems.append("声がまだない")
     vid = out / "video.mp4"

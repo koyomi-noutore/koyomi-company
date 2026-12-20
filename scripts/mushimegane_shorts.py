@@ -1,7 +1,7 @@
 """「この○○なーんだ？」虫めがねクイズ ショートの試作（2026-11-24 CEO案）。新しいファイルだけ。共通のプログラムは変えない。
 
 使い方：python3 scripts/mushimegane_shorts.py <出力フォルダ> [id ...]   id は scripts/mushimegane_defs.json の items（kabu・tanuki・oden）
-  <出力>/<id>.mp4（縦1080×1920・30fps）と readings_check.md。作業ファイルは ~/.cache/koyomi/mushimegane/。
+  <出力>/<id>.mp4（縦1080×1920・30fps）と readings_check.md。作業ファイルは .work/mushimegane/。
   絵（<id>.png）が無いときだけ画像APIを1枚使う（Vertex 標準）。あれば作り直さない。
 画面：季節の背景（scripts/season_theme.json の冬＝winter_A。2026-11-24 CEO厳守）に大きな見出し。中央の正方形の絵を黒でおおい、
 虫めがねがゆっくり動いて、レンズの円の中だけ絵が見える（直径は正方形の約3割・道すじは約12秒）。最後に黒を外して「正解は、○○でした」。
@@ -9,6 +9,8 @@
 2026-11-25 CEO：虫めがねは速めに、正方形のほぼ全部をジグザグになぞる（最後に特徴的な所）。答えの前に「わかったかな？」、黒い覆いは右下の角から「ペロッ」とめくる。
 最初の画面（0:00）は暗い幕の上に大きな文字（吹き出しなし）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, math, random, subprocess, sys, time
 from pathlib import Path
 
@@ -18,7 +20,7 @@ from short_outro import build_outro
 from PIL import Image, ImageDraw
 
 W, H, FPS = T.W, T.H, T.FPS
-WORK = Path.home() / ".cache/koyomi/mushimegane"
+WORK = WORK_ROOT / "mushimegane"
 T.WORK = WORK
 DEFS = json.loads((Path(__file__).parent / "mushimegane_defs.json").read_text(encoding="utf-8"))["items"]
 _ST = json.loads((Path(__file__).parent / "season_theme.json").read_text(encoding="utf-8"))

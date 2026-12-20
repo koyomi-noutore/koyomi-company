@@ -3,11 +3,13 @@
 
 使い方：python3 scripts/showa_quiz.py <フォルダ> <工程>
   工程：voice（声）・audio（音）・long（長尺の動画）・short [番号]（ショート1問）・thumb（サムネ）・sheet（絵の一覧）・all
-フォルダ：outputs/prototypes/showa_quiz_001 など（plan.json がある所）。作業フォルダは ~/.cache/koyomi/<フォルダ名>/。
+フォルダ：outputs/prototypes/showa_quiz_001 など（plan.json がある所）。作業フォルダは .work/<フォルダ名>/。
 絵：作業フォルダの item<番号>.png（4:3）。声のキーは環境変数 FISH_AUDIO_API_KEY だけから読む。
 声に渡す文は plan.json の voice（ひらがな）を使い、漢字が残っていたら止める。字幕との対照表を readings_check.md に出す。
 工程ごとの時間は <フォルダ>/timing.json に足す。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, math, os, re, subprocess, sys, time, urllib.request, wave
 from pathlib import Path
 import numpy as np
@@ -17,9 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SR, FPS = 48000, 30
 BG, INK, RED = (246, 236, 216), (59, 47, 37), (200, 50, 40)
 KANJI = re.compile(r"[㐀-鿿々〆ヶ]")
-BOLD = str(Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf")   # 太い角ゴシック（サムネ・大きな文字）
-ROUND = next(iter(sorted(Path.home().glob(".cache/koyomi/*/fontpkg/package/700Bold/ZenMaruGothic_700Bold.ttf"))), None)  # 字幕（今の長尺と同じ）
-OWL = next(iter(sorted(Path.home().glob(".cache/koyomi/*/owl/koyomi_smile.png"))), None)
+BOLD = str(WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf")   # 太い角ゴシック（サムネ・大きな文字）
+ROUND = next(iter(sorted(WORK_ROOT.glob("*/fontpkg/package/700Bold/ZenMaruGothic_700Bold.ttf"))), None)  # 字幕（今の長尺と同じ）
+OWL = next(iter(sorted(WORK_ROOT.glob("*/owl/koyomi_smile.png"))), None)
 
 
 def f_bold(s):
@@ -451,7 +453,7 @@ def record_time(out, step, sec):
 def main():
     out = Path(sys.argv[1]).resolve(); step = sys.argv[2]
     P = json.loads((out / "plan.json").read_text(encoding="utf-8"))
-    work = Path.home() / ".cache/koyomi" / out.name; work.mkdir(parents=True, exist_ok=True)
+    work = WORK_ROOT / out.name; work.mkdir(parents=True, exist_ok=True)
     steps = ["voice", "long", "short", "thumb", "sheet"] if step == "all" else [step]
     for s in steps:
         t0 = time.time()

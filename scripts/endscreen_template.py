@@ -21,9 +21,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
+from koyomi_paths import WORK_ROOT
 
 FONTS = ['/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',
-         str(Path.home() / '.cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf')]
+         str(WORK_ROOT / 'fonts/package/900Black/NotoSansJP_900Black.ttf')]
 W, H = 1920, 1080
 DURATION = 20.0                 # 動画の最後の何秒を終了画面にするか
 MIN_VIDEO_SEC = 25.0            # 終了画面を付けられる動画の長さ（YouTube の条件）

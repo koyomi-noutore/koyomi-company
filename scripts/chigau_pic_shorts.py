@@ -1,6 +1,6 @@
 """「ちがうのどーれだ？」絵版（2026-11-25）。1本につき画像API（Vertex）1枚。違う1つは、同じ絵の一部の「色」をプログラムで変えたもの（左右反転は使わない）。
 使い方：python3 scripts/chigau_pic_shorts.py <出力フォルダ> <problem.json> ...   problem.json の kind は "pic"。
-  src（元の絵）が ~/.cache/koyomi/chigau/<id>_src.png に無いときだけ画像APIを1回使う。
+  src（元の絵）が .work/chigau/<id>_src.png に無いときだけ画像APIを1回使う。
   recolor：{"hue":[下,上]（色相0-360）, "sat_min":, "val_min":, "to":（色相の移動量。度）, "region":[x0,y0,x1,y1]（元の絵の割合0-1。省略可）}
   chigau_shorts の台紙・流れ・声・音・こよみ先生・矢印をそのまま使う。"""
 import functools, json, sys

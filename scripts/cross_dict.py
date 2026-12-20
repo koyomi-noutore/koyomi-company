@@ -7,12 +7,14 @@
 使い方：
   python3 scripts/cross_dict.py words 'た□あ'            … 形に当てはまる語を一覧（common 印・familiar 印つき）
   python3 scripts/cross_dict.py fill <回のフォルダ>        … problem.json の各問に across_words・down_words（common の全語）を書き込み、答えが1つか数える
-辞書の元データは pip の jamdict-data（約54MB・初回だけ取得して ~/.cache/koyomi/cross_dict.json にまとめる）。
+辞書の元データは pip の jamdict-data（約54MB・初回だけ取得して .work/cross_dict.json にまとめる）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, lzma, re, sqlite3, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
-CACHE = Path.home() / ".cache/koyomi/cross_dict.json"
+CACHE = WORK_ROOT / "cross_dict.json"
 HIRA = re.compile(r"^[ぁ-ゖー]+$")
 BAD_MISC = {"obsolete term", "archaism", "obscure term", "vulgar", "derogatory", "sensitive", "slang", "dated term", "poetical term", "rare term",
             "historical term", "honorific language (sonkeigo)", "humble language (kenjougo)", "male term or language", "female term or language",

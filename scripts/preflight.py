@@ -5,7 +5,7 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
 
 確かめること：
   ① 声に渡した文に「だい○もん」が無い（BAD_VOICE。ダイヤモンドと聞こえる。声は「○もんめ」）。
-     回のフォルダの json/md と、作業フォルダ（~/.cache/koyomi/<回>/）の voice.json・voice_*.json を読む。
+     回のフォルダの json/md と、作業フォルダ（.work/<回>/）の voice.json・voice_*.json を読む。
   ② 長尺のサムネは左右が同じ絵（thumb_same_check.py）。2026-11-30 の新しい標準では間違い探し（記録の kind=spot）だけ。
      文字クイズ（kind=quiz）は左右に並べないので対象外。ただし絵の回（q*_a.png がある回）で kind=quiz の記録なら不合格。
   ③ 長尺のサムネの右下の角に文字が無い（thumb_badge_check.py）。新しい標準（記録に std）では、下の段は8文字まで・中央ぞろえ・
@@ -28,6 +28,8 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
 使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
        python3 scripts/preflight.py --scheduled-shorts [--since 2026-12-23] [--unbook]   # 予約中のショートを全部⑪で確かめる
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT, work_dir   # 作業ファイルの置き場所（2026-12-20）
 import json
 import re
 import sys
@@ -40,7 +42,7 @@ BAD_VOICE = re.compile(r"だい[、 ]?(いち|に|さん|よん|ご|ろく|な�
 # 2026-12-01 CEO：声の台詞に公開の時刻（○時）を入れない（「毎朝8時半に問題が届きます」→「毎朝、問題が届きます」）
 BAD_TIME = re.compile(r"[0-9０-９一二三四五六七八九十]+\s*時\s*(半|ちょうど)?\s*に|[0-9０-９一二三四五六七八九十]+時半|(はち|しち|ろく|く|じゅう)じ\s*はん")
 NOT_VOICE = ("description.md", "upload.json", "audit.md", "check.json", "image_usage.jsonl")
-CACHE = Path.home() / ".cache" / "koyomi"
+CACHE = WORK_ROOT
 
 
 def voice_texts(folder):
@@ -48,7 +50,7 @@ def voice_texts(folder):
     folder = Path(folder)
     files = [p for p in folder.rglob("*") if p.is_file() and p.suffix in (".json", ".md", ".jsonl") and "old" not in p.parts[-2]
              and p.stat().st_size < 5_000_000]
-    w = CACHE / folder.name
+    w = work_dir(folder.name)
     if w.exists():
         files += [p for p in w.rglob("voice*.json") if p.is_file()]
     for p in files:
@@ -126,9 +128,52 @@ def desc_time_problems(folder):
     return []
 
 
+def voice_fit_problems(folder):
+    """声が枠に収まらない（fits: false）・次の行との間が0.4秒未満は、必ず止める（2026-12-20 CEO。blocking）。
+    読むもの：作業フォルダの voice.json（長尺は voice/、ショートは short*/。fits と間）と、
+    回のフォルダの timeline.json の voices（clip_shorts・one_short のクリップ。間）。"""
+    folder = Path(folder)
+    out = []
+    w = work_dir(folder.name)
+    cand = [w / "voice" / "voice.json"] + sorted(w.glob("short*/voice.json"))
+    if folder.name.startswith("short"):                       # ショートのフォルダ（outputs/<回>/short）を直接渡されたとき
+        cand += [work_dir(folder.parent.name) / folder.name / "voice.json"]
+    for vj in cand:
+        if not vj.exists():
+            continue
+        try:
+            res = json.loads(vj.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        bad = [r["id"] for r in res if r.get("fits") is False]
+        if bad:
+            out.append(f"⑫声が枠に収まらない（fits: false）：{vj}：{bad}（文を短くするか枠を広げて、その行だけ作り直す）")
+        if "voice" in vj.parts[-2]:        # 長尺は行どうしの間も見る（ショートの fits は次の行との間を含む）
+            R = sorted(res, key=lambda r: r["start"])
+            gaps = [f"{a['id']}→{b['id']}：{b['start'] - a['start'] - a['dur']:.2f}秒" for a, b in zip(R, R[1:])
+                    if b["start"] - a["start"] - a["dur"] < 0.4]
+            if gaps:
+                out.append(f"⑫声と声の間が0.4秒未満：{vj}：{gaps}")
+    tl = folder / "timeline.json"
+    if tl.exists():
+        try:
+            T = json.loads(tl.read_text(encoding="utf-8"))
+        except Exception:
+            T = {}
+        vs = T.get("voices") if isinstance(T, dict) else None
+        if vs and all(isinstance(v, dict) and {"start", "dur"} <= set(v) for v in vs):
+            R = sorted(vs, key=lambda r: r["start"])
+            gaps = [f"{a['id']}→{b['id']}：{b['start'] - a['start'] - a['dur']:.2f}秒" for a, b in zip(R, R[1:])
+                    if b["start"] - a["start"] - a["dur"] < 0.4]
+            if gaps:
+                out.append(f"⑫声と声の間が0.4秒未満：{tl}：{gaps}")
+    return out
+
+
 def check(folder, action="upload", thumb=None, short=False):
     folder = Path(folder)
     P = voice_problems(folder)
+    P += voice_fit_problems(folder)
     P += desc_time_problems(folder)
     if not short:
         if thumb is None and (folder / "thumbnail.jpg").exists():

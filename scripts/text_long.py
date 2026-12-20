@@ -26,6 +26,8 @@ scripts/text_shorts.py の声の手順（voice）・こよみ先生（owl）・�
   こよみ先生は左下の隅。声の字幕は先生の横の吹き出し（画面の高さの6%以上）。
 音：間違い探しと同じ BGM・効果音（ep_audio の部品。text_shorts.mix_audio と同じ鳴らし方）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, math, random, re, subprocess, sys, wave
 from pathlib import Path
 
@@ -39,7 +41,7 @@ import text_shorts as T
 from season_pick import pick
 
 W, H, FPS = 1920, 1080, 30
-WORK = Path.home() / ".cache/koyomi/text_long"
+WORK = WORK_ROOT / "text_long"
 T.WORK = WORK                                   # 声・こよみ先生の画像の置き場（text_shorts の voice・owl がここを使う）
 LEVEL_COLOR = {"やさしい": (70, 140, 190), "ふつう": (214, 128, 48), "むずかしい": (176, 62, 52),
                "初級": (70, 140, 190), "中級": (214, 128, 48), "上級": (176, 62, 52)}
@@ -360,7 +362,7 @@ def sil_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, 
 # ---------- ちがうのどーれだ（漢字版）：散らし配置（scripts/chigau_shorts.py の考え方を、横画面で） ----------
 def font_w(size, weight="700Bold"):
     from PIL import ImageFont
-    return ImageFont.truetype(str(Path.home() / f".cache/koyomi/fonts/package/{weight}/NotoSansJP_{weight}.ttf"), size)
+    return ImageFont.truetype(str(WORK_ROOT / f"fonts/package/{weight}/NotoSansJP_{weight}.ttf"), size)
 
 
 def glyph(ch, size, angle=0, weight="700Bold"):
@@ -610,7 +612,7 @@ def check_cross(folder, P):
         bad.append(f"難しさの順（{'→'.join(order_lv)}）になっていない")
     hira = re.compile(r"^[ぁ-ゖー]+$")
     words, strict, dic = [], [], None
-    if "xlong" in P["id"]:           # 超長尺は辞書でも確かめる（scripts/cross_dict.py。初回は辞書を取得して ~/.cache/koyomi に置く。取得できなければ一覧だけで確かめ、answer_check.md に書く）
+    if "xlong" in P["id"]:           # 超長尺は辞書でも確かめる（scripts/cross_dict.py。初回は辞書を取得して .work に置く。取得できなければ一覧だけで確かめ、answer_check.md に書く）
         try:
             import cross_dict as dic
             dic.load()

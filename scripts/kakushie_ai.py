@@ -7,6 +7,8 @@
   make <i>     … 候補 i を採用：puzzle.png・answer.png・screen.png・answer_screen.png・answers.json・video.mp4
 キーは環境変数 GEMINI_API_KEY からだけ読む。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, os, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -52,8 +54,8 @@ LOCATE = (
 )
 
 PW, PH = 960, 1080          # 出題画面の絵の大きさ（左半分）
-FONT = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
-FONT_B = Path.home() / ".cache/koyomi/fonts/package/700Bold/NotoSansJP_700Bold.ttf"
+FONT = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
+FONT_B = WORK_ROOT / "fonts/package/700Bold/NotoSansJP_700Bold.ttf"
 
 
 def crop_89(im):

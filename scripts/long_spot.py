@@ -22,6 +22,8 @@
   - 各区間（10問ごと）のチャプターを description.md に（時刻は実際のタイムラインから）。
   - サムネ：11/30 の標準（thumb_band.make_std。左右同じ絵・帯の色は --band・下は「間違いさがし」）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json
 import math
 import os
@@ -507,7 +509,7 @@ def sheets(folder, outdir, per=10):
     folder, outdir = Path(folder), Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     P = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
-    fp = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
+    fp = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
     qs = P["questions"]
     out = []
     for k in range(0, len(qs), per):

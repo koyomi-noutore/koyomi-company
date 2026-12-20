@@ -7,15 +7,17 @@ ep_short.py（1問のショート）の部品（画面の作り・幕・矢印�
 1問だけ（--clip名=3 のように問を1つ）なら、60秒以内の形（最後の2〜3秒が登録のお願い。2026-12-14）。
 使い方：
   python3 scripts/clip_shorts.py build <ソース> <出力の親フォルダ> <クリップ名>=<問,問,問> ... --long-id ID --long-title 題 --theme 題材 [--only クリップ名]
-     ソース：回のフォルダ、または git:<コミット>:<回のフォルダ>（その版の plan.json・answers.json・q*_a/b.png を ~/.cache/koyomi/clip_src/ に取り出す。今のフォルダは書き換えない）
-作業フォルダ：~/.cache/koyomi/clip_<回>_<クリップ名>/（声のwavと隣のjson・mix.wav）。transcribe_check.py に渡す。
+     ソース：回のフォルダ、または git:<コミット>:<回のフォルダ>（その版の plan.json・answers.json・q*_a/b.png を .work/clip_src/ に取り出す。今のフォルダは書き換えない）
+作業フォルダ：.work/clip_<回>_<クリップ名>/（声のwavと隣のjson・mix.wav）。transcribe_check.py に渡す。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT, work_dir   # 作業ファイルの置き場所（2026-12-20）
 import json, os, re, subprocess, sys, tarfile, io, wave, datetime
 from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-CACHE = Path.home() / ".cache" / "koyomi"
+CACHE = WORK_ROOT
 
 THINK = {"やさしい": 14.0, "初級": 18.0, "中級": 22.0, "上級": 26.0}   # 考える時間（幕が消えてから時間切れまで）
 CLIP_INTRO_MIN = 3.6          # 最初の幕を出す最小秒（ep_short の INTRO_VEIL）
@@ -51,13 +53,25 @@ class Clip:
     def __init__(self, S, V, A, T, ep, out, name, qs, info):
         self.S, self.V, self.A, self.T = S, V, A, T
         self.ep, self.out, self.name, self.qs, self.info = Path(ep), Path(out), name, qs, info
-        self.work = CACHE / f"clip_{info['long_id']}_{name}"
+        self.work = work_dir(f"clip_{info['long_id']}_{name}") if CACHE == WORK_ROOT else CACHE / f"clip_{info['long_id']}_{name}"
         self.work.mkdir(parents=True, exist_ok=True)
         self.out.mkdir(parents=True, exist_ok=True)
         P = json.loads((self.ep / "plan.json").read_text(encoding="utf-8"))
         self.PQ = {q["q"]: q for q in P["questions"]}
         self.AQ = {q["q"]: q for q in json.loads((self.ep / "answers.json").read_text(encoding="utf-8"))["questions"]}
         self._cache = {}
+        self.dry, self.would_regen, self.all_ids = False, [], []
+
+    def plan_voices(self):
+        """声を作る前に「作り直す行の一覧」を出し、KOYOMI_ONLY_LINES 以外の行が入っていたら止める（2026-12-20 CEO）。
+        build_timeline を声なしで1回走らせて洗い出す。声は1行も作らない。"""
+        self.dry, self.would_regen = True, []
+        try:
+            self.build_timeline()
+        finally:
+            self.dry = False
+        finished = (self.out / "video.mp4").exists()
+        self.V.guard(f"クリップ {self.name} の声 {self.work}", list(dict.fromkeys(self.would_regen)), self.all_ids, finished=finished)
 
     @staticmethod
     def intro_b():
@@ -71,9 +85,14 @@ class Clip:
             raise SystemExit(f"声に渡す文に漢字・数字が残っている：{lid}：{text}")
         wav = self.work / f"voice_{lid}.wav"
         meta = wav.with_suffix(".json")
+        if lid not in self.all_ids:
+            self.all_ids.append(lid)
         if wav.exists() and meta.exists() and json.loads(meta.read_text(encoding="utf-8")).get("voice_text") == text:
             with wave.open(str(wav)) as w:
                 return w.getnframes() / w.getframerate()
+        if self.dry:                  # 作り直す行の洗い出し（声は作らない）
+            self.would_regen.append(lid)
+            return 2.0
         dur = self.V.tts_line(text, wav)
         meta.write_text(json.dumps({"voice_text": text}, ensure_ascii=False), encoding="utf-8")
         with open(self.work / "usage.jsonl", "a", encoding="utf-8") as f:
@@ -208,7 +227,7 @@ class Clip:
                 base.paste(im, (S.PX, y))
                 ImageDraw.Draw(base).rectangle((S.PX - 4, y - 4, S.PX + S.PW + 3, y + S.PH + 3), outline=S.FRAME, width=4)
             self.pairs[q] = base
-        nb = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
+        nb = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
         if not nb.exists():
             raise SystemExit(f"フォントがありません：{nb}")
         S.CTX.update(bold=str(nb), font=str(nb), drawn=[])
@@ -305,7 +324,7 @@ class Clip:
             problems.append(f"長さ {dur:.1f}秒 が{limit}秒を超える")
         vs = sorted(self.voices, key=lambda x: x["start"])
         for a, b in zip(vs, vs[1:]):
-            if a["start"] + a["dur"] > b["start"] - 0.3:
+            if a["start"] + a["dur"] > b["start"] - 0.4:      # 2026-12-20 CEO：声と声の間 0.4秒未満は blocking（fits: false）
                 problems.append(f"声が重なる・詰まる：{a['id']}→{b['id']}（{b['start'] - a['start'] - a['dur']:.2f}秒）")
         for seg in self.tl:
             for v_ in vs:
@@ -380,12 +399,15 @@ def main():
         qs = [int(x) for x in qs.split(",")]
         c = Clip(S, V, A, T, ep, out_parent / name, name, qs,
                  {"long_id": opts["long-id"], "long_title": opts["long-title"], "theme": opts["theme"]})
+        c.plan_voices()      # 作り直す行の一覧（KOYOMI_ONLY_LINES 以外が入っていたら、1行も作らずに止まる。KOYOMI_VOICE_DRYRUN=1 ならここで終わり）
         c.build_timeline()
         c.audio()
         c.video()
         c.write_meta()
         r = c.check()
         print(f"{name}: {r['duration']}秒 問{qs} {r['levels']} 問題={r['problems'] or 'なし'} 作業={c.work}", flush=True)
+        if r["problems"]:      # 声が枠に収まらない・間が0.4秒未満など：止める（blocking）
+            sys.exit(2)
 
 
 if __name__ == "__main__":

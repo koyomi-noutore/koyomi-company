@@ -2,6 +2,8 @@
 使い方: python3 scripts/thumb_v3.py <回のフォルダ> <問番号> <出力パス> [上の文字]
 上：黒帯に挑戦の言葉（既定「3つ見つけたら天才！」）。下：特大の「間違い探し」。キャラなし。
 絵は answers.json の違いの範囲を囲むように切り出して拡大し、色とコントラストを強める。"""
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import json, sys
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 
@@ -9,7 +11,7 @@ import os, subprocess
 from pathlib import Path
 # 書体は太い角ゴシック（Noto Sans CJK JP Black＝npm の Noto Sans JP Black, OFL）。第9回のサムネと同じ（2026-11-18 夜 CEO：第10回の丸ゴシックから第9回の書体に戻す）。
 # 丸ゴシックには替えない。無ければ npm から取り、それでも無ければ止める。
-FONT_DIR = Path.home() / ".cache/koyomi/fonts"
+FONT_DIR = WORK_ROOT / "fonts"
 FONT_CANDIDATES = ['/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc', str(FONT_DIR / "package/900Black/NotoSansJP_900Black.ttf")]
 
 
