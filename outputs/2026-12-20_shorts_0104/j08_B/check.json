@@ -1,5 +1,5 @@
 {
- "duration": 40.2,
+ "duration": 41.87,
  "size": [
   1080,
   1920
@@ -13,19 +13,19 @@
  "voice": {
   "intro": {
    "clipped": 0,
-   "rms_db": -15.9
+   "rms_db": -14.9
   },
   "tap": {
    "clipped": 0,
-   "rms_db": -14.9
+   "rms_db": -14.6
   },
   "q1_ans0": {
    "clipped": 0,
-   "rms_db": -14.6
+   "rms_db": -15.3
   },
   "q1_ans1": {
    "clipped": 0,
-   "rms_db": -14.6
+   "rms_db": -14.8
   },
   "q1_ans2": {
    "clipped": 0,
@@ -33,11 +33,11 @@
   },
   "q1_ans3": {
    "clipped": 0,
-   "rms_db": -15.3
+   "rms_db": -15.8
   },
   "cm": {
    "clipped": 0,
-   "rms_db": -15.1
+   "rms_db": -15.4
   },
   "lk": {
    "clipped": 0,
@@ -45,7 +45,7 @@
   },
   "rg": {
    "clipped": 0,
-   "rms_db": -15.3
+   "rms_db": -14.5
   }
  },
  "problems": [],

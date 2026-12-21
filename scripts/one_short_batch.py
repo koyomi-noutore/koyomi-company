@@ -23,6 +23,23 @@ def seed(work, q, variant):
             shutil.copy(SH / f"voice_ans0.{e}", work / f"voice_q{q}_ans0.{e}")
 
 
+def verify(work, only):
+    """作った答えの声（only の行、無ければ答えの全部）を Whisper で書き起こし、渡した文と合うか見る。合わない行のidを返す（2026-12-21）。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import transcribe_check as T
+    bad = []
+    ids = [x for x in only.split(",") if x] or [w.stem[6:] for w in sorted(work.glob("voice_q*_ans[123].wav"))]
+    for lid in ids:
+        w = work / f"voice_{lid}.wav"
+        m = w.with_suffix(".json")
+        if not w.exists() or not m.exists() or "_ans" not in lid:
+            continue
+        t = json.loads(m.read_text(encoding="utf-8"))["voice_text"]
+        if T.norm(T.transcribe(w)) != T.norm(t):
+            bad.append(lid)
+    return bad
+
+
 def run(j, only=""):
     cmd = ["python3", str(ROOT / "scripts/one_short.py"), "build", str(ROOT / j["ep"]), str(ROOT / j["out"]), f"{j['name']}={j['q']}",
            "--long-id", j["long_id"], "--theme", j["theme"], "--title", j["title"], "--variant", j["variant"]]
@@ -49,8 +66,9 @@ def main():
             continue
         work = WORK / f"clip_{j['long_id']}_{j['name']}"
         seed(work, j["q"], j["variant"])
-        only = ""
-        for t in range(4):
+        only = j.get("only", "")
+        first_only = only
+        for t in range(5):
             out = run(j, only)
             last = [l for l in out.splitlines() if l.startswith(j["name"] + ":") or "止める" in l or "Error" in l or "Traceback" in l]
             print("\n".join(last[-3:]) or out[-400:], flush=True)
@@ -59,7 +77,17 @@ def main():
                 break
             c = json.loads(cj.read_text(encoding="utf-8"))
             if not c["problems"]:
-                break
+                bad = verify(work, first_only)
+                if not bad or t >= 3:
+                    if bad:
+                        print("  Whisper不一致のまま：", bad, flush=True)
+                    break
+                for b in bad:
+                    for e in ("wav", "json"):
+                        (work / f"voice_{b}.{e}").unlink(missing_ok=True)
+                only = ",".join(sorted(bad))
+                print("  Whisperで不一致→取り直し：", only, flush=True)
+                continue
             bad = set()
             for p in c["problems"]:
                 m = re.search(r"声が重なる・詰まる：(\S+)→(\S+)（", p)
