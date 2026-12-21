@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 import text_shorts as T
 
 W, H, FPS = T.W, T.H, T.FPS
-THINK = 3
+THINK = 10   # 2026-12-22 CEO：3秒は短すぎる。10秒に（型の変更・CEO承認）。3問で約58秒
 LEVEL_COL = {"初級": (60, 150, 90), "中級": (215, 140, 30), "上級": (200, 60, 50)}
 import short_outro as _O
 # 2026-12-14 監査R-1：既存の登録の声が「こやみ」と聞こえたため、読点を入れた文にする（この文は「こよみ」と聞こえた実績あり）。cta.py・short_outro.py は変えない
