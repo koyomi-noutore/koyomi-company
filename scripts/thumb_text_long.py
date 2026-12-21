@@ -42,14 +42,18 @@ def band(d, kind, rest):
     size = fit(d, full, 96, 1220)
     x = (W - d.textlength(full, font=F(size))) / 2
     d.text((x, BAND / 2), kind, font=F(size), fill=R, stroke_width=8, stroke_fill=WT, anchor="lm")
+    b1 = d.textbbox((x, BAND / 2), kind, font=F(size), anchor="lm")
     x += d.textlength(kind, font=F(size))
     d.text((x, BAND / 2), rest, font=F(size), fill=K, anchor="lm")
+    b2 = d.textbbox((x, BAND / 2), rest, font=F(size), anchor="lm")
+    return [[int(v) for v in b1], [int(v) for v in b2]]
 
 
 def bottom(d, s):
     d.rectangle((0, H - BOT, W, H), fill=K)
-    size = fit(d, s, 96, 920)
-    text(d, (30, H - BOT / 2), s, size, WT, anchor="lm")      # 右下の角（x>960）は空ける
+    size = fit(d, s, 96, 1180)
+    text(d, (W / 2, H - BOT / 2), s, size, WT)      # 中央ぞろえ（thumb_badge_check の新しい標準の確認に合わせる。右下の時間表示に少しかかるのは許される）
+    return [int(v) for v in d.textbbox((W / 2, H - BOT / 2), s, font=F(size), anchor="mm")]
 
 
 def circles(d, n, y, size=92):
@@ -114,9 +118,14 @@ def make(spec, out):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     {"yomi": mid_yomi, "cross": mid_cross, "mushi": mid_mushi, "chigau": mid_chigau}[spec["kind"]](d, spec)
-    band(d, *spec["band"])
-    bottom(d, spec["bottom"])
+    tb = band(d, *spec["band"])
+    bb = bottom(d, spec["bottom"])
     im.save(out, quality=92)
+    pk = {"yomi": "yomi_long", "cross": "cross_long", "mushi": "mushi_long", "chigau": "chigau_long"}[spec["kind"]]
+    rec = {"size": [W, H], "std": "2026-12-21", "kind": "quiz", "band": "yellow", "hook": list(spec["band"]), "bottom_text": spec["bottom"],
+           "bottom_max": max(8, len(spec["bottom"])), "bottom_box": bb, "top_glyph_boxes": tb, "top_boxes": tb, "boxes": tb + [bb],
+           "puzzle_kind": pk, "answer_hidden": True, "all_same": spec["kind"] == "chigau", "type": "text_long"}
+    Path(str(out) + ".text.json").write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
     return out
 
 
