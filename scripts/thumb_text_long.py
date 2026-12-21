@@ -76,6 +76,13 @@ def mid_pref(d, sp):
     circles(d, sp["n"], 540, 62)
 
 
+def mid_ga(d, sp):
+    """「○がつく県、2つ言える？」：大きな「字」＋がつく県、2つ言える？＋答えの県の数だけ ○○県。"""
+    text(d, (W / 2, 290), f"「{sp['ji']}」", fit(d, f"「{sp['ji']}」", 230, 900), K)
+    text(d, (W / 2, 450), "がつく県、2つ言える？", 70, K)
+    text(d, (W / 2, 540), "答え：" + "  ".join(["○○県"] * sp["n"]), fit(d, "答え：" + "  ".join(["○○県"] * sp["n"]), 62, 1180), R, 5, WT)
+
+
 def mid_cross(d, sp):
     ac, dn = list(sp["across"]), list(sp["down"])
     ia, idn = ac.index("□"), dn.index("□")
@@ -125,11 +132,11 @@ def mid_chigau(d, sp):
 def make(spec, out):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    {"pref": mid_pref, "yomi": mid_yomi, "cross": mid_cross, "mushi": mid_mushi, "chigau": mid_chigau}[spec["kind"]](d, spec)
+    {"ga": mid_ga, "pref": mid_pref, "yomi": mid_yomi, "cross": mid_cross, "mushi": mid_mushi, "chigau": mid_chigau}[spec["kind"]](d, spec)
     tb = band(d, *spec["band"])
     bb = bottom(d, spec["bottom"])
     im.save(out, quality=92)
-    pk = {"yomi": "yomi_long", "cross": "cross_long", "mushi": "mushi_long", "chigau": "chigau_long", "pref": "pref_long"}[spec["kind"]]
+    pk = {"yomi": "yomi_long", "cross": "cross_long", "mushi": "mushi_long", "chigau": "chigau_long", "pref": "pref_long", "ga": "ga_long"}[spec["kind"]]
     rec = {"size": [W, H], "std": "2026-12-21", "kind": "quiz", "band": "yellow", "hook": list(spec["band"]), "bottom_text": spec["bottom"],
            "bottom_max": max(8, len(spec["bottom"])), "bottom_box": bb, "top_glyph_boxes": tb, "top_boxes": tb, "boxes": tb + [bb],
            "puzzle_kind": pk, "answer_hidden": True, "all_same": spec["kind"] == "chigau", "type": "text_long"}

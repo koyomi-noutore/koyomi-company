@@ -201,6 +201,34 @@ def question_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=Fa
     return speaker(im, face, sub)
 
 
+def ga_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
+    """「○がつく県、2つ言える？」（kind=ga_long。2026-12-21 CEO承認）。state 0＝出題、1＝答え（その字がつく県を全部。字を赤で）。"""
+    im = Image.new("RGB", (W, H), TH["bg"])
+    d = ImageDraw.Draw(im)
+    header(d, i, n, Q, remain, think)
+    tc(d, (W // 2, 330), Q["title"], fit(d, Q["title"], 150, 1700), TH["ink"])
+    tc(d, (W // 2, 460), "2つ言えるかな？" if not state else "答えは、この県です", 66, TH["accent2"])
+    d.rounded_rectangle((160, 520, 1760, 800), 44, fill=TH["panel"], outline=TH["edge"], width=6)
+    if not state:
+        tc(d, (W // 2, 660), "？　　？", 150, TH["alert"])
+    else:
+        names, hl = Q["answers"], set(Q.get("hl", ""))
+        m = len(names)
+        gap = 20
+        bw = min(380, (1500 - gap * (m - 1)) // m)
+        x0 = W // 2 - (bw * m + gap * (m - 1)) // 2
+        for k, nm in enumerate(names):
+            x = x0 + k * (bw + gap)
+            d.rounded_rectangle((x, 585, x + bw, 745), 28, fill=TH["hit"])
+            sz = min(96, int((bw - 20) / max(len(nm), 1)))
+            cw = sz * len(nm)
+            xx = x + bw // 2 - cw // 2 + sz // 2
+            for c in nm:
+                tc(d, (xx, 665), c, sz, TH["alert"] if c in hl else TH["ink"])
+                xx += sz
+    return speaker(im, face, sub, one_line=True)
+
+
 def kanji_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
     """漢字の間違い探し：左右に同じ言葉を並べ、右に違う字が2つ。state＝答えを見せた数（0〜2）。左右の違う所に赤丸を付ける。"""
     im = Image.new("RGB", (W, H), TH["bg"])
@@ -794,6 +822,10 @@ def lines_of(P):
             if Q.get("trivia"):
                 L[f"q{i:02d}_tri"] = tuple(Q["trivia"])
             continue
+        if P["kind"] == "ga_long":
+            L[f"q{i:02d}_intro"] = (f"{i}問目です。{Q['title']}、2つ言える？", f"{Q.get('num_voice', NUM[i] + 'もんめです。')}{Q['title_voice']}、ふたつ、いえる？")
+            L[f"q{i:02d}_ans"] = (f"答えは、{'、'.join(Q['answers'])}です。", "こたえは、" + "、".join(Q["ans_voices"]) + "、です。")
+            continue
         if P["kind"] == "yomi_long":
             L[f"q{i:02d}_intro"] = (f"{i}問目です。この漢字、なんと読むでしょう？", f"{Q.get('num_voice', NUM[i] + 'もんめ、です。')}このかんじ、なんと、よむでしょう？")
             _al = Q.get("also") or []      # 別の一般的な読み（辞書にある）：答えの字幕と声に「○○とも読みます」を添える（2026-12-15 監査 ②M-2）
@@ -1289,6 +1321,8 @@ def long_terms(P):
         if P["kind"] == "pref_long":
             out |= set(re.findall(r"「(.+?)」", Q.get("clue", "")))
             out.add(("答", Q["a"]))
+        elif P["kind"] == "ga_long":
+            out.add((Q["rule"], Q.get("ji") or "".join(Q.get("chars", []))))
         elif P["kind"] == "yomi_long":
             out.add(Q["kanji"])
         elif P["kind"] == "kanji_long":
@@ -1301,7 +1335,7 @@ def long_terms(P):
 def check_long_overlap(folder, P):
     """ほかの長尺・超長尺（outputs/*/problem.json。日付に関係なく全部。公開日は日付では決まらない）と題材が重なっていないか。
     pref_long は旧国名など「」の語、yomi_long は漢字、kanji_long は言葉、cross_long は答えの字を見る。3語以上、または問題の1割以上が重なれば止める。"""
-    if P["kind"] not in ("pref_long", "yomi_long", "kanji_long", "cross_long"):
+    if P["kind"] not in ("pref_long", "yomi_long", "kanji_long", "cross_long", "ga_long"):
         return []
     mine = long_terms(P)
     mine_t = {x for x in mine if not isinstance(x, tuple)} if P["kind"] == "pref_long" else mine
@@ -1315,10 +1349,64 @@ def check_long_overlap(folder, P):
             continue
         if J.get("kind") != P["kind"]:
             continue
-        both = mine_t & {x for x in long_terms(J) if not isinstance(x, tuple)}
+        both = mine_t & (long_terms(J) if P["kind"] == "ga_long" else {x for x in long_terms(J) if not isinstance(x, tuple)})
         if len(both) >= 3 or (both and len(both) * 10 >= len(P["questions"])):
             bad.append(f"長尺 {p.parent.name} と題材が重なる（{len(both)}語：{'・'.join(sorted(both))[:60]}）")
     return bad
+
+
+GA_ANIMAL = list("鹿馬鳥熊")
+GA_NUM = list("一二三四五六七八九十百千万")
+GA_DIR = list("東西南北")
+
+
+def ga_match(Q):
+    """問の規則から、当てはまる都道府県を47から数える。rule：contains／starts／ends／chars（chars の字のどれか）／suffix（県・府・都・道の別）。"""
+    out = []
+    for p in PREFS:
+        nm = p[:-1] if p != "北海道" else "北海"
+        r = Q["rule"]
+        if r == "contains": ok = Q["ji"] in nm
+        elif r == "starts": ok = nm.startswith(Q["ji"])
+        elif r == "ends": ok = nm.endswith(Q["ji"])
+        elif r == "chars": ok = any(c in nm for c in Q["chars"])
+        elif r == "suffix": ok = p.endswith(Q["ji"])
+        else: ok = False
+        if ok: out.append(p)
+    return out
+
+
+def check_ga(folder, P):
+    """「○がつく県、2つ言える？」：答えが47都道府県と照らして「全部」であること。2つ以上。同じ出題を2度しない。"""
+    Qs, n = P["questions"], len(P["questions"])
+    bad, rows = [], []
+    order = ["やさしい", "ふつう", "むずかしい"]
+    lv = [Q["level"] for Q in Qs]
+    if n != P["count"]: bad.append(f"問題数 {n} ≠ {P['count']}")
+    if lv != sorted(lv, key=order.index): bad.append("難しさの順になっていない")
+    seen = set()
+    L = lines_of(P)
+    for i, Q in enumerate(Qs, 1):
+        got = ga_match(Q)
+        if set(got) != set(Q["answers"]) or len(got) != len(Q["answers"]):
+            bad.append(f"{i}問目：答え {Q['answers']} が47都道府県での全部（{got}）と合わない")
+        if len(got) < 2: bad.append(f"{i}問目：当てはまる県が{len(got)}つ（2つ以上）")
+        key = (Q["rule"], Q.get("ji") or "".join(Q.get("chars", [])))
+        if key in seen: bad.append(f"{i}問目：同じ出題が2回ある {key}")
+        seen.add(key)
+        if len(Q["ans_voices"]) != len(Q["answers"]): bad.append(f"{i}問目：答えの読みの数が合わない")
+        for k in (f"q{i:02d}_intro", f"q{i:02d}_ans"):
+            if re.search(r"[一-鿿]", L[k][1]): bad.append(f"{k}：声の文に漢字が残っている")
+            if "はいる" in L[k][1]: bad.append(f"{k}：「入る」系の読みがある")
+        rows.append(f"| {i} | {Q['level']} | {Q['title']} | {len(got)} | {'・'.join(got)} |")
+    md = [f"# 答えの確かめ（{P['id']}：{P['series']}）", "",
+          "scripts/text_long.py check の結果。各問の規則（その字がつく／始まる／終わる 等）で、47都道府県（県名の末尾の 県・府・都・道 は数えない。北海道は「北海」）を数えた全部が、答えと一致していることを確かめた。", "",
+          "出典：都道府県名は総務省の都道府県コード一覧に載る47の名前（scripts/text_long.py の PREFS）。", "",
+          "| 問 | 難しさ | 出題 | 数 | 47都道府県で当てはまる県（全部） |", "|---|---|---|---|---|"] + rows
+    md += ["", "結果：" + ("不合格 " + str(len(bad)) + " 件" if bad else "合格")]
+    (Path(folder) / "answer_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(bad) if bad else f"OK：{n}問（ga_long）")
+    return not bad
 
 
 def check(folder):
@@ -1328,6 +1416,8 @@ def check(folder):
         print("\n".join(_ov))
         print("→ 長尺どうしの重なり。題材か問題を替える")
         return False
+    if P["kind"] == "ga_long":
+        return check_ga(folder, P)
     if P["kind"] == "sil_long":
         return check_sil(folder, P)
     if P["kind"] == "kanji_long":
@@ -1476,9 +1566,9 @@ def build(folder):
             ev.setdefault("break_at", []).append((t, ln))
             seq.append((card_frame([(br["title"], 150, TH["accent"]), (br["sub"], 72, TH["accent2"])], "wink", V[key][2][0], 0, with_snow=False), ln)); t += ln
         t0 = t
-        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame, "yomi_long": yomi_frame, "sil_long": sil_frame}.get(P["kind"], question_frame)
+        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame, "yomi_long": yomi_frame, "sil_long": sil_frame, "ga_long": ga_frame}.get(P["kind"], question_frame)
         think = Q.get("think", P.get("think", 15))
-        chapters.append((t0, f"{i}問目" if P["kind"] == "sil_long" else f"{i}問目（{Q.get('kanji') or Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else (Q['pic']['what'] if 'pic' in Q else Q['main'] + 'の中の1字'))}）"))
+        chapters.append((t0, f"{i}問目" if P["kind"] == "sil_long" else f"{i}問目（{Q.get('kanji') or Q.get('title') or Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else (Q['pic']['what'] if 'pic' in Q else Q['main'] + 'の中の1字'))}）"))
         ev["start"].append(t0)
         d = say(f"q{i:02d}_intro", t)
         ln = d + 0.3 + 0.5
@@ -1854,6 +1944,11 @@ def std_thumbnail(P, folder, card=None, out=None):
 
 
 def make_thumbnail(P, folder):
+    if P["kind"] == "ga_long":      # 新しい型（12/21 の文字クイズ長尺のサムネ）：scripts/thumb_text_long.py（A案を thumbnail.jpg に）
+        import thumb_text_long as TTL
+        TTL.make(dict(P["thumbnail"], kind="ga"), str(Path(folder) / "thumbnail.jpg"))
+        print("サムネ（ga・A案）：", Path(folder) / "thumbnail.jpg")
+        return
     """サムネ（thumbnail-title.md の標準：黒帯。左右とも同じ絵）。thumb_band.make を使い、絵だけ問題の画面に差し替える。1枚でよい。
     2026-11-30：problem.json の thumbnail に "hook" があれば新しい標準（std_thumbnail）。"""
     import thumb_band as TB
