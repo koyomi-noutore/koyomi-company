@@ -56,11 +56,9 @@ def used_marks(h):
         for c in glob.glob(str(Path(d) / "clip*/clip.json")):
             for q in json.loads(Path(c).read_text(encoding="utf-8"))["questions"]:
                 mark(e, q, f"{e}/{Path(c).parent.name}")
-    for c in glob.glob(str(OUT / "2026-12-19_shorts/*/clip.json")):
+    for c in glob.glob(str(OUT / "*shorts*/*/clip.json")):   # 1問ショート（12/19・1/4用・季節のテーマ。2026-12-21 に 1/4用以降も数えるよう広げた）
         J = json.loads(Path(c).read_text(encoding="utf-8"))
-        if J.get("intro_variant") == "B" and Path(c).parent.name.endswith("_B"):
-            pass
-        mark(J["source"], J["questions"][0], f"2026-12-19_shorts/{Path(c).parent.name}")
+        mark(J["source"], J["questions"][0], f"{Path(c).parent.parent.name}/{Path(c).parent.name}")
     ex = ROOT / "knowledge" / "short-used-extra.json"
     if ex.exists():
         for r in json.loads(ex.read_text(encoding="utf-8")):
