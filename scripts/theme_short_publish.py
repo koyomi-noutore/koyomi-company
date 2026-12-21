@@ -41,6 +41,7 @@ def main():
     plan = {x["name"]: x for x in json.loads(Path(a[0]).read_text(encoding="utf-8"))}
     names = a[1].split(",")
     old = json.loads(Path(a[a.index("--old") + 1]).read_text(encoding="utf-8")) if "--old" in a else {}
+    moves = json.loads(Path(a[a.index("--moves") + 1]).read_text(encoding="utf-8")) if "--moves" in a else {}
     dry = "--dry-run" in a
     os.environ["KOYOMI_NO_SCHEDULE"] = "1"
     import youtube_upload as U
@@ -53,7 +54,14 @@ def main():
         if not (folder / "audit_passed").exists():
             print(n, "audit_passed が無い。飛ばす"); continue
         if dry:
-            print(n, "→", jst(j["utc"]), "old=", old.get(n)); continue
+            print(n, "→", jst(j["utc"]), "old=", old.get(n), "→", jst(moves[old[n]]) if old.get(n) in moves else "外すだけ"); continue
+        o0 = old.get(n)
+        if o0:
+            import urllib.request
+            H = {"Authorization": "Bearer " + U.access_token()}
+            st = json.load(urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=status&id={o0}", headers=H)))["items"][0]["status"]
+            if st.get("publishAt", "").replace(".000Z", "Z") != j["utc"]:
+                print(n, "元の動画の予約が枠と違う。飛ばす", o0, st.get("publishAt")); continue
         up = folder / "upload.json"
         if not up.exists():
             U.upload(folder, short=True)
@@ -72,7 +80,10 @@ def main():
         with open(rel, "a", encoding="utf-8") as f:
             f.write(f"{vid}\t{j['slot']}\t{title}\thttps://youtu.be/{j['long_id']}\t{j['theme']}\n")
         o = old.get(n)
-        if o:
+        if o and o in moves:
+            book(U, o, moves[o])
+            lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 公開の予約を移した（非公開のまま） | {jst(j['utc'])} → {jst(moves[o])} | 12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：{vid}）に入れ替え。割り当て表（departments/production/shorts_1222/schedule_0104_0131.md）の枠へ移した | — | 制作部 |")
+        elif o:
             preflight.unbook(o)
             lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 予約を外した（非公開のまま。削除はしない） | {jst(j['utc'])} → 予約なし | 12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：{vid}）に入れ替え。1/4以降の空き枠へ移す（移す先は割り当て表で決める） | — | 制作部 |")
         print(n, vid, jst(j["utc"]), "old", o, flush=True)
