@@ -25,6 +25,9 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
      縮小して一致しているか確かめる（gate_scheduled_thumb。2026-12-22 事業部長）。API の値（16:9 のサムネ）では合格にしない。
      取れない（非公開の動画）ときは「未確認」で、予約完了にしない（YouTube Studio の表示で確かめる）。予約は自動で外さない。
 
+  ⑬BGM・⑭効果音・⑮考える時間10秒以上（2026-12-22 CEO。長尺・ショートの両方。アップロードのときだけ）：
+     video.mp4 の音と記録を scripts/audio_check.py で数値で確かめる。基準はそのファイルの先頭。確かめられないものは不合格。
+
 使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
        python3 scripts/preflight.py --scheduled-shorts [--since 2026-12-23]   # 予約中のショートを全部⑪で確かめる
        python3 scripts/preflight.py --thumb-check <動画ID> <フォルダ>        # 1本だけ（API を使わない）
@@ -33,6 +36,7 @@ import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).r
 from koyomi_paths import WORK_ROOT, work_dir   # 作業ファイルの置き場所（2026-12-20）
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -181,6 +185,7 @@ def check(folder, action="upload", thumb=None, short=False):
             thumb = folder / "thumbnail.jpg"
         P += thumb_problems(thumb, folder)
     if action == "upload":
+        P += audio_problems(folder)
         P += picture_problems(folder)
         if not short:
             P += endscreen_problems(folder)
@@ -189,6 +194,18 @@ def check(folder, action="upload", thumb=None, short=False):
             P += cross_problems(folder)
             P += cta_problems(folder)
     return P
+
+
+def audio_problems(folder):
+    """⑬⑭⑮（scripts/audio_check.py）。ep_audio の読み込みが呼び出し元の回の設定に影響しないよう、別のプロセスで調べる。"""
+    r = subprocess.run([sys.executable, str(Path(__file__).parent / "audio_check.py"), "--json", str(folder)],
+                       capture_output=True, text=True)
+    try:
+        res = json.loads(r.stdout.strip().splitlines()[-1])[0]
+    except (ValueError, IndexError):
+        return [f"⑬⑭⑮音の確認ができない（scripts/audio_check.py）：{r.stderr.strip()[-300:]}"]
+    label = {"bgm": "⑬BGMなし", "sfx": "⑭効果音なし", "think": "⑮考える時間"}
+    return [f"{label[k]}：{note}" for k, (ok, note) in res.items() if not ok]
 
 
 def cta_problems(folder):

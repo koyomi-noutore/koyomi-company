@@ -104,6 +104,7 @@ def build(folder):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "20",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.2f}", "-movflags", "+faststart",
+                    "-metadata", "comment=koyomi_think=" + ",".join([str(THINK)] * len(P["questions"])),     # preflight ⑮
                     str(folder / "video.mp4")], check=True)
     # 確認用：0:00・各問の答え・最後
     shots = [seq[0][0]] + [im for im, dt in seq if dt > 1.5][1:4] + [outro[0][0], outro[len(outro) // 2][0]]

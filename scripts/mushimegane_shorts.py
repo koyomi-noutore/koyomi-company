@@ -315,7 +315,7 @@ def build(item, out):
     T.readings_check(item["id"], voices, out)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out / f"{item['id']}.mp4")], check=True)
+                    "-ar", "48000", "-t", f"{total:.2f}", "-metadata", f"comment=koyomi_think={W}", "-movflags", "+faststart", str(out / f"{item['id']}.mp4")], check=True)
     for p in tmp.iterdir():
         p.unlink()
     tmp.rmdir()

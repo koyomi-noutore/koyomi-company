@@ -371,7 +371,7 @@ def build(kind, out):
     import subprocess
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-vf", f"fps={T.FPS},format=yuv420p", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out / f"{kind}.mp4")], check=True)
+                    "-ar", "48000", "-t", f"{total:.2f}", "-metadata", f"comment=koyomi_think={cfg['think']}", "-movflags", "+faststart", str(out / f"{kind}.mp4")], check=True)
     shots = [seq[0][0], seq[2][0], seq[n_ans_end - 1][0], frames[0][0], frames[len(frames) // 2][0]]   # 0:00・問題・答え・最後の2段
     S = Image.new("RGB", (len(shots) * 270, 480))
     for i, im_ in enumerate(shots):

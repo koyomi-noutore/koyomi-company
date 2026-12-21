@@ -508,6 +508,7 @@ def build(kind, out):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(mix_wav),
                     "-map", "0:v", "-map", "1:a", "-vf", f"fps={FPS},format=yuv420p",
                     "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.2f}",
+                    "-metadata", f"comment=koyomi_think={cfg['think']}",     # preflight ⑮（考える時間の記録）
                     "-movflags", "+faststart", str(out / f"{kind}.mp4")], check=True)
     # 一覧画像：0:00・問題（考える時間）・答え・最後の2段（コメント／左下をクリック）
     n_out = len(outro)
