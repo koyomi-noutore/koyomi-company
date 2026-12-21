@@ -361,6 +361,13 @@ def gate_scheduled_thumb(video_id, folder, retry=True):
     """予約のあとの確認（auto_schedule.book と one_short_publish から）。一致しなければ、サムネを1回だけ設定し直して見直し、
     それでも一致しなければ予約を外して（非公開のまま）止める。"""
     import time
+    try:   # 長尺には効かせない（2026-12-21：長尺に使うと thumb0.jpg が無く、予約を外してしまった）
+        _up = json.loads((Path(folder) / "upload.json").read_text(encoding="utf-8"))
+        if _up.get("short") is False:
+            print(f"⑪サムネ：長尺なので0秒目との照合はしない（予約はそのまま）{video_id}")
+            return
+    except (OSError, ValueError):
+        pass
     P = thumb_online_problems(video_id, folder)
     if P and retry:
         from youtube_upload import access_token, set_thumbnail

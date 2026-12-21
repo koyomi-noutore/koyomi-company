@@ -76,7 +76,7 @@ def main():
             print(n, e); continue
         now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
         title = j["title"].split(" #")[0]
-        lines.append(f"| {now} | {vid} | 新規・ショート 1問（{title}・冒頭{j['variant']}・{j['tag']}） | 非公開でアップロードし公開の予約を入れた（サムネは0秒目で確認済み） | 予約なし → {jst(j['utc'])} | 12/21 事業部長指示 ■B：ショートは1/1まで季節のテーマの間違い探し（{j['tag']}） | 2027-01-05（冒頭A/B）※12/26〜は冒頭テスト① | 制作部 |")
+        lines.append(f"| {now} | {vid} | 新規・ショート 1問（{title}・冒頭{j['variant']}・{j['tag']}） | 非公開でアップロードし公開の予約を入れた（サムネは0秒目で確認済み） | 予約なし → {jst(j['utc'])} | {j.get('note') or '12/21 事業部長指示 ■B：ショートは1/1まで季節のテーマの間違い探し（' + j['tag'] + '）'} | 2027-01-05（冒頭A/B）※12/26〜は冒頭テスト① | 制作部 |")
         with open(rel, "a", encoding="utf-8") as f:
             f.write(f"{vid}\t{j['slot']}\t{title}\thttps://youtu.be/{j['long_id']}\t{j['theme']}\n")
         o = old.get(n)
@@ -85,7 +85,7 @@ def main():
             lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 公開の予約を移した（非公開のまま） | {jst(j['utc'])} → {jst(moves[o])} | 12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：{vid}）に入れ替え。割り当て表（departments/production/shorts_1222/schedule_0104_0131.md）の枠へ移した | — | 制作部 |")
         elif o:
             preflight.unbook(o)
-            lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 予約を外した（非公開のまま。削除はしない） | {jst(j['utc'])} → 予約なし | 12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：{vid}）に入れ替え。1/4以降の空き枠へ移す（移す先は割り当て表で決める） | — | 制作部 |")
+            lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 予約を外した（非公開のまま。削除はしない） | {jst(j['utc'])} → 予約なし | {('12/21 事業部長指示：その枠に間違い探しのショート（新：' + vid + '）を予約したため外した。文字のクイズは移さず、非公開のまま残す（削除しない）') if j.get('note') else '12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：' + vid + '）に入れ替え。1/4以降の空き枠へ移す（移す先は割り当て表で決める）'} | — | 制作部 |")
         print(n, vid, jst(j["utc"]), "old", o, flush=True)
         with open(LOG, "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
