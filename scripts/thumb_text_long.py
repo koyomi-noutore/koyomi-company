@@ -51,7 +51,7 @@ def band(d, kind, rest):
 
 def bottom(d, s):
     d.rectangle((0, H - BOT, W, H), fill=K)
-    size = fit(d, s, 96, 1180)
+    size = fit(d, s, 96, 640)   # 中央ぞろえで右端が x≤960（右下の角にかけない）
     text(d, (W / 2, H - BOT / 2), s, size, WT)      # 中央ぞろえ（thumb_badge_check の新しい標準の確認に合わせる。右下の時間表示に少しかかるのは許される）
     return [int(v) for v in d.textbbox((W / 2, H - BOT / 2), s, font=F(size), anchor="mm")]
 
