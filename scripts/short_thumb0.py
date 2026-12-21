@@ -228,6 +228,14 @@ def tile0(folder):
 def render_one(folder, season):
     ensure_font()
     k = kind_of(folder)
+    v = folder / "video.mp4"
+    if v.exists() and (folder / "clip.json").exists() and not SAME:   # 1問の切り出し型（2026-12-19〜）：動画の最初の1コマそのもの
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", str(v), "-frames:v", "1", "-q:v", "2", f"{t}/0.jpg"], check=True)
+            im = Image.open(f"{t}/0.jpg").convert("RGB")
+        ref = folder / "thumb0.jpg"
+        return im, diff(im, Image.open(ref)) if ref.exists() else 0.0
     if k == "mushi":   # 絵の元画像（作業場所）が無いと画像APIで描き直してしまう（費用・別の絵）。描き直さない
         raise SystemExit("虫めがねは元の絵が無いので描き直せない")
     im, ref = {"ep": render_ep, "text": render_text}[k](folder, season)
@@ -287,7 +295,8 @@ def main():
         global SAME
         SAME = "--same" in a
         im, d = render_one(folder, season)
-        if "--save" in a:
+        keep = not SAME and (folder / "clip.json").exists() and (folder / "thumb0.jpg").exists() and d is not None and d < 1   # 1コマ目と同じものは作り直さない
+        if "--save" in a and not keep:
             im.convert("RGB").save(folder / ("thumb_same.jpg" if SAME else "thumb0.jpg"), quality=90)
         print("DIFF", d)
         return

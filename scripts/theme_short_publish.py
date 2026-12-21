@@ -71,12 +71,12 @@ def main():
         except SystemExit as e:
             print(n, e); continue
         try:
-            preflight.gate_scheduled_thumb(vid, folder)
+            thumb_st = preflight.gate_scheduled_thumb(vid, folder)
         except SystemExit as e:
             print(n, e); continue
         now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
         title = j["title"].split(" #")[0]
-        lines.append(f"| {now} | {vid} | 新規・ショート 1問（{title}・冒頭{j['variant']}・{j['tag']}） | 非公開でアップロードし公開の予約を入れた（サムネは0秒目で確認済み） | 予約なし → {jst(j['utc'])} | {j.get('note') or '12/21 事業部長指示 ■B：ショートは1/1まで季節のテーマの間違い探し（' + j['tag'] + '）'} | 2027-01-05（冒頭A/B）※12/26〜は冒頭テスト① | 制作部 |")
+        lines.append(f"| {now} | {vid} | 新規・ショート 1問（{title}・冒頭{j['variant']}・{j['tag']}） | 非公開でアップロードし公開の予約を入れた（サムネの表示の確認：{thumb_st}） | 予約なし → {jst(j['utc'])} | {j.get('note') or '12/21 事業部長指示 ■B：ショートは1/1まで季節のテーマの間違い探し（' + j['tag'] + '）'} | 2027-01-05（冒頭A/B）※12/26〜は冒頭テスト① | 制作部 |")
         with open(rel, "a", encoding="utf-8") as f:
             f.write(f"{vid}\t{j['slot']}\t{title}\thttps://youtu.be/{j['long_id']}\t{j['theme']}\n")
         o = old.get(n)

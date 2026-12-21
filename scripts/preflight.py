@@ -21,12 +21,13 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
      （text_long.py・mushi_long.py の build が書く）。⑩もアップロードのときだけ（在庫のサムネ・タイトル・予約では止めない）
 ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
 
-  ⑪ ショートは予約のあと、YouTube 上のサムネ（snippet.thumbnails の中央の縦長）が thumb0.jpg（どれが違う系は thumb_same.jpg）と
-     縮小して一致しているか確かめる（gate_scheduled_thumb。auto_schedule.book と one_short_publish から。2026-12-20 事業部長）。
-     一致しなければ、サムネを1回設定し直して見直し、なお一致しなければ予約を外して止める（非公開のまま）。
+  ⑪ ショートは予約のあと、実際に配信されている縦のサムネ（i.ytimg.com の oar2.jpg）が thumb0.jpg（どれが違う系は thumb_same.jpg）と
+     縮小して一致しているか確かめる（gate_scheduled_thumb。2026-12-22 事業部長）。API の値（16:9 のサムネ）では合格にしない。
+     取れない（非公開の動画）ときは「未確認」で、予約完了にしない（YouTube Studio の表示で確かめる）。予約は自動で外さない。
 
 使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
-       python3 scripts/preflight.py --scheduled-shorts [--since 2026-12-23] [--unbook]   # 予約中のショートを全部⑪で確かめる
+       python3 scripts/preflight.py --scheduled-shorts [--since 2026-12-23]   # 予約中のショートを全部⑪で確かめる
+       python3 scripts/preflight.py --thumb-check <動画ID> <フォルダ>        # 1本だけ（API を使わない）
 """
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from koyomi_paths import WORK_ROOT, work_dir   # 作業ファイルの置き場所（2026-12-20）
@@ -316,27 +317,28 @@ def _imgdiff(a, b):
     return round(sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3, 2)
 
 
+# 2026-12-22 改：API の値（snippet.thumbnails＝16:9 のサムネ）は、ショートの縦の表示とは別の画像。
+# thumbnails.set は 16:9（default〜maxresdefault）だけを変え、縦（i.ytimg.com/vi/<id>/oar2.jpg）は YouTube が選んだコマのまま
+# （11/30 に設定し直して公開した TNVZHvnkyZQ などで確認）。合否は縦の画像だけで決め、取れなければ「未確認」。
+VERTICAL_URL = "https://i.ytimg.com/vi/{}/oar2.jpg"   # 非公開の動画では 404（取れない）
+
+
 def youtube_thumb_diff(video_id, folder):
-    """(差, 説明)。YouTube の snippet.thumbnails でいちばん大きい画像を取り、設定するはずの画像と比べる。比べられなければ差は None。"""
+    """(差, 説明)。実際に配信されている縦のサムネを取り、設定するはずの画像と比べる。取れなければ差は None（未確認）。"""
     import io
+    import urllib.error
     import urllib.request
     from PIL import Image
     folder = Path(folder)
     exp = expected_short_thumb(folder)
     if not exp.exists():
         return None, f"{exp.name} が無い（short_thumb0.py render／setsame で作る）"
-    from youtube_upload import access_token
-    req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={video_id}",
-                                 headers={"Authorization": "Bearer " + access_token()})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        items = json.load(r)["items"]
-    if not items:
-        return None, f"YouTube に動画 {video_id} が無い"
-    th = items[0]["snippet"].get("thumbnails", {})
-    if not th:
-        return None, "YouTube にサムネが無い"
-    best = max(th.values(), key=lambda x: x.get("width", 0))
-    yt = _small(Image.open(io.BytesIO(urllib.request.urlopen(best["url"], timeout=60).read())), centre=True)
+    try:
+        with urllib.request.urlopen(VERTICAL_URL.format(video_id), timeout=60) as r:
+            data = r.read()
+    except (urllib.error.URLError, TimeoutError) as e:
+        return None, f"配信されている縦のサムネが取れない（{getattr(e, 'code', e)}。非公開の動画は公開 URL が無い）。YouTube Studio の表示で確かめる"
+    yt = _small(Image.open(io.BytesIO(data)))
     d = _imgdiff(yt, _small(Image.open(exp)))
     note = f"{exp.name} との差 {d}"
     t0 = folder / "thumb0.jpg"
@@ -348,44 +350,37 @@ def youtube_thumb_diff(video_id, folder):
     return d, note
 
 
-def thumb_online_problems(video_id, folder):
+def thumb_online_status(video_id, folder):
+    """("合格"|"不合格"|"未確認", 説明)"""
     d, note = youtube_thumb_diff(video_id, folder)
     if d is None:
-        return [f"⑪YouTube のサムネを確かめられない：{note}"]
+        return "未確認", note
     if d > YT_THUMB_LIMIT:
-        return [f"⑪YouTube 上のサムネが0秒目（または thumb_same）と一致しない：{note}（上限 {YT_THUMB_LIMIT}）"]
-    return []
+        return "不合格", f"配信されている縦のサムネが0秒目（または thumb_same）と一致しない：{note}（上限 {YT_THUMB_LIMIT}）"
+    return "合格", note
 
 
 def gate_scheduled_thumb(video_id, folder, retry=True):
-    """予約のあとの確認（auto_schedule.book と one_short_publish から）。一致しなければ、サムネを1回だけ設定し直して見直し、
-    それでも一致しなければ予約を外して（非公開のまま）止める。"""
-    import time
-    try:   # 長尺には効かせない（2026-12-21：長尺に使うと thumb0.jpg が無く、予約を外してしまった）
-        _up = json.loads((Path(folder) / "upload.json").read_text(encoding="utf-8"))
-        if _up.get("short") is False:
-            print(f"⑪サムネ：長尺なので0秒目との照合はしない（予約はそのまま）{video_id}")
-            return
+    """予約のあとの確認（auto_schedule.book と one_short_publish などから）。結果を upload.json の thumb_check に書く。
+    合格でなければ「予約完了ではない」と表示する。予約は外さない（非公開のままでは表示を確かめる方法が無く、全部外れてしまうため。
+    公開の予定は変えない）。長尺は見ない。"""
+    f = Path(folder) / "upload.json"
+    try:
+        up = json.loads(f.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        pass
-    P = thumb_online_problems(video_id, folder)
-    if P and retry:
-        from youtube_upload import access_token, set_thumbnail
-        try:
-            set_thumbnail(video_id, expected_short_thumb(folder), access_token(), short=True, folder=folder)
-        except BaseException as e:   # noqa: BLE001
-            P.append(f"⑪サムネの設定し直しに失敗：{str(e)[:150]}")
-        for _ in range(3):
-            time.sleep(10)
-            P2 = thumb_online_problems(video_id, folder)
-            if not P2:
-                print(f"⑪サムネ：設定し直して一致 {video_id}")
-                return
-        P += P2
-    if P:
-        unbook(video_id)
-        raise SystemExit(f"予約を外して止めました（非公開のまま・{video_id}。scripts/preflight.py ⑪）：\n  " + "\n  ".join(P))
-    print(f"⑪サムネ：YouTube 上のサムネは0秒目と一致 {video_id}")
+        up = None
+    if up is not None and up.get("short") is False:
+        print(f"⑪サムネ：長尺なので0秒目との照合はしない {video_id}")
+        return "対象外"
+    st, note = thumb_online_status(video_id, folder)
+    if up is not None and up.get("video_id") == video_id:
+        up["thumb_check"] = st
+        f.write_text(json.dumps(up, ensure_ascii=False, indent=1), encoding="utf-8")
+    if st == "合格":
+        print(f"⑪サムネ：合格 {video_id} {note}")
+    else:
+        print(f"⑪サムネ：{st} {video_id}（予約は入っているが、予約完了ではない。Studio の表示を確かめる）{note}")
+    return st
 
 
 def unbook(video_id):
@@ -398,9 +393,8 @@ def unbook(video_id):
     SS.call("https://www.googleapis.com/youtube/v3/videos?part=status", access_token(), body, "PUT")
 
 
-def scan_scheduled_shorts(since=None, do_unbook=False):
-    """予約中のショート（長尺でないもの）を全部、⑪で確かめる。since は日付（JST）。(合格数, 不合格の一覧, 照合画像なしの一覧) を返す。"""
-    import datetime as dt
+def scan_scheduled_shorts(since=None):
+    """予約中のショート（長尺でないもの）を全部、⑪で確かめる。since は日付（JST）。(合格数, 不合格の一覧, 未確認の一覧) を返す。"""
     import schedule_sync as SS
     folders = {}
     for f in (Path(__file__).resolve().parent.parent).glob("outputs/**/upload.json"):
@@ -409,26 +403,21 @@ def scan_scheduled_shorts(since=None, do_unbook=False):
         except Exception:
             pass
     vs = SS.youtube_videos()
-    ok, bad, skipped = 0, [], []
+    ok, bad, unknown = 0, [], []
     for vid, v in sorted(vs.items(), key=lambda kv: str(kv[1]["status"].get("publishAt"))):
         st, t = SS.state(v)
         if st != "予約" or SS.kind(v) == "長尺" or (since and t.date() < since):
             continue
         f = folders.get(vid)
         if f is None:
-            bad.append((vid, t, "動画のフォルダが見つからない"))
+            unknown.append((vid, t, "動画のフォルダが見つからない"))
             continue
-        if not expected_short_thumb(f).exists() and not (f / "video.mp4").exists():   # 虫めがね：元の絵が無く描き直せない。目で確かめる
-            skipped.append((vid, t, "照合する画像が無い（虫めがね。元の絵が無く描き直せない）"))
-            continue
-        P = thumb_online_problems(vid, f)
-        if P:
-            bad.append((vid, t, P[0]))
-            if do_unbook:
-                unbook(vid)
-        else:
+        r, note = thumb_online_status(vid, f)
+        if r == "合格":
             ok += 1
-    return ok, bad, skipped
+        else:
+            (bad if r == "不合格" else unknown).append((vid, t, note))
+    return ok, bad, unknown
 
 
 def gate(folder, action="upload", thumb=None, short=False):
@@ -447,16 +436,20 @@ def gate_thumb_only(thumb):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--thumb-check" in a:   # 1本だけ：--thumb-check <動画ID> <フォルダ>（API を使わない）
+        vid, fol = a[a.index("--thumb-check") + 1], a[a.index("--thumb-check") + 2]
+        st, note = thumb_online_status(vid, fol)
+        print(f"⑪{st} {vid} {note}")
+        sys.exit(0 if st == "合格" else 1)
     if "--scheduled-shorts" in a:
         import datetime as _dt
         since = _dt.date.fromisoformat(a[a.index("--since") + 1]) if "--since" in a else None
-        okn, bad, skipped = scan_scheduled_shorts(since, "--unbook" in a)
-        print(f"⑪予約中のショート：一致 {okn} 本／不一致 {len(bad)} 本／照合画像なし {len(skipped)} 本")
-        for vid, t, why in bad:
-            print(f"  不一致 {vid} {t:%m/%d %H:%M} {why}")
-        for vid, t, why in skipped:
-            print(f"  照合なし {vid} {t:%m/%d %H:%M} {why}")
-        sys.exit(1 if bad else 0)
+        okn, bad, unknown = scan_scheduled_shorts(since)
+        print(f"⑪予約中のショート：合格 {okn} 本／不合格 {len(bad)} 本／未確認 {len(unknown)} 本")
+        for label, rows in (("不合格", bad), ("未確認", unknown)):
+            for vid, t, why in rows:
+                print(f"  {label} {vid} {t:%m/%d %H:%M} {why}")
+        sys.exit(1 if bad or unknown else 0)
     short = "--short" in a
     th = a[a.index("--thumb") + 1] if "--thumb" in a else None
     pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--thumb")]
