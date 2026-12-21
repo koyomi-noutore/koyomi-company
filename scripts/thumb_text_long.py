@@ -6,6 +6,7 @@
     yomi  : {"word":"山葵","n":3}                  （読みの字数 n を ○ で）
     cross : {"across":"□ぶとん","down":"ひ□"}
     mushi : {"pic":"<png>","feature":[0.5,0.25],"side":0.45,"n":4}
+    pref  : {"old":"讃岐","n":3}                   （答えの字数 n を ○ で。県を含む）
     chigau: {"main":"待","odd":"持","cols":4,"rows":2,"seed":3}
 """
 import json, random, sys
@@ -68,6 +69,13 @@ def mid_yomi(d, sp):
     circles(d, sp["n"], 510)
 
 
+def mid_pref(d, sp):
+    """旧国名→今の県：大きな旧国名＋「今の何県？」＋答えの字数（県を含む）を ○ で。上の帯が「むかしの国名」。"""
+    text(d, (W / 2, 305), sp["old"], fit(d, sp["old"], 200, 1000), K)
+    text(d, (W / 2, 455), "今の何県？", 76, K)
+    circles(d, sp["n"], 540, 62)
+
+
 def mid_cross(d, sp):
     ac, dn = list(sp["across"]), list(sp["down"])
     ia, idn = ac.index("□"), dn.index("□")
@@ -117,11 +125,11 @@ def mid_chigau(d, sp):
 def make(spec, out):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    {"yomi": mid_yomi, "cross": mid_cross, "mushi": mid_mushi, "chigau": mid_chigau}[spec["kind"]](d, spec)
+    {"pref": mid_pref, "yomi": mid_yomi, "cross": mid_cross, "mushi": mid_mushi, "chigau": mid_chigau}[spec["kind"]](d, spec)
     tb = band(d, *spec["band"])
     bb = bottom(d, spec["bottom"])
     im.save(out, quality=92)
-    pk = {"yomi": "yomi_long", "cross": "cross_long", "mushi": "mushi_long", "chigau": "chigau_long"}[spec["kind"]]
+    pk = {"yomi": "yomi_long", "cross": "cross_long", "mushi": "mushi_long", "chigau": "chigau_long", "pref": "pref_long"}[spec["kind"]]
     rec = {"size": [W, H], "std": "2026-12-21", "kind": "quiz", "band": "yellow", "hook": list(spec["band"]), "bottom_text": spec["bottom"],
            "bottom_max": max(8, len(spec["bottom"])), "bottom_box": bb, "top_glyph_boxes": tb, "top_boxes": tb, "boxes": tb + [bb],
            "puzzle_kind": pk, "answer_hidden": True, "all_same": spec["kind"] == "chigau", "type": "text_long"}
