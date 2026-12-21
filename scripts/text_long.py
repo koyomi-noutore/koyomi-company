@@ -1282,8 +1282,52 @@ def check_sil(folder, P):
     return not bad
 
 
+def long_terms(P):
+    """長尺の問題の「題材の語」の集まり（長尺どうしの重なりを見る。2026-12-21 事業部長：check はショートとの重なりしか見ていなかった）。"""
+    out = set()
+    for Q in P.get("questions", []):
+        if P["kind"] == "pref_long":
+            out |= set(re.findall(r"「(.+?)」", Q.get("clue", "")))
+            out.add(("答", Q["a"]))
+        elif P["kind"] == "yomi_long":
+            out.add(Q["kanji"])
+        elif P["kind"] == "kanji_long":
+            out.add(Q.get("word"))
+        elif P["kind"] == "cross_long":
+            out.add(Q.get("answer"))
+    return {x for x in out if x}
+
+
+def check_long_overlap(folder, P):
+    """ほかの長尺・超長尺（outputs/*/problem.json。日付に関係なく全部。公開日は日付では決まらない）と題材が重なっていないか。
+    pref_long は旧国名など「」の語、yomi_long は漢字、kanji_long は言葉、cross_long は答えの字を見る。3語以上、または問題の1割以上が重なれば止める。"""
+    if P["kind"] not in ("pref_long", "yomi_long", "kanji_long", "cross_long"):
+        return []
+    mine = long_terms(P)
+    mine_t = {x for x in mine if not isinstance(x, tuple)} if P["kind"] == "pref_long" else mine
+    bad = []
+    for p in sorted(Path(folder).resolve().parent.glob("*/problem.json")):
+        if p.parent.name == Path(folder).resolve().name:
+            continue
+        try:
+            J = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if J.get("kind") != P["kind"]:
+            continue
+        both = mine_t & {x for x in long_terms(J) if not isinstance(x, tuple)}
+        if len(both) >= 3 or (both and len(both) * 10 >= len(P["questions"])):
+            bad.append(f"長尺 {p.parent.name} と題材が重なる（{len(both)}語：{'・'.join(sorted(both))[:60]}）")
+    return bad
+
+
 def check(folder):
     P = load(folder)
+    _ov = check_long_overlap(folder, P)
+    if _ov:
+        print("\n".join(_ov))
+        print("→ 長尺どうしの重なり。題材か問題を替える")
+        return False
     if P["kind"] == "sil_long":
         return check_sil(folder, P)
     if P["kind"] == "kanji_long":
