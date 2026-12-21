@@ -385,7 +385,7 @@ def unbook(video_id):
     """予約（publishAt）を外す。非公開のまま。"""
     import schedule_sync as SS
     from youtube_upload import access_token
-    v = SS.youtube_videos([video_id])[video_id]["status"]
+    v = SS.call(f"https://www.googleapis.com/youtube/v3/videos?part=status&id={video_id}", access_token())["items"][0]["status"]   # videos.list で直接読む（search の割り当てを使わない。2026-12-21）
     body = {"id": video_id, "status": {k: v[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in v}}
     body["status"]["privacyStatus"] = "private"
     SS.call("https://www.googleapis.com/youtube/v3/videos?part=status", access_token(), body, "PUT")
