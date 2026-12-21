@@ -143,7 +143,8 @@ def kind(v):
         return "長尺"
     if "ちがう" in t and "どれ" in t:
         return "ちがうのどーれだ"
-    if "1問" in t or "見つけられる" in t or t.startswith("シニアの間違い探し"):
+    if ("1問" in t or "見つけられる" in t or t.startswith("シニアの間違い探し")
+            or (re.search(r"間違い探し|違い探し|の違い|違いは|違いを|どこが違う", t) and "漢字" not in t)):   # 2026-12-21 季節のショートの題名（「1問」が無い）を文字の脳トレと誤らない
         return "間違い探しショート"
     return "文字の脳トレ"
 
