@@ -575,7 +575,7 @@
   },
   {
    "q": 5,
-   "scene": "渓流",
+   "scene": "窓辺の席",
    "level": "初級",
    "hint_diff": null,
    "image_size": [
@@ -589,119 +589,122 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 158,
-   "outside_box_max_distance_px": 9.0,
+   "outside_box_pixels_diff_gt15": 1067,
+   "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "形",
-     "label": "もみじの葉の形",
-     "line": "もみじの葉の形が、変わりました。",
+     "type": "模様",
+     "label": "カーテンがしま模様",
+     "line": "上の、カーテンが、しま模様に、なりました。",
      "box_px": [
-      681,
-      226,
-      940,
-      459
+      885,
+      80,
+      1177,
+      1136
      ],
      "box_screen": [
-      352,
-      117,
-      486,
-      237
+      458,
+      41,
+      609,
+      588
      ],
      "circle_a_screen": [
-      352,
-      117,
-      486,
-      237
+      458,
+      41,
+      609,
+      588
      ],
      "circle_b_screen": [
-      352,
-      117,
-      486,
-      237
+      458,
+      41,
+      609,
+      588
      ],
-     "object_w_px": 150,
-     "object_screen_width_pct": 4.04,
+     "object_w_px": 240,
+     "object_picture_width_pct": 12.93,
+     "object_screen_width_pct": 6.47,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "4",
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "左のきのこが大きい",
-     "line": "左の小さなきのこが、大きくなりました。",
+     "type": "形",
+     "label": "クッションが丸い",
+     "line": "右の、クッションが、丸く、なりました。",
      "box_px": [
-      555,
-      803,
-      763,
-      1013
+      1380,
+      1134,
+      1790,
+      1723
      ],
      "box_screen": [
-      287,
-      415,
-      395,
-      524
+      714,
+      587,
+      926,
+      891
      ],
      "circle_a_screen": [
-      287,
-      415,
-      395,
-      524
+      714,
+      587,
+      926,
+      891
      ],
      "circle_b_screen": [
-      287,
-      415,
-      395,
-      524
+      714,
+      587,
+      926,
+      891
      ],
-     "object_w_px": 125,
-     "object_screen_width_pct": 3.37,
-     "in_level_range": true,
+     "object_w_px": 240,
+     "object_picture_width_pct": 12.93,
+     "object_screen_width_pct": 6.47,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "2",
+     "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "増える",
-     "label": "右にきのこが増える",
-     "line": "右のこけに、きのこが増えました。",
+     "type": "向き",
+     "label": "砂時計が横向き",
+     "line": "左の、砂時計が、横向きに、なりました。",
      "box_px": [
-      1565,
-      690,
-      1705,
-      860
+      426,
+      1189,
+      745,
+      1592
      ],
      "box_screen": [
-      809,
-      357,
-      882,
-      445
+      220,
+      615,
+      385,
+      823
      ],
      "circle_a_screen": [
-      809,
-      357,
-      882,
-      445
+      220,
+      615,
+      385,
+      823
      ],
      "circle_b_screen": [
-      809,
-      357,
-      882,
-      445
+      220,
+      615,
+      385,
+      823
      ],
-     "object_w_px": 115,
-     "object_screen_width_pct": 3.1,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "p",
+     "edit_version": "1",
      "made_by": "gemini",
-     "note": "プログラムで同じ絵の左の小さなきのこを写した"
+     "note": ""
     }
    ]
   },
@@ -1517,7 +1520,7 @@
   },
   {
    "q": 12,
-   "scene": "縁側のおもち",
+   "scene": "ケーキの棚",
    "level": "初級",
    "hint_diff": null,
    "image_size": [
@@ -1531,120 +1534,120 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 122,
-   "outside_box_max_distance_px": 8.0,
+   "outside_box_pixels_diff_gt15": 742,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "なくなる",
-     "label": "かごがない",
-     "line": "左上のかごが、なくなりました。",
+     "type": "模様",
+     "label": "小箱が水玉",
+     "line": "下の、小箱が、水玉模様に、なりました。",
      "box_px": [
-      310,
-      225,
-      565,
-      690
+      1278,
+      1539,
+      1762,
+      1948
      ],
      "box_screen": [
-      160,
-      116,
-      292,
-      357
+      661,
+      796,
+      911,
+      1008
      ],
      "circle_a_screen": [
-      160,
-      116,
-      292,
-      357
+      661,
+      796,
+      911,
+      1008
      ],
      "circle_b_screen": [
-      160,
-      116,
-      292,
-      357
+      661,
+      796,
+      911,
+      1008
      ],
-     "object_w_px": 190,
-     "object_picture_width_pct": 10.24,
-     "object_screen_width_pct": 5.12,
-     "in_level_range": true,
+     "object_w_px": 250,
+     "object_picture_width_pct": 13.47,
+     "object_screen_width_pct": 6.73,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "swap",
+     "made_by": "gemini",
+     "note": ""
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "ガラスのふたが四角い",
+     "line": "上の、ガラスのふたが、四角く、なりました。",
+     "box_px": [
+      916,
+      484,
+      1399,
+      908
+     ],
+     "box_screen": [
+      474,
+      250,
+      724,
+      470
+     ],
+     "circle_a_screen": [
+      474,
+      250,
+      724,
+      470
+     ],
+     "circle_b_screen": [
+      474,
+      250,
+      724,
+      470
+     ],
+     "object_w_px": 230,
+     "object_picture_width_pct": 12.39,
+     "object_screen_width_pct": 6.2,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     },
     {
-     "id": 2,
-     "type": "色",
-     "label": "下駄が青",
-     "line": "右の下駄が、青くなりました。",
-     "box_px": [
-      225,
-      1650,
-      440,
-      1775
-     ],
-     "box_screen": [
-      116,
-      853,
-      228,
-      918
-     ],
-     "circle_a_screen": [
-      116,
-      853,
-      228,
-      918
-     ],
-     "circle_b_screen": [
-      116,
-      853,
-      228,
-      918
-     ],
-     "object_w_px": 191,
-     "object_picture_width_pct": 10.29,
-     "object_screen_width_pct": 5.15,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "swap",
-     "made_by": "gemini",
-     "note": ""
-    },
-    {
      "id": 3,
-     "type": "形",
-     "label": "植木鉢が背高い",
-     "line": "植木鉢が、背高くなりました。",
+     "type": "なくなる",
+     "label": "プリンがない",
+     "line": "真ん中の、プリンが、なくなりました。",
      "box_px": [
-      1600,
-      755,
-      1780,
-      940
+      1090,
+      1194,
+      1267,
+      1448
      ],
      "box_screen": [
-      828,
-      391,
-      921,
-      486
+      564,
+      618,
+      655,
+      749
      ],
      "circle_a_screen": [
-      828,
-      391,
-      921,
-      486
+      564,
+      618,
+      655,
+      749
      ],
      "circle_b_screen": [
-      828,
-      391,
-      921,
-      486
+      564,
+      618,
+      655,
+      749
      ],
-     "object_w_px": 165,
-     "object_picture_width_pct": 8.89,
-     "object_screen_width_pct": 4.45,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "swap",
+     "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     }
@@ -1652,7 +1655,7 @@
   },
   {
    "q": 13,
-   "scene": "畑",
+   "scene": "サボテンのスケッチ",
    "level": "初級",
    "hint_diff": null,
    "image_size": [
@@ -1666,117 +1669,120 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 328,
+   "outside_box_pixels_diff_gt15": 838,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
      "id": 1,
-     "type": "形",
-     "label": "くいの頭がとがる",
-     "line": "くいの頭が、とがっています。",
+     "type": "数",
+     "label": "鉢の茎が2本",
+     "line": "鉢の、茎が、2本に、なりました。",
      "box_px": [
-      1499,
-      228,
-      1684,
-      384
+      1530,
+      920,
+      1740,
+      1090
      ],
      "box_screen": [
-      775,
-      118,
-      871,
-      199
+      791,
+      476,
+      900,
+      564
      ],
      "circle_a_screen": [
-      775,
-      118,
-      871,
-      199
+      791,
+      476,
+      900,
+      564
      ],
      "circle_b_screen": [
-      775,
-      118,
-      871,
-      199
+      791,
+      476,
+      900,
+      564
      ],
-     "object_w_px": 125,
-     "object_screen_width_pct": 3.37,
-     "in_level_range": true,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
+     "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "m",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "大きさ",
-     "label": "くわの刃が小さい",
-     "line": "くわの刃が、小さくなりました。",
+     "type": "なくなる",
+     "label": "ピンクの花のサボテンがない",
+     "line": "手前の、サボテンが、なくなりました。",
      "box_px": [
-      1369,
-      1360,
-      1752,
-      1717
+      6,
+      1391,
+      363,
+      1831
      ],
      "box_screen": [
-      708,
-      703,
-      906,
-      888
+      3,
+      719,
+      188,
+      947
      ],
      "circle_a_screen": [
-      708,
-      703,
-      906,
-      888
+      3,
+      719,
+      188,
+      947
      ],
      "circle_b_screen": [
-      708,
-      703,
-      906,
-      888
+      3,
+      719,
+      188,
+      947
      ],
-     "object_w_px": 150,
-     "object_screen_width_pct": 4.04,
+     "object_w_px": 300,
+     "object_picture_width_pct": 16.16,
+     "object_screen_width_pct": 8.08,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "m",
+     "in_safe_y": false,
+     "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
-     "type": "増える",
-     "label": "キャベツが増える",
-     "line": "キャベツが、ひとつ増えました。",
+     "type": "形",
+     "label": "ランタンが丸い",
+     "line": "上の、ランタンが、丸くなりました。",
      "box_px": [
-      639,
-      698,
-      930,
-      957
+      767,
+      6,
+      1021,
+      440
      ],
      "box_screen": [
-      331,
-      361,
-      481,
-      495
+      397,
+      3,
+      528,
+      228
      ],
      "circle_a_screen": [
-      331,
-      361,
-      481,
-      495
+      397,
+      3,
+      528,
+      228
      ],
      "circle_b_screen": [
-      331,
-      361,
-      481,
-      495
+      397,
+      3,
+      528,
+      228
      ],
-     "object_w_px": 140,
-     "object_screen_width_pct": 3.77,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "k",
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     }
@@ -1919,7 +1925,7 @@
   },
   {
    "q": 15,
-   "scene": "紅葉狩りの川辺",
+   "scene": "入口の雪はらい",
    "level": "中級",
    "hint_diff": null,
    "image_size": [
@@ -1933,117 +1939,120 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 1713,
-   "outside_box_max_distance_px": 12.0,
+   "outside_box_pixels_diff_gt15": 424,
+   "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "増える",
-     "label": "たまごが増える",
-     "line": "たまごが、ひとつ増えました。",
+     "type": "色",
+     "label": "ブラシが黄色",
+     "line": "左の、ブラシが、黄色く、なりました。",
      "box_px": [
-      843,
-      904,
-      1048,
-      1101
+      240,
+      660,
+      420,
+      880
      ],
      "box_screen": [
-      436,
-      468,
-      542,
-      569
+      124,
+      341,
+      217,
+      455
      ],
      "circle_a_screen": [
-      436,
-      468,
-      542,
-      569
+      124,
+      341,
+      217,
+      455
      ],
      "circle_b_screen": [
-      436,
-      468,
-      542,
-      569
+      124,
+      341,
+      217,
+      455
      ],
-     "object_w_px": 115,
-     "object_screen_width_pct": 3.1,
-     "in_level_range": false,
+     "object_w_px": 150,
+     "object_picture_width_pct": 8.08,
+     "object_screen_width_pct": 4.04,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 2,
-     "type": "形",
-     "label": "小鳥のしっぽが短い",
-     "line": "小鳥のしっぽが、短くなりました。",
+     "type": "模様",
+     "label": "なべが水玉",
+     "line": "右の、なべが、水玉模様に、なりました。",
      "box_px": [
-      1560,
-      186,
-      1729,
-      311
+      1628,
+      830,
+      1788,
+      945
      ],
      "box_screen": [
-      807,
-      96,
-      894,
-      161
+      842,
+      429,
+      925,
+      489
      ],
      "circle_a_screen": [
-      807,
-      96,
-      894,
-      161
+      842,
+      429,
+      925,
+      489
      ],
      "circle_b_screen": [
-      807,
-      96,
-      894,
-      161
+      842,
+      429,
+      925,
+      489
      ],
-     "object_w_px": 95,
-     "object_screen_width_pct": 2.56,
+     "object_w_px": 170,
+     "object_picture_width_pct": 9.16,
+     "object_screen_width_pct": 4.58,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "j",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
     {
      "id": 3,
      "type": "大きさ",
-     "label": "魔法瓶のふたが高い",
-     "line": "魔法瓶のふたが、高くなりました。",
+     "label": "立て看板が大きい",
+     "line": "下の、立て看板が、大きく、なりました。",
      "box_px": [
-      125,
-      1350,
-      384,
-      1560
+      1240,
+      1169,
+      1845,
+      2053
      ],
      "box_screen": [
-      65,
-      698,
-      199,
-      807
+      641,
+      605,
+      954,
+      1062
      ],
      "circle_a_screen": [
-      65,
-      698,
-      199,
-      807
+      641,
+      605,
+      954,
+      1062
      ],
      "circle_b_screen": [
-      65,
-      698,
-      199,
-      807
+      641,
+      605,
+      954,
+      1062
      ],
-     "object_w_px": 110,
-     "object_screen_width_pct": 2.96,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "m",
+     "object_w_px": 330,
+     "object_picture_width_pct": 17.78,
+     "object_screen_width_pct": 8.89,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "1",
      "made_by": "gemini",
      "note": ""
     }
