@@ -379,12 +379,12 @@ def build(folder, spec):
     season_kana = CE.SEASON_KANA[season]
     lines = {
         "opening": [{"id": "op", "at": 0.0, "text": f"{spec.get('label', season)}の間違い探し、全{n}問。", "face": "smile", "until": 3.9},
-                    {"id": "op2", "at": 3.9, "text": f"10問ごとに、やさしい問題へ戻ります。", "face": "wink", "until": 9.0}],
+                    {"id": "op2", "at": 3.9, "text": f"やさしい問題から始まって、だんだん難しくなります。", "face": "wink", "until": 9.0}],
         "rule": [],
         "unchiku": [{"id": i_, "at": a, "text": tx, "face": f, "until": u} for i_, a, u, f, tx, _ in talk["lines"]],
     }
     vo["op"] = f"{season_kana}の、まちがいさがし、{n}問。"
-    vo["op2"] = "10問ごとに、やさしいもんだいへ、もどります。"
+    vo["op2"] = "やさしいもんだいから、はじまって、だんだん、むずかしくなります。"
     for i_, a, u, f, tx, v in talk["lines"]:
         vo[i_] = v
     # エンディング：称号の発表のあとすぐ終了画面。最後の登録の呼びかけ（スマホのYouTubeで『こよみ先生』と探して、登録してくださいね）
@@ -416,7 +416,7 @@ def build(folder, spec):
     names = CE.ENDING_TITLES_BY[season][0]
     titles = [[f"{top}個", names[0][1]], [f"{mid2}〜{top - 1}個", names[1][1]], [f"{low}〜{mid2 - 1}個", names[2][1]], [f"0〜{low - 1}個", names[3][1]]]
     screens = {k: base[k] for k in ("owl_layout", "rule_overlay") if k in base}
-    screens.update({"opening_title": f"{spec.get('label', season)}の間違い探し　全{n}問", "opening_sub": "10問ごとに やさしい問題から",
+    screens.update({"opening_title": f"{spec.get('label', season)}の間違い探し　全{n}問", "opening_sub": "やさしい問題から、だんだん難しくなります",
                     "unchiku_header": talk["header"], "unchiku_slides": talk["slides"], "ending_titles": titles,
                     "ending_note": CE.ENDING_TITLES_BY[season][1], "ending_next": "ほかの間違い探しも どうぞ",
                     "ending_style": "2026-12-01", "cta_style": CTA.STYLE, "show_total": n})

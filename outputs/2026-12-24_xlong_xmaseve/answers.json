@@ -231,37 +231,47 @@
      "label": "ケーキが大きい",
      "line": "ケーキが、大きくなりました。",
      "box_px": [
+      451,
+      1139,
+      949,
+      1479
+     ],
+     "box_screen": [
+      233,
+      589,
+      491,
+      765
+     ],
+     "circle_a_screen": [
+      237,
+      593,
+      487,
+      761
+     ],
+     "circle_b_screen": [
+      237,
+      593,
+      487,
+      761
+     ],
+     "object_w_px": 497,
+     "object_picture_width_pct": 26.78,
+     "object_screen_width_pct": 13.39,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "program",
+     "note": "2026-12-22 CEO指摘で、左の絵の物をプログラムで長さ1.44倍に拡大（Vertex不使用）",
+     "old_box_px": [
       490,
       1210,
       910,
       1510
      ],
-     "box_screen": [
-      253,
-      626,
-      471,
-      781
-     ],
-     "circle_a_screen": [
-      258,
-      630,
-      467,
-      777
-     ],
-     "circle_b_screen": [
-      258,
-      630,
-      467,
-      777
-     ],
-     "object_w_px": 340,
-     "object_picture_width_pct": 18.32,
-     "object_screen_width_pct": 9.16,
-     "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
-     "made_by": "gemini",
-     "note": ""
+     "size_ratio": [
+      1.441,
+      1.443
+     ]
     },
     {
      "id": 3,
@@ -733,37 +743,47 @@
      "label": "サラダのボウルが大きい",
      "line": "左のサラダのボウルが、大きくなりました。",
      "box_px": [
+      32,
+      659,
+      507,
+      960
+     ],
+     "box_screen": [
+      17,
+      341,
+      262,
+      497
+     ],
+     "circle_a_screen": [
+      21,
+      345,
+      258,
+      493
+     ],
+     "circle_b_screen": [
+      21,
+      345,
+      258,
+      493
+     ],
+     "object_w_px": 472,
+     "object_picture_width_pct": 25.43,
+     "object_screen_width_pct": 12.72,
+     "in_level_range": false,
+     "in_safe_y": true,
+     "edit_version": "1",
+     "made_by": "program",
+     "note": "2026-12-22 CEO指摘で、左の絵の物をプログラムで長さ1.44倍に拡大（Vertex不使用）",
+     "old_box_px": [
       90,
       740,
       430,
       970
      ],
-     "box_screen": [
-      47,
-      383,
-      222,
-      502
-     ],
-     "circle_a_screen": [
-      51,
-      387,
-      218,
-      498
-     ],
-     "circle_b_screen": [
-      51,
-      387,
-      218,
-      498
-     ],
-     "object_w_px": 320,
-     "object_picture_width_pct": 17.24,
-     "object_screen_width_pct": 8.62,
-     "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
-     "made_by": "gemini",
-     "note": ""
+     "size_ratio": [
+      1.439,
+      1.44
+     ]
     },
     {
      "id": 2,
