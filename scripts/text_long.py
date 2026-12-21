@@ -1224,6 +1224,12 @@ def check_yomi(folder, P):
         bad.append(f"問題数 {n} ≠ {P['count']}")
     if any(l not in order for l in lv) or lv != sorted(lv, key=order.index):
         bad.append("難しさの順（初級→中級→上級）になっていない")
+    hard = lv.count("上級")      # 2026-12-22 CEO：漢字の読みは簡単すぎない。難しい問題（上級）を3割以上・考える時間は1問10秒以上
+    if hard * 10 < n * 3:
+        bad.append(f"難しい問題（上級）が {hard}/{n}問。3割以上にする")
+    short = [(i, Q.get("think", P.get("think", 15))) for i, Q in enumerate(Qs, 1) if Q.get("think", P.get("think", 15)) < 10]
+    if short:
+        bad.append(f"考える時間が10秒未満の問題が {len(short)}問：" + "・".join(f"{i}問目{t}秒" for i, t in short[:10]))
     if len({Q["kanji"] for Q in Qs}) != n:
         bad.append("同じ漢字が2問ある")
     if len({Q["yomi"] for Q in Qs}) != n:

@@ -57,7 +57,7 @@
  },
  "thumbnail": {
   "type": "A",
-  "std_q": 1,
+  "std_q": 42,
   "hook": [
    "冬の漢字",
    "、読める？"
