@@ -167,7 +167,13 @@
   "tag": "年忘れ",
   "variant": "B",
   "hold": false,
-  "out": "outputs/2026-12-25_shorts_nenmatsu"
+  "out": "outputs/2026-12-25_shorts_nenmatsu",
+  "voicefix": {
+   "q5_ans2": [
+    "おせちの、おじゅうが、ひとつ、へりました。",
+    "おせちのお重が、ひとつ減りました。"
+   ]
+  }
  },
  {
   "name": "n11_A",
@@ -252,7 +258,13 @@
   "tag": "年忘れ",
   "variant": "A",
   "hold": false,
-  "out": "outputs/2026-12-25_shorts_nenmatsu"
+  "out": "outputs/2026-12-25_shorts_nenmatsu",
+  "voicefix": {
+   "q25_ans2": [
+    "かさなった、かっぷが、へりました。",
+    "重なったカップが、減りました。"
+   ]
+  }
  },
  {
   "name": "n16_B",
@@ -286,7 +298,13 @@
   "tag": "年忘れ",
   "variant": "A",
   "hold": false,
-  "out": "outputs/2026-12-25_shorts_nenmatsu"
+  "out": "outputs/2026-12-25_shorts_nenmatsu",
+  "voicefix": {
+   "q23_ans1": [
+    "つるした、くさが、なくなりました。",
+    "つるした草が、なくなりました。"
+   ]
+  }
  },
  {
   "name": "n18_A",
@@ -338,7 +356,8 @@
   "tag": "大晦日",
   "variant": "B",
   "hold": false,
-  "out": "outputs/2026-12-25_shorts_nenmatsu"
+  "out": "outputs/2026-12-25_shorts_nenmatsu",
+  "think": 14
  },
  {
   "name": "n21_A",

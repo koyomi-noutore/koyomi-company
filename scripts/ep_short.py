@@ -326,7 +326,7 @@ def bold(size):
     return ImageFont.truetype(CTX["bold"], size)
 
 
-def veil(im, lines, alpha, arrow_t=None):
+def veil(im, lines, alpha, arrow_t=None, ys=None):
     """画面全体に半透明の暗い幕をかけ、ど真ん中に大きな文字を出す。lines = [(文字, 大きさ, 色), ...]。"""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, int(VEIL_ALPHA * alpha)))
     ld = ImageDraw.Draw(layer)
@@ -334,11 +334,11 @@ def veil(im, lines, alpha, arrow_t=None):
     hs = [sz for _, sz, _ in lines]
     total = sum(hs) + 40 * (len(lines) - 1)
     y = H / 2 - total / 2
-    for s_, sz, colr in lines:
+    for li, (s_, sz, colr) in enumerate(lines):
         f = bold(sz)
         while ld.textlength(s_, font=f) > TEXT_MAXW:      # 左右36pxと、右のボタン（x900〜）にかからないように
             sz -= 4; f = bold(sz)
-        cy = y + sz / 2
+        cy = ys[li] if ys else y + sz / 2      # ys：行ごとの中心の高さを指定（冒頭A/Bでテーマの行の位置をそろえる。2026-12-21）
         ld.text((W / 2, cy), s_, font=f, fill=colr + (a,), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0, a))
         CTX.setdefault("drawn", []).append(("文字:" + s_, ld.textbbox((W / 2, cy), s_, font=f, anchor="mm", stroke_width=6)))
         y += sz + 40

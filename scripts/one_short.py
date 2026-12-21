@@ -32,6 +32,29 @@ INTRO_B = ("みっつ、みつけられますか。", "3つ、見つけられま
 WHITE, YELLOW = C.WHITE, C.YELLOW
 
 
+def A_LINES(hs):
+    """冒頭A（「違いは3つ」170・「見つけられますか？」104・テーマの行 hs、行間40、画面の中心にそろえる）の各行の中心の高さ。
+    ep_short.veil と同じ計算（幅に収まらない行は小さくなり、そのぶん下の行がずれる）で出す。B のテーマの行を同じ位置に置くのに使う。"""
+    import ep_short as S
+    from PIL import Image, ImageDraw
+    ld = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    texts = ["違いは3つ", "見つけられますか？", ""]
+    sizes = [170, 104, hs]
+    total = sum(sizes) + 40 * 2
+    y = S.H / 2 - total / 2
+    out, red = [], []
+    for tx, sz in zip(texts, sizes):
+        if tx:
+            f = S.bold(sz)
+            while ld.textlength(tx, font=f) > S.TEXT_MAXW:
+                sz -= 4
+                f = S.bold(sz)
+        out.append(y + sz / 2)
+        red.append(sz)
+        y += sz + 40
+    return out, red
+
+
 class One(C.Clip):
     def __init__(self, *a, variant="A", think=None, voicefix=None, **k):
         super().__init__(*a, **k)
@@ -102,9 +125,15 @@ class One(C.Clip):
                 fout = max(0.0, (seg["veil"] - t) / 0.5) if t >= seg["veil"] - 0.5 else 1.0
                 base = self.circles(self.pairs[seg["q"]].copy(), seg["q"], ())
                 lines = [("3つ見つけたら", 130, WHITE), ("天才！", 170, YELLOW)]
-                if self.info.get("hook"):    # 季節のテーマの一言（2026-12-21 事業部長）。A の3行目と同じ橙の小さい行
-                    lines.append((self.info["hook"], min(104, 780 // len(self.info["hook"])), C.ORANGE))
-                return S.veil(base, lines, fout), None
+                ys = None
+                if self.info.get("hook"):    # 季節のテーマの一言（2026-12-21 事業部長）。A と同じ文言・位置・大きさ・表示時間
+                    hk = self.info["hook"]
+                    hs = min(110, 780 // len(hk))
+                    lines.append((hk, hs, C.ORANGE))
+                    ya, red = A_LINES(hs)      # A の3行の中心の高さと、幅に収めたあとの大きさ
+                    b2 = ya[1] + red[1] / 2 - 85   # B の2行目（170）の中心：下端を A の2行目の下端にそろえる（テーマの行との間も A と同じ40px）
+                    ys = [b2 - 85 - 40 - 65, b2, ya[2]]
+                return S.veil(base, lines, fout, ys=ys), None
             fout = max(0.0, (seg["veil"] - t) / 0.5) if t >= seg["veil"] - 0.5 else 1.0
             base = self.circles(self.pairs[seg["q"]].copy(), seg["q"], ())
             return S.veil(base, [("違いは3つ", 170, YELLOW), ("見つけられますか？", 104, WHITE), (self.info.get("hook") or "1問で脳トレ", min(110, 780 // len(self.info.get("hook") or "1問で脳トレ")), C.ORANGE)], fout), None

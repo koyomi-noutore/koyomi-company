@@ -45,6 +45,7 @@ _ALIAS = {"ざる": "かご", "籠": "かご", "バスケット": "かご", "竹
 def _object_of(label):
     """違いの label（例「小さい雪だるまのマフラーが緑」）から物の名前（「マフラー」）を取り出す。
     「クーラーボックスの向き」のように取り出した語が性質（向き・色…）なら、その前の物の名前を使う。表記ゆれは _ALIAS で同じ物にする。"""
+    label = re.sub(r"^(右|左|上|下|奥|手前|真ん中|まんなか)(の|に)", "", str(label))   # 2026-12-21 1/3総集編 S-2：「右にきのこ」を物の名前と読み違えた
     head = str(label).split("が")[0]   # 「は」では区切らない（はさみ・はこ・はち が空になり照らし合わせから漏れた。2026-12-18 監査）
     parts = [x.strip() for x in head.split("の") if x.strip()]
     obj = parts[-1] if parts else ""
@@ -70,6 +71,8 @@ def _objects_of(label):
             objs = {_object_of(head)}
         else:
             objs.add(_object_of(tail))
+    head_ = re.sub(r"^(右|左|上|下|奥|手前|真ん中|まんなか)(の|に)", "", lab).split("が")[0]      # 2026-12-21 S-2：「小鳥のしっぽ」「植木の赤い実」は持ち主の物（小鳥・植木）も数える
+    objs |= {_object_of(x) for x in head_.split("の")[:-1] if len(x.strip()) >= 2}
     objs |= {k for k, v in _ALIAS.items() for o in list(objs) if v == o}   # 表記ゆれの別の書き方も持つ（ティーカップ／カップ＝コップ。2026-11-26 監査 W10-2-3）
     return {o for o in objs if o}
 
