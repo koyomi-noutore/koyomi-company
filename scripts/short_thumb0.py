@@ -1,13 +1,14 @@
 """ショートのサムネを「動画の0秒目の画面」にする（2026-11-27 CEO決定・厳守）。
 
-Studio の「動画からフレームを選択」の一番左（0:00）と同じ画面を、ショートを作ったプログラムで描き直し、
-thumbnails.set でサムネに設定する。動画ファイル（git管理外）が無くても作れる。
+2026-12-22 事業部長：ショートの縦のサムネは thumbnails.set では変わらないので、API では設定しない。
+毎朝6:41の定期のタスク（事業部長が管理）が、logs/short_thumbs.csv を見て、Studio の画面で thumb0.jpg に差し替える。
+CSV に行が無いショートは設定できない。予約したら、その日のうちに CSV の行と画像を main に入れる。
 
 使い方：
-  python3 scripts/short_thumb0.py render <ショートのフォルダ>      # <フォルダ>/thumb0.jpg を作り、確認画像との差を出す
-  python3 scripts/short_thumb0.py set <ショートのフォルダ>         # render ＋ 差が小さければ YouTube に設定
-  python3 scripts/short_thumb0.py same <フォルダ> / setsame <フォルダ>   # どれが違う系：違う方を一切含まない絵 thumb_same.jpg（2026-11-30 CEO）
-  python3 scripts/short_thumb0.py all [--dry-run]                   # upload.json のあるショートを全部（1本ずつ別プロセス）
+  python3 scripts/short_thumb0.py csv <ショートのフォルダ> [--date YYYY-MM-DD | --utc 予約のUTC]   # CSV に1行足す（同じ動画IDは置き換え）
+  python3 scripts/short_thumb0.py render <ショートのフォルダ>      # <フォルダ>/thumb0.jpg を作り、確認画像との差を出す（set も同じ）
+  python3 scripts/short_thumb0.py same <フォルダ>                  # どれが違う系：違う方を一切含まない絵 thumb_same.jpg（2026-11-30 CEO。setsame も同じ）
+  python3 scripts/short_thumb0.py all                              # upload.json のあるショートを全部描き直して照合（1本ずつ別プロセス）
 
 ショートのフォルダ：
   間違い探し      outputs/<回>/short・short2（plan.json・q*_a.png・answers.json から ep_short で描く）
@@ -22,7 +23,7 @@ thumbnails.set でサムネに設定する。動画ファイル（git管理外�
 """
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
-import json, os, re, subprocess, sys
+import csv, datetime, json, os, re, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat
 
@@ -264,14 +265,73 @@ def best(folder):
     return (None if raw == "None" else d), s, res
 
 
-def set_thumb(folder):
-    from youtube_upload import access_token, set_thumbnail
-    vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
-    img = folder / ("thumb_same.jpg" if is_same_kind(folder) else "thumb0.jpg")   # どれが違う系は間違いの一切ない絵（2026-11-30 CEO）
+CSV = ROOT / "logs" / "short_thumbs.csv"
+CSV_HEAD = ["公開日", "動画ID", "フォルダ", "設定した画像のファイル名", "8×8の平均ハッシュ"]
+
+
+def image_name(folder):
+    return "thumb_same.jpg" if is_same_kind(folder) else "thumb0.jpg"   # どれが違う系は間違いの一切ない絵（2026-11-30 CEO）
+
+
+def ahash(path):
+    """画像を8×8のグレーに縮め、平均より明るい所を1にした64ビット（16進）。"""
+    px = list(Image.open(path).convert("L").resize((8, 8), Image.LANCZOS).tobytes())
+    m, v = sum(px) / 64, 0
+    for p in px:
+        v = v << 1 | (p > m)
+    return f"{v:016x}"
+
+
+def jst_date(utc):
+    t = datetime.datetime.fromisoformat(utc.replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    return t.astimezone(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+
+
+def csv_rows():
+    if not CSV.exists():
+        return []
+    with open(CSV, encoding="utf-8", newline="") as f:
+        return [r for r in csv.reader(f)][1:]
+
+
+def csv_write(rows):
+    CSV.parent.mkdir(exist_ok=True)
+    with open(CSV, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(CSV_HEAD)
+        w.writerows(sorted(rows, key=lambda r: r[0]))   # 同じ日の中は元の順
+
+
+def record(folder, when=None, date=None):
+    """予約したショートを logs/short_thumbs.csv に1行足す。同じ動画IDの行は置き換える。when は予約の時刻（UTC、または時差つき）。"""
+    folder = Path(folder).resolve()
+    up = json.loads((folder / "upload.json").read_text(encoding="utf-8"))
+    vid = up["video_id"]
+    img = folder / image_name(folder)
     if not img.exists():
-        sys.exit(f"{img.name} が無い（どれが違う系は short_thumb0.py setsame で作って設定する）")
-    r = set_thumbnail(vid, img, access_token(), short=True, folder=folder)   # 2026-11-29：出口の確認（preflight）を通す
-    return vid, bool(r.get("items"))
+        raise SystemExit(f"{img.name} が無いので CSV に足せない（short_thumb0.py render／same で作る）：{folder}")
+    rows = csv_rows()
+    when = when or up.get("publishAt")
+    date = date or (jst_date(when) if when else next((r[0] for r in rows if r[1] == vid), None))
+    if not date:
+        raise SystemExit(f"公開日が分からない。--date YYYY-MM-DD を付ける：{folder}")
+    row = [date, vid, str(folder.relative_to(ROOT)), img.name, ahash(img)]
+    at = next((i for i, r in enumerate(rows) if r[1] == vid), len(rows))
+    rows = [r for r in rows if r[1] != vid]
+    rows.insert(at, row)
+    csv_write(rows)
+    print("CSV:", ",".join(row))
+    return row
+
+
+def redate(vid, when=None):
+    """予約を移した（when）・外した（None）ショートの CSV の行を直す。行が無ければ何もしない。"""
+    rows = csv_rows()
+    if not any(r[1] == vid for r in rows):
+        return
+    csv_write([r if r[1] != vid else [jst_date(when)] + r[1:] for r in rows if when or r[1] != vid])
 
 
 def short_folders():
@@ -309,56 +369,22 @@ def main():
         if not (folder / "thumb_same.jpg").exists() or r.returncode:
             sys.exit("作れなかった：" + r.stderr.strip()[-400:])
         print(folder.name, "季節", s_ or "問題の季節", "0秒目との差", d)
-        if a[0] == "setsame":
-            print(set_thumb(folder))
         return
     if a[0] in ("render", "set"):
         folder = Path(a[1]).resolve()
         d, s, res = best(folder)
         print(folder.name, "差", d, "季節", s or "問題の季節", [(x[0], x[1]) for x in res])
-        if a[0] == "set":
-            if d is None or d > LIMIT:
-                sys.exit(f"照合できない・不一致（差 {d}）。設定しない")
-            print(set_thumb(folder))
         return
-    if a[0] == "push":   # 照合ずみの一覧（JSON：[{"folder":..}]）を順に設定。回数制限（429）で止まったら、続きは同じコマンドで
-        lst = json.loads(Path(a[1]).read_text(encoding="utf-8"))
-        prog = ROOT / "logs" / "short_thumb0_done.json"
-        done = set(json.loads(prog.read_text(encoding="utf-8"))) if prog.exists() else set()
-        from youtube_upload import access_token
-        import urllib.request, urllib.error
-        for x in lst:
-            f = ROOT / x["folder"]
-            vid = json.loads((f / "upload.json").read_text(encoding="utf-8"))["video_id"]
-            if vid in done:
-                continue
-            try:   # 2026-11-29：直接送らず、出口の確認（preflight）を通る set_thumbnail で送る
-                from youtube_upload import set_thumbnail
-                set_thumbnail(vid, f / ("thumb_same.jpg" if is_same_kind(f) else "thumb0.jpg"), access_token(), short=True, folder=f)
-            except SystemExit as e:
-                if "HTTP 429" in str(e):
-                    print(f"回数制限で止まった。済み {len(done)}／{len(lst)}。時間をおいて同じコマンドで続きから")
-                    sys.exit(3)
-                raise
-            except urllib.error.HTTPError as e:
-                if e.code == 429:
-                    print(f"回数制限で止まった。済み {len(done)}／{len(lst)}。時間をおいて同じコマンドで続きから")
-                    sys.exit(3)
-                raise
-            done.add(vid)
-            prog.write_text(json.dumps(sorted(done)), encoding="utf-8")
-        print(f"全部済み {len(done)}／{len(lst)}")
+    if a[0] == "csv":
+        opt = lambda k: a[a.index(k) + 1] if k in a else None
+        record(a[1], when=opt("--utc"), date=opt("--date"))
         return
     if a[0] == "all":
-        dry = "--dry-run" in a
         log = []
         for folder in short_folders():
             d, s, res = best(folder)
-            # 照合画像の無い文字の回（text_010〜014 など）は、当時のプログラムで描いたので設定してよい（記録に「照合なし」と残す）
-            ok = (d is not None and d <= LIMIT) or (d is None and kind_of(folder) == "text" and s is None)
             vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
-            done = set_thumb(folder)[1] if ok and not dry else False
-            log.append({"folder": str(folder.relative_to(ROOT)), "video_id": vid, "diff": d, "season": s, "set": done})
+            log.append({"folder": str(folder.relative_to(ROOT)), "video_id": vid, "diff": d, "season": s})
             print(json.dumps(log[-1], ensure_ascii=False), flush=True)
         (ROOT / "logs" / "short_thumb0_last.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
         return

@@ -1,6 +1,6 @@
 """YouTube に出す出口の確認を1か所にまとめる（2026-11-29 CEO：くり返したミス2つを根本から止める。knowledge/episode-checklist.md【厳守・全経路共通】）。
 
-YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadata・retitle_and_thumbnail、short_thumb0.py、auto_schedule.book）は、
+YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadata・retitle_and_thumbnail、auto_schedule.book）は、
 送る前に必ず gate() を呼ぶ。不合格なら送らない（SystemExit）。出口を通らない方法で YouTube に送ってはいけない。
 
 確かめること：
@@ -21,9 +21,11 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
      （text_long.py・mushi_long.py の build が書く）。⑩もアップロードのときだけ（在庫のサムネ・タイトル・予約では止めない）
 ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
 
-  ⑪ ショートは予約のあと、実際に配信されている縦のサムネ（i.ytimg.com の oar2.jpg）が thumb0.jpg（どれが違う系は thumb_same.jpg）と
-     縮小して一致しているか確かめる（gate_scheduled_thumb。2026-12-22 事業部長）。API の値（16:9 のサムネ）では合格にしない。
-     取れない（非公開の動画）ときは「未確認」で、予約完了にしない（YouTube Studio の表示で確かめる）。予約は自動で外さない。
+  ⑪ ショートは予約のあと（gate_scheduled_thumb。2026-12-22 事業部長）：logs/short_thumbs.csv に行があり、その画像
+     （thumb0.jpg。どれが違う系は thumb_same.jpg）が同じで、thumb0.jpg が動画の0秒の画面と一致するかを確かめる。
+     配信中の縦のサムネ（i.ytimg.com の oar2.jpg）が取れれば比べる（一致で「合格」）。取れない（非公開の動画）ときは
+     「登録済み（表示は未確認）」で、予約完了ではない（毎朝6:41の Studio の差し替え・照合で確定する）。
+     API の値（16:9 のサムネ）では合格にしない。thumbnails.set はショートに使わない。予約は自動で外さない。
 
   ⑬BGM・⑭効果音・⑮考える時間10秒以上（2026-12-22 CEO。長尺・ショートの両方。アップロードのときだけ）：
      video.mp4 の音と記録を scripts/audio_check.py で数値で確かめる。基準はそのファイルの先頭。確かめられないものは不合格。
@@ -308,6 +310,7 @@ def endscreen_problems(folder):
 
 
 # ---------- ⑪ ショートの予約のあと：YouTube 上のサムネが0秒目と一致しているか（2026-12-20 事業部長） ----------
+REGISTERED = "登録済み（表示は未確認）"
 YT_THUMB_LIMIT = 6.0   # 108x192 に縮めた平均の色の差。一致なら 0.5〜3.3、一致していないものは 19 以上（実測 2026-12-20）
 
 
@@ -367,20 +370,48 @@ def youtube_thumb_diff(video_id, folder):
     return d, note
 
 
+def thumb_local_problem(video_id, folder):
+    """CSV の行と、動画の0秒の画面の確認。(状態, 説明)。問題が無ければ (None, 説明)。"""
+    import subprocess
+    import tempfile
+    from PIL import Image
+    import short_thumb0 as ST
+    folder = Path(folder)
+    exp = expected_short_thumb(folder)
+    if not exp.exists():
+        return "不合格", f"{exp.name} が無い"
+    row = next((r for r in ST.csv_rows() if r[1] == video_id), None)
+    if row is None:
+        return "不合格", "logs/short_thumbs.csv に行が無い（short_thumb0.py csv <フォルダ>）"
+    if row[3] != exp.name or not row[4] or bin(int(row[4], 16) ^ int(ST.ahash(exp), 16)).count("1") > 2:
+        return "不合格", f"CSV の行の画像が {exp.name} と違う（short_thumb0.py csv で入れ直す）"
+    video, t0 = folder / "video.mp4", folder / "thumb0.jpg"
+    if not video.exists() or not t0.exists():
+        return "未確認", "動画か thumb0.jpg が手元に無く、0秒の画面と比べられない"
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", str(video), "-frames:v", "1", "-q:v", "2", f"{t}/0.jpg"], check=True)
+        d = _imgdiff(_small(Image.open(f"{t}/0.jpg")), _small(Image.open(t0)))
+    if d > YT_THUMB_LIMIT:
+        return "不合格", f"thumb0.jpg が動画の0秒の画面と違う（差 {d}）"
+    return None, f"CSV あり・0秒の画面との差 {d}"
+
+
 def thumb_online_status(video_id, folder):
-    """("合格"|"不合格"|"未確認", 説明)"""
+    """("合格"|"登録済み（表示は未確認）"|"不合格"|"未確認", 説明)"""
+    st, local = thumb_local_problem(video_id, folder)
+    if st:
+        return st, local
     d, note = youtube_thumb_diff(video_id, folder)
     if d is None:
-        return "未確認", note
+        return REGISTERED, f"{local}／{note}"
     if d > YT_THUMB_LIMIT:
         return "不合格", f"配信されている縦のサムネが0秒目（または thumb_same）と一致しない：{note}（上限 {YT_THUMB_LIMIT}）"
-    return "合格", note
+    return "合格", f"{local}／{note}"
 
 
-def gate_scheduled_thumb(video_id, folder, retry=True):
-    """予約のあとの確認（auto_schedule.book と one_short_publish などから）。結果を upload.json の thumb_check に書く。
-    合格でなければ「予約完了ではない」と表示する。予約は外さない（非公開のままでは表示を確かめる方法が無く、全部外れてしまうため。
-    公開の予定は変えない）。長尺は見ない。"""
+def gate_scheduled_thumb(video_id, folder, when=None):
+    """予約のあとの確認（auto_schedule.book・theme_short_publish・one_short_publish から）。when（予約の時刻）があれば先に
+    logs/short_thumbs.csv に足す。結果は upload.json の thumb_check に書く。予約は外さない。長尺は見ない。"""
     f = Path(folder) / "upload.json"
     try:
         up = json.loads(f.read_text(encoding="utf-8"))
@@ -389,14 +420,21 @@ def gate_scheduled_thumb(video_id, folder, retry=True):
     if up is not None and up.get("short") is False:
         print(f"⑪サムネ：長尺なので0秒目との照合はしない {video_id}")
         return "対象外"
+    if when and up is not None and up.get("video_id") == video_id:
+        import short_thumb0 as ST
+        try:
+            ST.record(folder, when=when)
+        except SystemExit as e:   # CSV に足せなくても予約の記録は続ける（下の確認で不合格になる）
+            print(e)
     st, note = thumb_online_status(video_id, folder)
     if up is not None and up.get("video_id") == video_id:
         up["thumb_check"] = st
         f.write_text(json.dumps(up, ensure_ascii=False, indent=1), encoding="utf-8")
-    if st == "合格":
-        print(f"⑪サムネ：合格 {video_id} {note}")
-    else:
-        print(f"⑪サムネ：{st} {video_id}（予約は入っているが、予約完了ではない。Studio の表示を確かめる）{note}")
+    print(f"⑪サムネ：{st} {video_id} {note}")
+    if st == REGISTERED:
+        print("  CSV の行と画像を今日中に main に入れる。予約完了は Studio の表示を確かめてから")
+    elif st != "合格":
+        print("  予約は入っているが、予約完了ではない")
     return st
 
 
@@ -411,7 +449,7 @@ def unbook(video_id):
 
 
 def scan_scheduled_shorts(since=None):
-    """予約中のショート（長尺でないもの）を全部、⑪で確かめる。since は日付（JST）。(合格数, 不合格の一覧, 未確認の一覧) を返す。"""
+    """予約中のショート（長尺でないもの）を全部、⑪で確かめる。since は日付（JST）。(合格数, 不合格の一覧, 未確認の一覧) を返す。登録済み（表示は未確認）は未確認に入れる。"""
     import schedule_sync as SS
     folders = {}
     for f in (Path(__file__).resolve().parent.parent).glob("outputs/**/upload.json"):
@@ -457,7 +495,7 @@ if __name__ == "__main__":
         vid, fol = a[a.index("--thumb-check") + 1], a[a.index("--thumb-check") + 2]
         st, note = thumb_online_status(vid, fol)
         print(f"⑪{st} {vid} {note}")
-        sys.exit(0 if st == "合格" else 1)
+        sys.exit(0 if st in ("合格", REGISTERED) else 1)
     if "--scheduled-shorts" in a:
         import datetime as _dt
         since = _dt.date.fromisoformat(a[a.index("--since") + 1]) if "--since" in a else None

@@ -67,9 +67,9 @@ def main():
         if r.returncode != 0 and not booked(vid, j["utc"]):   # yt.py のシート同期が上限で失敗しても、YouTube に予約が入っていれば先へ進む
             print(f"s{n:02d}：予約が入っていない（{vid}）。止める")
             continue
-        try:   # 2026-12-20：予約のあと、YouTube 上のサムネが0秒目と一致しているか。一致しなければ予約を外して止める（preflight ⑪）
+        try:   # 2026-12-22：予約のあと logs/short_thumbs.csv に足して⑪を確かめる
             import preflight
-            preflight.gate_scheduled_thumb(vid, folder)
+            preflight.gate_scheduled_thumb(vid, folder, when=j["utc"])
         except SystemExit as e:
             print(f"s{n:02d}：{e}")
             continue
@@ -79,6 +79,8 @@ def main():
         old = j.get("replaces")
         if old:
             subprocess.run(["python3", UNBOOK, old])
+            import short_thumb0
+            short_thumb0.redate(old, None)
             lines.append(f"| {now} | {old} | 予約済み・ショート 3問（{j['theme']}） | 予約を外した（非公開のまま。削除はしない） | {jst(j['utc'])} → 予約なし | 12/19 定例 ■1：3問・約2分の型は作らない。同じ絵から1問ずつの型に入れ替え（新：{vid}） | — | 制作部 |")
     if lines and not dry:
         with open(LOG, "a", encoding="utf-8") as f:

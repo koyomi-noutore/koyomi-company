@@ -21,6 +21,8 @@ def main():
         if dry:
             print(n, vid, "→", jst(utc)); continue
         book(U, vid, utc)
+        import short_thumb0
+        short_thumb0.redate(vid, utc)   # CSV の公開日も直す。行が無い動画は、手で short_thumb0.py csv を実行する
         now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
         with open(LOG, "a", encoding="utf-8") as f:
             f.write(f"| {now} | {vid} | 予約なし（12/22〜12/24 のクリスマスの枠から外していた・{n} の元の動画） | 公開の予約を入れた（非公開のまま） | 予約なし → {jst(utc)} | 12/21 事業部長指示 ■B：割り当て表（departments/production/shorts_1222/schedule_0104_0131.md）の枠へ移した | — | 制作部 |\n")

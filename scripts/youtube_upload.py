@@ -55,11 +55,14 @@ def read_metadata(desc_md):
 def set_thumbnail(video_id, path, tok, short=False, folder=None):
     """サムネを設定する（thumbnails.set）。2026-11-29：送る前に scripts/preflight.py を必ず通す。
     長尺（short=False）は②左右が同じ絵 ③右下の角に文字なし ④画像がある。folder を渡すと①声の「だい○もん」も見る。
-    ショートのサムネ（0秒目の画面）は short=True で呼ぶ（②③は対象外）。"""
+    ショートには使わない（2026-12-22 事業部長：縦のサムネは変わらない。logs/short_thumbs.csv を通して Studio で差し替える）。"""
     import preflight
+    up = Path(folder) / "upload.json" if folder is not None else None
+    if short or (up and up.exists() and json.loads(up.read_text(encoding="utf-8")).get("short")):
+        sys.exit("ショートには thumbnails.set を使わない。scripts/short_thumb0.py csv <フォルダ> を使う")
     if folder is not None:
-        preflight.gate(folder, "thumbnail", thumb=None if short else path, short=short)
-    elif not short:
+        preflight.gate(folder, "thumbnail", thumb=path, short=False)
+    else:
         preflight.gate_thumb_only(path)
     data = Path(path).read_bytes()
     req = urllib.request.Request(
@@ -132,7 +135,7 @@ def upload(folder, thumbnail=None, short=False):
         thumbnail = folder / "thumb0.jpg"
         import subprocess
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(thumbnail)], check=True)
-    th = set_thumbnail(vid, thumbnail, access_token(), short=short, folder=folder)
+    th = {} if short else set_thumbnail(vid, thumbnail, access_token(), folder=folder)   # ショートは API で設定しない（2026-12-22）
     rec = {"video_id": vid, "url": f"https://youtu.be/{vid}", "studio": f"https://studio.youtube.com/video/{vid}/edit",
            "privacy": result["status"]["privacyStatus"], "title": result["snippet"]["title"],
            "thumbnail": bool(th.get("items")), "short": short, "category": result["snippet"].get("categoryId")}
@@ -142,7 +145,7 @@ def upload(folder, thumbnail=None, short=False):
     except Exception as e:   # 再生リストの失敗でアップロードの記録を失わない。あとで youtube_playlists.py backfill で入れ直せる
         rec["playlists_error"] = str(e)[:200]
     if short:
-        rec["thumbnail_note"] = "0:00 の画面（thumb0.jpg、動画の最初の1コマ）を thumbnails.set で設定"
+        rec["thumbnail_note"] = "API では設定しない。予約のあと logs/short_thumbs.csv に足し、Studio で thumb0.jpg に差し替える"
     else:   # 終了画面の要素は API で設定できない（knowledge/endscreen.md、2026-11-30 CEO）。最後の20秒は終了画面の標準（preflight ⑥で確認済み）
         rec["endscreen"] = "終了画面：CEOがStudioで設定（動画からインポート）"
     (folder / "upload.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -197,7 +200,8 @@ def retitle_and_thumbnail(folder, thumbnail):
                                  headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8"})
     with urllib.request.urlopen(req, timeout=60) as r:
         new = json.load(r)["snippet"]["title"]
-    th = set_thumbnail(vid, thumbnail, tok, folder=folder)
+    up = json.loads((folder / "upload.json").read_text(encoding="utf-8"))
+    th = {} if up.get("short") else set_thumbnail(vid, thumbnail, tok, folder=folder)   # ショートは API で設定しない
     rec = {"video_id": vid, "old_title": old, "title": new, "thumbnail": str(Path(thumbnail).name), "thumbnail_set": bool(th.get("items"))}
     with open(folder / "retitle_log.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")

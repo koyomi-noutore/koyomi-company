@@ -46,6 +46,7 @@ def main():
     os.environ["KOYOMI_NO_SCHEDULE"] = "1"
     import youtube_upload as U
     import preflight
+    import short_thumb0
     lines = []
     rel = Path(a[0]).parent / f"related_{datetime.date.today():%m%d}.tsv"
     for n in names:
@@ -71,7 +72,7 @@ def main():
         except SystemExit as e:
             print(n, e); continue
         try:
-            thumb_st = preflight.gate_scheduled_thumb(vid, folder)
+            thumb_st = preflight.gate_scheduled_thumb(vid, folder, when=j["utc"])
         except SystemExit as e:
             print(n, e); continue
         now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
@@ -82,9 +83,11 @@ def main():
         o = old.get(n)
         if o and o in moves:
             book(U, o, moves[o])
+            short_thumb0.redate(o, moves[o])
             lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 公開の予約を移した（非公開のまま） | {jst(j['utc'])} → {jst(moves[o])} | 12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：{vid}）に入れ替え。割り当て表（departments/production/shorts_1222/schedule_0104_0131.md）の枠へ移した | — | 制作部 |")
         elif o:
             preflight.unbook(o)
+            short_thumb0.redate(o, None)
             lines.append(f"| {now} | {o} | 予約済み・ショート（{j['slot']} の元の予約） | 予約を外した（非公開のまま。削除はしない） | {jst(j['utc'])} → 予約なし | {('12/21 事業部長指示：その枠に間違い探しのショート（新：' + vid + '）を予約したため外した。文字のクイズは移さず、非公開のまま残す（削除しない）') if j.get('note') else '12/21 事業部長指示 ■B：枠を季節のテーマのショート（新：' + vid + '）に入れ替え。1/4以降の空き枠へ移す（移す先は割り当て表で決める）'} | — | 制作部 |")
         print(n, vid, jst(j["utc"]), "old", o, flush=True)
         with open(LOG, "a", encoding="utf-8") as f:
