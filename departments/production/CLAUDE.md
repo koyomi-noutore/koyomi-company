@@ -12,3 +12,6 @@
 - **Vertex に送ってよいのは「絵を作る」呼び出しだけ。** すべて `scripts/vertex_meter.py` を通り、絵以外のモデルは止まり、金額は `logs/vertex_usage.jsonl` に記録される。月の上限：こよみ 20,000円・名画 5,000円。12月は上限を超えているので新しい絵は作らない（1月1日から再開）。
 - 声の文字起こしは Whisper（`scripts/transcribe_check.py`）。印の付いた行を、Claude が台本と見比べて判断する。違いの位置の確認（kakushie_ai.py）は、プログラムの数値チェック＋一覧画像を Claude が1回見る。コメント返信の下書きは Claude が書く（`comment_replies.py pending` → `apply`）。
 - 「Vertex の無料クレジット」は誤り。課金されうる呼び出しを新しく使うときは、事業部長とCEOに確認する。
+
+## ショートのサムネ（2026-12-22 事業部長・CEO）
+- ショートに API の thumbnails.set は使わない（縦のサムネは変わらない）。予約したら、その日のうちに `logs/short_thumbs.csv` の行（`python3 scripts/short_thumb0.py csv <フォルダ>`）と thumb0.jpg（thumb_same.jpg）を main に入れる。Studio での差し替えは毎朝6:41の定期のタスク。CSV に無いショートはサムネを設定できない。
