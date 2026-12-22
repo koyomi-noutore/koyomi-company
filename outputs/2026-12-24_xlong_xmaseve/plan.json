@@ -257,6 +257,7 @@
   "answer": 17.0,
   "hint_at": null,
   "ten_at": 80.0,
+  "ans_shift": {"q11_ans3": 0.12, "q15_ans2": 0.05},
   "ans_first": 1.6,
   "ans_step": 4.8,
   "solve_calls": [
@@ -404,7 +405,7 @@
    },
    {
     "id": "cta4",
-    "at": 2271.0,
+    "at": 2270.8,
     "face": "smile",
     "until": 2280.2,
     "text": "スマホのYouTubeで『こよみ先生』と探して、登録してくださいね。毎朝、新しい問題が届きます。"
