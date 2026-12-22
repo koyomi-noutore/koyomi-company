@@ -131,6 +131,12 @@
    "detail": "check",
    "sec": 48.6,
    "at": "2026-12-21T23:53:37+00:00"
+  },
+  {
+   "step": "balance",
+   "detail": "balance",
+   "sec": 0.5,
+   "at": "2026-12-22T00:12:31+00:00"
   }
  ],
  "total_sec_by_step": {
@@ -138,7 +144,7 @@
   "setup": 4.6,
   "書き出し": 8727.0,
   "監査（数値チェック）": 217.3,
-  "balance": 0.6
+  "balance": 1.1
  },
- "total_sec_all": 9372.2
+ "total_sec_all": 9372.7
 }
