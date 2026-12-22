@@ -1,13 +1,17 @@
 {
- "video_id": "ATV1Nj430fI",
- "url": "https://youtu.be/ATV1Nj430fI",
- "studio": "https://studio.youtube.com/video/ATV1Nj430fI/edit",
+ "video_id": "X0nV48dbwvg",
+ "url": "https://youtu.be/X0nV48dbwvg",
+ "studio": "https://studio.youtube.com/video/X0nV48dbwvg/edit",
  "privacy": "private",
  "title": "【クリスマス】間違い探し 全17問 30分｜高齢者の認知症予防",
  "thumbnail": true,
  "short": false,
  "category": "27",
- "playlists": [],
+ "playlists": [
+  "間違い探し｜毎日の脳トレ",
+  "冬の間違い探し"
+ ],
  "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
- "publishAt": null
+ "publishAt": "2026-12-24T22:30:00Z",
+ "replaced": "ATV1Nj430fI"
 }

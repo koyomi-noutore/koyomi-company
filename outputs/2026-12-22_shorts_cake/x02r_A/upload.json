@@ -1,0 +1,16 @@
+{
+ "video_id": "9_8dVYfyvII",
+ "url": "https://youtu.be/9_8dVYfyvII",
+ "studio": "https://studio.youtube.com/video/9_8dVYfyvII/edit",
+ "privacy": "private",
+ "title": "ケーキ作りの台所で、違いを探そう #脳トレ #頭の体操",
+ "thumbnail": false,
+ "short": true,
+ "category": "27",
+ "playlists": [
+  "1分間違い探し｜毎日1分脳トレ"
+ ],
+ "thumbnail_note": "API では設定しない。予約のあと logs/short_thumbs.csv に足し、Studio で thumb0.jpg に差し替える",
+ "publishAt": "2027-02-01T04:00:00Z",
+ "thumb_check": "登録済み（表示は未確認）"
+}

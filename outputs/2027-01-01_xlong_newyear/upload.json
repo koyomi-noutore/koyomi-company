@@ -1,13 +1,17 @@
 {
- "video_id": "mlXK_LLYbTA",
- "url": "https://youtu.be/mlXK_LLYbTA",
- "studio": "https://studio.youtube.com/video/mlXK_LLYbTA/edit",
+ "video_id": "jyagRh5e3b4",
+ "url": "https://youtu.be/jyagRh5e3b4",
+ "studio": "https://studio.youtube.com/video/jyagRh5e3b4/edit",
  "privacy": "private",
  "title": "【お正月】間違い探し 全30問 55分｜高齢者の認知症予防",
  "thumbnail": true,
  "short": false,
  "category": "27",
- "playlists": [],
+ "playlists": [
+  "間違い探し｜毎日の脳トレ",
+  "冬の間違い探し"
+ ],
  "endscreen": "終了画面：CEOがStudioで設定（動画からインポート）",
- "publishAt": null
+ "publishAt": "2026-12-31T22:30:00Z",
+ "replaced": "mlXK_LLYbTA"
 }
