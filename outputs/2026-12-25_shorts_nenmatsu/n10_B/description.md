@@ -1,6 +1,6 @@
 # お煮しめの総菜屋 1問ショート 投稿用メタデータ（元の長尺の第5問・冒頭B）
 
-- 長尺：https://youtu.be/YTf_Tj2o_vM（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/purbv4Ch9tQ（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 続きは長い動画で ↙（左下の関連動画、または下のリンク）
 総集編 全30問
-https://youtu.be/YTf_Tj2o_vM
+https://youtu.be/purbv4Ch9tQ
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 

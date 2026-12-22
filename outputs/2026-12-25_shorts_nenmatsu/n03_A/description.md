@@ -1,6 +1,6 @@
 # 金物屋の道具の壁 1問ショート 投稿用メタデータ（元の長尺の第7問・冒頭A）
 
-- 長尺：https://youtu.be/LZBWo5OQ2Sc（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/e7vVkggf_TM（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 続きは長い動画で ↙（左下の関連動画、または下のリンク）
 クリスマス 全30問
-https://youtu.be/LZBWo5OQ2Sc
+https://youtu.be/e7vVkggf_TM
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 

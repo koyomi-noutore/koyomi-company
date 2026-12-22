@@ -1,6 +1,6 @@
 # 小間物屋の引き出し 1問ショート 投稿用メタデータ（元の長尺の第8問・冒頭A）
 
-- 長尺：https://youtu.be/ATV1Nj430fI（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/X0nV48dbwvg（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 続きは長い動画で ↙（左下の関連動画、または下のリンク）
 クリスマス 全17問
-https://youtu.be/ATV1Nj430fI
+https://youtu.be/X0nV48dbwvg
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 

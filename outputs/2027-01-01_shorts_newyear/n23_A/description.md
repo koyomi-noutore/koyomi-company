@@ -1,6 +1,6 @@
 # 初日の出の高台 1問ショート 投稿用メタデータ（元の長尺の第1問・冒頭A）
 
-- 長尺：https://youtu.be/mlXK_LLYbTA（関連動画はCEOがStudioで設定する。APIでは設定できない）
+- 長尺：https://youtu.be/jyagRh5e3b4（関連動画はCEOがStudioで設定する。APIでは設定できない）
 
 ## タイトル
 ```
@@ -13,7 +13,7 @@
 
 続きは長い動画で ↙（左下の関連動画、または下のリンク）
 お正月 全30問
-https://youtu.be/mlXK_LLYbTA
+https://youtu.be/jyagRh5e3b4
 
 こよみ先生のまいにち脳トレ：毎日、新しい問題をお届けします。
 
