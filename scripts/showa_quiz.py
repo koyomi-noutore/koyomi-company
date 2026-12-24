@@ -38,7 +38,7 @@ def script(P):
          ("op2", "絵を見て、道具の名前を当ててくださいね。", "えをみて、どうぐのなまえを、あててくださいね。", "op")]
     for it in P["items"]:
         n = it["id"]
-        L += [(f"q{n}_card", f"第{n}問", "だい" + {1: "いち", 2: "に", 3: "さん", 4: "よん", 5: "ご"}[n] + "もん。", "card"),
+        L += [(f"q{n}_card", f"第{n}問", {1: "いち", 2: "に", 3: "さん", 4: "よん", 5: "ご"}[n] + "もんめ。", "card"),
               (f"q{n}_ask", "これは何でしょう？", "これは、なんでしょう？", "ask"),
               (f"q{n}_hint", f"ヒント。最初の文字は「{it['hint']}」です。", f"ヒント。さいしょのもじは、{it['hint_voice']}、です。", "hint"),
               (f"q{n}_ans", f"答えは、{it['name']}。", f"こたえは、{it['name_voice']}。", "ans"),
@@ -63,6 +63,7 @@ def readings_check(P, out):
 
 # ---------- 声（Fish Audio。ep_voice.py と同じ設定） ----------
 def tts(P, text, out_wav):
+    import preflight; preflight.check_text(text)   # 2026-11-29 CEO：「だい○もん」は作らない
     key = os.environ.get("FISH_AUDIO_API_KEY")
     if not key:
         raise SystemExit("FISH_AUDIO_API_KEY が設定されていません")

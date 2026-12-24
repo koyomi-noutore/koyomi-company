@@ -18,6 +18,8 @@
 - 長尺は動画ごとに流入元を表にする（long_sources.csv にも保存）。
 - 表示回数・クリック率はAPIに無いので、departments/analytics/studio/ の最新のCEO書き出しCSVから読む。
 - Analytics API が使えないときは、Data API の累計再生数とStudioのCSVだけで要約を作り、冒頭に止まっている理由を書く（終了コード2）。
+- **鮮度（2026-12-15 CEO指示）：Studioの数字（studio/ の最新）が7日を超えたら、日報の一番上に「⚠ 表示回数・クリック率が◯日止まっています（最新：◯月◯日）」と書き、終了コード3で終える。**
+  毎朝のタスクは、終了コード3のとき、報告の一番上にそのことを書き、その日のうちに事業部長へ報告する。古い数字で判定・提案をしない。
 - トークンの値は画面にもファイルにも出さない。
 """
 import csv, json, re, sys, urllib.error, urllib.parse, urllib.request
@@ -32,6 +34,7 @@ from youtube_auth import access_token
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "departments" / "analytics" / "daily"
 STUDIO = ROOT / "departments" / "analytics" / "studio"
+STALE_DAYS = 7   # Studioの数字がこの日数を超えたら止める（2026-12-15 CEO）
 DATA = "https://www.googleapis.com/youtube/v3/"
 ANALYTICS = "https://youtubeanalytics.googleapis.com/v2/reports"
 SHORT_MAX_SEC = 180
@@ -140,12 +143,15 @@ def studio_latest():
             f = d / name
             if f.exists():
                 out = {}
-                with f.open(encoding="utf-8-sig") as fh:
-                    for row in csv.DictReader(fh):
-                        vid = row.get("コンテンツ", "")
-                        if vid and vid != "合計":
-                            out[vid] = {"imp": row.get("サムネイルのインプレッション", ""),
-                                        "ctr": row.get("サムネイルのクリック率 (%)", "")}
+                with f.open(encoding="utf-8-sig") as fh:   # Studio の書き出しは先頭に BOM が付く。列名・値の前後の空白も取る
+                    rows = [{(k or "").strip().lstrip("\ufeff"): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(fh)]
+                if not rows or "コンテンツ" not in rows[0] or "サムネイルのインプレッション" not in rows[0]:
+                    continue   # Studio の表ではない CSV は飛ばす
+                for row in rows:
+                    vid = row.get("コンテンツ", "")
+                    if vid and vid != "合計":
+                        out[vid] = {"imp": row.get("サムネイルのインプレッション", ""),
+                                    "ctr": row.get("サムネイルのクリック率 (%)", "")}
                 try:
                     when = date.fromisoformat(d.name[:10])
                 except ValueError:
@@ -245,6 +251,14 @@ def main():
 
     # ---- 要約 ----
     L = [f"# 毎日の数字 {today}（scripts/analytics_daily.py が自動作成）", ""]
+    stale = None if studio_date is None else (today - studio_date).days
+    if studio_date is None or stale > STALE_DAYS:   # 2026-12-15 CEO：一番上に書いて止める（異常の一覧の1行で済ませない）
+        msg = (f"⚠ 表示回数・クリック率が{stale}日止まっています（最新：{studio_date.month}月{studio_date.day}日）"
+               if studio_date else "⚠ 表示回数・クリック率がありません（Studioの数字が studio/ に無い）")
+        L = [L[0], "", f"> **{msg}。事業部長が Studio から取得して `departments/analytics/studio/<取得日>_content_28d/表データ.csv` に置くまで、この数字で判定・提案をしない。**", ""]
+        stale_msg = msg
+    else:
+        stale_msg = None
     L.append(f"出典：Analytics API（{'取得できず' if blocked else f'確定している最終日 {last_day}・米国時間'}）／Data API（今の累計）"
              f"／表示回数・クリック率は `{studio_file}`（{studio_date or '—'} CEO書き出し）。"
              f"登録者 {ch_stats.get('subscriberCount')}人・公開中 {len(videos)}本" + (f"・非公開等 {hidden}本" if hidden else ""))
@@ -293,7 +307,7 @@ def main():
         elif n is not None and n >= 100 and r["ctr_pct"] and float(r["ctr_pct"]) < 3:
             alerts.append(f"クリック率3%未満：長尺「{v['name']}」 {r['ctr_pct']}%（表示{n:,}回。48時間ルールの対象）")
     if studio_date and (today - studio_date).days >= 7:
-        alerts.append(f"Studioの書き出しが{(today - studio_date).days}日前（{studio_date}）のまま。表示回数・クリック率が古い（CEOの週1回の書き出し待ち）")
+        alerts.append(f"Studioの書き出しが{(today - studio_date).days}日前（{studio_date}）のまま。表示回数・クリック率が古い（事業部長が定例で Studio から取得する）")
     alerts.sort(key=lambda a: (not a.startswith("**再生0"), not a.startswith("**"), ))  # 再生0 → 太字 → その他
     L += ["", "## 2. 異常"] + ([f"- {a}" for a in alerts] or ["- なし"])
 
@@ -371,6 +385,10 @@ def main():
     print(f"書きました: departments/analytics/daily/{today}.md")
     if blocked:
         print(f"注意: Analytics API が使えません（{blocked.code} {blocked.reason}）。要約は一部だけです。")
+    if stale_msg:   # 鮮度切れは Analytics API の停止より優先して知らせる（終了コード3）
+        print(stale_msg)
+        sys.exit(3)
+    if blocked:
         sys.exit(2)
 
 

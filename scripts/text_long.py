@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
+import endscreen_template as ES
 import text_shorts as T
 from season_pick import pick
 
@@ -112,7 +113,7 @@ def header(d, i, n, Q, remain, think):
     d.rounded_rectangle((60, 40, 400, 190), 40, fill=TH["accent"])
     tc(d, (230, 117), f"{i}問目", 100, (255, 255, 255))
     d.rounded_rectangle((430, 68, 700, 162), 36, fill=lc)
-    tc(d, (565, 115), Q["level"], 56, (255, 255, 255))
+    tc(d, (565, 115), Q["level"], fit(d, Q["level"], 56, 240), (255, 255, 255))
     if remain is None:
         tc(d, (1860, 115), f"全{n}問", 52, TH["muted"], anchor="rm")
     else:
@@ -237,11 +238,50 @@ def layout(Q):
     return _LAY[key]
 
 
+# ---------- 絵の問題（2026-11-30 行46：ちがうのどーれだ その2「漢字と絵をまぜる」） ----------
+# 問題の定義に "pic" があれば絵の問題。同じ絵を cols×rows に並べ、1つだけ一部の色をプログラムで変える（chigau_pic_shorts.make_pics と同じ方法）。
+# pic＝{"id", "what", "what_voice", "prompt", "recolor", "cols", "rows", "odd_at":[行,列], "pic_h", "ans_text", "ans_voice", "change"（同じ変化を2問で使わない確かめ用）}
+PIC = {}
+
+
+def pic_pair(Q):
+    """（ふつうの絵, 違う絵, 色を変えた画素の割合〔絵の中の物の画素に対して〕）。元の絵が無いときだけ画像APIを1回使う。"""
+    P_ = Q["pic"]
+    if P_["id"] not in PIC:
+        keep = T.WORK
+        import chigau_pic_shorts as CP
+        T.WORK = keep                      # chigau_shorts の import が声の置き場を変えるので戻す（声は text_long の置き場で作る）
+        CP.WORK.mkdir(parents=True, exist_ok=True)
+        (a, o), m, bb = CP.make_pics(P_)
+        src = np.array(Image.open(CP.WORK / f"{P_['id']}_src.png").convert("RGB"))
+        ink = (src.min(axis=2) < 215)[bb[1]:bb[3], bb[0]:bb[2]].sum()
+        PIC[P_["id"]] = (a, o, float(m[bb[1]:bb[3], bb[0]:bb[2]].sum() / max(ink, 1)))
+    return PIC[P_["id"]]
+
+
+def pic_cells(Q):
+    P_ = Q["pic"]
+    x0, y0, x1, y1 = AREA
+    cw, ch = (x1 - x0) / P_["cols"], (y1 - y0) / P_["rows"]
+    return [(r, c, x0 + cw * (c + .5), y0 + ch * (r + .5)) for r in range(P_["rows"]) for c in range(P_["cols"])]
+
+
 def chigau_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15):
     """ちがうのどーれだ：同じ字がたくさん散らばる中に、違う字が1つ。state＝1で赤丸。"""
     im = Image.new("RGB", (W, H), TH["bg"])
     d = ImageDraw.Draw(im)
     header(d, i, n, Q, remain, think)
+    if "pic" in Q:                    # 絵の問題：台紙は白（絵の背景が白のため）
+        tc(d, (1130, 118), "ちがうのどーれだ？", 66, TH["ink"])
+        d.rounded_rectangle((160, 215, 1760, 800), 44, fill=(255, 255, 255), outline=TH["edge"], width=6)
+        a, o, _ = pic_pair(Q)
+        for r, c, cx, cy in pic_cells(Q):
+            p = o if [r, c] == list(Q["pic"]["odd_at"]) else a
+            im.paste(p, (int(cx - p.width / 2), int(cy - p.height / 2)))
+            if p is o and state:
+                r_ = int(max(p.width, p.height) * 0.6)
+                d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), outline=TH["alert"], width=12)
+        return speaker(im, face, sub, one_line=True)
     tc(d, (1230 if rule else 1130, 118), "一つだけ違う字があるよ" if rule else "ちがうのどーれだ？", 56 if rule else 66, TH["ink"])
     d.rounded_rectangle((160, 215, 1760, 800), 44, fill=TH["panel"], outline=TH["edge"], width=6)
     for ch, cx, cy, sz, ang in layout(Q):
@@ -251,6 +291,193 @@ def chigau_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=Fals
             r_ = int(sz * 0.64)
             d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), outline=TH["alert"], width=12)
     return speaker(im, face, sub, one_line=True)
+
+
+# ---------- ひらがな十字（2026-12-04 CEO決定の新しい形）----------
+# 横の言葉（3〜6字）と縦の言葉（2〜3字）が、□のマス1つで交わる。出題中はパネル全体の中心＝画面の中心（960, 540）。
+# 答えの発表でパネルを左へスライドし、右に「横：〇〇〇」「縦：〇〇〇」（答えの1字は赤）。パネルの答えの字も赤・そのマスは黄色。
+# ラベルは漢字で「横 →」「縦 ↓」。knowledge/shorts.md・episode-checklist.md【厳守・ひらがな十字 2026-12-04】
+CROSS_CENTER = (W // 2, H // 2)          # 出題中のパネルの中心（preflight が確かめる）
+CROSS_ANS_RIGHT = 1010                   # 答えのときのパネルの右端（ここより右に「横：」「縦：」）
+CROSS_LOG = []                           # 描いたパネルの中心の記録（timeline.json の cross_panel に書く）
+
+
+def cross_shape(Q):
+    """(横の字の列, 縦の字の列, 横の□の位置, 縦の□の位置)。□は両方に1つずつ（交わるマス）。"""
+    ac, dn = list(Q["across"]), list(Q["down"])
+    return ac, dn, ac.index("□"), dn.index("□")
+
+
+def cross_geom(Q, cs):
+    """マスの中心の相対位置（交わるマス＝(0,0)）と、パネル全体の箱（相対）。"""
+    ac, dn, ia, id_ = cross_shape(Q)
+    cells = [((k - ia) * cs, 0, ch) for k, ch in enumerate(ac)]
+    cells += [(0, (k - id_) * cs, ch) for k, ch in enumerate(dn) if k != id_]
+    xs = [x for x, _, _ in cells]; ys = [y for _, y, _ in cells]
+    box = (min(xs) - cs / 2, min(ys) - cs / 2, max(xs) + cs / 2, max(ys) + cs / 2)
+    return cells, box
+
+
+def cross_cs(Q):
+    ac, dn, _, _ = cross_shape(Q)
+    return int(min(180, 930 / len(ac), 540 / len(dn)))
+
+
+def cross_panel(d, Q, center, show_answer, cs):
+    """パネルを、全体の中心が center になるように描く。描いた箱（絶対座標）を返す。"""
+    cells, (bx0, by0, bx1, by1) = cross_geom(Q, cs)
+    ox, oy = center[0] - (bx0 + bx1) / 2, center[1] - (by0 + by1) / 2
+    a = Q["answer"]
+    fs = int(cs * 0.72)
+    for x, y, ch in cells:
+        x, y = x + ox, y + oy
+        mid = ch == "□"
+        d.rounded_rectangle((x - cs / 2 + 6, y - cs / 2 + 6, x + cs / 2 - 6, y + cs / 2 - 6), 24,
+                            fill=TH["hit"] if (mid and show_answer) else TH["panel"], outline=TH["edge"], width=5)
+        if mid:
+            if show_answer:
+                tc(d, (x, y), a, fs, TH["alert"])
+            else:
+                r = cs * 0.33
+                d.rounded_rectangle((x - r, y - r, x + r, y + r), 12, outline=TH["alert"], width=9)
+        else:
+            tc(d, (x, y), ch, fs, TH["ink"])
+    ac, dn, ia, id_ = cross_shape(Q)
+    x_left = bx0 + ox
+    tc(d, (x_left - 24, oy), "横 →", 48, TH["muted"], anchor="rm")
+    top_down = oy - id_ * cs - cs / 2
+    tc(d, (ox, top_down - 10), "縦 ↓", 48, TH["muted"], anchor="mb")
+    return (bx0 + ox, by0 + oy, bx1 + ox, by1 + oy)
+
+
+def cross_word(d, x, y, label, word, a, size):
+    """「横：ゆきだるま」の形で、答えの1字だけ赤く書く（左そろえ）。"""
+    s = label + "："
+    d.text((x, y), s, font=f(size), fill=TH["ink"], anchor="lm")
+    x += d.textlength(s, font=f(size))
+    for ch in word:
+        d.text((x, y), ch, font=f(size), fill=TH["alert"] if ch == a else TH["ink"], anchor="lm")
+        x += d.textlength(ch, font=f(size))
+
+
+def cross_frame(i, n, Q, state, remain=None, sub=None, face="normal", rule=False, think=15, slide=None):
+    """state 0＝出題中（パネルは画面の真ん中）。state 1＝答え（パネルを左へ寄せ、右に横・縦の言葉）。
+    slide＝0〜1（答えのスライドの途中。1で寄せ切り、右の言葉を出す）。"""
+    im = Image.new("RGB", (W, H), TH["bg"])
+    d = ImageDraw.Draw(im)
+    header(d, i, n, Q, remain, think)
+    tc(d, (1230 if rule else 1130, 118), "縦・横 どちらも言葉になるよ" if rule else "□にあてはまる ひらがなは？", 56 if rule else 62, TH["ink"])
+    cs = cross_cs(Q)
+    _, (bx0, by0, bx1, by1) = cross_geom(Q, cs)
+    pw = bx1 - bx0
+    left_cx = max(60 + pw / 2 + 110, CROSS_ANS_RIGHT - pw / 2)   # 左へ寄せたときの中心（「横 →」の分の余白を残す）
+    k = 0.0 if state == 0 else (1.0 if slide is None else slide)
+    k = k * k * (3 - 2 * k)                                     # なめらかに動かす
+    cx = CROSS_CENTER[0] + (left_cx - CROSS_CENTER[0]) * k
+    box = cross_panel(d, Q, (cx, CROSS_CENTER[1]), state != 0, cs)
+    if state == 0:
+        CROSS_LOG.append({"q": i, "center": [round((box[0] + box[2]) / 2, 1), round((box[1] + box[3]) / 2, 1)]})
+    if state != 0 and k >= 1.0:
+        a = Q["answer"]
+        wa, wd = Q["across"].replace("□", a), Q["down"].replace("□", a)
+        x = box[2] + 60
+        size = 96
+        while max(d.textlength("横：" + wa, font=f(size)), d.textlength("縦：" + wd, font=f(size))) > W - x - 50 and size > 48:
+            size -= 4
+        cross_word(d, x, CROSS_CENTER[1] - 85, "横", wa, a, size)
+        cross_word(d, x, CROSS_CENTER[1] + 85, "縦", wd, a, size)
+    return speaker(im, face, sub, one_line=True)
+
+
+def used_cross(folder):
+    """ショートで出したひらがな十字の言葉（outputs/*_text_*/problem.json の cross）。"""
+    out = {}
+    for p in sorted(Path(folder).resolve().parent.glob("*_text_*/problem.json")):
+        try:
+            J = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if J.get("kind") == "cross":
+            for w in (J["across"], J["down"]):
+                out[w.replace("□", J["answer"])] = p.parent.name[-8:]
+    return out
+
+
+def check_cross(folder, P):
+    """答えが1つに決まるか：各問の problem.json に、よこ・たての形（○□○）に当てはまる言葉を、answer 以外も含めて全部書く
+    （across_words・down_words。企画が辞書を引いて書き出し、監査が見直す）。真ん中の字が両方にある＝答えになる字が、answer の1つだけかを数える。"""
+    Qs, n = P["questions"], len(P["questions"])
+    used = used_cross(folder)
+    L = lines_of(P)
+    bad, rows = [], []
+    levels = [Q["level"] for Q in Qs]
+    if n != P["count"]:
+        bad.append(f"問題数 {n} ≠ {P['count']}")
+    if levels != sorted(levels, key=lambda x: ["やさしい", "ふつう", "むずかしい"].index(x)):
+        bad.append("難しさの順（やさしい→ふつう→むずかしい）になっていない")
+    hira = re.compile(r"^[ぁ-ゖー]+$")
+    words = []
+    def fits(w, pat):
+        return len(w) == len(pat) and all(pc == "□" or pc == wc for pc, wc in zip(pat, w))
+
+    for i, Q in enumerate(Qs, 1):
+        a = Q["answer"]
+        ok_shape = True
+        # 2026-12-04 CEO：横は3〜6字・縦は3字まで、□は交わるマスに1つ（横にも縦にも1つずつ）
+        for key, lo, hi in (("across", 3, 6), ("down", 2, 3)):
+            w = Q[key]
+            if not (lo <= len(w) <= hi) or w.count("□") != 1 or not hira.match(w.replace("□", "")):
+                bad.append(f"{i}問目：{key} の形が決まりに合わない（横は3〜6字・縦は2〜3字、□は1つ）：{w}"); ok_shape = False
+        if not ok_shape:
+            continue
+        if len(a) != 1 or not hira.match(a):
+            bad.append(f"{i}問目：答えがひらがな1字でない：{a}")
+        wa, wd = Q["across"].replace("□", a), Q["down"].replace("□", a)
+        mids = {}
+        for key, w0 in (("across_words", Q["across"]), ("down_words", Q["down"])):
+            ws = Q.get(key, [])
+            full = w0.replace("□", a)
+            if full not in ws:
+                bad.append(f"{i}問目：{key} に答えの言葉 {full} がない")
+            for w in ws:
+                if not fits(w, w0):
+                    bad.append(f"{i}問目：{key} の {w} が形 {w0} に合わない")
+            mids[key] = {w[w0.index("□")] for w in ws if fits(w, w0)}
+        both = mids.get("across_words", set()) & mids.get("down_words", set())
+        if both != {a}:
+            bad.append(f"{i}問目：たて・よこ両方で言葉になる字が {sorted(both)}（{a} の1つだけにする）")
+        for w in (wa, wd):
+            if w in used:
+                bad.append(f"{i}問目：{w} はショート {used[w]} で使った言葉")
+            words.append(w)
+        for key in (f"q{i:02d}_intro", f"q{i:02d}_ans"):
+            vt = L[key][1]
+            if re.search(r"[一-鿿]", vt):
+                bad.append(f"{key}：声の文に漢字が残っている：{vt}")
+            if "はいる" in vt or "にいる" in vt:
+                bad.append(f"{key}：「入る」系の読みがある：{vt}")
+        oa = [w for w in Q.get("across_words", []) if w != wa]
+        od = [w for w in Q.get("down_words", []) if w != wd]
+        rows.append(f"| {i} | {Q['level']} | {Q['across']}／{Q['down']} | {a}（{wa}・{wd}） | {'・'.join(oa) or 'なし'} | {'・'.join(od) or 'なし'} | {'・'.join(sorted(both))} |")
+    if len(set(words)) != len(words):
+        bad.append("同じ言葉が2回出ている")
+    shapes = [Q[k] for Q in Qs for k in ("across", "down")]
+    if len(set(shapes)) != len(shapes):     # 2026-11-29 監査 X6-2：□の入った形（ひ□き など）も1回の動画で1度まで
+        bad.append("同じ形（○□○）が2回出ている：" + "・".join(sorted({x for x in shapes if shapes.count(x) > 1})))
+    if len({Q["answer"] for Q in Qs}) != n:
+        bad.append("同じ答えの字が2問ある")
+    order = ["やさしい", "ふつう", "むずかしい"]   # やさしい＝短く、むずかしい＝長く（横の字数の平均が下がらない）
+    avg = [sum(len(Q["across"]) for Q in Qs if Q["level"] == lv) / max(1, sum(Q["level"] == lv for Q in Qs)) for lv in order if any(Q["level"] == lv for Q in Qs)]
+    if any(b < a_ for a_, b in zip(avg, avg[1:])):
+        bad.append(f"横の字数がやさしい→むずかしいで長くなっていない（平均 {[round(x, 1) for x in avg]}）")
+    md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
+          "各問の、横・縦の形（□を含む）に当てはまる言葉を、答え以外も書き出し（problem.json の across_words・down_words）、",
+          "両方で言葉になる真ん中の字が答えの1つだけかを、プログラム（scripts/text_long.py check）が数えた結果。ショートで使った言葉は使っていない。", "",
+          "| 問 | 難しさ | 問題（横／縦） | 答え | 横の他の言葉 | 縦の他の言葉 | 両方で言葉になる字 |", "|---|---|---|---|---|---|---|"] + rows
+    md += ["", "結果：" + ("不合格 " + str(len(bad)) + " 件" if bad else "合格（答えは全問で1つに決まる）")]
+    (Path(folder) / "answer_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(bad) if bad else f"OK：{n}問")
+    return not bad
 
 
 def card_frame(lines, face, sub, t=0.0, with_snow=True, owl_big=True):
@@ -329,9 +556,22 @@ def lines_of(P):
     kanji = P["kind"] == "kanji_long"
     for i, Q in enumerate(P["questions"], 1):
         Q["_i"] = i
+        if P["kind"] == "chigau_long" and "pic" in Q:
+            pq = Q["pic"]
+            L[f"q{i:02d}_intro"] = (f"{i}問目です。違う{pq['what']}が、1つだけあります。どれでしょう？", f"{NUM[i]}もんめです。ちがう{pq['what_voice']}が、ひとつだけあります。どれでしょう？")
+            L[f"q{i:02d}_ans"] = (pq["ans_text"], pq["ans_voice"])
+            continue
         if P["kind"] == "chigau_long":
             L[f"q{i:02d}_intro"] = (f"{i}問目です。違う漢字が、1つだけあります。どれでしょう？", f"{Q.get('num_voice', NUM[i] + 'もんめです。')}ちがうかんじが、ひとつだけあります。どれでしょう？")
             L[f"q{i:02d}_ans"] = (f"{Q['main_text']}の中に、{Q['odd_text']}が、混ざっていました。", f"{Q['main_voice']}、のなかに、{Q['odd_voice']}、が、まざっていました。")
+            continue
+        if P["kind"] == "cross_long":
+            wa, wd = Q["across"].replace("□", Q["answer"]), Q["down"].replace("□", Q["answer"])
+            if i == 1:
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。縦と横、どちらも言葉になる、ひらがなは？", f"{NUM[i]}もんめです。たてと、よこ、どちらも、ことばになる、ひらがなは？")
+            else:
+                L[f"q{i:02d}_intro"] = (f"{i}問目です。{Q.get('intro_sub', 'しかくに、あてはまるひらがなは？')}", Q.get("intro_voice") or f"{NUM[i]}もんめです。しかくに、あてはまる、ひらがなは？")   # intro_voice：声が崩れた問だけ言い換える（2026-12-03）
+            L[f"q{i:02d}_ans"] = (f"答えは「{Q['answer']}」です。{wa}と、{wd}です。", Q.get("ans_voice_full") or f"こたえは、{Q['ans_voice']}です。{wa}と、{wd}です。")
             continue
         if kanji:
             L[f"q{i:02d}_intro"] = (f"{Q.get('num_sub', str(i) + '問目です。')}違う漢字が、2つあります。", f"{Q.get('num_voice', NUM[i] + 'もんめ、です。')}ちがうかんじが、ふたつあります。")
@@ -484,10 +724,48 @@ def check_chigau(folder, P):
         bad.append(f"問題数 {n} ≠ {P['count']}")
     if levels != sorted(levels, key=lambda x: ["やさしい", "ふつう", "むずかしい"].index(x)):
         bad.append("難しさの順（やさしい→ふつう）になっていない")
-    odds = [Q["odd"] for Q in Qs]
-    if len(set(odds)) != n or len({Q["main"] for Q in Qs}) != n:
+    KQ = [Q for Q in Qs if "pic" not in Q]
+    PQ = [Q for Q in Qs if "pic" in Q]
+    chars = [Q["main"] for Q in KQ] + [Q["odd"] for Q in KQ]
+    if len(set(chars)) != len(chars):
         bad.append("同じ字が複数の問にある（同じ物・同じ変化は1度まで）")
+    if len({Q["pic"]["what"] for Q in PQ}) != len(PQ) or len({Q["pic"]["change"] for Q in PQ}) != len(PQ):
+        bad.append("同じ絵・同じ変化が複数の問にある（同じ物・同じ変化は1度まで）")
+    used_pic = {}
+    for p_ in sorted(Path(folder).resolve().parent.glob("*_text_*/problem.json")):
+        try:
+            J = json.loads(p_.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if J.get("kind") == "pic":
+            used_pic[J["what"]] = p_.parent.name[-8:]
+    for w_ in ("みかん", "手袋"):
+        used_pic.setdefault(w_, "text_012/014")
     for i, Q in enumerate(Qs, 1):
+        if "pic" in Q:                 # 絵の問題：違う絵は1枚・色を変えた所の大きさ・ショートで使った絵と重ならない
+            pq = Q["pic"]
+            a, o, frac = pic_pair(Q)
+            lo, hi = pq.get("frac", [0.015, 0.45])
+            cells = pic_cells(Q)
+            cw = (AREA[2] - AREA[0]) / pq["cols"]; chh = (AREA[3] - AREA[1]) / pq["rows"]
+            if not (lo <= frac <= hi):
+                bad.append(f"{i}問目：{pq['what']} の色を変えた所 {frac:.3f}（{lo}〜{hi} にする）")
+            if a.width > cw - 10 or a.height > chh - 6:
+                bad.append(f"{i}問目：{pq['what']} の絵がマスより大きい（{a.width}×{a.height} > {cw:.0f}×{chh:.0f}）")
+            if sum(1 for r, c, *_ in cells if [r, c] == list(pq["odd_at"])) != 1:
+                bad.append(f"{i}問目：違う絵の場所 odd_at がマスにない")
+            if pq["what"] in used_pic:
+                bad.append(f"{i}問目：{pq['what']} はショート {used_pic[pq['what']]} で使った絵")
+            if np.abs(np.asarray(a, int) - np.asarray(o, int)).max() < 60:
+                bad.append(f"{i}問目：違う絵の色の変わり方が小さい")
+            for key in (f"q{i:02d}_intro", f"q{i:02d}_ans"):
+                vt = L[key][1]
+                if re.search(r"[\u4e00-\u9fff]", vt):
+                    bad.append(f"{key}：声の文に漢字が残っている：{vt}")
+                if "はいる" in vt or "にいる" in vt:
+                    bad.append(f"{key}：「入る」系の読みがある：{vt}")
+            rows.append(f"| {i} | {Q['level']} | 絵：{pq['what']}（{pq['change']}） | {len(cells)}枚（{pq['cols']}×{pq['rows']}）の中に1枚 | 色を変えた所 {frac:.1%} | 違う絵は1枚・マスの中 | — | 新しい絵 |")
+            continue
         m, o = Q["main"], Q["odd"]
         for ch in (m, o):
             if not has_glyph(ch):
@@ -529,6 +807,7 @@ def check_chigau(folder, P):
         bad.append(f"ショートで使った組 {reuse} 組（半分まで）")
     md = [f"# 答えの確かめ（{P['id']}：{P['series']} 全{n}問）", "",
           "scripts/text_long.py check の結果。各問「違う字は1個・字が重ならない・台紙の中に収まる・どちらの字もフォントにある・声の文に漢字なし・同じ字を2問で使わない」と、**幅300pxに縮めたときの字の形の違い**を数値で確かめた。",
+          "絵の問題（pic）は、同じ絵を並べて1枚だけ一部の色をプログラムで変えた。色を変えた所＝変えた画素÷絵の中の物の画素（1.5%〜45%）。",
           "形の違い＝同じ大きさで重ねたときの食い違い面積÷字のインク面積（40px で測定）。基準：0.30以上（参考：末/未 0.09＝小さすぎて差し戻し、牛/午 0.38＝合格、大/犬 0.14）。字は大きめ（190〜290px）で、回転は小さくした。", "",
           f"新しい組 {n - reuse} 組・ショートで使った組 {reuse} 組（半分まで）。", "",
           "| 問 | 難しさ | 組 | 数 | 形の違い | 確認 | 向き | 出どころ |", "|---|---|---|---|---|---|---|---|"] + rows
@@ -544,6 +823,8 @@ def check(folder):
         return check_kanji(folder, P)
     if P["kind"] == "chigau_long":
         return check_chigau(folder, P)
+    if P["kind"] == "cross_long":
+        return check_cross(folder, P)
     Qs, n = P["questions"], len(P["questions"])
     used = used_answers(folder)
     bad, rows, reuse, new = [], [], 0, 0
@@ -638,9 +919,9 @@ def build(folder):
             br = P["breaks"][str(i)]
             seq.append((card_frame([(br["title"], 150, TH["accent"]), (br["sub"], 72, TH["accent2"])], "wink", V[key][2][0], 0, with_snow=False), ln)); t += ln
         t0 = t
-        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame}.get(P["kind"], question_frame)
+        frame = {"kanji_long": kanji_frame, "chigau_long": chigau_frame, "cross_long": cross_frame}.get(P["kind"], question_frame)
         think = Q.get("think", P.get("think", 15))
-        chapters.append((t0, f"{i}問目（{Q.get('clue') or Q.get('word') or Q['main'] + 'の中の1字'}）"))
+        chapters.append((t0, f"{i}問目（{Q.get('clue') or Q.get('word') or (Q['across'] + '・' + Q['down'] if 'across' in Q else (Q['pic']['what'] if 'pic' in Q else Q['main'] + 'の中の1字'))}）"))
         ev["start"].append(t0)
         d = say(f"q{i:02d}_intro", t)
         ln = d + 0.3 + 0.5
@@ -659,6 +940,9 @@ def build(folder):
         ev["pon"].append(t + 0.35)
         d = say(f"q{i:02d}_ans", t + 0.4)
         ln = 0.4 + d + 0.3 + 1.3
+        if P["kind"] == "cross_long":       # 2026-12-04：答えでパネルを左へスライド（0.4秒）してから、右に横・縦の言葉
+            for k in range(1, 5):
+                seq.append((cross_frame(i, n, Q, 1, None, None, "smile", think=think, slide=k / 5), 0.1)); t += 0.1; ln -= 0.1
         seq.append((frame(i, n, Q, 1, None, V[f"q{i:02d}_ans"][2][0], "yay", think=think), ln)); t += ln
     # エンディング（汎用の案内・登録のお願いは最後だけ）
     ev["end_at"] = t
@@ -669,11 +953,21 @@ def build(folder):
         d = say(f"end{j + 1}", at)
         texts.append((at, at + 0.3 + d + 0.3, V[f"end{j + 1}"][2][0]))
         at += 0.3 + d + 0.7
-    e_len = max(P["ending"].get("min_len", 20.0), at - e0 + 1.0)
+    # 最後の20秒は終了画面の標準（scripts/endscreen_template.py・knowledge/endscreen.md。2026-11-30 CEO）。
+    # 2026-12-01 CEO：「おつかれさまでした」の画面はなくし、最後の答えのあと、すぐ終了画面。エンディングの声は終了画面の上で流す（20秒以内）
+    if at - e0 + 0.5 > ES.DURATION:
+        raise SystemExit(f"エンディングの声が {at - e0:.1f} 秒（終了画面の20秒に収まらない）。problem.json の ending.lines を短くする")
+    e_len = ES.DURATION
     en = P["ending"]
-    for k in range(int(e_len * 10)):
+    e_n, es_k, es_im = int(e_len * 10), 0, {}
+    for k in range(e_n):
         tt = k / 10
         cur = next((s for a, b, s in texts if a + 0.0 <= e0 + tt < b), None)
+        if k >= es_k:          # 終了画面：季節の背景＋字幕は subtitle_zone の中だけ（枠と丸の中・こよみ先生の絵は出さない）
+            if cur not in es_im:
+                es_im[cur] = ES.frame(theme=TH, subtitle=cur)
+            seq.append((es_im[cur], 0.1))
+            continue
         seq.append((card_frame([(en["title"], 150, TH["accent"]), (en["sub"], 80, TH["ink"]), (en["note"], 64, TH["accent2"])], "smile", cur, tt), 0.1))
     t += int(e_len * 10) / 10
     total = t
@@ -704,7 +998,11 @@ def build(folder):
     tmp.rmdir()
     write_description(P, folder, chapters, total)
     make_thumbnail(P, folder)
-    (folder / "timeline.json").write_text(json.dumps({"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tl = {"total_sec": round(total, 1), "chapters": [[round(a, 1), b] for a, b in chapters],
+          "ending_style": "2026-12-01", "ending_start": round(ENDING_AT[0], 2)}   # おつかれさまの画面なし・最後の答えのあとすぐ終了画面（preflight が確かめる）
+    if P["kind"] == "cross_long":       # 出題中のパネルの中心（preflight が画面の中心か確かめる。2026-12-04）
+        tl["cross_panel"] = sorted({(x["q"], tuple(x["center"])) for x in CROSS_LOG})
+    (folder / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     return round(total, 1)
 
 
@@ -725,9 +1023,9 @@ def write_description(P, folder, chapters, total):
     desc = f"""# {P['id']} YouTube 投稿用メタデータ（文字の脳トレ 長尺）
 
 - 作り方：python3 scripts/text_long.py build {Path(folder).name}（定義は problem.json）。長さ {mmss(total)}（{total:.0f}秒）。
-- タイトル {len(D['title'])}文字（32字以内）。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN で自動）。
-- サムネ：thumbnail.jpg（ab/thumb_A.jpg と同じ）。左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。
-- 終了画面の動画の枠は、YouTube のおすすめ（視聴者に適したコンテンツ＋最新のアップロード）に任せる（エンディングの声の案内は汎用）。
+- タイトル {len(D['title'])}文字（42字以内）。説明欄とタグに「レクリエーション」「デイサービス」。効果の約束はしていない。カテゴリは教育。再生リストは「文字の脳トレ｜毎日1分」（フォルダ名の _tlong_NNN で自動）。
+- サムネ：thumbnail.jpg。{'新しい標準（上の帯＋十字のカード＋下の段。帯の色・フックは problem.json の thumbnail）。' if 'hook' in P['thumbnail'] else '左右とも同じ絵（問題の画面を2枚並べた）。thumb_same_check 合格。'}
+- 終了画面（2026-12-01 改定）：最後の20秒。左＝動画（視聴者に最適）・右＝再生リスト「間違い探し｜毎日の脳トレ」。登録の丸なし。「おつかれさまでした」の画面なし（エンディングの声は終了画面の上で流す。公開の時刻は言わない）。
 
 ## タイトル
 ```
@@ -750,10 +1048,192 @@ def write_description(P, folder, chapters, total):
 ENDING_AT = [0.0]
 
 
-def make_thumbnail(P, folder):
-    """サムネ（thumbnail-title.md の標準：黒帯。左右とも同じ絵）。thumb_band.make を使い、絵だけ問題の画面に差し替える。1枚でよい。"""
+# ===== サムネの新しい標準（2026-11-30 CEO。knowledge/episode-checklist.md【最新・サムネの標準】・見本 outputs/prototypes/thumb_big_2026-11-30/v6_pref・v6_sil）=====
+# 左右に並べない。白いカードに少し難しい1問を大きく。上の帯・下の段は thumb_band の std_finish（間違い探しと同じ）。
+# problem.json の thumbnail に "hook": [赤の語, 残り]・"band": "yellow"／"black" を書くと新しい標準で作る（"std_q" で問を選べる。無ければ「ふつう」の最初の問）。
+STD_BOTTOM = {"pref_long": "都道府県クイズ", "sil_long": "シルエットクイズ", "kanji_long": "漢字間違いさがし", "chigau_long": "ちがうのどーれだ",
+              "cross_long": "ひらがな十字", "mushi_long": "虫めがねクイズ"}
+CARD = (150, 194, 1130, 558)          # 白いカード（1280×720 の画素）
+INK, MUTED, BOXRED = (30, 40, 60), (60, 70, 90), (200, 30, 40)
+
+
+def fB(size):
+    import thumb_band as TB
+    from PIL import ImageFont
+    return ImageFont.truetype(TB.F, size)
+
+
+def std_base(card=True):
+    """背景（うすい水色に雪）と白いカード。見本 v6_pref と同じ。card=False でカードなし。"""
+    im = Image.new("RGB", (1280, 720), (236, 242, 248)); d = ImageDraw.Draw(im)
+    rnd = random.Random(3)
+    for _ in range(120):
+        x, y = rnd.randint(0, 1280), rnd.randint(172, 720); r = rnd.randint(2, 5)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255))
+    if card:
+        x0, y0, x1, y1 = CARD
+        d.rounded_rectangle((x0 + 8, y0 + 10, x1 + 8, y1 + 10), radius=36, fill=(190, 200, 215))
+        d.rounded_rectangle(CARD, radius=36, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
+    return im, d
+
+
+def std_pick(P):
+    Th = P["thumbnail"]
+    if Th.get("std_q"):
+        return Th["std_q"], P["questions"][Th["std_q"] - 1]
+    for i, Q in enumerate(P["questions"], 1):
+        if Q.get("level") == "ふつう" and "pic" not in Q:
+            return i, Q
+    raise SystemExit("サムネの問が選べません（problem.json の thumbnail.std_q で選ぶ）")
+
+
+def boxes_row(d, n, box, kanji, cx, cy, size, gap):
+    """□を n 個と字 kanji（県など）を、中心 (cx, cy) に横に並べる。"""
+    ft = fB(size); kb = d.textbbox((0, 0), kanji, font=ft); kw = kb[2] - kb[0]
+    total = box * n + gap * n + kw; x = cx - total / 2
+    for _ in range(n):
+        d.rounded_rectangle((x, cy - box / 2, x + box, cy + box / 2), radius=16, outline=BOXRED, width=11); x += box + gap
+    d.text((x - kb[0], cy - (kb[3] - kb[1]) / 2 - kb[1]), kanji, font=ft, fill=INK)
+
+
+def card_pref(d, im, P, Q):
+    """ヒント＋□□県（県の名前は全部かくす。見本 v6_pref）。"""
+    x0, y0, x1, y1 = CARD
+    a = Q["a"]; suf = a[-1]
+    if suf not in "県府都道" or a[-1] == "市" or a[-1] == "区":
+        raise SystemExit(f"都道府県の答えでない問（{a}）。thumbnail.std_q で県の問を選ぶ")
+    name = a[:-1] if a != "北海道" else "北海"
+    suf = a[len(name):]
+    hint = "ヒント：" + Q["clue"]
+    s = 48
+    while d.textlength(hint, font=fB(s)) > (x1 - x0) - 80: s -= 2
+    d.text(((x0 + x1) / 2, y0 + 58), hint, font=fB(s), fill=MUTED, anchor="mm")
+    boxes_row(d, len(name), 170 if len(name) <= 2 else 140, suf, (x0 + x1) / 2, (y0 + 85 + y1 - 18) / 2 + 4, 170 if len(name) <= 2 else 140, 26)
+    return {"answer_hidden": True}
+
+
+def card_kanji(d, im, P, Q):
+    """漢字の間違い探しのサムネ：正しい言葉を4つ並べた、間違いの一切ない絵（サムネ専用）。
+    2026-11-30 CEO：どれが違う系のサムネは、すべて一致したものを作る。？の枠でかくしたり、動画の問題をそのまま載せたりしない。"""
+    x0, y0, x1, y1 = CARD
+    w = Q["word"]
+    size = 118
+    cols = [(x0 + x1) / 2 - 235, (x0 + x1) / 2 + 235]; rows = [y0 + 105, y0 + 250]
+    for k in range(4):
+        d.text((cols[k % 2], rows[k // 2]), w, font=fB(size), fill=INK, anchor="mm")
+    return {"word": w, "all_same": True, "answer_hidden": True}
+
+
+def card_chigau(d, im, P, Q):
+    """ちがうのどーれだのサムネ：同じ字だけを散らした、間違いの一切ない絵（サムネ専用。置き方も動画の問題と変える。2026-11-30 CEO）。"""
+    x0, y0, x1, y1 = CARD
+    sc = 1.6                       # 動画の画面（2倍）より字を大きく見せる
+    cw, chh = int((x1 - x0) * sc), int((y1 - y0) * sc)
+    sub = Image.new("RGB", (cw, chh), (255, 255, 255))
+    Qt = dict(Q, n=min(Q["n"], 6), size=[int(v * 1.0) for v in Q["size"]], tilt=Q.get("tilt", 12))
+    for k in range(200):
+        try:
+            lay = scatter(dict(Qt, seed=Qt["seed"] + 7919 + 100 * k), area=(50, 30, cw - 50, chh - 30), canvas=(cw, chh)); break   # 動画の問題と別の置き方
+        except SystemExit:
+            continue
+    else:
+        raise SystemExit("サムネの字が置ききれない")
+    for ch, cx, cy, sz, ang in lay:
+        g = glyph(Q["main"], sz, ang, Q["weight"])   # 違う字も同じ字で描く（間違いの一切ない絵）
+        sub.paste(g, (int(cx - g.width / 2), int(cy - g.height / 2)), g)
+    sub = sub.resize(((x1 - x0) - 20, (y1 - y0) - 20), Image.LANCZOS)
+    im.paste(sub, (x0 + 10, y0 + 10))
+    return {"main": Q["main"], "all_same": True, "answer_hidden": True}
+
+
+def card_cross(d, im, P, Q):
+    """ひらがな十字の1問（真ん中は□。答えは入れない）。2026-11-30 CEO：「よこ」「たて」の文字はなくし、十字を画面の中央に大きく。
+    thumbnail.cross_style："card"＝白いカードの中でいっぱいに／"big"＝カードなしで帯と下の段のあいだいっぱいに（既定 "big"＝2026-11-30 CEO 決定）。"""
+    style = P["thumbnail"].get("cross_style", "big")   # 2026-11-30 CEO：案2（カードなし・最大）を標準に
+    x0, y0, x1, y1 = CARD
+    if style == "big":
+        bg, _ = std_base(card=False)
+        im.paste(bg.crop((0, 172, 1280, 720)), (0, 172))
+        top, bot = 182, 566            # 上の帯（172）と下の段（574〜）のあいだ
+    else:
+        top, bot = y0 + 10, y1 - 10
+    ac, dn, ia, id_ = cross_shape(Q)       # 2026-12-04：横3〜6字・縦2〜3字の形（交わるマスが□）
+    cs = int(min((bot - top) / len(dn), 1180 / len(ac)))
+    cells, (bx0, by0, bx1, by1) = cross_geom(Q, cs)
+    cx, cy = 640 - (bx0 + bx1) / 2, (top + bot) / 2 - (by0 + by1) / 2
+    fs = int(cs * 0.8)
+    for dx, dy, ch in cells:
+        x, y = cx + dx, cy + dy
+        d.rounded_rectangle((x - cs / 2 + 4, y - cs / 2 + 4, x + cs / 2 - 4, y + cs / 2 - 4), 18, fill=(255, 255, 255), outline=(120, 140, 170), width=5)
+        if ch == "□":
+            r = cs * 0.36
+            d.rounded_rectangle((x - r, y - r, x + r, y + r), 12, outline=BOXRED, width=10)
+        else:
+            d.text((x, y), ch, font=fB(fs), fill=INK, anchor="mm")
+    return {"answer_hidden": True, "cross_style": style}
+
+
+def card_sil(d, im, P, Q):
+    """シルエット：左に県の形・右に□□県（見本 v6_sil）。県の形は japan.geojson から。無ければ作らない。"""
+    g = [p for p in (Path(__file__).parent / "japan.geojson", Path(__file__).parent.parent / "outputs/prototypes/thumb_big_2026-11-30/japan.geojson") if p.exists()]
+    if not g:
+        raise SystemExit("japan.geojson が無いので、シルエットのサムネは作りません（報告する）")
+    import math
+    gj = json.loads(g[0].read_text(encoding="utf-8"))
+    a = Q["a"]; feat = [x for x in gj["features"] if x["properties"].get("nam_ja") == a][0]
+    polys = feat["geometry"]["coordinates"] if feat["geometry"]["type"] == "MultiPolygon" else [feat["geometry"]["coordinates"]]
+    def area(r): return abs(sum(r[i][0] * r[i - 1][1] - r[i - 1][0] * r[i][1] for i in range(len(r)))) / 2
+    rings = [p[0] for p in polys]; mx = max(area(r) for r in rings); rings = [r for r in rings if area(r) > mx * 0.002]
+    lat0 = sum(p[1] for r in rings for p in r) / sum(len(r) for r in rings); k = math.cos(math.radians(lat0))
+    pts = [(p[0] * k, -p[1]) for r in rings for p in r]
+    minx = min(p[0] for p in pts); maxx = max(p[0] for p in pts); miny = min(p[1] for p in pts); maxy = max(p[1] for p in pts)
+    x0, y0, x1, y1 = CARD
+    bw, bh = 420, (y1 - y0) - 40; sc = min(bw / (maxx - minx), bh / (maxy - miny))
+    ox = x0 + 50 + (bw - (maxx - minx) * sc) / 2; oy = y0 + (y1 - y0 - (maxy - miny) * sc) / 2
+    for r in rings:
+        d.polygon([(ox + (p[0] * k - minx) * sc, oy + (-p[1] - miny) * sc) for p in r], fill=(40, 55, 85))
+    name = a[:-1]
+    boxes_row(d, len(name), 130, a[-1], x1 - 55 - (130 * len(name) + 16 * len(name) + 140) / 2, (y0 + y1) / 2, 140, 16)
+    return {"answer_hidden": True}
+
+
+STD_CARDS = {"pref_long": card_pref, "kanji_long": card_kanji, "chigau_long": card_chigau, "cross_long": card_cross, "sil_long": card_sil}
+
+
+def std_thumbnail(P, folder, card=None, out=None):
+    """新しい標準の文字クイズのサムネを <回>/thumbnail.jpg に作り、確かめる。card＝カードを描く関数（省くと kind ごと）。"""
     import thumb_band as TB
     Th = P["thumbnail"]
+    kind = P["kind"]
+    card = card or STD_CARDS.get(kind)
+    if card is None:
+        raise SystemExit(f"新しい標準のサムネが無い種類（{kind}）")
+    bottom = Th.get("bottom_std") or STD_BOTTOM[kind]
+    im, d = std_base()
+    if kind == "mushi_long":
+        qi, Q = Th["q"], P["questions"][Th["q"] - 1]
+    else:
+        qi, Q = std_pick(P)
+    extra = card(d, im, P, Q) or {}
+    extra.update({"q": qi, "puzzle_kind": kind})
+    out = Path(out or Path(folder) / "thumbnail.jpg")
+    rec = TB.std_finish(im, out, "quiz", Th.get("band", "yellow"), tuple(Th["hook"]), bottom, extra)
+    import thumb_badge_check as Tb
+    ok, n, why = Tb.check(out)
+    print(f"サムネ（新しい標準・{rec['band']}・{''.join(rec['hook'])}・{bottom}・第{qi}問）：{'合格' if ok else '不合格'} {out}")
+    if not ok:
+        sys.exit("サムネが確認に通りません：" + "／".join(why))
+    return rec
+
+
+def make_thumbnail(P, folder):
+    """サムネ（thumbnail-title.md の標準：黒帯。左右とも同じ絵）。thumb_band.make を使い、絵だけ問題の画面に差し替える。1枚でよい。
+    2026-11-30：problem.json の thumbnail に "hook" があれば新しい標準（std_thumbnail）。"""
+    import thumb_band as TB
+    Th = P["thumbnail"]
+    if "hook" in Th:
+        std_thumbnail(P, folder)
+        return
     Q = P["questions"][Th["q"] - 1]
     pw, ph, top = 636, 720 - 170, 170
     sc = 2
@@ -779,6 +1259,19 @@ def make_thumbnail(P, folder):
         for ch, cx, cy, sz, ang in lay:
             g = glyph(ch, sz, ang, Q["weight"])
             im.paste(g, (int(cx - g.width / 2), int(cy - g.height / 2)), g)
+        pic = im.resize((pw, ph), Image.LANCZOS)
+        TB_make(pic, P, folder)
+        return
+    if P["kind"] == "cross_long":      # 十字の5マス（答えは入れない・左右とも同じ絵）
+        d.rounded_rectangle((40, 30, pw * sc - 40, 660), 60, fill=TH["panel"], outline=TH["edge"], width=8)
+        cs, cx, cy = 200, pw * sc // 2, 345
+        for dx, dy, ch in [(-1, 0, Q["across"][0]), (1, 0, Q["across"][2]), (0, -1, Q["down"][0]), (0, 1, Q["down"][2]), (0, 0, "□")]:
+            x, y = cx + dx * cs, cy + dy * cs
+            d.rounded_rectangle((x - cs // 2 + 8, y - cs // 2 + 8, x + cs // 2 - 8, y + cs // 2 - 8), 26, fill=(255, 255, 255), outline=TH["edge"], width=6)
+            if ch == "□":
+                d.rounded_rectangle((x - 62, y - 62, x + 62, y + 62), 14, outline=TH["alert"], width=12)
+            else:
+                tc(d, (x, y), ch, 150, TH["ink"])
         pic = im.resize((pw, ph), Image.LANCZOS)
         TB_make(pic, P, folder)
         return
@@ -808,9 +1301,17 @@ def TB_make(pic, P, folder):
     TB.pics = lambda ep, qn, sat=1.15: (pic, pic, top)        # 左右とも同じ絵（違いゼロ）
     out = Path(folder) / "ab"
     out.mkdir(exist_ok=True)
-    TB.make(out / "thumb_A.jpg", Path(folder), 1, TB.K, (Th["emph"], Th["rest"]), tuple(Th["bottom"]))
+    # 2026-11-29：下の段は中央ぞろえ・幅は画面の半分以下（型1と同じ置き方。右下の角＝動画の長さの表示に文字を置かない）
+    TB.make(out / "thumb_A.jpg", Path(folder), 1, TB.K, (Th["emph"], Th["rest"]), tuple(Th["bottom"]),
+            bottom_center=TB.bottom_size("".join(Th["bottom"]))[0])
     import shutil
     shutil.copy(out / "thumb_A.jpg", Path(folder) / "thumbnail.jpg")
+    import thumb_same_check as Tc, thumb_badge_check as Tb   # 2026-11-24 左右が同じ絵・2026-11-28 右下の角に文字なし（CEO決定）
+    for f_ in (out / "thumb_A.jpg", Path(folder) / "thumbnail.jpg"):
+        ok1, d = Tc.check(f_); ok2, n, why = Tb.check(f_)
+        print(f"サムネの確認：左右{'合格' if ok1 else '不合格'}（差={d}）・右下の角{'合格' if ok2 else '不合格'}（文字の画素={n}） {f_}")
+        if not (ok1 and ok2):
+            sys.exit("サムネが確認に通りません：" + "／".join(why or ["左右がちがう"]))
 
 
 if __name__ == "__main__":

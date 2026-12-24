@@ -1,10 +1,11 @@
-"""Vertex AI（画像生成・Veo）の共通部品。費用を labs/meiga/cost_log.md に自動で記録し、上限を超える前に止める。
-認証：環境変数 VERTEX_SA_KEY_B64（サービスアカウントの鍵をbase64にしたもの）をメモリ上でだけ読む。ファイルには書かない。
+"""名画の絵づくり（Vertex の画像モデル）の共通部品。2026-12-25 から HTTP は scripts/vertex_meter.py（社則7-2）を通す。
+上限は2つ：通算 BUDGET_JPY（Ichiro承認）と、月の上限（社則7-2：名画 5,000円）。記録は cost_log.md と logs/vertex_usage.jsonl。
+認証は vertex_meter が環境変数 VERTEX_SA_KEY_B64 からメモリ上でだけ読む。Veo（動画）は止めた。
 """
 import os, json, base64, time, datetime, re
-import requests
-from google.oauth2 import service_account
-import google.auth.transport.requests as gar
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "scripts"))
+import vertex_meter  # koyomi-company の計測器・関所（Vertex への唯一の出口）
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COST_LOG = os.path.join(ROOT, "cost_log.md")
@@ -15,16 +16,6 @@ PRICE = {                  # 2026-11 時点の調べ（USD）
     "veo-3.1-fast-generate-001": 0.10,  # 720p・音あり 1秒
     "veo-3.1-generate-001": 0.40,       # 標準版 720p・音あり 1秒
 }
-_info = json.loads(base64.b64decode(os.environ["VERTEX_SA_KEY_B64"]))
-PROJECT = _info["project_id"]
-_cred = service_account.Credentials.from_service_account_info(
-    _info, scopes=["https://www.googleapis.com/auth/cloud-platform"])
-
-def _h():
-    if not _cred.valid:
-        _cred.refresh(gar.Request())
-    return {"Authorization": "Bearer " + _cred.token}
-
 def spent_jpy():
     if not os.path.exists(COST_LOG):
         return 0
@@ -62,57 +53,52 @@ def _small_jpeg(path, side=1024):
     b = io.BytesIO(); im.save(b, "JPEG", quality=90)
     return base64.b64encode(b.getvalue()).decode()
 
+def month_jpy(month=None):
+    """今月（日本時間）の名画の使用額（cost_log.md の記録の合計）。"""
+    month = month or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m")
+    if not os.path.exists(COST_LOG):
+        return 0
+    return sum(int(m) for ln in open(COST_LOG, encoding="utf-8") if ln.startswith(f"| {month}-")
+               for m in re.findall(r"\|\s*(\d+)円\s*\|\s*$", ln))
+
+
+def _check_month(jpy):
+    """社則7-2（2026-12-21 CEO決定）：名画の絵は月 5,000円まで（MEIGA_IMAGE_BUDGET_JPY で上書き。上げるのはCEOの承認後だけ）。"""
+    cap = vertex_meter.budget("meiga")
+    used = month_jpy()
+    if used + jpy > cap:
+        raise SystemExit(f"名画の今月の絵の上限 {cap:,.0f}円 を超えるので止めます（今月の使用済み {used:,}円、今回 {jpy}円）。CEOの承認が必要です")
+
+
 def image(prompt, out_path, refs=(), aspect="9:16", what="画像", size=None, ref_side=1024):
-    """Gemini 3 Pro Image で1枚作る。refs は参考画像（画風の手本）のパス。"""
-    m = "gemini-3-pro-image"; jpy = _check(PRICE[m])
+    """Gemini 3 Pro Image で1枚作る。refs は参考画像（画風の手本）のパス。
+    2026-12-25：HTTP は koyomi-company の scripts/vertex_meter.py だけから出す（社則7-2）。
+    記録は logs/vertex_usage.jsonl（channel=meiga）と、これまでどおり cost_log.md の両方に書く。"""
+    import urllib.error
+    m = "gemini-3-pro-image"; jpy = _check(PRICE[m]); _check_month(jpy)
     parts = [{"inlineData": {"mimeType": "image/jpeg", "data": _small_jpeg(p, ref_side)}} for p in refs]
     parts.append({"text": prompt})
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": dict({"aspectRatio": aspect}, **({"imageSize": size} if size else {}))}}
-    url = f"https://aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/global/publishers/google/models/{m}:generateContent"
     for wait in (20, 40, 60, 90, 120, 0):  # 429（共有の枠が混んでいる）は待って再試行
-        r = requests.post(url, headers=_h(), json=body, timeout=300)
-        if r.status_code != 429 or not wait:
+        try:
+            res = vertex_meter.generate_content(m, body, channel="meiga", run=what, size=size or "1K")
             break
-        print("429: 待って再試行", wait, "秒"); time.sleep(wait)
-    if r.status_code != 200:
-        raise RuntimeError(f"image {r.status_code}: {r.text[:300]}")
-    for c in r.json().get("candidates", []):
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait:
+                raise RuntimeError(f"image {e.code}: {e.read()[:300]!r}")
+            print("429: 待って再試行", wait, "秒"); time.sleep(wait)
+    for c in res.get("candidates", []):
         for p in c.get("content", {}).get("parts", []):
             if "inlineData" in p:
                 open(out_path, "wb").write(base64.b64decode(p["inlineData"]["data"]))
                 _log(what, m, "1枚", jpy)
                 return out_path
     _log(what, m, "1枚", jpy, "画像が返らず")
-    raise RuntimeError("画像が返らなかった: " + r.text[:300])
+    raise RuntimeError("画像が返らなかった: " + json.dumps(res)[:300])
 
-def video(prompt, first_frame, out_path, sec=8, aspect="9:16", audio=True, what="動画", last_frame=None,
-          model="veo-3.1-fast-generate-001"):
-    """Veo 3.1（既定は Fast・720p）で、静止画を1コマ目にした動画を作る。last_frame で最後のコマも指定できる。"""
-    m = model; jpy = _check(PRICE[m] * sec)
-    b64 = lambda p: _small_jpeg(p, 1280)
-    mime = lambda p: "image/jpeg"
-    inst = {"prompt": prompt, "image": {"bytesBase64Encoded": b64(first_frame), "mimeType": mime(first_frame)}}
-    if last_frame:
-        inst["lastFrame"] = {"bytesBase64Encoded": b64(last_frame), "mimeType": mime(last_frame)}
-    body = {"instances": [inst], "parameters": {"durationSeconds": sec, "aspectRatio": aspect, "resolution": "720p",
-            "generateAudio": audio, "sampleCount": 1, "personGeneration": "allow_adult"}}
-    base = f"https://us-central1-aiplatform.googleapis.com/v1/projects/{PROJECT}/locations/us-central1/publishers/google/models/{m}"
-    r = requests.post(base + ":predictLongRunning", headers=_h(), json=body, timeout=120)
-    if r.status_code != 200:
-        raise RuntimeError(f"veo {r.status_code}: {r.text[:300]}")
-    op = r.json()["name"]
-    for _ in range(60):
-        time.sleep(10)
-        x = requests.post(base + ":fetchPredictOperation", headers=_h(), json={"operationName": op}, timeout=120).json()
-        if x.get("done"):
-            break
-    if "error" in x:
-        raise RuntimeError("veo error（失敗した生成は課金されない想定なので記録しない）: " + json.dumps(x["error"])[:300])
-    vids = x.get("response", {}).get("videos", [])
-    if not vids:
-        _log(what, m, f"{sec}秒", jpy, "動画が返らず（安全フィルタなど）")
-        raise RuntimeError("動画が返らなかった: " + json.dumps(x)[:300])
-    open(out_path, "wb").write(base64.b64decode(vids[0]["bytesBase64Encoded"]))
-    _log(what, m, f"{sec}秒", jpy)
-    return out_path
+
+def video(*a, **k):
+    """Veo（動画生成）は止めた（2026-12-25）。社則7-2で Vertex に送ってよいのは「絵を作る」呼び出しだけで、
+    vertex_meter の許可リストに Veo は無い。使うときは、先にCEOの承認を取り、vertex_meter に Veo の単価と許可を足す。"""
+    raise SystemExit("Veo は止めています（社則7-2）。使う場合はCEOの承認を取ってから vertex_meter に足してください")

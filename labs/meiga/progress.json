@@ -1,9 +1,13 @@
 {
  "updated": "2026-12-22",
  "budget": {
-  "spent": 7160,
+  "spent": 7800,
   "cap": 8500,
-  "note": "画像生成（Vertex）。記録は cost_log.md"
+  "month": {
+   "2026-12": 6700,
+   "cap": 5000
+  },
+  "note": "画像生成（Vertex）。記録は cost_log.md と logs/vertex_usage.jsonl。12月は6,700円で、社則7-2の月の上限5,000円を超えている（12-25に判明）。絵づくりは止めている"
  },
  "ichiro_tasks": [
   {

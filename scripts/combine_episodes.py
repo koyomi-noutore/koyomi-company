@@ -138,8 +138,8 @@ ENDING = [
     ("e1", 0.0, 3.6, "yay", "これで10問、おしまいです。", None),
     ("e2", 3.6, 10.2, "smile", "30個の違い、いくつ見つかりましたか。今日の称号です。",
      "さんじゅっこの、ちがい、いくつみつかりましたか。きょうのしょーごーです。"),
-    ("e3", 10.2, 21.0, "smile", "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
-     "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。"),
+    ("e3", 10.2, 21.0, "smile", "チャンネル登録とベルで、毎朝、問題が届きます。毎日の頭の体操にどうぞ。",
+     "チャンネルとうろくとベルで、まいあさ、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。"),   # e3・e4 の位置は fix_ending が直す
     ("e4", 21.0, 36.0, "wink", "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
      "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。"),
 ]
@@ -343,11 +343,13 @@ def main(argv):
         "youtube": {"title": title, "description_file": "description.md", "publish_plan": "未定（CEOが決める）"},
         "screens": screens, "timeline": timeline, "lines": lines, "readings": readings, "voice_override": vo,
         "voice": srcs[0]["plan"]["voice"], "questions": questions, "unchiku_source": TALK["source"],
-        "thumbnail": {"style": "band", "question": tq, "band": "yellow", "top": ["60代70代", " 全部見つけられる？"],
-                      "bottom": ["間違いさがし", " 全10問"], "big_text": "間違いさがし", "highlight": "間違いさがし",
+        "thumbnail": {"style": "band", "question": tq, "band": "yellow", "type": 1, "top": ["60代70代", " 全部見つけられる？"],
+                      "bottom": ["間違いさがし"], "big_text": "間違いさがし", "highlight": "間違いさがし",
                       "note": "scripts/thumb_band.py（黄帯・左右とも元の絵＝違いゼロ）"},
     }
     (new / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    import fix_ending   # 2026-12-01 CEO：称号のあとすぐ終了画面・台詞に時刻なし
+    fix_ending.fix(new)
 
     # ---- 説明欄（チャプター：0:00 から・全部10秒以上） ----
     ch = [(0.0, f"1問目 {questions[0]['scene']}（{questions[0]['level']}）")]

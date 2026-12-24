@@ -1,0 +1,2781 @@
+{
+ "episode": "2026-11-29_041",
+ "season": "冬",
+ "topics": [
+  "冬の和菓子屋"
+ ],
+ "note": "第41回（冬の和菓子屋・冬・全10問・新規）。画風は案Y（水彩・主役大きく・人物あり）。サムネ・タイトルは仮。ショートは作らない。",
+ "youtube": {
+  "title": "【間違い探し】高齢者の認知症予防｜冬の和菓子屋 全10問",
+  "description_file": "description.md",
+  "publish_plan": "未定（CEOが決める）"
+ },
+ "screens": {
+  "opening_title": "冬の和菓子屋の間違い探し　全10問",
+  "opening_sub": "やさしい問題から 順番に",
+  "unchiku_header": "こよみ先生の 冬の小話",
+  "unchiku_slides": [
+   {
+    "until": 7,
+    "texts": [
+     [
+      "ひと休み",
+      960,
+      330,
+      130,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "こよみ先生の 季節のお話",
+      960,
+      520,
+      80,
+      [
+       110,
+       84,
+       60
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 15,
+    "texts": [
+     [
+      "和菓子の「羊羹」",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "知っていますか？",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 25,
+    "texts": [
+     [
+      "もとは 羊の肉の",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "入った汁物でした",
+      960,
+      520,
+      90,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "until": 40,
+    "texts": [
+     [
+      "お坊さんが 小豆で",
+      960,
+      330,
+      100,
+      [
+       180,
+       70,
+       40
+      ],
+      6
+     ],
+     [
+      "似せて作ったとも",
+      960,
+      520,
+      100,
+      [
+       59,
+       47,
+       37
+      ],
+      0
+     ]
+    ]
+   }
+  ],
+  "ending_titles": [
+   [
+    "30個",
+    "和菓子の達人"
+   ],
+   [
+    "22〜29個",
+    "和菓子の名人"
+   ],
+   [
+    "11〜21個",
+    "お茶うけ見習い"
+   ],
+   [
+    "0〜10個",
+    "こたつでひと休み"
+   ]
+  ],
+  "ending_note": "見習いさんも、毎日ためせば 名人です",
+  "ending_next": "ほかの間違い探しも どうぞ",
+  "owl_layout": "bottom",
+  "endscreen_at": 9.0,
+  "rule_overlay": {
+   "text": "右の絵で 違いを3つ さがそう",
+   "sub": "1問 90秒",
+   "sec": 8.0
+  }
+ },
+ "timeline": {
+  "total": 1176.0,
+  "opening": [
+   0.0,
+   7.0
+  ],
+  "rule": [
+   7.0,
+   7.0
+  ],
+  "q_start": {
+   "1": 7.0,
+   "2": 117.0,
+   "3": 227.0,
+   "4": 337.0,
+   "5": 447.0,
+   "6": 589.0,
+   "7": 699.0,
+   "8": 809.0,
+   "9": 919.0,
+   "10": 1029.0
+  },
+  "unchiku": [
+   557.0,
+   589.0
+  ],
+  "ending": [
+   1139.0,
+   1176.0
+  ],
+  "card": 3.0,
+  "solve": 90.0,
+  "answer": 17.0,
+  "hint_at": null,
+  "ten_at": 80.0,
+  "ans_first": 1.6,
+  "ans_step": 4.8,
+  "solve_calls": [
+   [
+    30,
+    "あと60秒です。"
+   ],
+   [
+    60,
+    "あと30秒です。"
+   ]
+  ],
+  "go_delay": 2.8,
+  "ans_shift": {
+   "q3_ans2": 0.15
+  }
+ },
+ "lines": {
+  "opening": [
+   {
+    "id": "op",
+    "at": 0.0,
+    "text": "和菓子屋の間違い探し、10問。",
+    "face": "smile",
+    "until": 3.9
+   },
+   {
+    "id": "op2",
+    "at": 3.9,
+    "text": "だんだん、難しくなります。",
+    "face": "wink",
+    "until": 7.0
+   }
+  ],
+  "rule": [],
+  "unchiku": [
+   {
+    "id": "u1",
+    "at": 0.0,
+    "text": "ここでひと休み。こよみ先生の季節のお話です。",
+    "face": "smile",
+    "until": 7.0
+   },
+   {
+    "id": "u2",
+    "at": 7.0,
+    "text": "和菓子の、羊羹、知っていますか？",
+    "face": "think",
+    "until": 15.0
+   },
+   {
+    "id": "u3",
+    "at": 15.0,
+    "text": "もとは、羊の肉の入った、汁物でした。",
+    "face": "surprise",
+    "until": 25.0
+   },
+   {
+    "id": "u4",
+    "at": 25.0,
+    "text": "肉を食べないお坊さんが、小豆で似せて作ったと、言われます。",
+    "face": "wink",
+    "until": 32.0
+   }
+  ],
+  "ending": [
+   {
+    "id": "e1",
+    "at": 0.0,
+    "text": "これで10問、おしまいです。",
+    "face": "yay",
+    "until": 3.6
+   },
+   {
+    "id": "e2",
+    "at": 3.6,
+    "text": "30個の違い、いくつ見つかりましたか。今日の称号です。",
+    "face": "smile",
+    "until": 10.2
+   },
+   {
+    "id": "e3",
+    "at": 10.2,
+    "text": "チャンネル登録とベルで、毎朝8時半に問題が届きます。毎日の頭の体操にどうぞ。",
+    "face": "smile",
+    "until": 21.0
+   },
+   {
+    "id": "e4",
+    "at": 21.0,
+    "text": "ほかにも、いろいろな間違い探しがあります。もっと難しい問題に挑戦したい方は、画面の動画をクリックしてくださいね。",
+    "face": "wink",
+    "until": 36.0
+   }
+  ],
+  "extra": [
+   {
+    "id": "c_comment",
+    "at": 464.0,
+    "face": "smile",
+    "until": 473.0,
+    "text": "半分まで来ました。見つかった数を、あとでコメントで教えてくださいね。"
+   }
+  ]
+ },
+ "readings": [
+  [
+   "雪の和菓子屋の店先",
+   "ゆきのわがしやのみせさき"
+  ],
+  [
+   "蒸しまんじゅうの店",
+   "むしまんじゅうのみせ"
+  ],
+  [
+   "羊羹の店",
+   "ようかんのみせ"
+  ],
+  [
+   "最中の店先",
+   "もなかのみせさき"
+  ],
+  [
+   "お茶席のひととき",
+   "おちゃせきのひととき"
+  ],
+  [
+   "大福づくりの作業場",
+   "だいふくづくりのさぎょうば"
+  ],
+  [
+   "和菓子屋の店の中",
+   "わがしやのみせのなか"
+  ],
+  [
+   "和菓子屋の勝手口",
+   "わがしやのかってぐち"
+  ],
+  [
+   "雪の庭の一服",
+   "ゆきのにわのいっぷく"
+  ],
+  [
+   "和菓子屋の帰り道",
+   "わがしやのかえりみち"
+  ],
+  [
+   "和菓子屋",
+   "わがしや"
+  ],
+  [
+   "和菓子",
+   "わがし"
+  ],
+  [
+   "羊羹",
+   "ようかん"
+  ],
+  [
+   "最中",
+   "もなか"
+  ],
+  [
+   "麻袋",
+   "あさぶくろ"
+  ],
+  [
+   "落雁",
+   "らくがん"
+  ],
+  [
+   "大福",
+   "だいふく"
+  ],
+  [
+   "小豆",
+   "あずき"
+  ],
+  [
+   "汁物",
+   "しるもの"
+  ],
+  [
+   "お坊さん",
+   "おぼうさん"
+  ],
+  [
+   "似せて",
+   "にせて"
+  ],
+  [
+   "肉",
+   "にく"
+  ],
+  [
+   "羊",
+   "ひつじ"
+  ],
+  [
+   "茶碗",
+   "ちゃわん"
+  ],
+  [
+   "風呂敷包み",
+   "ふろしきづつみ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "巾着",
+   "きんちゃく"
+  ],
+  [
+   "木べら",
+   "きべら"
+  ],
+  [
+   "湯たんぽ",
+   "ゆたんぽ"
+  ],
+  [
+   "切れ",
+   "きれ"
+  ],
+  [
+   "花瓶",
+   "かびん"
+  ],
+  [
+   "波",
+   "なみ"
+  ],
+  [
+   "めん棒",
+   "めんぼう"
+  ],
+  [
+   "縦向き",
+   "たてむき"
+  ],
+  [
+   "茶入れ",
+   "ちゃいれ"
+  ],
+  [
+   "茶筅",
+   "ちゃせん"
+  ],
+  [
+   "逆さ",
+   "さかさ"
+  ],
+  [
+   "石臼",
+   "いしうす"
+  ],
+  [
+   "棒",
+   "ぼう"
+  ],
+  [
+   "木の盆",
+   "きのぼん"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "竹の皮",
+   "たけのかわ"
+  ],
+  [
+   "灰色",
+   "はいいろ"
+  ],
+  [
+   "ひも巻き",
+   "ひもまき"
+  ],
+  [
+   "重ねた箱",
+   "かさねたはこ"
+  ],
+  [
+   "筆",
+   "ふで"
+  ],
+  [
+   "砂糖つぼ",
+   "さとうつぼ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "帯",
+   "おび"
+  ],
+  [
+   "練り切り",
+   "ねりきり"
+  ],
+  [
+   "手元",
+   "てもと"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "つながり",
+   "つながり"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "水がめ",
+   "みずがめ"
+  ],
+  [
+   "かじった跡",
+   "かじったあと"
+  ],
+  [
+   "つまみ",
+   "つまみ"
+  ],
+  [
+   "杵",
+   "きね"
+  ],
+  [
+   "鹿威し",
+   "ししおどし"
+  ],
+  [
+   "水がめ",
+   "みずがめ"
+  ],
+  [
+   "毛氈",
+   "もうせん"
+  ],
+  [
+   "手押し車",
+   "ておしぐるま"
+  ],
+  [
+   "車輪",
+   "しゃりん"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "ピンク",
+   "ピンク"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "同じ",
+   "おなじ"
+  ],
+  [
+   "縁側のみかんと猫",
+   "えんがわのみかんとねこ"
+  ],
+  [
+   "縁側のお茶の時間",
+   "えんがわのおちゃのじかん"
+  ],
+  [
+   "雪うさぎの耳の葉",
+   "ゆきうさぎのみみのは"
+  ],
+  [
+   "雪だるまと冬の朝",
+   "ゆきだるまとふゆのあさ"
+  ],
+  [
+   "こたつのみかん",
+   "こたつのみかん"
+  ],
+  [
+   "みかんの木の庭",
+   "みかんのきのにわ"
+  ],
+  [
+   "雪うさぎの縁側",
+   "ゆきうさぎのえんがわ"
+  ],
+  [
+   "縁側のひなた",
+   "えんがわのひなた"
+  ],
+  [
+   "みかん箱と猫",
+   "みかんばことねこ"
+  ],
+  [
+   "雪だるまの庭",
+   "ゆきだるまのにわ"
+  ],
+  [
+   "冬の朝の窓辺",
+   "ふゆのあさのまどべ"
+  ],
+  [
+   "時計の文字盤",
+   "とけいのもじばん"
+  ],
+  [
+   "雪だるまの鼻",
+   "ゆきだるまのはな"
+  ],
+  [
+   "間違い探し",
+   "まちがいさがし"
+  ],
+  [
+   "雪かきの道",
+   "ゆきかきのみち"
+  ],
+  [
+   "雪の玄関先",
+   "ゆきのげんかんさき"
+  ],
+  [
+   "麦わら帽子",
+   "むぎわらぼうし"
+  ],
+  [
+   "色えんぴつ",
+   "いろえんぴつ"
+  ],
+  [
+   "ひょうたん",
+   "ひょうたん"
+  ],
+  [
+   "手ぶくろ",
+   "てぶくろ"
+  ],
+  [
+   "七味入れ",
+   "しちみいれ"
+  ],
+  [
+   "はし置き",
+   "はしおき"
+  ],
+  [
+   "赤とんぼ",
+   "あかとんぼ"
+  ],
+  [
+   "お月さま",
+   "おつきさま"
+  ],
+  [
+   "火ばさみ",
+   "ひばさみ"
+  ],
+  [
+   "赤いふた",
+   "あかいふた"
+  ],
+  [
+   "大学いも",
+   "だいがくいも"
+  ],
+  [
+   "反対向き",
+   "はんたいむき"
+  ],
+  [
+   "昼ごはん",
+   "ひるごはん"
+  ],
+  [
+   "続いて",
+   "つづいて"
+  ],
+  [
+   "持ち手",
+   "もちて"
+  ],
+  [
+   "休み場",
+   "やすみば"
+  ],
+  [
+   "飛ばし",
+   "とばし"
+  ],
+  [
+   "茶わん",
+   "ちゃわん"
+  ],
+  [
+   "鉢植え",
+   "はちうえ"
+  ],
+  [
+   "丸ごと",
+   "まるごと"
+  ],
+  [
+   "通り道",
+   "とおりみち"
+  ],
+  [
+   "大丈夫",
+   "だいじょうぶ"
+  ],
+  [
+   "難しい",
+   "むずかしい"
+  ],
+  [
+   "段の上",
+   "だんのうえ"
+  ],
+  [
+   "雪の上",
+   "ゆきのうえ"
+  ],
+  [
+   "植木鉢",
+   "うえきばち"
+  ],
+  [
+   "花びん",
+   "かびん"
+  ],
+  [
+   "湯のみ",
+   "ゆのみ"
+  ],
+  [
+   "赤い実",
+   "あかいみ"
+  ],
+  [
+   "長いす",
+   "ながいす"
+  ],
+  [
+   "新そば",
+   "しんそば"
+  ],
+  [
+   "干し柿",
+   "ほしがき"
+  ],
+  [
+   "鉄びん",
+   "てつびん"
+  ],
+  [
+   "酉の市",
+   "とりのいち"
+  ],
+  [
+   "飛び石",
+   "とびいし"
+  ],
+  [
+   "掛け軸",
+   "かけじく"
+  ],
+  [
+   "切り株",
+   "きりかぶ"
+  ],
+  [
+   "石灯籠",
+   "いしどうろう"
+  ],
+  [
+   "少なく",
+   "すくなく"
+  ],
+  [
+   "向いて",
+   "むいて"
+  ],
+  [
+   "まん中",
+   "まんなか"
+  ],
+  [
+   "ゆで卵",
+   "ゆでたまご"
+  ],
+  [
+   "右はし",
+   "みぎはし"
+  ],
+  [
+   "茶色い",
+   "ちゃいろい"
+  ],
+  [
+   "花びら",
+   "はなびら"
+  ],
+  [
+   "土なべ",
+   "どなべ"
+  ],
+  [
+   "玉ねぎ",
+   "たまねぎ"
+  ],
+  [
+   "変わり",
+   "かわり"
+  ],
+  [
+   "落ち葉",
+   "おちば"
+  ],
+  [
+   "黄色い",
+   "きいろい"
+  ],
+  [
+   "大きく",
+   "おおきく"
+  ],
+  [
+   "舞って",
+   "まって"
+  ],
+  [
+   "葉っぱ",
+   "はっぱ"
+  ],
+  [
+   "魔法瓶",
+   "まほうびん"
+  ],
+  [
+   "小さな",
+   "ちいさな"
+  ],
+  [
+   "第1問",
+   "だいいちもん"
+  ],
+  [
+   "第2問",
+   "だいにもん"
+  ],
+  [
+   "第3問",
+   "だいさんもん"
+  ],
+  [
+   "第4問",
+   "だいよんもん"
+  ],
+  [
+   "第5問",
+   "だいごもん"
+  ],
+  [
+   "60秒",
+   "ろくじゅうびょう"
+  ],
+  [
+   "30秒",
+   "さんじゅうびょう"
+  ],
+  [
+   "10秒",
+   "じゅうびょう"
+  ],
+  [
+   "小さく",
+   "ちいさく"
+  ],
+  [
+   "取っ手",
+   "とって"
+  ],
+  [
+   "木の札",
+   "きのふだ"
+  ],
+  [
+   "大きな",
+   "おおきな"
+  ],
+  [
+   "前かけ",
+   "まえかけ"
+  ],
+  [
+   "結び目",
+   "むすびめ"
+  ],
+  [
+   "風呂敷",
+   "ふろしき"
+  ],
+  [
+   "芋煮会",
+   "いもにかい"
+  ],
+  [
+   "秋景色",
+   "あきげしき"
+  ],
+  [
+   "地面",
+   "じめん"
+  ],
+  [
+   "里山",
+   "さとやま"
+  ],
+  [
+   "狩り",
+   "がり"
+  ],
+  [
+   "巣箱",
+   "すばこ"
+  ],
+  [
+   "長靴",
+   "ながぐつ"
+  ],
+  [
+   "毛糸",
+   "けいと"
+  ],
+  [
+   "山道",
+   "やまみち"
+  ],
+  [
+   "胞子",
+   "ほうし"
+  ],
+  [
+   "菌類",
+   "きんるい"
+  ],
+  [
+   "酵母",
+   "こうぼ"
+  ],
+  [
+   "仲間",
+   "なかま"
+  ],
+  [
+   "称号",
+   "しょうごう"
+  ],
+  [
+   "時計",
+   "とけい"
+  ],
+  [
+   "お盆",
+   "おぼん"
+  ],
+  [
+   "栄養",
+   "えいよう"
+  ],
+  [
+   "登録",
+   "とうろく"
+  ],
+  [
+   "毎朝",
+   "まいあさ"
+  ],
+  [
+   "動画",
+   "どうが"
+  ],
+  [
+   "画面",
+   "がめん"
+  ],
+  [
+   "挑戦",
+   "ちょうせん"
+  ],
+  [
+   "違い",
+   "ちがい"
+  ],
+  [
+   "1羽",
+   "いちわ"
+  ],
+  [
+   "小鳥",
+   "ことり"
+  ],
+  [
+   "左の",
+   "ひだりの"
+  ],
+  [
+   "急須",
+   "きゅうす"
+  ],
+  [
+   "屋根",
+   "やね"
+  ],
+  [
+   "小屋",
+   "こや"
+  ],
+  [
+   "縁側",
+   "えんがわ"
+  ],
+  [
+   "朝市",
+   "あさいち"
+  ],
+  [
+   "お皿",
+   "おさら"
+  ],
+  [
+   "1匹",
+   "いっぴき"
+  ],
+  [
+   "お茶",
+   "おちゃ"
+  ],
+  [
+   "金色",
+   "きんいろ"
+  ],
+  [
+   "熊手",
+   "くまで"
+  ],
+  [
+   "飾り",
+   "かざり"
+  ],
+  [
+   "白く",
+   "しろく"
+  ],
+  [
+   "掛け",
+   "かけ"
+  ],
+  [
+   "漬物",
+   "つけもの"
+  ],
+  [
+   "軍手",
+   "ぐんて"
+  ],
+  [
+   "茶色",
+   "ちゃいろ"
+  ],
+  [
+   "風鈴",
+   "ふうりん"
+  ],
+  [
+   "黒板",
+   "こくばん"
+  ],
+  [
+   "反対",
+   "はんたい"
+  ],
+  [
+   "片方",
+   "かたほう"
+  ],
+  [
+   "黄色",
+   "きいろ"
+  ],
+  [
+   "赤く",
+   "あかく"
+  ],
+  [
+   "青く",
+   "あおく"
+  ],
+  [
+   "赤い",
+   "あかい"
+  ],
+  [
+   "筆箱",
+   "ふでばこ"
+  ],
+  [
+   "木箱",
+   "きばこ"
+  ],
+  [
+   "湯気",
+   "ゆげ"
+  ],
+  [
+   "紙袋",
+   "かみぶくろ"
+  ],
+  [
+   "消え",
+   "きえ"
+  ],
+  [
+   "付き",
+   "つき"
+  ],
+  [
+   "水筒",
+   "すいとう"
+  ],
+  [
+   "帽子",
+   "ぼうし"
+  ],
+  [
+   "上級",
+   "じょうきゅう"
+  ],
+  [
+   "中級",
+   "ちゅうきゅう"
+  ],
+  [
+   "初級",
+   "しょきゅう"
+  ],
+  [
+   "黒い",
+   "くろい"
+  ],
+  [
+   "一本",
+   "いっぽん"
+  ],
+  [
+   "高く",
+   "たかく"
+  ],
+  [
+   "短く",
+   "みじかく"
+  ],
+  [
+   "青い",
+   "あおい"
+  ],
+  [
+   "白い",
+   "しろい"
+  ],
+  [
+   "後半",
+   "こうはん"
+  ],
+  [
+   "最後",
+   "さいご"
+  ],
+  [
+   "難問",
+   "なんもん"
+  ],
+  [
+   "問題",
+   "もんだい"
+  ],
+  [
+   "答え",
+   "こたえ"
+  ],
+  [
+   "少し",
+   "すこし"
+  ],
+  [
+   "大根",
+   "だいこん"
+  ],
+  [
+   "小皿",
+   "こざら"
+  ],
+  [
+   "向き",
+   "むき"
+  ],
+  [
+   "一つ",
+   "ひとつ"
+  ],
+  [
+   "模様",
+   "もよう"
+  ],
+  [
+   "下駄",
+   "げた"
+  ],
+  [
+   "金属",
+   "きんぞく"
+  ],
+  [
+   "無く",
+   "なく"
+  ],
+  [
+   "増え",
+   "ふえ"
+  ],
+  [
+   "向い",
+   "むい"
+  ],
+  [
+   "金具",
+   "かなぐ"
+  ],
+  [
+   "一枚",
+   "いちまい"
+  ],
+  [
+   "真上",
+   "まうえ"
+  ],
+  [
+   "屋台",
+   "やたい"
+  ],
+  [
+   "銭湯",
+   "せんとう"
+  ],
+  [
+   "今日",
+   "きょう"
+  ],
+  [
+   "一緒",
+   "いっしょ"
+  ],
+  [
+   "山門",
+   "さんもん"
+  ],
+  [
+   "川辺",
+   "かわべ"
+  ],
+  [
+   "お面",
+   "おめん"
+  ],
+  [
+   "銀色",
+   "ぎんいろ"
+  ],
+  [
+   "丸い",
+   "まるい"
+  ],
+  [
+   "手前",
+   "てまえ"
+  ],
+  [
+   "座る",
+   "すわる"
+  ],
+  [
+   "重ね",
+   "かさね"
+  ],
+  [
+   "減り",
+   "へり"
+  ],
+  [
+   "芋煮",
+   "いもに"
+  ],
+  [
+   "川原",
+   "かわら"
+  ],
+  [
+   "里芋",
+   "さといも"
+  ],
+  [
+   "夕方",
+   "ゆうがた"
+  ],
+  [
+   "山形",
+   "やまがた"
+  ],
+  [
+   "宮城",
+   "みやぎ"
+  ],
+  [
+   "牛肉",
+   "ぎゅうにく"
+  ],
+  [
+   "豚肉",
+   "ぶたにく"
+  ],
+  [
+   "土地",
+   "とち"
+  ],
+  [
+   "家庭",
+   "かてい"
+  ],
+  [
+   "岩",
+   "いわ"
+  ],
+  [
+   "栗",
+   "くり"
+  ],
+  [
+   "裏",
+   "うら"
+  ],
+  [
+   "皮",
+   "かわ"
+  ],
+  [
+   "石",
+   "いし"
+  ],
+  [
+   "木",
+   "き"
+  ],
+  [
+   "庭",
+   "にわ"
+  ],
+  [
+   "猫",
+   "ねこ"
+  ],
+  [
+   "実",
+   "み"
+  ],
+  [
+   "番",
+   "ばん"
+  ],
+  [
+   "柱",
+   "はしら"
+  ],
+  [
+   "棚",
+   "たな"
+  ],
+  [
+   "鈴",
+   "すず"
+  ],
+  [
+   "菊",
+   "きく"
+  ],
+  [
+   "器",
+   "うつわ"
+  ],
+  [
+   "花",
+   "はな"
+  ],
+  [
+   "前",
+   "まえ"
+  ],
+  [
+   "笠",
+   "かさ"
+  ],
+  [
+   "鉢",
+   "はち"
+  ],
+  [
+   "柿",
+   "かき"
+  ],
+  [
+   "台",
+   "だい"
+  ],
+  [
+   "軒",
+   "のき"
+  ],
+  [
+   "鐘",
+   "かね"
+  ],
+  [
+   "竹",
+   "たけ"
+  ],
+  [
+   "枝",
+   "えだ"
+  ],
+  [
+   "絵",
+   "え"
+  ],
+  [
+   "上",
+   "うえ"
+  ],
+  [
+   "緑",
+   "みどり"
+  ],
+  [
+   "机",
+   "つくえ"
+  ],
+  [
+   "数",
+   "かず"
+  ],
+  [
+   "形",
+   "かたち"
+  ],
+  [
+   "先",
+   "さき"
+  ],
+  [
+   "下",
+   "した"
+  ],
+  [
+   "輪",
+   "わ"
+  ],
+  [
+   "針",
+   "はり"
+  ],
+  [
+   "牛",
+   "うし"
+  ],
+  [
+   "左",
+   "ひだり"
+  ],
+  [
+   "右",
+   "みぎ"
+  ],
+  [
+   "頭",
+   "あたま"
+  ],
+  [
+   "刃",
+   "は"
+  ],
+  [
+   "量",
+   "りょう"
+  ],
+  [
+   "苗",
+   "なえ"
+  ],
+  [
+   "丸",
+   "まる"
+  ],
+  [
+   "桶",
+   "おけ"
+  ],
+  [
+   "火",
+   "ひ"
+  ],
+  [
+   "葉",
+   "は"
+  ],
+  [
+   "色",
+   "いろ"
+  ],
+  [
+   "鍋",
+   "なべ"
+  ],
+  [
+   "畑",
+   "はたけ"
+  ],
+  [
+   "壁",
+   "かべ"
+  ],
+  [
+   "紋",
+   "もん"
+  ],
+  [
+   "星",
+   "ほし"
+  ],
+  [
+   "銀",
+   "ぎん"
+  ],
+  [
+   "味",
+   "あじ"
+  ],
+  [
+   "近い",
+   "ちかい"
+  ],
+  [
+   "細長",
+   "ほそなが"
+  ],
+  [
+   "松ぼっくり",
+   "まつぼっくり"
+  ],
+  [
+   "毛糸玉",
+   "けいとだま"
+  ],
+  [
+   "水玉",
+   "みずたま"
+  ],
+  [
+   "耳あて",
+   "みみあて"
+  ],
+  [
+   "細長い",
+   "ほそながい"
+  ],
+  [
+   "缶",
+   "かん"
+  ],
+  [
+   "紙ぶくろ",
+   "かみぶくろ"
+  ],
+  [
+   "雪玉",
+   "ゆきだま"
+  ],
+  [
+   "雪だるま",
+   "ゆきだるま"
+  ],
+  [
+   "雪の公園",
+   "ゆきのこうえん"
+  ],
+  [
+   "公園",
+   "こうえん"
+  ],
+  [
+   "丘",
+   "おか"
+  ],
+  [
+   "親子",
+   "おやこ"
+  ],
+  [
+   "由来",
+   "ゆらい"
+  ],
+  [
+   "東屋",
+   "あずまや"
+  ],
+  [
+   "玉が",
+   "たまが"
+  ],
+  [
+   "日本",
+   "にほん"
+  ],
+  [
+   "名前",
+   "なまえ"
+  ],
+  [
+   "似て",
+   "にて"
+  ],
+  [
+   "説",
+   "せつ"
+  ],
+  [
+   "多い",
+   "おおい"
+  ],
+  [
+   "腰かけ",
+   "こしかけ"
+  ],
+  [
+   "雪見障子",
+   "ゆきみしょうじ"
+  ],
+  [
+   "露天風呂",
+   "ろてんぶろ"
+  ],
+  [
+   "雪見",
+   "ゆきみ"
+  ],
+  [
+   "障子",
+   "しょうじ"
+  ],
+  [
+   "縁台",
+   "えんだい"
+  ],
+  [
+   "湯上がり",
+   "ゆあがり"
+  ],
+  [
+   "水差し",
+   "みずさし"
+  ],
+  [
+   "水色",
+   "みずいろ"
+  ],
+  [
+   "手ぬぐい",
+   "てぬぐい"
+  ],
+  [
+   "置物",
+   "おきもの"
+  ],
+  [
+   "雪景色",
+   "ゆきげしき"
+  ],
+  [
+   "景色",
+   "けしき"
+  ],
+  [
+   "部屋",
+   "へや"
+  ],
+  [
+   "座った",
+   "すわった"
+  ],
+  [
+   "上げる",
+   "あげる"
+  ],
+  [
+   "半分",
+   "はんぶん"
+  ],
+  [
+   "雪の庭",
+   "ゆきのにわ"
+  ],
+  [
+   "竹垣",
+   "たけがき"
+  ],
+  [
+   "2つ",
+   "ふたつ"
+  ],
+  [
+   "柄",
+   "え"
+  ],
+  [
+   "串",
+   "くし"
+  ],
+  [
+   "2本",
+   "にほん"
+  ],
+  [
+   "富士山",
+   "ふじさん"
+  ],
+  [
+   "湯船",
+   "ゆぶね"
+  ],
+  [
+   "脱衣所",
+   "だついじょ"
+  ],
+  [
+   "下駄箱",
+   "げたばこ"
+  ],
+  [
+   "洗い場",
+   "あらいば"
+  ],
+  [
+   "番台",
+   "ばんだい"
+  ],
+  [
+   "牛乳",
+   "ぎゅうにゅう"
+  ],
+  [
+   "玄関",
+   "げんかん"
+  ],
+  [
+   "東京",
+   "とうきょう"
+  ],
+  [
+   "描か",
+   "えがか"
+  ],
+  [
+   "百年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "100年以上前",
+   "ひゃくねんいじょうまえ"
+  ],
+  [
+   "真ん中",
+   "まんなか"
+  ],
+  [
+   "真中",
+   "まんなか"
+  ],
+  [
+   "線",
+   "せん"
+  ],
+  [
+   "餅つき",
+   "もちつき"
+  ],
+  [
+   "餅",
+   "もち"
+  ],
+  [
+   "結果発表",
+   "けっかはっぴょう"
+  ],
+  [
+   "お椀",
+   "おわん"
+  ],
+  [
+   "椀",
+   "わん"
+  ],
+  [
+   "土間",
+   "どま"
+  ],
+  [
+   "軒下",
+   "のきした"
+  ],
+  [
+   "道具だな",
+   "どうぐだな"
+  ],
+  [
+   "もち米",
+   "もちごめ"
+  ],
+  [
+   "ご存じ",
+   "ごぞんじ"
+  ],
+  [
+   "強い",
+   "つよい"
+  ],
+  [
+   "釜",
+   "かま"
+  ],
+  [
+   "土のつぼ",
+   "つちのつぼ"
+  ],
+  [
+   "大根おろし",
+   "だいこんおろし"
+  ],
+  [
+   "ひしゃく",
+   "ひしゃく"
+  ],
+  [
+   "本",
+   "ほん"
+  ],
+  [
+   "きな粉",
+   "きなこ"
+  ],
+  [
+   "紫",
+   "むらさき"
+  ],
+  [
+   "すずめ",
+   "すずめ"
+  ],
+  [
+   "凧",
+   "たこ"
+  ],
+  [
+   "河原",
+   "かわら"
+  ],
+  [
+   "杭",
+   "くい"
+  ],
+  [
+   "土手",
+   "どて"
+  ],
+  [
+   "枯れすすき",
+   "かれすすき"
+  ],
+  [
+   "作業台",
+   "さぎょうだい"
+  ],
+  [
+   "橋",
+   "はし"
+  ],
+  [
+   "糸巻き",
+   "いとまき"
+  ],
+  [
+   "左上",
+   "ひだりうえ"
+  ],
+  [
+   "木づち",
+   "きづち"
+  ],
+  [
+   "長ぐつ",
+   "ながぐつ"
+  ],
+  [
+   "2枚",
+   "にまい"
+  ],
+  [
+   "減りました",
+   "へりました"
+  ],
+  [
+   "呼ばれ",
+   "よばれ"
+  ],
+  [
+   "似ている",
+   "にている"
+  ],
+  [
+   "上がる",
+   "あがる"
+  ],
+  [
+   "見上げる",
+   "みあげる"
+  ],
+  [
+   "楽しい",
+   "たのしい"
+  ],
+  [
+   "全5問",
+   "ぜんごもん"
+  ],
+  [
+   "右向き",
+   "みぎむき"
+  ],
+  [
+   "かご",
+   "かご"
+  ],
+  [
+   "おけ",
+   "おけ"
+  ],
+  [
+   "スズメ",
+   "スズメ"
+  ],
+  [
+   "向きを変え",
+   "むきを、かえ"
+  ],
+  [
+   "左向き",
+   "ひだりむき"
+  ],
+  [
+   "マフラー",
+   "マフラー"
+  ],
+  [
+   "雪国",
+   "ゆきぐに"
+  ],
+  [
+   "古民家",
+   "こみんか"
+  ],
+  [
+   "囲炉裏",
+   "いろり"
+  ],
+  [
+   "自在鉤",
+   "じざいかぎ"
+  ],
+  [
+   "鉄瓶",
+   "てつびん"
+  ],
+  [
+   "火加減",
+   "ひかげん"
+  ],
+  [
+   "知恵",
+   "ちえ"
+  ],
+  [
+   "昔の",
+   "むかしの"
+  ]
+ ],
+ "voice_override": {
+  "q1_ans1": "ひだりうえの、ちゃわんが、きいろに、なりました。",
+  "q1_ans2": "みぎの、ふろしきが、むらさきに、なりました。",
+  "q1_ans3": "ひだりしたの、てぬぐいが、あかく、なりました。",
+  "q1_card": "いちもんめ、やさしい。ゆきのわがしやのみせさきです。",
+  "q1_go": "みぎのえのちがいを、みっつさがしてください。どうぞ。",
+  "q2_ans1": "ひだりうえの、きべらが、はんたいむきに、なりました。",
+  "q2_ans2": "みぎうえの、あさぶくろが、しろく、なりました。",
+  "q2_ans3": "ひだりしたの、きんちゃくが、ピンクに、なりました。",
+  "q2_card": "にもんめ、しょきゅう。むしまんじゅうのみせです。",
+  "q2_go": "では、にもんめ。どうぞ。",
+  "q3_ans1": "みぎうえの、わらぐつの、むきが、はんたいに、なりました。",
+  "q3_ans2": "ひだりの、ようかんが、みどりに、なりました。",
+  "q3_ans3": "みぎしたの、ゆたんぽが、くろく、なりました。",
+  "q3_card": "さんもんめ、しょきゅう。ようかんのみせです。",
+  "q3_go": "では、さんもんめ。どうぞ。",
+  "q4_ans1": "みぎうえの、もなかが、ひとつ、ふえました。",
+  "q4_ans2": "ひだりの、かびんに、なみのもようが、つきました。",
+  "q4_ans3": "みぎしたの、めんぼうが、たてむきに、なりました。",
+  "q4_card": "よんもんめ、ちゅうきゅう。もなかのみせさきです。",
+  "q4_go": "では、よんもんめ。どうぞ。",
+  "q5_ans1": "ひだりうえの、らくがんが、ひとつ、へりました。",
+  "q5_ans2": "みぎの、ちゃいれに、しろい、まるいしるしが、つきました。",
+  "q5_ans3": "ひだりしたの、ちゃせんが、さかさに、なりました。",
+  "q5_card": "ごもんめ、ちゅうきゅう。おちゃせきのひとときです。",
+  "q5_go": "では、ごもんめ。どうぞ。",
+  "q6_ans1": "みぎうえの、きのぼんが、くろく、なりました。",
+  "q6_ans2": "ひだりの、いしうすの、ぼうが、ながくなりました。",
+  "q6_ans3": "みぎしたの、つつみが、はいいろに、なりました。",
+  "q6_card": "ろくもんめ、ちゅうきゅう。だいふくづくりのさぎょうばです。",
+  "q6_go": "では、ろくもんめ。どうぞ。",
+  "q7_ans1": "ひだりうえの、ひもまきが、オレンジいろに、なりました。",
+  "q7_ans2": "みぎの、かさねたはこが、ひとつ、ふえました。",
+  "q7_ans3": "ひだりしたの、ふでの、むきが、はんたいに、なりました。",
+  "q7_card": "ななもんめ、ちゅうきゅう。わがしやのみせのなかです。",
+  "q7_go": "では、ななもんめ。どうぞ。",
+  "q8_ans1": "みぎうえの、だいふくに、かじったあとが、つきました。",
+  "q8_ans2": "ひだりの、きづちの、あたまに、しろいおびが、つきました。",
+  "q8_ans3": "みぎしたの、さとうつぼの、ふたが、しろく、なりました。",
+  "q8_card": "はちもんめ、じょうきゅう。わがしやのかってぐちです。",
+  "q8_go": "では、はちもんめ。どうぞ。",
+  "q9_ans1": "ひだりうえの、ししおどしが、むきを、かえました。",
+  "q9_ans2": "みぎの、みずがめの、ふたの、つまみが、なくなりました。",
+  "q9_ans3": "てもとの、ねりきりが、しろく、なりました。",
+  "q9_card": "きゅうもんめ、じょうきゅう。ゆきのにわのいっぷくです。",
+  "q9_go": "では、きゅうもんめ。どうぞ。",
+  "q10_ans1": "みぎうえの、ポストの、まるが、しかくに、なりました。",
+  "q10_ans2": "ひだりの、ておしぐるまの、もちてが、つながりました。",
+  "q10_ans3": "みぎしたの、ながぐつが、ピンクに、なりました。",
+  "q10_card": "じゅうもんめ、じょうきゅう。わがしやのかえりみちです。",
+  "q10_go": "さいごの、じゅうもんめ。どうぞ。",
+  "op": "わがしやの、まちがいさがし、じゅうもん。",
+  "op2": "だんだん、むずかしくなります。",
+  "u1": "ここでひとやすみ。こよみせんせいの、きせつのおはなしです。",
+  "u2": "わがしの、ようかん、しっていますか？",
+  "u3": "もとは、ひつじのにくの、はいった、しるものでした。",
+  "u4": "にくをたべないおぼうさんが、あずきでにせて、つくったと、いわれます。",
+  "e1": "これで、じゅうもん、おしまいです。",
+  "e2": "さんじゅっこの、ちがい、いくつみつかりましたか。きょうの、しょうごうです。",
+  "e3": "チャンネルとうろくとベルで、まいあさはちじはんに、もんだいがとどきます。まいにちの、あたまのたいそうにどうぞ。",
+  "e4": "ほかにも、いろいろな、まちがいさがしがあります。もっとむずかしいもんだいに、ちょうせんしたいかたは、がめんのどうがを、クリックしてくださいね。",
+  "c_comment": "はんぶんまで、きました。みつかったかずを、あとでコメントでおしえてくださいね。"
+ },
+ "voice": {
+  "provider": "fish",
+  "reference_id": "63819275ce38440ea245ca988abf976e",
+  "model": "s1",
+  "speed": 0.88,
+  "credit": "音声：Fish Audio（AIで合成した音声です）"
+ },
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Bright, clean background. Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person with the main thing described) is drawn BIG and takes more than half of the picture. Around it, only a few other objects, each clearly separated with space around it, fully visible. ",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "batch": true,
+  "neutral_target": 1.4
+ },
+ "questions": [
+  {
+   "q": 1,
+   "scene": "雪の和菓子屋の店先",
+   "level": "やさしい",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (navy padded coat, white apron, gray knitted hat) standing in the CENTER holding a wooden tray of plain white round daifuku sweets in front of a small Japanese sweets shop with a blank cloth awning and snow on its roof; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one fifteenth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small brown tea bowl standing on a small wooden box; (upper right, on the snow) a small snow-covered wooden stool; (middle left, on the snow) a small two-tier black lacquer stacking box (jubako) with a lid; (middle right, on the snow) a small tied pale gray cloth bundle (furoshiki); (lower left, level with the person's knees, on the snow) a small folded white hand towel on a small wooden box; (lower right, level with the person's knees, on the snow) a small bundle of firewood tied with straw rope; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small tea bowl at the upper left becomes bright yellow (same shape, same place); (b) the small tied cloth bundle at the middle right becomes bright purple (same shape, same place); (c) the small folded hand towel at the lower left becomes bright red (same shape, same place);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "茶碗が黄色",
+     "line": "左上の、茶碗が、黄色に、なりました。",
+     "box": [
+      150,
+      550,
+      345,
+      705
+     ],
+     "object_w": 135,
+     "src": "1",
+     "_pos": "UL"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "風呂敷が紫",
+     "line": "右の、風呂敷が、紫に、なりました。",
+     "box": [
+      1465,
+      1005,
+      1675,
+      1215
+     ],
+     "object_w": 176,
+     "src": "1",
+     "_pos": "MR"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "手ぬぐいが赤",
+     "line": "左下の、手ぬぐいが、赤く、なりました。",
+     "box": [
+      150,
+      1395,
+      395,
+      1530
+     ],
+     "object_w": 206,
+     "src": "1",
+     "_pos": "LL"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 2,
+   "scene": "蒸しまんじゅうの店",
+   "level": "初級",
+   "go": "では、2問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese man with a gentle smile (gray padded coat, white cap, brown apron) standing in the CENTER lifting the lid of a big bamboo steamer on an iron stove with white steam, in front of a small shop stall with a blank cloth awning and snowy roof; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one eighteenth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small wooden spatula leaning to the right inside a small ceramic bowl; (upper right, on the snow) a small tied burlap sack; (middle left, on the snow) a small basket with black charcoal; (middle right, on the snow) a small round tan wafer monaka sweet standing on a small wooden stand, perfectly round; (lower left, level with the person's knees, on the snow) a small brown cloth drawstring pouch (kinchaku); (lower right, level with the person's knees, on the snow) a small paper-wrapped parcel tied with a string; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small wooden spatula at the upper left now leans to the LEFT instead of the right (same spatula and bowl, mirrored lean); (b) the small tied burlap sack at the upper right becomes plain white cloth sack (same shape, same place); (c) the small brown drawstring pouch at the lower left becomes bright pink (same shape, same place);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "木べらが反対向き",
+     "line": "左上の、木べらが、反対向きに、なりました。",
+     "box": [
+      120,
+      485,
+      385,
+      740
+     ],
+     "object_w": 185,
+     "src": "1",
+     "_pos": "UL"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "麻袋が白",
+     "line": "右上の、麻袋が、白く、なりました。",
+     "box": [
+      1500,
+      545,
+      1735,
+      820
+     ],
+     "object_w": 185,
+     "src": "2",
+     "_pos": "UR"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "巾着がピンク",
+     "line": "左下の、巾着が、ピンクに、なりました。",
+     "box": [
+      145,
+      1330,
+      365,
+      1560
+     ],
+     "object_w": 190,
+     "src": "1",
+     "_pos": "LL"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small tied burlap sack at the upper right becomes a plain white cloth sack (same shape, same place);"
+   }
+  },
+  {
+   "q": 3,
+   "scene": "羊羹の店",
+   "level": "初級",
+   "go": "では、3問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (green padded coat, cream scarf) standing in the CENTER holding a long block of dark red-brown yokan on a wooden board in front of a small shop counter with a blank cloth awning and snowy roof; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one eighteenth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small stack of two plain wooden boxes; (upper right, on the snow) a small pair of straw snow boots (one pair, both toes pointing to the right); (middle left, on the snow) a small white plate with three slices of dark yokan; (middle right, on the snow) a small folded straw mat; (lower left, level with the person's knees, on the snow) a small empty bamboo basket; (lower right, level with the person's knees, on the snow) a small copper hot-water bottle (yutanpo); The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small pair of straw snow boots at the upper right now has both toes pointing to the LEFT (same boots, same place); (b) all the slices of yokan on the plate at the middle left become bright green (matcha yokan; same shapes, same places); (c) the small copper hot-water bottle at the lower right becomes black (same shape, same place);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "わらぐつが反対向き",
+     "line": "右上の、わらぐつの、向きが、反対に、なりました。",
+     "box": [
+      1485,
+      765,
+      1750,
+      1020
+     ],
+     "object_w": 237,
+     "src": "2",
+     "_pos": "UR"
+    },
+    {
+     "id": 2,
+     "type": "色",
+     "label": "羊羹が緑",
+     "line": "左の、羊羹が、緑に、なりました。",
+     "box": [
+      135,
+      1170,
+      365,
+      1315
+     ],
+     "object_w": 196,
+     "src": "2",
+     "_pos": "ML"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "湯たんぽが黒",
+     "line": "右下の、湯たんぽが、黒く、なりました。",
+     "box": [
+      1480,
+      1510,
+      1745,
+      1705
+     ],
+     "object_w": 233,
+     "src": "1",
+     "_pos": "LR"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small pair of straw snow boots at the upper right is flipped left-right as a mirror image (the toes now point the opposite way, clearly visible); (b) all three slices of yokan on the white plate at the middle left become bright green (same shapes and places);"
+   }
+  },
+  {
+   "q": 4,
+   "scene": "最中の店先",
+   "level": "中級",
+   "go": "では、4問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (gray padded coat, brown scarf) standing in the CENTER holding a round wooden box filled with monaka sweets in front of a small sweets shop with a blank cloth awning and snowy roof; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small wooden mallet lying on a small wooden box; (upper right, on the snow) a small white plate with two round tan monaka sweets; (middle left, on the snow) a small ceramic vase with one bare branch, plain glaze; (middle right, on the snow) a small stack of three plain wooden boxes; (lower left, level with the person's knees, on the snow) a small snow-covered wooden crate; (lower right, level with the person's knees, on the snow) a small wooden rolling pin lying horizontally on a small wooden board; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) one more round monaka is added to the plate at the upper right (3 monaka instead of 2); (b) the small ceramic vase at the middle left gets a clear dark wavy line pattern (same shape and color, same place); (c) the small rolling pin at the lower right now lies vertically (turned 90 degrees, still on the board);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "増える",
+     "label": "最中が1つ増える",
+     "line": "右上の、最中が、1つ、増えました。",
+     "box": [
+      1480,
+      505,
+      1715,
+      685
+     ],
+     "object_w": 200,
+     "src": "2",
+     "_pos": "UR",
+     "context": "皿の上に、もとから並んでいる最中の横にもう1つ置かれる"
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "花瓶に波の模様",
+     "line": "左の、花瓶に、波の模様が、つきました。",
+     "box": [
+      195,
+      830,
+      360,
+      1180
+     ],
+     "object_w": 136,
+     "src": "1",
+     "_pos": "ML"
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "めん棒が縦向き",
+     "line": "右下の、めん棒が、縦向きに、なりました。",
+     "box": [
+      1435,
+      1470,
+      1775,
+      1720
+     ],
+     "object_w": 305,
+     "src": "1",
+     "_pos": "LR"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the white plate of round monaka sweets at the upper right now has exactly THREE monaka (the plate had two; add exactly one more, lying flat on the plate);"
+   }
+  },
+  {
+   "q": 5,
+   "scene": "お茶席のひととき",
+   "level": "中級",
+   "go": "では、5問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (soft gray kimono, white apron) kneeling in the CENTER on a snowy wooden veranda whisking tea in a big tea bowl, with a sliding paper door and a snowy garden behind; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small white plate with four small round pale pink rakugan sweets; (upper right, on the snow) a small folding screen with a plain pale panel; (middle left, on the snow) a small low wooden table; (middle right, on the snow) a small round black lacquer tea caddy (natsume), plain; (lower left, level with the person's knees, on the snow) a small bamboo tea whisk (chasen) standing upright, bristles up, on a small stand; (lower right, level with the person's knees, on the snow) a small brass bell on a wooden stand; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) one rakugan sweet is removed from the plate at the upper left (3 instead of 4; fill with plain plate); (b) a clear white round dot mark appears on the lid of the black tea caddy at the middle right (same shape and place); (c) the small tea whisk at the lower left is now upside down (bristles down, handle up), same stand;",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "数",
+     "label": "落雁が1つ減る",
+     "line": "左上の、落雁が、1つ、減りました。",
+     "box": [
+      125,
+      165,
+      480,
+      400
+     ],
+     "object_w": 290,
+     "src": "1",
+     "_pos": "UL"
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "茶入れに丸い印",
+     "line": "右の、茶入れに、白い丸い印が、つきました。",
+     "box": [
+      1530,
+      850,
+      1630,
+      940
+     ],
+     "object_w": 90,
+     "src": "2",
+     "_pos": "MR"
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "茶筅が逆さ",
+     "line": "左下の、茶筅が、逆さに、なりました。",
+     "box": [
+      215,
+      1260,
+      370,
+      1535
+     ],
+     "object_w": 117,
+     "src": "1",
+     "_pos": "LL"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the tea caddy at the middle right stays plain glossy black everywhere EXCEPT one single small round white dot (about one third of the caddy's width) painted at the center of its front; NO red band, NO stripe, NO ring, NO other mark of any color: the lid line and everything else stay exactly as in the original, only the one white dot is new (same shape and place);"
+   }
+  },
+  {
+   "q": 6,
+   "scene": "大福づくりの作業場",
+   "level": "中級",
+   "go": "では、6問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese man with a gentle smile (white cap, white apron over brown clothes) standing in the CENTER at a flour-dusted wooden worktable rolling a white daifuku in his hands, in front of a small open workshop with a snowy roof; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small plain white cloth sack tied at the top, completely blank without any marks; (upper right, on the snow) a small tray with three round white daifuku, all round; (middle left, on the snow) a small stone mill (ishiusu) with a short wooden handle; (middle right, on the snow) a small ceramic bowl of dark azuki beans; (lower left, level with the person's knees, on the snow) a small bundle of bamboo leaves; (lower right, level with the person's knees, on the snow) a small bamboo-skin wrapped parcel tied with string; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden tray at the upper right becomes black (lacquer black; the daifuku on it stay white); (b) the wooden handle of the small stone mill at the middle left becomes about twice as long; (c) the small bamboo-skin parcel at the lower right becomes gray (same shape, same place);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "木の盆が黒",
+     "line": "右上の、木の盆が、黒く、なりました。",
+     "box": [
+      1395,
+      855,
+      1770,
+      1050
+     ],
+     "object_w": 345,
+     "src": "2",
+     "_pos": "UR"
+    },
+    {
+     "id": 2,
+     "type": "大きさ",
+     "label": "石臼の棒が長い",
+     "line": "左の、石臼の、棒が、長くなりました。",
+     "box": [
+      160,
+      1150,
+      455,
+      1405
+     ],
+     "object_w": 262,
+     "src": "1",
+     "_pos": "ML"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "竹皮の包みが灰色",
+     "line": "右下の、包みが、灰色に、なりました。",
+     "box": [
+      1440,
+      1560,
+      1740,
+      1770
+     ],
+     "object_w": 259,
+     "src": "1",
+     "_pos": "LR"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the wooden tray holding three white daifuku at the upper right becomes black lacquer (the three daifuku stay white and round);"
+   }
+  },
+  {
+   "q": 7,
+   "scene": "和菓子屋の店の中",
+   "level": "中級",
+   "go": "では、7問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (brown kimono, white apron) standing in the CENTER behind a wooden counter wrapping a small box of sweets in plain paper, inside a warm sweets shop with wooden shelves and a window showing snow; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: about one twentieth of the picture width. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small spool of red paper string; (upper right, on the snow) a small wooden abacus; (middle left, on the snow) a small plain glass jar of white hard candies; (middle right, on the snow) a small stack of three plain white paper boxes; (lower left, level with the person's knees, on the snow) a small writing brush lying across a small inkstone, brush pointing to the right; (lower right, level with the person's knees, on the snow) a small wooden stool; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the red paper string spool at the upper left becomes bright orange-yellow (same shape, same place); (b) one more white paper box is stacked on the pile at the middle right (4 boxes instead of 3); (c) the writing brush at the lower left now points to the LEFT instead of the right (same brush and inkstone);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "ひも巻きがオレンジ",
+     "line": "左上の、ひも巻きが、オレンジ色に、なりました。",
+     "box": [
+      120,
+      135,
+      335,
+      390
+     ],
+     "object_w": 177,
+     "src": "1",
+     "_pos": "UL"
+    },
+    {
+     "id": 2,
+     "type": "増える",
+     "label": "重ねた箱が1つ増える",
+     "line": "右の、重ねた箱が、1つ、増えました。",
+     "box": [
+      1440,
+      585,
+      1735,
+      890
+     ],
+     "object_w": 266,
+     "src": "1",
+     "_pos": "MR",
+     "context": "白い箱の山の上に、もう1つ重ねて置かれる"
+    },
+    {
+     "id": 3,
+     "type": "向き",
+     "label": "筆が反対向き",
+     "line": "左下の、筆の、向きが、反対に、なりました。",
+     "box": [
+      70,
+      1255,
+      490,
+      1495
+     ],
+     "object_w": 385,
+     "src": "1",
+     "_pos": "LL"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 8,
+   "scene": "和菓子屋の勝手口",
+   "level": "上級",
+   "go": "では、8問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese man with a gentle smile (blue-gray coat, white cap, brown apron) standing in the CENTER by the wooden back door of a sweets shop holding a big wooden tray stacked with plain white sweet boxes, his feet firmly on the snow; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: TINY, only about one sixteenth of the picture width (6%), clearly smaller than the person's head, like small things seen from far away; draw the person a little smaller too. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small snow-covered wooden crate; (upper right, on the snow) a small plate with one round white daifuku, perfectly whole; (middle left, on the snow) a small wooden pounding mallet (kine) standing upright, head up, leaning on a wall; (middle right, on the snow) a small round wooden lid; (lower left, level with the person's knees, on the snow) a small coil of cloth string; (lower right, level with the person's knees, on the snow) a small brown ceramic sugar jar with a lid; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) a clear bite mark (a semicircular bite taken out of the edge) appears on the white daifuku at the upper right; (b) a clear white band is painted around the head of the wooden mallet at the middle left (same mallet, same place); (c) only the lid of the small brown sugar jar at the lower right becomes white (jar stays brown);",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "一部欠け",
+     "label": "大福にかじった跡",
+     "line": "右上の、大福に、かじった跡が、つきました。",
+     "box": [
+      1520,
+      395,
+      1705,
+      540
+     ],
+     "object_w": 110,
+     "src": "1",
+     "_pos": "UR"
+    },
+    {
+     "id": 2,
+     "type": "模様",
+     "label": "木づちの頭に白い帯",
+     "line": "左の、木づちの、頭に、白い帯が、つきました。",
+     "box": [
+      185,
+      795,
+      340,
+      910
+     ],
+     "object_w": 100,
+     "src": "1",
+     "_pos": "ML"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "砂糖つぼのふたが白",
+     "line": "右下の、砂糖つぼの、ふたが、白く、なりました。",
+     "box": [
+      1520,
+      1360,
+      1700,
+      1470
+     ],
+     "object_w": 145,
+     "src": "1",
+     "_pos": "LR"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  },
+  {
+   "q": 9,
+   "scene": "雪の庭の一服",
+   "level": "上級",
+   "go": "では、9問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (purple-gray coat, cream scarf) standing in the CENTER holding a small plate with one pink nerikiri flower-shaped sweet in both hands, in a snowy Japanese garden beside a small tea house with a snowy roof; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: TINY, only about one sixteenth of the picture width (6%), clearly smaller than the person's head, like small things seen from far away; draw the person a little smaller too. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small bamboo water spout (shishi-odoshi) tilted down to the right on a stone base; (upper right, on the snow) a small snow-covered wooden gate post; (middle left, on the snow) a small rolled straw mat; (middle right, on the snow) a small round pottery water jar with a lid, plain glaze; (lower left, level with the person's knees, on the snow) a small wooden bench with a red felt cover on the seat; (lower right, level with the person's knees, on the snow) a small snow-covered clump of bamboo; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the bamboo tube of the small shishi-odoshi at the upper left now tilts the other way (its open mouth points up to the left instead of down to the right); stone basin unchanged; (b) the small round knob on top of the lid of the water jar is removed (flat lid, no trace left); (c) the pink flower-shaped sweet on the small plate in the woman's hands becomes plain white;",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "向き",
+     "label": "鹿威しが反対向き",
+     "line": "左上の、鹿威しが、向きを、変えました。",
+     "box": [
+      165,
+      405,
+      420,
+      650
+     ],
+     "object_w": 146,
+     "src": "1",
+     "_pos": "UL"
+    },
+    {
+     "id": 2,
+     "type": "なくなる",
+     "label": "水がめのつまみがない",
+     "line": "右の、水がめの、ふたの、つまみが、なくなりました。",
+     "box": [
+      1450,
+      890,
+      1690,
+      1010
+     ],
+     "object_w": 100,
+     "src": "2",
+     "_pos": "MR"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "練り切りが白",
+     "line": "手元の、練り切りが、白く、なりました。",
+     "box": [
+      860,
+      860,
+      990,
+      975
+     ],
+     "object_w": 95,
+     "src": "1",
+     "_pos": "CT"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the small round knob on top of the lid of the pottery water jar at the middle right is removed, so the lid is flat (nothing else on the jar changes; leave no trace);"
+   }
+  },
+  {
+   "q": 10,
+   "scene": "和菓子屋の帰り道",
+   "level": "上級",
+   "go": "最後の、10問目。どうぞ。",
+   "prompt": "Scene: an elderly Japanese woman with a gentle smile (olive green coat, brown scarf) standing in the CENTER on a snowy road in front of a sweets shop, hugging a wrapped box tied with string, her feet firmly on the snow; the person and the shop together fill more than half of the picture; feet firmly on the snow. Winter only, bright snowy daylight: no Christmas, New Year's Eve or New Year decorations (no Christmas tree, no wreath, no kagami-mochi, no shimenawa, no kadomatsu), no summer items, no flowers. Every person and every object stands or rests firmly on the ground, floor, shelf, table or sill (or hangs from a visible hook, beam, rack or rope): nothing floats in the air. IMPORTANT LAYOUT: put the six listed objects in two columns (left and right) and three rows, far apart, never clustered, never touching the main subject, never overlapping the person. COMPOSITION: ONE full-bleed watercolor painting that reaches all four edges of the canvas, with NO white paper margin and NO blank white background anywhere: painted sky and far buildings at the top, and painted snowy ground with soft blue shadows and visible brush texture everywhere below, all the way to the bottom edge. The person's boots and every listed object are inside the top 78% of the canvas, each resting on this painted snow (or floor); the bottom 22% is only painted snowy ground with nothing on it. The three rows of objects are at about 34%, 50% and 64% of the canvas height, and NO listed object is lower than 70% of the canvas height. The ground under and around every listed object is painted snow (never white paper), and the painted snow also spreads far to the left and right of the shop, to the very edges. Each listed object is SMALL: TINY, only about one sixteenth of the picture width (6%), clearly smaller than the person's head, like small things seen from far away; draw the person a little smaller too. No letters, labels, numbers or writing anywhere (everything is plain, with simple patterns only; cloth banners and awnings are blank). No animals, no birds. Never draw any percentage signs, numbers or labels. Do not use much red or orange: keep the light natural bright daylight-white and the whites ordinary white; clothes are blue, navy, gray, green or brown. Objects: (upper left, on the snow) a small snow-covered wooden fence post; (upper right, on the snow) a small plain post box with a round slot; (middle left, on the snow) a small wooden hand cart with large wheels; (middle right, on the snow) a small snow-covered round barrel lid; (lower left, level with the person's knees, on the snow) a small wooden signboard stand without writing; (lower right, level with the person's knees, on the snow) a pair of small black rubber boots standing side by side; The whole canvas is ONE continuous full-bleed painting: snowy ground with soft blue shadows covers the entire lower part edge to edge and the scene fills the background; NO blank white paper areas and no hard straight edges. Every small listed object sits directly on this snowy ground (or floor) with a small blue shadow under it (or on a small wooden box or table), never in the sky.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the round white plate (or round mark) on the front of the small post box at the upper right becomes a square one; (b) the long handle of the small wooden hand cart at the middle left becomes much shorter (half length); (c) the pair of small black rubber boots at the lower right becomes bright pink;",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "形",
+     "label": "ポストの白い丸が四角",
+     "line": "右上の、ポストの、丸が、四角に、なりました。",
+     "box": [
+      1570,
+      125,
+      1660,
+      205
+     ],
+     "object_w": 50,
+     "src": "1",
+     "_pos": "UR"
+    },
+    {
+     "id": 2,
+     "type": "形",
+     "label": "手押し車の持ち手がつながる",
+     "line": "左の、手押し車の、持ち手が、つながりました。",
+     "box": [
+      235,
+      655,
+      410,
+      815
+     ],
+     "object_w": 130,
+     "src": "1",
+     "_pos": "ML"
+    },
+    {
+     "id": 3,
+     "type": "色",
+     "label": "長ぐつがピンク",
+     "line": "右下の、長ぐつが、ピンクに、なりました。",
+     "box": [
+      1525,
+      1335,
+      1700,
+      1580
+     ],
+     "object_w": 130,
+     "src": "2",
+     "_pos": "LR"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ],
+   "edit_prompts": {
+    "2": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the pair of small black rubber boots at the lower right becomes bright pink (same shape, same place);"
+   }
+  }
+ ],
+ "thumbnail": {
+  "style": "band",
+  "type": 1,
+  "question": 1,
+  "note": "型1（thumb_band.make_type1・左右とも元の絵）"
+ },
+ "unchiku_source": "虎屋『羊羹』（https://www.toraya-group.co.jp/wagashi/yokan）ほか：羊羹はもと中国の羊肉の入った汁物で、鎌倉〜室町時代に禅僧が日本に伝え、肉食を避ける僧が小豆などで羊肉に似せて作った精進料理だったとされる（諸説あり）。"
+}

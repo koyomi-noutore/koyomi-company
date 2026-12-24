@@ -102,6 +102,10 @@ def main(argv):
             import time, urllib.error
             for k in range(8):      # Vertex は1分あたりの回数に上限がある（429）。待って取り直す
                 try:
+                    import picture_natural_check as _NC   # 2026-11-29：物を並べる・白い背景などの指示は使わない
+                    _b = _NC.prompt_problems(sw["prompt"], f"第{q}問 違い{did} の差し替え")
+                    if _b:
+                        sys.exit("\n".join(_b))
                     ed = generate(sw["prompt"] + KEEP, images=[crop], aspect="1:1", size="1K").resize(crop.size, Image.LANCZOS)
                     break
                 except urllib.error.HTTPError as e:

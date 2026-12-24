@@ -1,0 +1,216 @@
+"""YouTube に出す出口の確認を1か所にまとめる（2026-11-29 CEO：くり返したミス2つを根本から止める。knowledge/episode-checklist.md【厳守・全経路共通】）。
+
+YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadata・retitle_and_thumbnail、short_thumb0.py、auto_schedule.book）は、
+送る前に必ず gate() を呼ぶ。不合格なら送らない（SystemExit）。出口を通らない方法で YouTube に送ってはいけない。
+
+確かめること：
+  ① 声に渡した文に「だい○もん」が無い（BAD_VOICE。ダイヤモンドと聞こえる。声は「○もんめ」）。
+     回のフォルダの json/md と、作業フォルダ（~/.cache/koyomi/<回>/）の voice.json・voice_*.json を読む。
+  ② 長尺のサムネは左右が同じ絵（thumb_same_check.py）。2026-11-30 の新しい標準では間違い探し（記録の kind=spot）だけ。
+     文字クイズ（kind=quiz）は左右に並べないので対象外。ただし絵の回（q*_a.png がある回）で kind=quiz の記録なら不合格。
+  ③ 長尺のサムネの右下の角に文字が無い（thumb_badge_check.py）。新しい標準（記録に std）では、下の段は8文字まで・中央ぞろえ・
+     上の帯の字が帯に収まる（下の段が右下の時間表示に少しかかるのはよい）
+  ④ 長尺はサムネ画像がある（サムネの無い長尺は、上げない・予約しない）
+  ⑤ 絵を使う回（q*_a.png がある）は、アップロードのとき picture_natural_check.py の絵の確認も通す
+     （⑤はアップロードのときだけ。在庫のサムネの差し替えやタイトルの変更では、もう出ている絵なので見ない）
+  ⑥ 長尺のアップロードのときは、最後の20秒が終了画面の標準（endscreen_check.py：枠と丸の中が空・字幕は subtitle_zone の中・25秒以上。
+     knowledge/endscreen.md、2026-11-30 CEO）。⑥もアップロードのときだけ（終了画面の標準より前に作った在庫の動画を、
+     サムネの差し替え・タイトルの変更・予約（thumbnail・title・schedule）では止めない）
+ショートのサムネは動画の0秒目の画面で、2枚並べた絵ではないので②③は対象外（①は見る）。
+
+使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+# 「だい○もん」（だい、よんもん／だいよんもん／だい じゅうもん 等）。「○もんめ」は通す。ep_timeline.py もこれを使う（定義は1か所）
+BAD_VOICE = re.compile(r"だい[、 ]?(いち|に|さん|よん|ご|ろく|なな|はち|きゅう|じゅう)[ぁ-ん]*?もん(?!め)")
+# 2026-12-01 CEO：声の台詞に公開の時刻（○時）を入れない（「毎朝8時半に問題が届きます」→「毎朝、問題が届きます」）
+BAD_TIME = re.compile(r"[0-9０-９一二三四五六七八九十]+\s*時\s*(半|ちょうど)?\s*に|[0-9０-９一二三四五六七八九十]+時半|(はち|しち|ろく|く|じゅう)じ\s*はん")
+NOT_VOICE = ("description.md", "upload.json", "audit.md", "check.json", "image_usage.jsonl")
+CACHE = Path.home() / ".cache" / "koyomi"
+
+
+def voice_texts(folder):
+    """声に渡した文の記録を集める（ファイル名, 文）。"""
+    folder = Path(folder)
+    files = [p for p in folder.rglob("*") if p.is_file() and p.suffix in (".json", ".md", ".jsonl") and "old" not in p.parts[-2]
+             and p.stat().st_size < 5_000_000]
+    w = CACHE / folder.name
+    if w.exists():
+        files += [p for p in w.rglob("voice*.json") if p.is_file()]
+    for p in files:
+        try:
+            t = p.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        if p.name == "plan.json":   # 読みの対照表（readings）は辞書なので見ない。声に渡すのは timeline・voice_override・voice.json の文
+            try:
+                j = json.loads(t); j.pop("readings", None); t = json.dumps(j, ensure_ascii=False)
+            except Exception:
+                pass
+        yield p, t
+
+
+def voice_problems(folder):
+    out = []
+    for p, t in voice_texts(folder):
+        m = BAD_VOICE.search(t)
+        if m:
+            out.append(f"①声：{p}：「{m.group(0)}」（だい○もん。声は「○もんめ」にする）")
+        if p.name not in NOT_VOICE:
+            m = BAD_TIME.search(t)
+            if m:
+                out.append(f"①声：{p}：時刻「{m.group(0)}」（台詞に公開の時刻を入れない。2026-12-01 CEO）")
+    return out
+
+
+def check_text(text, where="声に渡す文"):
+    """声を作る直前に呼ぶ（ep_voice.tts・showa_quiz.tts など全ての声の仕組み）。"""
+    m = BAD_VOICE.search(text or "")
+    if m:
+        raise SystemExit(f"{where}に「{m.group(0)}」があります（だい○もん＝ダイヤモンドと聞こえる。「○もんめ」にする。2026-11-29 CEO）：{text}")
+    m = BAD_TIME.search(text or "")
+    if m:
+        raise SystemExit(f"{where}に時刻「{m.group(0)}」があります（台詞に公開の時刻を入れない。「毎朝、問題が届きます」にする。2026-12-01 CEO）：{text}")
+
+
+def thumb_problems(thumb, folder=None):
+    import thumb_same_check as Tc
+    import thumb_badge_check as Tb
+    out = []
+    if thumb is None or not Path(thumb).exists():
+        return [f"④サムネ：画像がない（{thumb}）。サムネの無い長尺は上げない・予約しない"]
+    if folder is not None and any(Path(folder).glob("q*_a.png")) and Tc.kind_of(thumb) == "quiz":
+        out.append(f"②サムネ：間違い探しの回なのに、記録の種類が quiz（左右の確認を飛ばせない）{thumb}")
+    ok, d = Tc.check(thumb)
+    if not ok:
+        out.append(f"②サムネ：左右が同じ絵でない（差={d}）{thumb}")
+    ok2, n, why = Tb.check(thumb)
+    if not ok2:
+        out.append(f"③サムネ：右下の角に文字（{'／'.join(why)}）{thumb}")
+    return out
+
+
+def picture_problems(folder):
+    """⑤ 数値の一次チェック。品質監査が目で見て「自然な一つの場面」と判定した絵は、<回>/natural_ok.json（監査が書く。
+    {"files": ["q4_a.png", ...], "by": "品質監査", "date": ..., "record": "監査の記録のパス"}）にあれば通す（数値の誤検出のため）。"""
+    import picture_natural_check as NC
+    ok_rec = Path(folder) / "natural_ok.json"
+    ok = set(json.loads(ok_rec.read_text(encoding="utf-8")).get("files", [])) if ok_rec.exists() else set()
+    out = []
+    for qa in sorted(Path(folder).glob("q*_a.png")):
+        if qa.name in ok:
+            continue
+        out += ["⑤絵：" + x for x in NC.image_problems(qa)]
+    return out
+
+
+def check(folder, action="upload", thumb=None, short=False):
+    folder = Path(folder)
+    P = voice_problems(folder)
+    if not short:
+        if thumb is None and (folder / "thumbnail.jpg").exists():
+            thumb = folder / "thumbnail.jpg"
+        P += thumb_problems(thumb, folder)
+    if action == "upload":
+        P += picture_problems(folder)
+        if not short:
+            P += endscreen_problems(folder)
+            P += diff_type_problems(folder)
+            P += ending_problems(folder)
+            P += cross_problems(folder)
+    return P
+
+
+def ending_problems(folder):
+    """⑧ 終わり方（2026-12-01 改定・2026-12-04 CEO 厳守）：「おつかれさまでした」の画面が無く、最後の答え（間違い探しは称号の発表）のあと
+    すぐ終了画面。作った仕組みが書く記録で確かめる（文字クイズ・虫めがね＝timeline.json の ending_style と ending_start、
+    間違い探し＝plan.json の screens.ending_style）。最後の20秒の中身は ⑥ endscreen_check が画素で確かめる。"""
+    folder = Path(folder)
+    out = []
+    tl = folder / "timeline.json"
+    if (folder / "plan.json").exists() and not (folder / "problem.json").exists():
+        P = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
+        if P.get("screens", {}).get("ending_style") != "2026-12-01":
+            out.append("⑧終わり方：plan.json の screens.ending_style が 2026-12-01 でない（scripts/fix_ending.py で直す。おつかれさまの画面が残る）")
+        return out
+    if not tl.exists():
+        return ["⑧終わり方：timeline.json が無い（終わり方を確かめられない）"]
+    T = json.loads(tl.read_text(encoding="utf-8"))
+    if T.get("ending_style") != "2026-12-01":
+        out.append("⑧終わり方：timeline.json の ending_style が 2026-12-01 でない（古い終わり方＝おつかれさまの画面のおそれ。作り直すか replace_ending.py tail）")
+    es, tot = T.get("ending_start"), T.get("total_sec")
+    if es is not None and tot is not None and abs((tot - es) - 20.0) > 0.6:
+        out.append(f"⑧終わり方：最後の答えから終わりまで {tot - es:.1f} 秒（20秒の終了画面だけにする。おつかれさまの画面を入れない）")
+    return out
+
+
+def cross_problems(folder):
+    """⑨ ひらがな十字（2026-12-04 CEO 厳守）：出題中の十字のパネル全体の中心が画面の中心（960, 540）。
+    text_long.py が描いたパネルの中心を timeline.json の cross_panel に書く。全問そろっていて、ずれが 3 画素以内。"""
+    folder = Path(folder)
+    pj = folder / "problem.json"
+    if not pj.exists():
+        return []
+    P = json.loads(pj.read_text(encoding="utf-8"))
+    if P.get("kind") != "cross_long":
+        return []
+    tl = folder / "timeline.json"
+    T = json.loads(tl.read_text(encoding="utf-8")) if tl.exists() else {}
+    cp = T.get("cross_panel")
+    if not cp:
+        return ["⑨ひらがな十字：timeline.json に出題中のパネルの中心の記録（cross_panel）が無い（2026-12-04 の形で作り直す）"]
+    out = []
+    qs = {q for q, _ in cp}
+    if len(qs) != len(P.get("questions", [])):
+        out.append(f"⑨ひらがな十字：パネルの記録が {len(qs)} 問分（{len(P.get('questions', []))} 問のはず）")
+    for q, (x, y) in cp:
+        if abs(x - 960) > 3 or abs(y - 540) > 3:
+            out.append(f"⑨ひらがな十字：第{q}問の出題中のパネルの中心が ({x}, {y})（画面の中心 960, 540 に置く）")
+    return out
+
+
+def diff_type_problems(folder):
+    """⑦ 間違い探しの長尺：違いの種類のかたより（scripts/diff_types.py。2026-12-01 CEO【厳守】）。type の無い違いも止める。"""
+    pj = Path(folder) / "plan.json"
+    if not pj.exists() or "short" in Path(folder).name:
+        return []
+    import diff_types as DT
+    probs, _ = DT.problems(DT.load(pj), strict=True)
+    return ["⑦違いの種類：" + x for x in probs]
+
+
+def endscreen_problems(folder):
+    """⑥ 長尺の最後の20秒が終了画面の標準か（scripts/endscreen_check.py）。"""
+    import endscreen_check as EC
+    ok, probs, _ = EC.check(folder)
+    return [] if ok else ["⑥" + x for x in probs]
+
+
+def gate(folder, action="upload", thumb=None, short=False):
+    P = check(folder, action, thumb, short)
+    print(f"出口の確認（{action}）：{'合格' if not P else '不合格'} {folder}" + ("" if short else f"  サムネ={thumb or Path(folder) / 'thumbnail.jpg'}"))
+    if P:
+        raise SystemExit("YouTube に送りません（scripts/preflight.py。2026-11-29 CEO【厳守・全経路共通】）：\n  " + "\n  ".join(P))
+
+
+def gate_thumb_only(thumb):
+    """回のフォルダが分からないサムネの設定（長尺）のとき：②③④だけ。"""
+    P = thumb_problems(thumb)
+    if P:
+        raise SystemExit("サムネを設定しません（scripts/preflight.py）：\n  " + "\n  ".join(P))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    short = "--short" in a
+    th = a[a.index("--thumb") + 1] if "--thumb" in a else None
+    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--thumb")]
+    P = check(pos[0], pos[1] if len(pos) > 1 else "upload", th, short)
+    print("合格" if not P else "不合格\n  " + "\n  ".join(P))
+    sys.exit(1 if P else 0)

@@ -52,8 +52,15 @@ def read_metadata(desc_md):
     return title, desc, tags
 
 
-def set_thumbnail(video_id, path, tok):
-    """サムネを設定する（thumbnails.set）。"""
+def set_thumbnail(video_id, path, tok, short=False, folder=None):
+    """サムネを設定する（thumbnails.set）。2026-11-29：送る前に scripts/preflight.py を必ず通す。
+    長尺（short=False）は②左右が同じ絵 ③右下の角に文字なし ④画像がある。folder を渡すと①声の「だい○もん」も見る。
+    ショートのサムネ（0秒目の画面）は short=True で呼ぶ（②③は対象外）。"""
+    import preflight
+    if folder is not None:
+        preflight.gate(folder, "thumbnail", thumb=None if short else path, short=short)
+    elif not short:
+        preflight.gate_thumb_only(path)
     data = Path(path).read_bytes()
     req = urllib.request.Request(
         f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media",
@@ -65,11 +72,25 @@ def set_thumbnail(video_id, path, tok):
         sys.exit(f"サムネの設定に失敗: HTTP {e.code} {e.read()[:400]!r}")
 
 
+def thumb_checks(path):
+    """長尺のサムネを、thumb_same_check（左右が同じ絵か）と thumb_badge_check（右下の角に文字がないか）で確かめる。不合格なら止める。"""
+    import thumb_same_check as Tc
+    import thumb_badge_check as Tb
+    ok1, d = Tc.check(path)
+    ok2, n, why = Tb.check(path)
+    print(f"サムネの確認：左右{'合格' if ok1 else '不合格'}（差={d}）・右下の角{'合格' if ok2 else '不合格'}（文字の画素={n}） {path}")
+    if not (ok1 and ok2):
+        sys.exit("サムネが確認に通りません。作り直してからアップロードしてください（" + "／".join(why or ["左右がちがう"]) + "）")
+
+
 def upload(folder, thumbnail=None, short=False):
-    """short=True はショート（<回>/short/）。ショートはサムネを設定しない（ショートの画面ではサムネが出ないため）。"""
+    """short=True はショート（<回>/short/）。ショートのサムネは動画の0秒目の画面（2026-11-27 CEO厳守）。
+    アップロードのあと、空いている枠に予約する（scripts/auto_schedule.py。2026-11-27 CEO決定）。"""
     folder = Path(folder)
     if not short and (thumbnail is None or not Path(thumbnail).exists()):
         sys.exit("サムネがありません（サムネなしでアップロードしない：.claude/agents/production.md）")
+    import preflight   # 2026-11-29 CEO【厳守・全経路共通】：出口の確認を1か所に（声の「だい○もん」・サムネ左右・右下・サムネあり・自然な絵）
+    preflight.gate(folder, "upload", thumb=None if short else thumbnail, short=short)
     video = folder / "video.mp4"
     title, desc, tags = read_metadata(folder / "description.md")
     body = {
@@ -107,7 +128,11 @@ def upload(folder, thumbnail=None, short=False):
                 f.seek(sent)
             print(f"  {sent * 100 // size}%", flush=True)
     vid = result["id"]
-    th = set_thumbnail(vid, thumbnail, access_token()) if not short else {}
+    if short:   # 2026-11-27 CEO厳守：ショートのサムネは動画の0秒目の画面（Studio の「フレームを選択」の一番左）
+        thumbnail = folder / "thumb0.jpg"
+        import subprocess
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(thumbnail)], check=True)
+    th = set_thumbnail(vid, thumbnail, access_token(), short=short, folder=folder)
     rec = {"video_id": vid, "url": f"https://youtu.be/{vid}", "studio": f"https://studio.youtube.com/video/{vid}/edit",
            "privacy": result["status"]["privacyStatus"], "title": result["snippet"]["title"],
            "thumbnail": bool(th.get("items")), "short": short, "category": result["snippet"].get("categoryId")}
@@ -116,8 +141,20 @@ def upload(folder, thumbnail=None, short=False):
         rec["playlists"] = P.add_for_upload(folder, vid, short, access_token())
     except Exception as e:   # 再生リストの失敗でアップロードの記録を失わない。あとで youtube_playlists.py backfill で入れ直せる
         rec["playlists_error"] = str(e)[:200]
+    if short:
+        rec["thumbnail_note"] = "0:00 の画面（thumb0.jpg、動画の最初の1コマ）を thumbnails.set で設定"
+    else:   # 終了画面の要素は API で設定できない（knowledge/endscreen.md、2026-11-30 CEO）。最後の20秒は終了画面の標準（preflight ⑥で確認済み）
+        rec["endscreen"] = "終了画面：CEOがStudioで設定（動画からインポート）"
+    (folder / "upload.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:   # 2026-11-27 CEO決定：アップロードのときに予約まで済ませる（scripts/auto_schedule.py。空いている枠へ）
+        import auto_schedule
+        rec["publishAt"] = auto_schedule.book(vid, short, folder)
+    except BaseException as e:   # 予約の失敗でアップロードの記録を失わない。あとで auto_schedule.py <フォルダ> で入れ直せる
+        rec["schedule_error"] = str(e)[:200]
     (folder / "upload.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(rec, ensure_ascii=False))
+    if not short:
+        print(rec["endscreen"])
 
 
 def update_metadata(folder):
@@ -125,6 +162,8 @@ def update_metadata(folder):
     例：長尺を上げ直したあと、ショートの説明欄の長尺のURLを新しくする（2026-11-18 第10回）。公開状態は変えない。"""
     folder = Path(folder)
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
+    import preflight   # 2026-11-29：タイトルの変更も出口の確認を通す
+    preflight.gate(folder, "title", short=bool(json.loads((folder / "upload.json").read_text(encoding="utf-8")).get("short")))
     title, desc, tags = read_metadata(folder / "description.md")
     tok = access_token()
     with urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}",
@@ -144,6 +183,8 @@ def retitle_and_thumbnail(folder, thumbnail):
     videos.update の snippet は全体を置き換えるので、いまの snippet を読んでタイトルだけ変えて送る（説明欄・タグは変えない）。"""
     folder = Path(folder)
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
+    import preflight   # 2026-11-29：タイトルとサムネの差し替えも出口の確認を通す
+    preflight.gate(folder, "title", thumb=thumbnail)
     title = read_metadata(folder / "description.md")[0]
     tok = access_token()
     with urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}",
@@ -156,7 +197,7 @@ def retitle_and_thumbnail(folder, thumbnail):
                                  headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8"})
     with urllib.request.urlopen(req, timeout=60) as r:
         new = json.load(r)["snippet"]["title"]
-    th = set_thumbnail(vid, thumbnail, tok)
+    th = set_thumbnail(vid, thumbnail, tok, folder=folder)
     rec = {"video_id": vid, "old_title": old, "title": new, "thumbnail": str(Path(thumbnail).name), "thumbnail_set": bool(th.get("items"))}
     with open(folder / "retitle_log.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")

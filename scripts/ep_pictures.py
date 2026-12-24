@@ -36,6 +36,17 @@ BACKGROUND_RULE = (" Paint the background of the scene to fill the whole picture
                    "table, floor, shelf, ground or hangs from something. Large objects on stands or legs (drums, barrels, tables, stands) "
                    "stand on the ground or floor with their legs touching it; nothing floats in the air except flying birds or insects. ")   # 2026-11-20 第12回 宙に浮いた太鼓
 STYLE = STYLE.rstrip() + BACKGROUND_RULE
+# 2026-11-29 CEO緊急：人が見て自然な一つの場面にする（第35〜41回で、物を並べる指示から白い面に物がぽつぽつ並ぶ絵になった）
+NATURAL_RULE = (" Draw ONE natural, everyday scene that a person could really see, like a single moment in a picture book: "
+                "every object belongs to this place and sits where it would naturally be used or stored (on a shelf, table, counter, "
+                "floor or ground), partly overlapping and grouped the way real things are. Do not line objects up, do not spread them "
+                "out evenly, do not make the picture symmetrical, and do not put objects on an empty white or plain area. ")
+STYLE = STYLE.rstrip() + NATURAL_RULE
+import picture_natural_check as _NC
+_bad = _NC.plan_prompt_problems(_P)
+if _bad and not _P.get("combined"):
+    raise SystemExit("絵の指示文に禁止の言い回しがあります（scripts/picture_natural_check.py。2026-11-29 CEO緊急）。plan.json を直してから絵を作ってください：\n  "
+                     + "\n  ".join(_bad))
 KEEP_ALT, KEEP_REMOVE = _I["keep_alt"], _I["keep_remove"]
 _Q = questions()
 SCENES = {q: Q["prompt"] for q, Q in _Q.items()}
@@ -82,6 +93,9 @@ def base(q, work):
     im = Image.open(src).convert("RGB")
     a, top = crop_89(im)
     a.save(out)
+    bad = _NC.image_problems(out)     # 2026-11-29：白く空いた面・左右対称の配置を数値で確かめ、怪しければ止める（作り直すか、目で見て自然なら事業部長の判断）
+    if bad:
+        raise SystemExit("元の絵が不自然な配置の疑い（scripts/picture_natural_check.py）：\n  " + "\n  ".join(bad))
     (w / f"q{q}_crop.json").write_text(json.dumps({"src_size": im.size, "crop_top": top, "size": a.size}), encoding="utf-8")
     return a
 

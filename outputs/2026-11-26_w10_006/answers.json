@@ -49,7 +49,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 147,
+   "outside_box_pixels_diff_gt15": 96,
    "outside_box_max_distance_px": 7.0,
    "answers": [
     {
@@ -130,39 +130,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "火鉢が青",
-     "line": "火鉢が、青くなりました。",
+     "type": "大きさ",
+     "label": "火鉢が大きい",
+     "line": "火鉢が、大きくなりました。",
      "box_px": [
-      1313,
-      1494,
-      1632,
-      1771
+      1250,
+      1415,
+      1680,
+      1800
      ],
      "box_screen": [
-      679,
-      773,
-      844,
-      916
+      647,
+      732,
+      869,
+      931
      ],
      "circle_a_screen": [
-      679,
-      773,
-      844,
-      916
+      647,
+      732,
+      869,
+      931
      ],
      "circle_b_screen": [
-      679,
-      773,
-      844,
-      916
+      647,
+      732,
+      869,
+      931
      ],
-     "object_w_px": 318,
-     "object_picture_width_pct": 17.13,
-     "object_screen_width_pct": 8.57,
+     "object_w_px": 390,
+     "object_picture_width_pct": 21.01,
+     "object_screen_width_pct": 10.51,
      "in_level_range": false,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -184,7 +184,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 294,
+   "outside_box_pixels_diff_gt15": 275,
    "outside_box_max_distance_px": 11.0,
    "answers": [
     {
@@ -265,9 +265,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "げたが水色",
-     "line": "左下のげたが、水色になりました。",
+     "type": "形",
+     "label": "げたの歯が高い",
+     "line": "げたの歯が、高くなりました。",
      "box_px": [
       270,
       1750,
@@ -297,7 +297,7 @@
      "object_screen_width_pct": 8.89,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -319,44 +319,44 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 120,
-   "outside_box_max_distance_px": 10.0,
+   "outside_box_pixels_diff_gt15": 60,
+   "outside_box_max_distance_px": 4.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "小鳥が青",
-     "line": "垣根の小鳥が、青くなりました。",
+     "type": "大きさ",
+     "label": "小鳥が大きい",
+     "line": "小鳥が、大きくなりました。",
      "box_px": [
-      400,
-      119,
-      601,
-      246
+      365,
+      60,
+      640,
+      262
      ],
      "box_screen": [
-      207,
-      62,
-      311,
-      127
+      189,
+      31,
+      331,
+      136
      ],
      "circle_a_screen": [
-      207,
-      62,
-      311,
-      127
+      189,
+      31,
+      331,
+      136
      ],
      "circle_b_screen": [
-      207,
-      62,
-      311,
-      127
+      189,
+      31,
+      331,
+      136
      ],
-     "object_w_px": 201,
-     "object_picture_width_pct": 10.83,
-     "object_screen_width_pct": 5.41,
-     "in_level_range": true,
-     "in_safe_y": true,
-     "edit_version": "1",
+     "object_w_px": 260,
+     "object_picture_width_pct": 14.01,
+     "object_screen_width_pct": 7.0,
+     "in_level_range": false,
+     "in_safe_y": false,
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -400,39 +400,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "手ぬぐいが青",
-     "line": "手ぬぐいが、青くなりました。",
+     "type": "形",
+     "label": "滝の水が細い",
+     "line": "滝の水が、細くなりました。",
      "box_px": [
-      1282,
-      994,
-      1573,
-      1131
+      640,
+      1075,
+      830,
+      1320
      ],
      "box_screen": [
-      663,
-      514,
-      814,
-      585
+      331,
+      556,
+      429,
+      683
      ],
      "circle_a_screen": [
-      663,
-      514,
-      814,
-      585
+      331,
+      556,
+      429,
+      683
      ],
      "circle_b_screen": [
-      663,
-      514,
-      814,
-      585
+      331,
+      556,
+      429,
+      683
      ],
-     "object_w_px": 272,
-     "object_picture_width_pct": 14.66,
-     "object_screen_width_pct": 7.33,
-     "in_level_range": false,
+     "object_w_px": 190,
+     "object_picture_width_pct": 10.24,
+     "object_screen_width_pct": 5.12,
+     "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -589,7 +589,7 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 317,
+   "outside_box_pixels_diff_gt15": 236,
    "outside_box_max_distance_px": 5.0,
    "answers": [
     {
@@ -632,9 +632,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "おちょこが青",
-     "line": "おちょこが、青くなりました。",
+     "type": "模様",
+     "label": "おちょこに波模様",
+     "line": "おちょこに、青い波模様がつきました。",
      "box_px": [
       1401,
       840,
@@ -664,7 +664,7 @@
      "object_screen_width_pct": 5.23,
      "in_level_range": true,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -724,8 +724,8 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 112,
-   "outside_box_max_distance_px": 7.0,
+   "outside_box_pixels_diff_gt15": 36,
+   "outside_box_max_distance_px": 4.0,
    "answers": [
     {
      "id": 1,
@@ -805,39 +805,39 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "腰かけが緑",
-     "line": "右下の腰かけが、緑になりました。",
+     "type": "大きさ",
+     "label": "腰かけが大きい",
+     "line": "腰かけが、大きくなりました。",
      "box_px": [
-      1290,
-      1555,
-      1590,
-      1925
+      1240,
+      1455,
+      1640,
+      1945
      ],
      "box_screen": [
-      667,
-      804,
-      822,
-      996
+      641,
+      753,
+      848,
+      1006
      ],
      "circle_a_screen": [
-      667,
-      804,
-      822,
-      996
+      641,
+      753,
+      848,
+      1006
      ],
      "circle_b_screen": [
-      667,
-      804,
-      822,
-      996
+      641,
+      753,
+      848,
+      1006
      ],
-     "object_w_px": 230,
-     "object_picture_width_pct": 12.39,
-     "object_screen_width_pct": 6.2,
+     "object_w_px": 360,
+     "object_picture_width_pct": 19.4,
+     "object_screen_width_pct": 9.7,
      "in_level_range": false,
      "in_safe_y": false,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     }
@@ -859,14 +859,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 235,
+   "outside_box_pixels_diff_gt15": 110,
    "outside_box_max_distance_px": 10.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "花びんが青",
-     "line": "棚の花びんが、青くなりました。",
+     "type": "模様",
+     "label": "花びんに水玉模様",
+     "line": "花びんに、水玉模様がつきました。",
      "box_px": [
       170,
       140,
@@ -891,12 +891,12 @@
       162,
       199
      ],
-     "object_w_px": 143,
-     "object_picture_width_pct": 7.7,
-     "object_screen_width_pct": 3.85,
+     "object_w_px": 125,
+     "object_picture_width_pct": 6.73,
+     "object_screen_width_pct": 3.37,
      "in_level_range": false,
      "in_safe_y": true,
-     "edit_version": "1",
+     "edit_version": "swap",
      "made_by": "gemini",
      "note": ""
     },
@@ -1129,14 +1129,14 @@
     2088
    ],
    "scale_to_screen": 0.51724,
-   "outside_box_pixels_diff_gt15": 0,
-   "outside_box_max_distance_px": 5.0,
+   "outside_box_pixels_diff_gt15": 19,
+   "outside_box_max_distance_px": 3.0,
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "こけしの花が青",
-     "line": "こけしの花が、青くなりました。",
+     "type": "模様",
+     "label": "こけしの模様がしま",
+     "line": "こけしの模様が、しまになりました。",
      "box_px": [
       140,
       28,
@@ -1172,9 +1172,9 @@
     },
     {
      "id": 2,
-     "type": "色",
-     "label": "鈴のひもが青",
-     "line": "鈴のひもが、青くなりました。",
+     "type": "形",
+     "label": "鈴のひもが短い",
+     "line": "鈴のひもが、短くなりました。",
      "box_px": [
       1640,
       785,
@@ -1269,9 +1269,9 @@
    "answers": [
     {
      "id": 1,
-     "type": "色",
-     "label": "うさぎの右の葉が青",
-     "line": "うさぎの右の葉が、青くなりました。",
+     "type": "大きさ",
+     "label": "うさぎの右の葉が小さい",
+     "line": "うさぎの右の葉が、小さくなりました。",
      "box_px": [
       430,
       990,
@@ -1296,10 +1296,10 @@
       269,
       579
      ],
-     "object_w_px": 113,
-     "object_picture_width_pct": 6.09,
-     "object_screen_width_pct": 3.04,
-     "in_level_range": true,
+     "object_w_px": 90,
+     "object_picture_width_pct": 4.85,
+     "object_screen_width_pct": 2.42,
+     "in_level_range": false,
      "in_safe_y": true,
      "edit_version": "swap",
      "made_by": "gemini",
@@ -1345,9 +1345,9 @@
     },
     {
      "id": 3,
-     "type": "色",
-     "label": "灯籠の窓が黄色",
-     "line": "右の灯籠の窓が、黄色くなりました。",
+     "type": "形",
+     "label": "灯籠の窓が細長い",
+     "line": "灯籠の窓が、細長くなりました。",
      "box_px": [
       1735,
       810,

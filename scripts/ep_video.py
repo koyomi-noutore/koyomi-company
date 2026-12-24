@@ -5,6 +5,7 @@
   - こよみ先生（6表情・ゆらゆら・まばたき）は、オープニング・うんちく・エンディングだけに出す（ルール説明にも出さない）。
 画面の文字（オープニングの題・うんちくの画面・称号）は plan.json の screens から読む。
 答え合わせの赤丸・ヒントの位置は answers.json（= plan.json の diffs）から計算する。
+動画の最後の20秒は終了画面の標準（scripts/endscreen_template.py・knowledge/endscreen.md。2026-11-30 CEO）。字幕は subtitle_zone の中だけ。
 """
 import json, math, subprocess, sys
 from functools import lru_cache
@@ -88,6 +89,7 @@ def draw_owl_and_sub(im, t, default_owl_xy, sub_area):
         draw_subtitle(im, t, sub_area)
         draw_owl(im, t, default_owl_xy)
 
+ES_SEC = 20.0                       # 最後の何秒を終了画面にするか（endscreen_template.DURATION と同じ）
 OUT = WORK = FONT = None
 CTX = {}
 
@@ -545,7 +547,8 @@ def render_ending(t):
         return render_endscreen(t, dt)
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    if dt < (0 if es is not None else 4.5):
+    new_style = plan()["screens"].get("ending_style") == "2026-12-01"   # 2026-12-01 CEO：「おつかれさまでした」の画面はなくす（頭から称号）
+    if not new_style and dt < (0 if es is not None else 4.5):
         leaves(d, t, n=40, seed=7, ending=True)
         cx = 1060 if owl_bottom() else 700
         text_center(d, (cx, 380), "おつかれさまでした", 130, stroke=6, stroke_fill=PANEL)
@@ -560,7 +563,7 @@ def render_ending(t):
             text_center(d, (520 + ox, y + 50), name, 68, fill=ACCENT if i == 0 else INK, anchor="lm")
             y += 118
         text_center(d, (610 + ox, y + 30), T.TITLE_NOTE, 50, fill=MUTED)
-        if dt >= 11.5:
+        if dt >= 11.5 and not new_style:
             text_center(d, (610 + ox, y + 110), plan()["screens"]["ending_next"], 60, fill=ACCENT2)
     draw_owl_and_sub(im, t, (W - OWL_SIZE - 40, H - OWL_SIZE - 60), (20, 1400, H - 24))
     return im
@@ -592,6 +595,14 @@ def render_endscreen(t, dt):
     return im
 
 
+def render_endscreen_std(t):
+    """動画の最後の20秒：終了画面の標準（knowledge/endscreen.md・2026-11-30 CEO）。季節の背景（scripts/endscreen_template.py）に、
+    こよみ先生の声の字幕だけを subtitle_zone の中に出す。枠と丸の中には何も置かない（先生の絵も出さない）。"""
+    import endscreen_template as ES
+    sub = next((c for t0, t1, c in subtitle_schedule() if t0 <= t < t1), None)
+    return ES.frame(theme=THEME_NAME, subtitle=sub)
+
+
 def segment_of(t):
     if T.CTA and T.CTA[0] <= t < T.CTA[1]:
         return ("cta",)
@@ -610,6 +621,8 @@ def segment_of(t):
 
 
 def render(t):
+    if t >= T.TOTAL - ES_SEC:
+        return render_endscreen_std(t)
     seg = segment_of(t)
     return {"op": lambda: render_opening(t), "rule": lambda: render_rule(t), "unchiku": lambda: render_unchiku(t),
             "cta": lambda: render_cta(t),
@@ -632,6 +645,8 @@ def encode_part(args):
 
 
 def main(out, work, fontp, audio):
+    if T.ENDING[1] - T.ENDING[0] < ES_SEC:
+        print(f"注意：エンディングが {T.ENDING[1] - T.ENDING[0]:.1f} 秒（20秒より短い）。最後の20秒の終了画面がエンディングより前にかかる。plan.json の timeline.ending を20秒以上にする", flush=True)
     n = int(T.TOTAL * FPS)
     parts = 4
     bounds = [n * k // parts for k in range(parts + 1)]

@@ -35,11 +35,11 @@ UPPER_MAX = 4.0   # 上級（第5問）の大きさの上限（2026-11-25 CEO決
 MIN_BOX_CHANGE_PCT = 4.0   # 答えの範囲の中で変わった画素の割合の下限（合格した回の最小は約6%、見えなかった薪2.7%・つらら1.9%）
 
 
-_ATTR = ("向き", "色", "形", "数", "模様", "大きさ", "柄", "中", "上", "下", "横", "前", "後ろ", "うしろ", "奥", "手前", "左", "右", "端", "先", "底", "内側", "外側", "まわり", "そば", "場所", "位置", "しま", "しま模様", "水玉", "長さ", "高さ", "太さ", "量", "本数", "枚数", "個数", "絵", "線", "すじ")   # 2026-11-26 監査 W10-4-1「毛布のしまの場所」                 # 「〜の向き」のように、物ではなく性質を指す語
-_ALIAS = {"長ぐつ": "長靴", "ながぐつ": "長靴", "カップ": "コップ", "おわん": "わん", "お椀": "わん", "椀": "わん", "お茶わん": "茶わん",
+_ATTR = ("向き", "色", "形", "数", "模様", "大きさ", "柄", "中", "上", "下", "横", "前", "後ろ", "うしろ", "奥", "手前", "左", "右", "端", "先", "底", "内側", "外側", "まわり", "そば", "場所", "位置", "しま", "しま模様", "水玉", "長さ", "高さ", "太さ", "量", "本数", "枚数", "個数", "絵", "線", "すじ", "口", "ふち", "縁", "先っぽ", "束", "腕", "山", "端っこ", "かけら", "管", "パイプ", "ふた", "取っ手")   # 2026-11-26 監査 W10-4-1「毛布のしまの場所」                 # 「〜の向き」のように、物ではなく性質を指す語
+_ALIAS = {"ざる": "かご", "籠": "かご", "バスケット": "かご", "竹かご": "かご", "ガラスびん": "びん", "ガラス瓶": "びん", "瓶": "びん", "小びん": "びん", "空きびん": "びん", "長ぐつ": "長靴", "ながぐつ": "長靴", "カップ": "コップ", "おわん": "わん", "お椀": "わん", "椀": "わん", "お茶わん": "茶わん",
           "どんぐり": "どんぐり", "かご": "かご", "籠": "かご", "ひしゃく": "ひしゃく", "柄杓": "ひしゃく",
           "手袋": "手ぶくろ", "てぶくろ": "手ぶくろ", "ミトン": "手ぶくろ", "湯呑み": "湯のみ", "湯飲み": "湯のみ", "桶": "おけ", "提灯": "ちょうちん",
-          "徳利": "とっくり", "お猪口": "おちょこ", "草履": "ぞうり", "下駄": "げた", "鉢植え": "植木鉢", "盆栽": "植木鉢", "鉢": "植木鉢", "長靴": "長靴", "葉っぱ": "葉", "ランタン": "ランプ"}   # 表記ゆれを同じ物として数える（2026-11-26）
+          "徳利": "とっくり", "お猪口": "おちょこ", "草履": "ぞうり", "下駄": "げた", "鉢植え": "植木鉢", "盆栽": "植木鉢", "鉢": "植木鉢", "長靴": "長靴", "葉っぱ": "葉", "帽": "帽子", "ぼうし": "帽子", "毛糸の帽": "帽子", "ニット帽": "帽子", "ポット": "やかん", "鉄びん": "やかん", "ランタン": "ランプ", "しいたけ": "きのこ", "ひざ掛け": "ひざかけ", "椅子": "いす", "イス": "いす", "座椅子": "いす", "折りたたみ椅子": "いす", "木のいす": "いす", "膝掛け": "ひざかけ", "扉": "ドア", "とびら": "ドア", "荷物": "小包", "包み": "小包", "つつみ": "小包", "小づつみ": "小包", "郵便小包": "小包", "しめじ": "きのこ", "まつたけ": "きのこ"}   # 表記ゆれを同じ物として数える（2026-11-26）
 
 
 def _object_of(label):
@@ -63,15 +63,36 @@ def _objects_of(label):
     m = re.search(r"が(.+?)(?:に|へ)(?:なる|なった|変わる|かわる)?$", lab)
     if m:
         objs.add(_object_of(m.group(1)))
+    PAT = re.compile(r"(模様|もよう|柄|水玉|しま|チェック|格子)$")
     if "が" not in lab and "に" in lab:            # 「手すりに雪だるま」「窓辺に湯のみ」（増えた物）
-        objs.add(_object_of(lab.rsplit("に", 1)[1]))
+        head, tail = lab.rsplit("に", 1)
+        if PAT.search(tail):                       # 「座布団に波模様」：物は座布団（模様は物ではない。2026-12-01 監査の誤検知）
+            objs = {_object_of(head)}
+        else:
+            objs.add(_object_of(tail))
     objs |= {k for k, v in _ALIAS.items() for o in list(objs) if v == o}   # 表記ゆれの別の書き方も持つ（ティーカップ／カップ＝コップ。2026-11-26 監査 W10-2-3）
     return {o for o in objs if o}
 
 
+def _line_label(line):
+    """字幕の文（例「女の人の、服が、緑になりました。」）を label の形（「女の人の服が緑」）にする。"""
+    t = re.sub(r"[、。！？\s]", "", str(line or ""))
+    t = re.sub(r"(に|く)?(なりました|ました|ています|ます|た)$", "", t)
+    for a in ("右の", "左の", "上の", "下の", "奥の", "手前の", "真ん中の", "まんなかの"):
+        t = t.replace(a, "")
+    return t
+
+
 def _same_obj(a, b):
     """同じ物か。表記の一方がもう一方を含む（植木／植木鉢、みかん／みかん箱）なら同じ物と数える（2026-11-26 監査 W10-3-1）。"""
-    return a == b or (min(len(a), len(b)) >= 2 and (a in b or b in a))
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    if len(short) < 2 or short not in long_:
+        return False
+    if re.fullmatch(r"[ぁ-ん]{1,3}", short):   # 「まり」と「かたまり」、「うさぎ」と「雪うさぎ」のような、ひらがなの短い語の含み合いは別の物（2026-11-29）
+        return False
+    return long_.startswith(short) or long_.endswith(short)
 
 
 def repeat_problems():
@@ -83,7 +104,7 @@ def repeat_problems():
             lab = str(d.get("label", "")).strip()
             if not lab:
                 continue
-            objs = _objects_of(lab)
+            objs = _objects_of(lab) | _objects_of(_line_label(d.get("line", "")))   # 字幕の物の名でも比べる（label の言い換えで通り抜けない。2026-11-30 第45回監査）
             key = (Q["q"], d["id"])
             hit = next(((o, seen_obj[s_]) for o in objs for s_ in seen_obj if _same_obj(o, s_)), None)
             if lab in seen_label:
@@ -105,7 +126,12 @@ def _change_of(label):
     """違いの変化の種類（言い方が違っても同じ変化なら同じ値。組Fの「ゆずが2つ浮かぶ」と第5回「ゆずが3つ」、組Hの「小さな雪だるまが増える」と「手すりに雪だるま」）。"""
     lab = str(label)
     tail = lab.split("が", 1)[1] if "が" in lab else lab
-    if re.search(r"ない|いない|なくな|減|消え|片方", tail):
+    m = re.search(r"([^にがの]*?)(模様|もよう|柄|水玉|しま|チェック|格子)(に|が)?$", tail)
+    if m:   # 「座布団に波模様」「上着がしま模様」＝模様の変化。色と同じく、模様の種類がちがえば別の変化（2026-12-01）
+        k = (m.group(1) + m.group(2)).replace("模様", "").replace("もよう", "").replace("柄", "")
+        k = {"縞": "しま", "しましま": "しま", "水玉": "水玉", "": "?"}.get(k, k)
+        return "模様:" + k
+    if re.search(r"ない|いない|なくな|減|へる|へっ|消え|片方", tail):
         return "なくなる"
     if re.search(r"増え|ふえ|浮か|[0-9０-９一二三四五]+(つ|個|本|枚|匹|羽|輪)", tail) or ("が" not in lab and "に" in lab):
         return "増える"
@@ -114,7 +140,9 @@ def _change_of(label):
     for c in _COLORS:
         if c in tail:
             return "色:" + c
-    return tail
+    t2 = re.sub(r"(の形|形|かたち)$", "", tail)            # 「丸い」と「丸い形」は同じ変化（2026-11-30 第42回監査）
+    t2 = re.sub(r"(になる|になった|になって|に|い|く|な)$", "", t2)
+    return t2 or tail
 
 
 def index_problems(out):
@@ -122,14 +150,20 @@ def index_problems(out):
     物が同じでも変化がちがえば重ならないと数える（組A〜Eの見方）。今の回と、元にした2回の行は比べない。"""
     sw = out / "swaps.json"
     idx = Path(__file__).resolve().parent.parent / "knowledge/episode-index.md"
-    if not sw.exists() or not idx.exists():
+    if not idx.exists():
         return []
-    try:
-        swaps = json.loads(sw.read_text(encoding="utf-8"))
-    except Exception:
-        return []
-    swaps = swaps if isinstance(swaps, list) else swaps.get("swaps", [])
     from episode_plan import plan as _plan
+    if sw.exists():
+        try:
+            swaps = json.loads(sw.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+        swaps = swaps if isinstance(swaps, list) else swaps.get("swaps", [])
+    elif not _plan().get("combined"):
+        # 新しく描く回（2026-11-29 監査 第43回）：全部の違いを過去の回と比べる
+        swaps = [{"q": Q["q"], "id": d["id"], "label": d.get("label", "")} for Q in _plan()["questions"] for d in Q.get("diffs", [])]
+    else:
+        return []
     src = [Path(x).name for x in (_plan().get("combined") or {}).get("sources", [])]
     past = []
     for line in idx.read_text(encoding="utf-8").splitlines():
@@ -149,6 +183,24 @@ def index_problems(out):
                 out_.append(f"第{w.get('q')}問 違い{w.get('id')}：差し替えた「{lab}」が過去の回（{where}「{plab}」）と同じ物・同じ変化（2026-11-26 CEO指示）")
                 break
     return out_
+
+
+def subtitle_problems(out):
+    """字幕の区切りで「？。」「！。」などが出ないか（2026-11-26 CEO指示：これから作る分に出さない）。
+    timeline.json の各セリフの字幕を、動画と同じ ep_video.chunks で切って調べる。"""
+    tj = out / "timeline.json"
+    if not tj.exists():
+        return []
+    import ep_video as _V
+    bad = []
+    for l in json.loads(tj.read_text(encoding="utf-8")).get("lines", []):
+        sub = str(l.get("subtitle", ""))
+        if not sub or str(l.get("id", "")).endswith("_card"):
+            continue
+        for c in _V.chunks(sub):
+            if re.search(r"[？！?!][。、]|。。|、。|。、", c):
+                bad.append(f"字幕 {l.get('id')}：「{c}」に句読点の重なり（「？。」など。2026-11-26 CEO指示）")
+    return bad
 
 
 def numeric(out_dir, work):
@@ -215,6 +267,21 @@ def numeric(out_dir, work):
             problems.append(f"第{Q['q']}問：「増える・なくなる」が{sum(t in ('増える', 'なくなる') for t in types)}つ（1つまで）")
     blocking += repeat_problems()
     blocking += index_problems(out)
+    blocking += subtitle_problems(out)
+    try:   # 2026-12-01 CEO【厳守・違いの種類のかたより】（scripts/diff_types.py）
+        import diff_types as _DT
+        _pj = Path(out) / "plan.json"
+        if _pj.exists():
+            blocking += ["違いの種類：" + x for x in _DT.problems(_DT.load(_pj), strict=True)[0]]
+    except ImportError:
+        pass
+    import picture_natural_check as _NC   # 2026-11-29 CEO緊急：白い面に物が並ぶ・左右対称の絵は止める（数値の一次チェック。最後は目で見る）
+    _ok = set()
+    if (out / "natural_ok.json").exists():   # 品質監査が目で見て自然と判定した絵（preflight と同じ扱い。2026-12-01）
+        _ok = set(json.loads((out / "natural_ok.json").read_text(encoding="utf-8")).get("files", []))
+    for qa in sorted(out.glob("q*_a.png")):
+        pr = _NC.image_problems(qa)
+        (problems if qa.name in _ok else blocking).extend((["（監査が目で自然と判定済み）"] if qa.name in _ok and pr else []) + pr)
     vj = work / "voice" / "voice.json"
     import ep_timeline as T
     problems += [f"読み・間：{p}" for p in T.readings_check(out / "readings_check.md")]

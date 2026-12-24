@@ -18,7 +18,9 @@ def jl(p):
 
 def vid(d):
     u = jl(d / "upload.json")
-    return u.get("video_id", "") if u else ""
+    if not u:
+        return ""
+    return u.get("video_id", "") + (f"（{u['deleted']}）" if u.get("deleted") else "")   # YouTube から削除した回（upload.json の deleted）
 
 
 def title_of(d):

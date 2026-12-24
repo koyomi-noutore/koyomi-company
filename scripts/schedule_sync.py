@@ -9,7 +9,8 @@
   タブ「在庫」     予定日が空の非公開の動画を、種類ごとに式で並べる。
 
 決まり：
-  - CEOが入力する E・F 列は絶対に書き換えない。例外は、タブを作った初回だけ、予約・公開済みの動画を YouTube の時刻で埋める。
+  - CEOが入力する E・F 列は絶対に書き換えない。例外は、タブを作った初回（予約・公開済みを YouTube の時刻で埋める）と、
+    新しい行で YouTube に予約が入っている動画（アップロード時の自動予約 scripts/auto_schedule.py。2026-11-27）。
   - B 種類・C 回は空のときだけ埋める（CEOが直したら尊重）。A は新しい行だけ。D・H・I・K は毎回書き換える。
   - G・J・L は見出し行の ARRAYFORMULA なので、行ごとの式は書かない。
 
@@ -138,6 +139,8 @@ def kind(v):
     t = v["snippet"]["title"]
     if seconds(v["contentDetails"].get("duration")) > 180:
         return "長尺"
+    if re.search(r"全\d+問", t) and not re.search(r"#shorts|1問", t, re.I):   # アップ直後で長さが未処理（0秒）の長尺（2026-11-27：10問版が「文字の脳トレ」と誤って入った）
+        return "長尺"
     if "ちがう" in t and "どれ" in t:
         return "ちがうのどーれだ"
     if "1問" in t or "見つけられる" in t or t.startswith("シニアの間違い探し"):
@@ -233,15 +236,16 @@ def upgrade(sid, tok):
                                                  "data": [{"range": f"'{STOCK}'!A2:D3", "values": stock_formulas()}]})
 
 
-def mark_deleted(sid, tok, ids, value=None):
-    """指定した動画の行の枠を「削除」にする（CEOの指示があったときだけ使う。予定日が入っている行は変えない）。"""
+def mark_deleted(sid, tok, ids, value=None, gone=()):
+    """指定した動画の行の枠を「削除」にする（CEOの指示があったときだけ使う。予定日が入っている行は変えない）。
+    gone（YouTube から実際に削除済みで見つからない動画）は、予定日が入っていても枠だけ「削除」にする（予定日はそのまま残す。2026-11-29 CEO許可の削除）。"""
     base = f"https://sheets.googleapis.com/v4/spreadsheets/{sid}"
     cur = call(base + f"/values/{urllib.parse.quote(LIST)}!A2:F", tok).get("values", [])
     data, done = [], []
     for i, r in enumerate(cur):
         r = r + [""] * (6 - len(r))
         if r[0] in ids:
-            if r[4]:
+            if r[4] and r[0] not in gone:
                 print("予定日が入っているので変えない：", r[0], r[4], r[5])
                 continue
             data.append({"range": f"'{LIST}'!F{i + 2}", "values": [[value or DELETE]]})
@@ -385,7 +389,7 @@ def sync(sid, tok, videos, first):
             put(f"H{r}:I{r}", ["YouTubeになし", ""])
             continue
         st, t = state(v)
-        put(f"B{r}:D{r}", [old[1] or kind(v), old[2] or ep(v), v["snippet"]["title"]])
+        put(f"B{r}:D{r}", [kind(v) if (old[1] == "文字の脳トレ" and kind(v) == "長尺") else (old[1] or kind(v)), old[2] or ep(v), v["snippet"]["title"]])   # 長尺を「文字の脳トレ」と誤って入れた行は直す
         put(f"H{r}:I{r}", [st, serial(t) if t else ""])
         put(f"K{r}", [f"https://studio.youtube.com/video/{vid}/edit"])
     new = [v for vid, v in videos.items() if vid not in rows]
@@ -394,7 +398,7 @@ def sync(sid, tok, videos, first):
     for v in new:  # 新しい行
         st, t = state(v)
         e = f = ""
-        if first and t:  # 初回だけ：予約・公開済みを YouTube の時刻で埋める
+        if t and (first or st == "予約"):  # 初回は予約・公開済みを、2回目以降は新しく予約された動画（アップロード時の自動予約。2026-11-27）を YouTube の時刻で埋める
             e, f = int(serial(t.replace(hour=0, minute=0, second=0, microsecond=0))), hm(t)
         put(f"A{nxt}:F{nxt}", [v["id"], kind(v), ep(v), v["snippet"]["title"], e, f])
         put(f"H{nxt}:I{nxt}", [st, serial(t) if t else ""])
@@ -453,7 +457,9 @@ def main():
     first = setup(sid, tok)
     upgrade(sid, tok)
     if a.mark_deleted:
-        print("「削除」にした行：", mark_deleted(sid, tok, set(a.mark_deleted)))
+        ids = set(a.mark_deleted)
+        gone = ids - set(youtube_videos(sorted(ids)))   # YouTube に無い（削除済み）の動画は、予定日があっても枠を「削除」にしてよい
+        print("「削除」にした行：", mark_deleted(sid, tok, ids, gone=gone))
     if a.mark_used10:
         print("「10問版」にした行：", mark_deleted(sid, tok, set(a.mark_used10), USED10))
     have = call(f"https://sheets.googleapis.com/v4/spreadsheets/{sid}/values/{urllib.parse.quote(LIST)}!A2:A", tok).get("values", [])
@@ -461,6 +467,12 @@ def main():
     added = sync(sid, tok, videos, first or a.fill_new)
     print(f"{'初回の作成・' if first else ''}同期しました。新しい行 {added} 本。")
     report(sid, tok)
+    try:   # 2026-12-01 再発防止：再生リストの表紙が灰色にならないよう、削除された動画を外し、公開済みを新しい順に上へ（youtube_playlists.tidy）
+        import youtube_playlists as P
+        from youtube_upload import access_token
+        P.tidy(access_token())
+    except Exception as e:   # 再生リストの整理の失敗で予定表の同期を止めない
+        print("再生リストの整理に失敗：", str(e)[:200])
 
 
 if __name__ == "__main__":

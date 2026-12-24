@@ -1,0 +1,75 @@
+{
+ "episode": "natural_2026-11-29",
+ "season": "冬",
+ "images": {
+  "model": "gemini-3-pro-image",
+  "size": "2K",
+  "aspect": "4:5",
+  "keep_alt": " Keep everything else in the picture exactly the same: same composition, same position of every object, same colors, same style. Do not add or remove anything else. Leave no faint outline, ghost or smudge. No text.",
+  "keep_remove": " Where an object is removed, fill the area naturally with what would be behind it, and leave no faint outline, ghost or smudge of the removed object.",
+  "style": "A Japanese picture-book illustration in watercolor with clear dark ink outlines and CLEAR, warm, natural colors (not pale). Natural, hand-drawn, slightly rounded shapes; not geometric, not flat vector, not photorealistic. PORTRAIT-ISH composition, about 8:9. The painting fills the entire canvas edge to edge: no white border. The MAIN SUBJECT (a gentle elderly person busy with a task, drawn BIG) takes more than half of the picture, and the rest of the picture is the surrounding place, painted in full. "
+ },
+ "questions": [
+  {
+   "q": 1,
+   "scene": "雪の道のたい焼き屋台",
+   "level": "初級",
+   "go": "右の絵の違いを、3つ探してください。どうぞ。",
+   "prompt": "Scene: a winter afternoon at a small taiyaki (fish-shaped waffle) street stall beside a snowy lane in Japan. An elderly Japanese man with a gentle smile (navy padded coat, white apron, gray knitted cap) stands behind the wooden stall counter and is turning taiyaki molds on a black iron griddle with a long metal tool; a little steam rises. On the counter near him are a tray of finished taiyaki, a ceramic batter bowl with a ladle, a metal teapot and a tea cup, and a paper bag holder. On a small shelf at the back of the stall stand a few tins and a kettle on a small charcoal stove. A plain blank blue cloth curtain hangs over the front of the stall, a paper lantern hangs from the stall's roof edge, and a wooden stool stands beside it. Behind the stall are snowy roofs of old houses and bare trees, and the lane is covered with snow with footprints. Winter only, soft bright daylight: no Christmas or New Year decorations, no summer items, no flowers. Everything rests on the counter, shelf, stool or ground, or hangs from a visible hook or roof edge. No letters, labels, numbers or writing anywhere (the curtain and lantern are plain). Do not use much red or orange; clothes are blue, navy, gray, green or brown. No animals.",
+   "edit_prompt": "Edit this illustration and make exactly these changes, each in its own place, and nothing else. Keep the same outlines, colors and style. Every change must be clearly visible. Do not move any object. Changes: (a) the brass kettle on the small charcoal stove at the right becomes bright green (same shape, same place); (b) the silver metal kettle standing at the left end of the wooden counter is removed completely, and the counter top and the snowy lane behind it continue naturally where it was; (c) the tall oval paper lantern hanging at the top becomes a perfectly round ball-shaped paper lantern (same color, same cord, same place).",
+   "diffs": [
+    {
+     "id": 1,
+     "type": "色",
+     "label": "やかんが緑",
+     "line": "右の、やかんが、緑に、なりました。",
+     "box": [
+      1450,
+      875,
+      1675,
+      1105
+     ],
+     "object_w": 190,
+     "src": "1"
+    },
+    {
+     "id": 2,
+     "type": "数",
+     "label": "銀のやかんがない",
+     "line": "左の、銀のやかんが、なくなりました。",
+     "box": [
+      270,
+      1120,
+      530,
+      1400
+     ],
+     "object_w": 220,
+     "src": "1"
+    },
+    {
+     "id": 3,
+     "type": "形",
+     "label": "ちょうちんが丸い",
+     "line": "上の、ちょうちんが、丸くなりました。",
+     "box": [
+      575,
+      95,
+      775,
+      610
+     ],
+     "object_w": 180,
+     "src": "1"
+    }
+   ],
+   "answers_intro": "答えです。",
+   "retries": {},
+   "hint_diff": null,
+   "content_box": [
+    0,
+    0,
+    1856,
+    2088
+   ]
+  }
+ ]
+}

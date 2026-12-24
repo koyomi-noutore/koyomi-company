@@ -380,7 +380,7 @@ def video(ep, work, fontp):
     (out / "timeline.json").write_text(json.dumps({
         "size": [W, H], "fps": FPS, "total_sec": total, "question": cfg()["question"], "solve_sec": cfg()["solve"],
         "end_card_at": CTX["end_at"], "pictures": {"a": [PX, YS["a"], PX + PW, YS["a"] + PH], "b": [PX, YS["b"], PX + PW, YS["b"] + PH]},
-        "lines": CTX["voice"]}, ensure_ascii=False, indent=1), encoding="utf-8")
+        "lines": CTX["voice"], "opening": cfg().get("opening", "A")}, ensure_ascii=False, indent=1), encoding="utf-8")
     return out / "video.mp4"
 
 
