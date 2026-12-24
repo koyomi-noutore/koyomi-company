@@ -1,3 +1,13 @@
 {
- "videos": {}
+ "videos": {
+  "9Q5R3t0G81U": {
+   "published": "2026-12-23",
+   "kind": "間違い探し10問",
+   "stage": "kept",
+   "imp48": 3865.0,
+   "ctr48": 4.6,
+   "base48": null,
+   "judged": "2026-12-25"
+  }
+ }
 }
