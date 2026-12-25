@@ -17,8 +17,24 @@ def sentences(path):
             for s in re.findall(r"[^。？！]+[。？！]?」?", t):
                 if s.strip(): yield i, s.strip().replace("\0", "。")
 
+def years_per_chapter(path):
+    """1章の西暦の数（同じ年は1つと数える）。STYLE.md：1章に2〜3個まで（12-25 監査の提案で自動に）。"""
+    out, cur, ys, mode = [], None, set(), None
+    for ln in open(path, encoding="utf-8"):
+        if ln.startswith("## "):
+            if cur: out.append((cur, len(ys)))
+            cur, ys, mode = ln[3:].strip(), set(), None
+            if cur.startswith("映像の材料"): cur = None; break
+        elif ln.startswith("【語り】"): mode = 1
+        elif ln.startswith("【映像】"): mode = None
+        elif mode: ys |= set(re.findall(r"(\d{3,4})年(?!代|前|後|間|ぶり)", ln))
+    if cur: out.append((cur, len(ys)))
+    return out
+
 def check(path):
     ng, warn, total = [], [], 0
+    for ch, n in years_per_chapter(path):
+        if n > 3: warn.append((0, f"年号{n}個（目安は1章3個まで。減らせるなら「〇年後」に）", ch))
     for i, s in sentences(path):
         total += len(s)
         if len(s) > 60: ng.append((i, f"60字超え（{len(s)}字）", s))
