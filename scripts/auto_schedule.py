@@ -5,9 +5,10 @@ youtube_upload.upload() がアップロードの直後に book() を呼ぶ。手
   python3 scripts/auto_schedule.py <フォルダ> --dry-run  # 入れる枠を表示するだけ
 
 決まり（knowledge/schedule.md 2026-11-27）：
-  - 枠は 長尺 7:30／ショート 13:00・17:00（間違い探し）・20:00（間違い探し以外、2026-12-18〜。同じ形式を2日続けない）。毎日。
+  - 枠は 長尺 7:30／ショート 13:00 の1日1本（2026-12-28〜、フィードが戻るまで。12/27 CEO。SHORTS_PER_DAY_ONE）。
+    元の枠（13:00・17:00 と 20:00）に戻すときは SHORTS_PER_DAY_ONE を False にする。
   - 長尺：いちばん後ろの長尺の次の日の 7:30（あいだに空きがあればそこ）。明日より前には入れない。
-  - ショート：空いている 13:00・17:00 のうち一番早い枠。ただし
+  - ショート：ショートが1本も無い日の 13:00 のうち一番早い日。ただし
       ・間違い探しのショートは、元の長尺（と、その回を使った10問版）の公開日か、それより後
       ・種類で枠を決めない（2026-12-15 CEO決定。隣に同じ種類を並べない決まりは廃止）
   - 予約は YouTube の status.publishAt（非公開のまま。時刻になると公開）。予定表の E・F 列は schedule_sync が YouTube の時刻で埋める。
@@ -27,6 +28,15 @@ LONG_SLOT, SHORT_SLOTS = SS.SLOTS[0], SS.SLOTS[1:]
 # 2026-12-17 CEO：13:00・17:00 は間違い探しのショート、20:00（12/18〜）は間違い探し以外のショート。
 SPOT_SLOTS = ["13:00", "17:00"]
 TEXT_SLOT, TEXT_FROM = "20:00", dt.date(2026, 12, 18)
+# 2026-12-27 CEO：12/28 からフィードが戻るまで、ショートは1日1本（13:00）。戻すときは False。
+SHORTS_PER_DAY_ONE, ONE_SLOT, ONE_FROM = True, "13:00", dt.date(2026, 12, 28)
+
+
+def check_short_time(utc):
+    """日時を指定してショートを予約するスクリプト用：1日1本の間は 13:00 以外を通さない。"""
+    t = dt.datetime.fromisoformat(utc.replace("Z", "+00:00")).astimezone(JST)
+    if SHORTS_PER_DAY_ONE and t.date() >= ONE_FROM and t.strftime("%H:%M") != ONE_SLOT:
+        raise SystemExit(f"ショートは1日1本（{ONE_SLOT}）の期間なので {t:%m/%d %H:%M} には予約しない（knowledge/shorts.md）")
 
 
 def fmt_of(title):
@@ -98,6 +108,19 @@ def choose(vid, short, folder, videos, now=None):
         raise SystemExit("長尺の空き枠が見つからない")
     lo = earliest_for_short(folder, videos) if me == "間違い探しショート" else None
     d0 = max(start, lo) if lo else start
+    if SHORTS_PER_DAY_ONE:   # ショートがある日（時刻を問わない）は使わない
+        d0 = max(d0, ONE_FROM)
+        days = {t.date() for t, k in busy.items() if k != "長尺"}
+        seq = [at(d0 + dt.timedelta(days=i), ONE_SLOT) for i in range(HORIZON * 2)]
+        free = [t for t in seq if t.date() not in days and t not in busy]
+        if me != "間違い探しショート":   # 文字の脳トレは、隣の日と同じ形式をできるだけ避ける
+            fm = {t.date(): fmt_of(videos[v]["snippet"]["title"]) for v in videos
+                  for t in [SS.state(videos[v])[1]] if t and v != vid and SS.kind(videos[v]) not in ("長尺", "間違い探しショート")}
+            mine = fmt_of(videos[vid]["snippet"]["title"])
+            free = [t for t in free if mine not in (fm.get(t.date() - dt.timedelta(days=1)), fm.get(t.date() + dt.timedelta(days=1)))] or free
+        if not free:
+            raise SystemExit("ショートの空き枠が見つからない")
+        return free[0]
     if me == "間違い探しショート":
         seq = [at(d0 + dt.timedelta(days=i), s) for i in range(HORIZON) for s in SPOT_SLOTS]
     else:   # 2026-12-17：間違い探し以外は 20:00。同じ形式を2日続けない

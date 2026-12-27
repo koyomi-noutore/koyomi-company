@@ -95,6 +95,8 @@ def upload(folder, thumbnail=None, short=False):
     import preflight   # 2026-11-29 CEO【厳守・全経路共通】：出口の確認を1か所に（声の「だい○もん」・サムネ左右・右下・サムネあり・自然な絵）
     preflight.gate(folder, "upload", thumb=None if short else thumbnail, short=short)
     video = folder / "video.mp4"
+    import koyomi_note   # 2026-12-27 CEO：説明欄の先頭に「こよみ先生の一言」
+    note = koyomi_note.apply(folder)
     title, desc, tags = read_metadata(folder / "description.md")
     body = {
         "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27",   # カテゴリは「教育」で統一（2026-11-20 CEO決定）
@@ -155,6 +157,14 @@ def upload(folder, thumbnail=None, short=False):
     except BaseException as e:   # 予約の失敗でアップロードの記録を失わない。あとで auto_schedule.py <フォルダ> で入れ直せる
         rec["schedule_error"] = str(e)[:200]
     (folder / "upload.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    at = rec.get("publishAt")
+    day = None
+    if at:
+        import datetime
+        day = str((datetime.datetime.fromisoformat(str(at).replace("Z", "+00:00")) + datetime.timedelta(hours=9)).date())
+        for w in koyomi_note.title_warnings(title, day, vid):
+            print(w)
+    koyomi_note.record(folder, vid, day, note, title)
     print(json.dumps(rec, ensure_ascii=False))
     if not short:
         print(rec["endscreen"])
@@ -166,7 +176,9 @@ def update_metadata(folder):
     folder = Path(folder)
     vid = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["video_id"]
     import preflight   # 2026-11-29：タイトルの変更も出口の確認を通す
-    preflight.gate(folder, "title", short=bool(json.loads((folder / "upload.json").read_text(encoding="utf-8")).get("short")))
+    preflight.gate(folder, "metadata", short=bool(json.loads((folder / "upload.json").read_text(encoding="utf-8")).get("short")))
+    import koyomi_note
+    note = koyomi_note.apply(folder)
     title, desc, tags = read_metadata(folder / "description.md")
     tok = access_token()
     with urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}",
@@ -178,6 +190,7 @@ def update_metadata(folder):
                                  headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8"})
     with urllib.request.urlopen(req, timeout=60) as r:
         res = json.load(r)["snippet"]
+    koyomi_note.record(folder, vid, next((e.get("date") for e in koyomi_note.entries() if e.get("video_id") == vid), None), note, title)
     print(json.dumps({"video_id": vid, "title": res["title"], "updated": True}, ensure_ascii=False))
 
 

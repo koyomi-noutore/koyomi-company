@@ -20,6 +20,8 @@ def jst(utc):
 def book(U, vid, utc):
     """予約を入れて、入っているか確かめる（videos.list/update だけ。予定表シートの同期は search の割り当てを使うので、ここではしない）。"""
     import urllib.request
+    import auto_schedule
+    auto_schedule.check_short_time(utc)   # 2026-12-27：ショートは1日1本（13:00）
     H = {"Authorization": "Bearer " + U.access_token(), "Content-Type": "application/json"}
     base = "https://www.googleapis.com/youtube/v3/videos"
     s = json.load(urllib.request.urlopen(urllib.request.Request(f"{base}?part=status&id={vid}", headers=H)))["items"][0]["status"]

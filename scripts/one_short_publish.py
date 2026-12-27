@@ -50,6 +50,8 @@ def main():
     lines = []
     for n in nums:
         j = next(x for x in PLAN if x["n"] == n)
+        import auto_schedule
+        auto_schedule.check_short_time(j["utc"])   # 2026-12-27：ショートは1日1本（13:00）
         folder = ROOT / "outputs/2026-12-19_shorts" / f"s{n:02d}_{variant}"
         if not (folder / "audit_passed").exists():
             print(f"s{n:02d}：監査合格（audit_passed）が無いので飛ばす")
