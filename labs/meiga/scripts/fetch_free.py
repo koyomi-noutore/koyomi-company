@@ -4,17 +4,27 @@
 使い方：python3 -I scripts/fetch_free.py <素材リスト.json> <保存フォルダ>
 素材リスト：[{"key": "beroud", "file": "File:…jpg"} または {"key": …, "search": "検索語"}, …]
 """
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "meiga-lab/1.0 (art history channel research; contact via repository)"}
 OK = ("public domain", "pd", "cc0", "cc by", "cc-by")
 NG = ("nc", "nd")
 
+def get(url, timeout=60):
+    """混んでいると言われたら（429）、待ってからやり直す。コモンズに負担をかけないよう、毎回少し間を空ける。"""
+    for k in range(6):
+        time.sleep(2.0)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503): raise
+            wait = int(e.headers.get("Retry-After") or 0) or 10 * (k + 1); print("  混雑のため待つ", wait, "秒"); time.sleep(wait)
+    raise RuntimeError("取れなかった: " + url)
+
 def api(params):
-    q = API + "?" + urllib.parse.urlencode(dict(params, format="json"))
-    with urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=40) as r:
-        return json.load(r)
+    return json.loads(get(API + "?" + urllib.parse.urlencode(dict(params, format="json")), 40))
 
 def info(params, width):
     d = api(dict(params, action="query", prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=width))
@@ -22,7 +32,9 @@ def info(params, width):
     for p in (d.get("query", {}).get("pages", {}) or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]; m = ii.get("extmetadata", {})
         g = lambda k: (m.get(k, {}) or {}).get("value", "")
-        out.append({"title": p.get("title"), "url": ii.get("thumburl") or ii.get("url"), "w": ii.get("width"), "h": ii.get("height"),
+        # 縮小版は thumb.wikimedia.org から配られる（許可していない）。原寸が30MB以下なら原寸（upload.wikimedia.org）を取り、手元で縮める。
+        big = (ii.get("size") or 0) > 30_000_000
+        out.append({"title": p.get("title"), "url": (ii.get("thumburl") if big else ii.get("url")), "size": ii.get("size"), "w": ii.get("width"), "h": ii.get("height"),
                     "license": g("LicenseShortName"), "artist": g("Artist"), "date": g("DateTimeOriginal"), "desc": g("ImageDescription")[:200],
                     "page": ii.get("descriptionurl")})
     return out
@@ -42,8 +54,8 @@ def main(listfile, outdir):
             print("見つからない／使えない:", it["key"]); continue
         c = cands[0]; ext = os.path.splitext(urllib.parse.urlparse(c["url"]).path)[1].lower() or ".jpg"
         path = os.path.join(outdir, it["key"] + ext)
-        with urllib.request.urlopen(urllib.request.Request(c["url"], headers=UA), timeout=120) as r, open(path, "wb") as f:
-            f.write(r.read())
+        data = get(c["url"], 120)
+        with open(path, "wb") as f: f.write(data)
         credits[it["key"]] = dict(c, file=os.path.basename(path)); print("OK", it["key"], c["title"], c["license"])
     json.dump(credits, open(os.path.join(outdir, "credits.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
