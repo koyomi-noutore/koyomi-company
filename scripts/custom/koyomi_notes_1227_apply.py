@@ -45,6 +45,7 @@ def main():
         sn = call(f"{B}&id={vid}")["items"][0]["snippet"]
         body = {"id": vid, "snippet": {k: sn[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}}
         desc = K.compose(sn["description"], note)
+        old_note = "一言の直し" if sn["description"].startswith(K.PREFIX) else "一言なし"   # 監査の直し（反映済みの書き直し）もある
         body["snippet"].update(title=new, description=desc)
         try:
             call(B, body)
@@ -63,7 +64,7 @@ def main():
         MD.write_text("\n".join(lines), encoding="utf-8")
         now = datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
         with open(ROOT / "logs/video_changes.md", "a", encoding="utf-8") as fh:
-            fh.write(f"| {now} | {vid} | {when[5:]} 公開予定の{kind} | 説明欄の先頭に一言・題名 | 一言なし → 「{note[:24]}…」／題名「{sn['title'].replace('|', '｜')}」→「{new}」 "
+            fh.write(f"| {now} | {vid} | {when[5:]} 公開予定の{kind} | 説明欄の先頭に一言・題名 | {old_note} → 「{note[:24]}…」／題名「{sn['title'].replace('|', '｜')}」→「{new}」 "
                      "| 12/27 定例 C（独自性の守り・CEO承認） | — | 制作部 |\n")
     print("updated", n, "/ 残り", sum("| 未 |" in l for l in lines))
 
