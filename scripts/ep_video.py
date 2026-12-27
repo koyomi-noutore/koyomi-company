@@ -306,15 +306,23 @@ def question_base(q):
     return im
 
 
+def q_label(q):
+    """上の帯の問題番号。plan.json の screens.show_total（全何問か）があれば「第◯問／全N問」（2026-12-15 CEO：超長尺）。"""
+    n = plan()["screens"].get("show_total")
+    return f"第{q}問／全{n}問" if n else f"{q}問目"
+
+
 def draw_band(im, q, t, mode):
     """上の端の細い帯（高さ54px＝5%）。半透明で、絵をなるべく隠さない。"""
     Q = T.QUESTIONS[q]
     layer = Image.new("RGBA", (W, BAND_H), DARK + (165,))
     d = ImageDraw.Draw(layer)
     col = LEVEL_COLOR[Q["level"]]
-    d.rounded_rectangle((10, 7, 150, BAND_H - 7), 18, fill=col + (255,))
-    d.text((80, BAND_H // 2), f"{q}問目", font=font(34), fill=(255, 255, 255), anchor="mm")
-    d.text((168, BAND_H // 2), f"{Q['level']}　{Q['scene']}", font=font(34), fill=(255, 255, 255), anchor="lm")
+    lab = q_label(q)      # 超長尺は「第12問／全30問」（screens.show_total）。ふつうは「12問目」
+    bw = 150 if lab == f"{q}問目" else int(font(34).getlength(lab)) + 40
+    d.rounded_rectangle((10, 7, bw, BAND_H - 7), 18, fill=col + (255,))
+    d.text(((10 + bw) // 2, BAND_H // 2), lab, font=font(34), fill=(255, 255, 255), anchor="mm")
+    d.text((bw + 18, BAND_H // 2), f"{Q['level']}　{Q['scene']}", font=font(34), fill=(255, 255, 255), anchor="lm")
     if mode == "solve":
         rem = max(0.0, T.SOLVE - (t - T.Q_START[q] - T.CARD))
         bx0, bx1, by0, by1 = 1100, 1790, 15, BAND_H - 15
@@ -440,7 +448,14 @@ def card_img(q):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((340, 170, 1580, 850), 60, fill=PANEL, outline=col, width=16)
-    text_center(d, (960, 340), f"{q}問目", 190, fill=col)
+    n_all = plan()["screens"].get("show_total")
+    if n_all:      # 超長尺：「第12問／全30問」（第12問を大きく・全30問を小さく）
+        w1, w2 = font(190).getlength(f"第{q}問"), font(96).getlength(f"／全{n_all}問")
+        x0 = 960 - (w1 + w2) / 2
+        d.text((x0, 340), f"第{q}問", font=font(190), fill=col, anchor="lm")
+        d.text((x0 + w1, 372), f"／全{n_all}問", font=font(96), fill=INK, anchor="lm")
+    else:
+        text_center(d, (960, 340), f"{q}問目", 190, fill=col)
     text_center(d, (960, 550), f"{Q['level']}　{LEVEL_STARS[Q['level']]}", 120)
     text_center(d, (960, 730), Q["scene"], 120)
     return im
@@ -570,15 +585,10 @@ def render_ending(t):
 
 
 def render_cta(t):
-    """登録のお願い（2026-11-14 CEO指示）：理由つき。画面に大きく「毎朝8時半に新しい問題が届きます」。先生は左下・字幕の横。"""
+    """登録の呼びかけ（2026-12-13 CEO決定：5問目の答えのあと・約9.6秒。scripts/cta.py・add_cta.py）。
+    画面は、うんちくと同じ通常の背景＋こよみ先生＋字幕だけ。字幕の位置のほかに大きな文字は出さない（古い「毎朝8時半…」の画面はやめた）。"""
     im = Image.new("RGB", (W, H), BG2)
-    d = ImageDraw.Draw(im)
-    leaves(d, t, n=10, seed=5)
-    for text, x, y, size, col, stroke in plan()["screens"].get("cta_texts", [
-            ["チャンネル登録 と ベル", 960, 260, 110, [180, 70, 40], 6],
-            ["毎朝8時半に 新しい問題が届きます", 960, 450, 84, [59, 47, 37], 0],
-            ["毎日の 頭の体操の習慣に", 960, 590, 72, [110, 84, 60], 0]]):
-        text_center(d, (x, y), text, size, fill=tc(col), stroke=stroke, stroke_fill=PANEL if stroke else None)
+    leaves(ImageDraw.Draw(im), t)
     draw_owl_and_sub(im, t, (W - OWL_SIZE - 40, H - OWL_SIZE - 30), (20, 1400, H - 24))
     return im
 
@@ -604,7 +614,7 @@ def render_endscreen_std(t):
 
 
 def segment_of(t):
-    if T.CTA and T.CTA[0] <= t < T.CTA[1]:
+    if (T.CTA and T.CTA[0] <= t < T.CTA[1]) or any(a <= t < b for a, b in T.CTAS):
         return ("cta",)
     if t < T.OPENING[1]:
         return ("op",)

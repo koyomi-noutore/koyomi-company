@@ -11,6 +11,8 @@
   最後     暗い幕の上に「ほかの脳トレにも挑戦！ 左下をクリック」と矢印（関連動画のリンクへ）
 文字の場所は、スマホでボタンや題名に隠れない範囲（knowledge/shorts.md：左右36px・上120px・下のタイトルの帯を避け、文字の幅は800px以内）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import subprocess, sys
 
 from pathlib import Path
@@ -21,7 +23,7 @@ import os
 os.environ.setdefault("KOYOMI_EPISODE_DIR", str(Path(__file__).resolve().parent.parent / "outputs/2026-11-23_012"))   # 声の設定（こよみ先生の声・速さ）と音の部品を第12回の台本から借りる
 
 W, H, FPS = 1080, 1920, 30
-FONT = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
+FONT = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
 # 色は scripts/season_theme.json の季節の色から読む（2026-11-24 夜 CEO厳守：ショートの背景は長尺と同じ季節の色。紺の決め打ちはやめた）。
 # 季節は set_season(season) か、問題の problem.json の "season"、または --season で決める（--season が最優先）。どれも無ければ「冬」（winter_A）。
 # 呼ぶ側（chigau_shorts.py・mushimegane_shorts.py）が T.BG・T.CARD・T.INK・T.RED・T.ACCENT を今までの名前で読めるように、名前は変えていない。
@@ -296,7 +298,7 @@ def tap_window(off, dur, i, step=1.0):
     return i + step > off and i < off + dur + 0.3
 ANS0 = ("答えです。", "こたえです。")
 CTA = ("左下をクリックして、ほかの脳トレにも挑戦してくださいね。", "ひだりしたをクリックして、ほかののうトレにも、ちょうせんしてくださいね。")
-WORK = Path.home() / ".cache/koyomi/text_shorts"
+WORK = WORK_ROOT / "text_shorts"
 OWL_XY, OWL_S = (40, 1300), 240             # こよみ先生：左下の余白（クイズの大きさ・形は変えない）
 BUBBLE = (300, 1325, 890, 1530)             # 吹き出し（右のボタン x900〜 にかからない）
 
@@ -506,6 +508,7 @@ def build(kind, out):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(mix_wav),
                     "-map", "0:v", "-map", "1:a", "-vf", f"fps={FPS},format=yuv420p",
                     "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.2f}",
+                    "-metadata", f"comment=koyomi_think={cfg['think']}",     # preflight ⑮（考える時間の記録）
                     "-movflags", "+faststart", str(out / f"{kind}.mp4")], check=True)
     # 一覧画像：0:00・問題（考える時間）・答え・最後の2段（コメント／左下をクリック）
     n_out = len(outro)

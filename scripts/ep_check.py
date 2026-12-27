@@ -39,13 +39,14 @@ _ATTR = ("向き", "色", "形", "数", "模様", "大きさ", "柄", "中", "�
 _ALIAS = {"ざる": "かご", "籠": "かご", "バスケット": "かご", "竹かご": "かご", "ガラスびん": "びん", "ガラス瓶": "びん", "瓶": "びん", "小びん": "びん", "空きびん": "びん", "長ぐつ": "長靴", "ながぐつ": "長靴", "カップ": "コップ", "おわん": "わん", "お椀": "わん", "椀": "わん", "お茶わん": "茶わん",
           "どんぐり": "どんぐり", "かご": "かご", "籠": "かご", "ひしゃく": "ひしゃく", "柄杓": "ひしゃく",
           "手袋": "手ぶくろ", "てぶくろ": "手ぶくろ", "ミトン": "手ぶくろ", "湯呑み": "湯のみ", "湯飲み": "湯のみ", "桶": "おけ", "提灯": "ちょうちん",
-          "徳利": "とっくり", "お猪口": "おちょこ", "草履": "ぞうり", "下駄": "げた", "鉢植え": "植木鉢", "盆栽": "植木鉢", "鉢": "植木鉢", "長靴": "長靴", "葉っぱ": "葉", "帽": "帽子", "ぼうし": "帽子", "毛糸の帽": "帽子", "ニット帽": "帽子", "ポット": "やかん", "鉄びん": "やかん", "ランタン": "ランプ", "しいたけ": "きのこ", "ひざ掛け": "ひざかけ", "椅子": "いす", "イス": "いす", "座椅子": "いす", "折りたたみ椅子": "いす", "木のいす": "いす", "膝掛け": "ひざかけ", "扉": "ドア", "とびら": "ドア", "荷物": "小包", "包み": "小包", "つつみ": "小包", "小づつみ": "小包", "郵便小包": "小包", "しめじ": "きのこ", "まつたけ": "きのこ"}   # 表記ゆれを同じ物として数える（2026-11-26）
+          "徳利": "とっくり", "お猪口": "おちょこ", "草履": "ぞうり", "下駄": "げた", "鉢植え": "植木鉢", "盆栽": "植木鉢", "鉢": "植木鉢", "長靴": "長靴", "葉っぱ": "葉", "帽": "帽子", "ぼうし": "帽子", "毛糸の帽": "帽子", "ニット帽": "帽子", "ポット": "やかん", "鉄びん": "やかん", "ランタン": "ランプ", "しいたけ": "きのこ", "ひざ掛け": "ひざかけ", "椅子": "いす", "イス": "いす", "座椅子": "いす", "折りたたみ椅子": "いす", "木のいす": "いす", "膝掛け": "ひざかけ", "扉": "ドア", "とびら": "ドア", "荷物": "小包", "包み": "小包", "つつみ": "小包", "小づつみ": "小包", "郵便小包": "小包", "しめじ": "きのこ", "まつたけ": "きのこ", "はこ": "箱", "木箱": "箱", "かざり箱": "箱", "ケトル": "やかん", "はち": "植木鉢", "木のはち": "植木鉢", "留めひも": "ひも", "ティーポット": "やかん", "急須": "やかん", "ブーツ": "長靴", "割烹着": "エプロン", "前掛け": "エプロン", "お皿": "皿", "おさら": "皿", "小皿": "皿", "あかり": "光", "明かり": "光", "腰かけ": "いす", "腰掛け": "いす", "丸椅子": "いす", "丸いす": "いす", "すずめ": "小鳥", "スズメ": "小鳥", "キルト": "布団", "ふとん": "布団", "掛け布団": "布団", "壺": "つぼ", "壷": "つぼ", "ツボ": "つぼ"}   # 2026-12-18 再審査1：言いかえで照合を通っていた（ブーツ＝長靴、割烹着＝エプロン、皿＝お皿）。2026-12-19 xm_02 監査：光＝あかり、丸椅子＝腰かけ、すずめ＝小鳥、キルト＝布団   # 表記ゆれを同じ物として数える（2026-11-26）
 
 
 def _object_of(label):
     """違いの label（例「小さい雪だるまのマフラーが緑」）から物の名前（「マフラー」）を取り出す。
     「クーラーボックスの向き」のように取り出した語が性質（向き・色…）なら、その前の物の名前を使う。表記ゆれは _ALIAS で同じ物にする。"""
-    head = str(label).split("が")[0].split("は")[0]
+    label = re.sub(r"^(右|左|上|下|奥|手前|真ん中|まんなか)(の|に)", "", str(label))   # 2026-12-21 1/3総集編 S-2：「右にきのこ」を物の名前と読み違えた
+    head = str(label).split("が")[0]   # 「は」では区切らない（はさみ・はこ・はち が空になり照らし合わせから漏れた。2026-12-18 監査）
     parts = [x.strip() for x in head.split("の") if x.strip()]
     obj = parts[-1] if parts else ""
     while obj in _ATTR and len(parts) >= 2:     # 「かごの中」「机の上」のように位置・性質の語なら、その前の物の名前に
@@ -70,6 +71,8 @@ def _objects_of(label):
             objs = {_object_of(head)}
         else:
             objs.add(_object_of(tail))
+    head_ = re.sub(r"^(右|左|上|下|奥|手前|真ん中|まんなか)(の|に)", "", lab).split("が")[0]      # 2026-12-21 S-2：「小鳥のしっぽ」「植木の赤い実」は持ち主の物（小鳥・植木）も数える
+    objs |= {_object_of(x) for x in head_.split("の")[:-1] if len(x.strip()) >= 2}
     objs |= {k for k, v in _ALIAS.items() for o in list(objs) if v == o}   # 表記ゆれの別の書き方も持つ（ティーカップ／カップ＝コップ。2026-11-26 監査 W10-2-3）
     return {o for o in objs if o}
 
@@ -92,7 +95,12 @@ def _same_obj(a, b):
         return False
     if re.fullmatch(r"[ぁ-ん]{1,3}", short):   # 「まり」と「かたまり」、「うさぎ」と「雪うさぎ」のような、ひらがなの短い語の含み合いは別の物（2026-11-29）
         return False
+    if (short, long_) in _NOT_SAME:   # 含んでいても別の物（2026-12-20 12/24 クリスマス30問：パン／フライパン）
+        return False
     return long_.startswith(short) or long_.endswith(short)
+
+
+_NOT_SAME = {("パン", "フライパン"), ("パン", "ジーパン"), ("かさ", "かさぶた")}
 
 
 def repeat_problems():
@@ -174,6 +182,23 @@ def index_problems(out):
             continue
         for lab in re.findall(r"（([^（）]+)）", cells[4]):
             past += [(x.strip(), cells[1].strip()) for x in lab.split("・") if x.strip()]
+    # まだ公開していない回（特別回など）も outputs/*/plan.json から照らす（2026-12-18 監査：
+    # 年忘れ・お正月・12/24 との重なりが ep_check で見えず、12/25 で6問不合格）。
+    # 束ねた回（combined）は元の回で数えるので飛ばす。自分・元にした回・自分を元にする回も飛ばす。
+    for pj in sorted((idx.parent.parent / "outputs").glob("*/plan.json")):
+        d = pj.parent.name
+        if d == out.name or d in src:
+            continue
+        try:
+            p = json.loads(pj.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if p.get("combined"):
+            continue
+        for Q in p.get("questions", []):
+            for dd in Q.get("diffs", []):
+                if dd.get("label"):
+                    past.append((str(dd["label"]).strip(), f"{d} 第{Q.get('q')}問"))
     out_ = []
     for w in swaps:
         lab = str(w.get("label", ""))
@@ -285,15 +310,19 @@ def numeric(out_dir, work):
     vj = work / "voice" / "voice.json"
     import ep_timeline as T
     problems += [f"読み・間：{p}" for p in T.readings_check(out / "readings_check.md")]
-    if T.CTA:
-        problems.append("timeline.cta がある（登録のお願いはエンディングだけ。2026-11-15）")
+    import add_cta as _AC   # 2026-12-13 CEO決定：5問目の答えのあとに登録の呼びかけ（timeline.cta・scripts/add_cta.py）
+    _pl = json.loads((Path(out) / "plan.json").read_text(encoding="utf-8"))
+    if not _AC.done(_pl):
+        problems.append("登録の呼びかけ（timeline.cta）が無い（2026-12-13 CEO決定。make_episode の voice が scripts/add_cta.py で入れる。preflight の upload が止める）")
+    elif abs(T.CTA[0] - _AC.cta_start(_pl["timeline"])) > 0.05:   # 5問目（または最後の問）の出題はずらしていないので、そのまま計算できる
+        problems.append(f"登録の呼びかけ {T.CTA} が5問目の答えの直後でない（2026-12-13 CEO決定）")
     if vj.exists():
         import ep_voice as V
         res = json.loads(vj.read_text(encoding="utf-8"))
         over = [v["id"] for v in res if not v["fits"]]
         if over:
-            problems.append(f"声が枠に収まらない：{over}")
-        problems += [f"間が0.4秒未満：{g}" for g in V.gap_problems(res)]
+            blocking.append(f"声が枠に収まらない：{over}")      # 2026-12-20 CEO：blocking（check で止める）
+        blocking += [f"間が0.4秒未満：{g}" for g in V.gap_problems(res)]
     else:
         problems.append("声がまだない")
     vid = out / "video.mp4"
@@ -324,6 +353,9 @@ def contact_sheet(out_dir, work, path, fontp=None):
     out, work = Path(out_dir), Path(work)
     times = [("オープニング", 8)] + [(f"第{q}問 答え", s + T.CARD + T.SOLVE + T.ANSWER - 0.5) for q, s in T.Q_START.items()]
     times += [("うんちく", T.UNCHIKU[0] + 20), ("エンディング", T.ENDING[0] + 10)]
+    if T.CTA:
+        times.append(("登録の呼びかけ", T.CTA[0] + 4))
+    times += [(f"登録の呼びかけ{k}", a + 4) for k, (a, b) in enumerate(T.CTAS, 2)]
     tiles = []
     for label, t in times:
         f = work / f"sheet_{t:.1f}.png"

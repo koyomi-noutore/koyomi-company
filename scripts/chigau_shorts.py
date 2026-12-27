@@ -1,10 +1,12 @@
 """「ちがうのどれ？（仲間はずれ探し）」ショートの試作（2026-11-23 CEO案）。新しいファイルだけ。共通のプログラムは変えない。
 
 使い方：python3 scripts/chigau_shorts.py <出力フォルダ> [種類 ...]   種類＝easy（漢字・やさしい）・hard（漢字・むずかしい）・mikan（絵）
-  mp4 と readings_check.md を <出力> に書く。作業ファイルは ~/.cache/koyomi/chigau/ に置く。
+  mp4 と readings_check.md を <出力> に書く。作業ファイルは .work/chigau/ に置く。
   絵の元（mikan_src.png）が無いときだけ画像APIを1回使う（Vertex 標準）。あれば作り直さない。
 流れ・音・こよみ先生・矢印は scripts/text_shorts.py の build をそのまま使う（KINDS・LINES に足すだけ）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import functools, math, random, sys, time
 from pathlib import Path
 
@@ -13,14 +15,14 @@ import text_shorts as T
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = T.W, T.H
-WORK = Path.home() / ".cache/koyomi/chigau"
+WORK = WORK_ROOT / "chigau"
 T.WORK = WORK                                   # 声・こよみ先生の画像の置き場（text_shorts の関数がここを使う）
 PANEL = (70, 440, 1010, 1285)                   # 問題の台紙。下の1300より下は、こよみ先生と吹き出しの場所
 INNER = (90, 460, 990, 1265)                    # 文字・絵を置く範囲（左右の端・右のボタンを避ける）
 
 
 def font_w(size, weight="900Black"):
-    return ImageFont.truetype(str(Path.home() / f".cache/koyomi/fonts/package/{weight}/NotoSansJP_{weight}.ttf"), size)
+    return ImageFont.truetype(str(WORK_ROOT / f"fonts/package/{weight}/NotoSansJP_{weight}.ttf"), size)
 
 
 TITLE = "ちがうのどーれだ？"
@@ -369,7 +371,7 @@ def build(kind, out):
     import subprocess
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-vf", f"fps={T.FPS},format=yuv420p", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out / f"{kind}.mp4")], check=True)
+                    "-ar", "48000", "-t", f"{total:.2f}", "-metadata", f"comment=koyomi_think={cfg['think']}", "-movflags", "+faststart", str(out / f"{kind}.mp4")], check=True)
     shots = [seq[0][0], seq[2][0], seq[n_ans_end - 1][0], frames[0][0], frames[len(frames) // 2][0]]   # 0:00・問題・答え・最後の2段
     S = Image.new("RGB", (len(shots) * 270, 480))
     for i, im_ in enumerate(shots):
