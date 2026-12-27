@@ -353,8 +353,8 @@ class Clip:
         n = int(self.name[-1])
         circ = "①②③"[n - 1]
         one = len(self.qs) == 1
-        title = (f"シニアの間違い探し｜{self.PQ[self.qs[0]]['scene']}の1問 #脳トレ #頭の体操" if one
-                 else f"シニアの間違い探し｜{info['theme']}の3問{circ} #脳トレ #頭の体操")
+        title = (f"シニアの間違い探し｜{self.PQ[self.qs[0]]['scene']}の1問 #間違い探し #脳トレ #シニア" if one
+                 else f"シニアの間違い探し｜{info['theme']}の3問{circ} #間違い探し #脳トレ #シニア")
         lv = "・".join(dict.fromkeys(s["level"] for s in self.tl))
         desc = ((f"上と下の絵で、違いを3つ探してください（{lv}）。\n\n" if one else
                  f"上と下の絵で、違いを3つずつ探してください。3問つづけてどうぞ（{lv}）。\n\n") +

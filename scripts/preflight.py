@@ -30,7 +30,10 @@ YouTube に送る関数（youtube_upload.upload・set_thumbnail・update_metadat
   ⑬BGM・⑭効果音・⑮考える時間10秒以上（2026-12-22 CEO。長尺・ショートの両方。アップロードのときだけ）：
      video.mp4 の音と記録を scripts/audio_check.py で数値で確かめる。基準はそのファイルの先頭。確かめられないものは不合格。
 
-使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title] [--short] [--thumb <画像>]
+  ⑯⑰ 説明欄の先頭の「こよみ先生の一言」と題名のハッシュタグ（2026-12-27 CEO。scripts/koyomi_note.py）：アップロードと説明欄の書き換えで、
+     一言が無い・前の回と同じ文・効果をうたうものは止める。題名のハッシュタグは3つまで（前の日と同じ組み合わせは警告）。
+
+使い方：python3 scripts/preflight.py <回のフォルダ> [upload|thumbnail|title|metadata] [--short] [--thumb <画像>]
        python3 scripts/preflight.py --scheduled-shorts [--since 2026-12-23]   # 予約中のショートを全部⑪で確かめる
        python3 scripts/preflight.py --thumb-check <動画ID> <フォルダ>        # 1本だけ（API を使わない）
 """
@@ -186,6 +189,9 @@ def check(folder, action="upload", thumb=None, short=False):
         if thumb is None and (folder / "thumbnail.jpg").exists():
             thumb = folder / "thumbnail.jpg"
         P += thumb_problems(thumb, folder)
+    if action in ("upload", "title", "metadata"):   # ⑯一言（説明欄を送る upload・metadata）⑰題名のハッシュタグ（2026-12-27 CEO）
+        import koyomi_note
+        P += ["⑯⑰" + x for x in koyomi_note.folder_problems(folder, need_note=action != "title")]
     if action == "upload":
         P += audio_problems(folder)
         P += picture_problems(folder)
