@@ -21,7 +21,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -149,6 +149,46 @@ def verdict(g):
     return s + (f"。まだ足りない案：{'、'.join(short)}" if short else "")
 
 
+def imp_trend(tab):
+    """長尺の表示回数の推移（1本あたり）。毎週の定例で出す（2026-12-27 定例の決定）。
+    公開後7日の表示回数＝studio/longs_ctr.csv の「168時間」の行（事業部長の 6:19 のタスク）。無い回は48時間・96時間と、
+    Studio の28日の表の合計（書き出しの日までの日数つき）を並べる。"""
+    from datetime import datetime as _dt
+    pts = defaultdict(dict)
+    f = STUDIO / "longs_ctr.csv"
+    if f.exists():
+        for r in clean_rows(f):
+            h = next((x for x in ("168", "96", "48") if x in r.get("時点", "")), None)
+            if h and num(r.get("表示回数")) is not None:
+                pts[r["動画ID"]][h] = num(r["表示回数"])
+    exp = None
+    try:
+        exp = date.fromisoformat(tab.parent.name[:10])
+    except Exception:
+        pass
+    L = ["## 0. 長尺の表示回数の推移（1本あたり）", "",
+         f"- 出典：`studio/longs_ctr.csv`（48・96・168時間）と `{tab.relative_to(ROOT)}`（28日の合計＝書き出しの日までの累計）。"
+         "公開後7日の数字は「168時間」の行が入ると埋まる。", "",
+         "| 公開（米国時間） | 動画ID | タイトル | 48時間 | 96時間 | 7日 | 28日の表の合計 | 書き出しまでの日数 |", "|---|---|---|---|---|---|---|---|"]
+    rows = []
+    for r in clean_rows(tab):
+        if r["コンテンツ"] == "合計" or (num(r.get("長さ")) or 0) <= 300:
+            continue
+        try:
+            d = _dt.strptime(r.get("動画公開時刻", ""), "%b %d, %Y").date()
+        except ValueError:
+            continue
+        if exp and (exp - d).days > 35:
+            continue
+        rows.append((d, r))
+    for d, r in sorted(rows, key=lambda x: x[0], reverse=True):
+        p = pts.get(r["コンテンツ"], {})
+        f_ = lambda k: f"{p[k]:,.0f}" if k in p else "—"
+        L.append(f"| {d} | `{r['コンテンツ']}` | {r['動画のタイトル'][:30]} | {f_('48')} | {f_('96')} | {f_('168')} | "
+                 f"{num(r.get('サムネイルのインプレッション')) or 0:,.0f} | {(exp - d).days if exp else '—'} |")
+    return L + [""]
+
+
 def main():
     today = datetime.now(ZoneInfo("Asia/Tokyo")).date()
     vfile = sorted(DAILY.glob("*_videos.csv"))[-1]
@@ -188,6 +228,8 @@ def main():
          "- **流入元：** " + (f"流入元別の表 `{tr.relative_to(ROOT)}` あり" if tr else
                             "流入元別の表が無いので、**全体のクリック率**で集計した（同じ流入元どうしの比較はできていない）。Studio の詳細 → トラフィック ソースを動画ごとに書き出して studio/ に置けば、自動で切り替える。"),
          ""]
+    if tabs:
+        L += imp_trend(tabs[0])
     L += ["## 1. 長尺のサムネ（間違い探し・文字クイズは分けて集計）", ""]
     for kind in ("間違い探し", "文字クイズ"):
         rows = [r for r in longs if r["種類"] == kind and r["imp"] is not None]

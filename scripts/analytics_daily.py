@@ -111,7 +111,7 @@ def list_videos(token):
             pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Tokyo"))
             videos.append({"id": v["id"], "title": v["snippet"]["title"], "name": short_name(v["snippet"]["title"]),
                            "type": "ショート" if sec <= SHORT_MAX_SEC else "長尺", "seconds": sec,
-                           "published": pub.date(), "published_pt": pub.astimezone(ZoneInfo("America/Los_Angeles")).date(),
+                           "published": pub.date(), "published_at": pub, "published_pt": pub.astimezone(ZoneInfo("America/Los_Angeles")).date(),
                            "privacy": v["status"]["privacyStatus"],
                            "data_views": int(v["statistics"].get("viewCount", 0))})
     return ch["statistics"], sorted(videos, key=lambda v: (v["type"], v["published"]))
@@ -159,6 +159,67 @@ def studio_latest():
                     when = None
                 return f.relative_to(ROOT), when, out
     return None, None, {}
+
+
+# ---------- 13:00 のショートの24時間（2026-12-27 定例の決定） ----------
+SNAP = OUT / "shorts13.json"
+BACK = 300   # 24時間で300回以上が2日続いたら「戻った」
+
+
+def shorts13(videos, now):
+    """13:00 公開のショートの再生を毎朝記録し、24時間の再生を出す。朝の記録（公開から約18時間・約42時間）の間を線で按分する
+    （24時間ちょうどの数字は API で取れないため）。戻り値：日報の先頭に書く行。"""
+    snap = json.loads(SNAP.read_text(encoding="utf-8")) if SNAP.exists() else {}
+    for v in videos:
+        pa = v["published_at"]
+        if v["type"] != "ショート" or pa.hour != 13 or not timedelta(0) < now - pa < timedelta(days=4):
+            continue
+        rec = snap.setdefault(v["id"], {"published_at": pa.isoformat(), "name": v["name"], "snaps": []})
+        rec["snaps"].append([round((now - pa).total_seconds() / 3600, 1), v["data_views"]])
+        if "v24" not in rec:
+            lo = [x for x in rec["snaps"] if x[0] <= 24]
+            hi = [x for x in rec["snaps"] if x[0] >= 24]
+            if lo and hi:
+                (h1, a), (h2, b) = lo[-1], hi[0]
+                rec["v24"] = round(a + (b - a) * (24 - h1) / (h2 - h1)) if h2 > h1 else a
+    SNAP.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+    done = sorted(((date.fromisoformat(r["published_at"][:10]), r) for r in snap.values() if "v24" in r), key=lambda x: x[0])
+    out = []
+    if done:
+        d, r = done[-1]
+        out.append(f"**13:00のショートの24時間の再生：{d.month}/{d.day}「{r['name']}」 {r['v24']:,}回**"
+                   f"（朝の記録 {r['snaps'][0][0]:.0f}時間 {r['snaps'][0][1]:,}回・{r['snaps'][-1][0]:.0f}時間 {r['snaps'][-1][1]:,}回から按分。目安 {BACK}回）")
+        if len(done) >= 2:
+            (d0, r0), (d1, r1) = done[-2], done[-1]
+            if (d1 - d0).days == 1 and r0["v24"] >= BACK and r1["v24"] >= BACK:
+                out.append(f"**✅ 戻った：13:00のショートが2日続けて{BACK}回以上（{d0.month}/{d0.day} {r0['v24']:,}回・{d1.month}/{d1.day} {r1['v24']:,}回）。事業部長に報告する。**")
+    latest = [v for v in videos if v["type"] == "ショート" and v["published_at"].hour == 13 and timedelta(0) < now - v["published_at"] < timedelta(hours=24)]
+    for v in latest:
+        out.append(f"（昨日13:00の「{v['name']}」は今 {v['data_views']:,}回・公開から約{(now - v['published_at']).total_seconds() / 3600:.0f}時間。24時間の数字は明日の日報）")
+    return out or ["13:00のショートの24時間の再生：まだ記録が無い（朝の記録が2回そろった翌日から出る）"]
+
+
+def longs_imp_line():
+    """長尺の48時間の表示回数（studio/longs_ctr.csv＝事業部長の 6:19 のタスク）。最新の1本を、その前の7本の中央値と比べる。
+    1.5倍以上なら「戻り始めた」として事業部長に報告する（2026-12-27 定例：戻り始めたらすぐ報告）。"""
+    f = STUDIO / "longs_ctr.csv"
+    if not f.exists():
+        return None
+    with f.open(encoding="utf-8-sig") as fh:
+        rows = [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(fh)]
+    r48 = {}
+    for r in rows:
+        if "48" in r.get("時点", "") and r.get("表示回数", "").replace(",", "").isdigit():
+            r48[r["動画ID"]] = (r.get("公開日", ""), int(r["表示回数"].replace(",", "")))
+    seq = sorted(r48.items(), key=lambda x: x[1][0])
+    if len(seq) < 4:
+        return None
+    vid, (pub, imp) = seq[-1]
+    prev = sorted(x[1][1] for x in seq[-8:-1])
+    med = prev[len(prev) // 2] if len(prev) % 2 else (prev[len(prev) // 2 - 1] + prev[len(prev) // 2]) / 2
+    up = imp >= 1.5 * med
+    return (f"{'**⬆ ' if up else ''}長尺の48時間の表示回数：最新 {pub} 公開 `{vid}` {imp:,}回（その前の{len(prev)}本の中央値 {med:,.0f}回の"
+            f"{imp / med:.1f}倍）{'。戻り始めた可能性 → 事業部長に報告する**' if up else ''}")
 
 
 # ---------- 集計 ----------
@@ -260,6 +321,9 @@ def main():
         stale_msg = msg
     else:
         stale_msg = None
+    L += [f"> {x}" for x in shorts13(all_videos, datetime.now(ZoneInfo("Asia/Tokyo")))]
+    li = longs_imp_line()
+    L += ([f"> {li}"] if li else []) + [""]
     L.append(f"出典：Analytics API（{'取得できず' if blocked else f'確定している最終日 {last_day}・米国時間'}）／Data API（今の累計）"
              f"／表示回数・クリック率は `{studio_file}`（{studio_date or '—'} CEO書き出し）。"
              f"登録者 {ch_stats.get('subscriberCount')}人・公開中 {len(videos)}本" + (f"・非公開等 {hidden}本" if hidden else ""))
