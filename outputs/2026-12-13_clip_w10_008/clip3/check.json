@@ -1,0 +1,92 @@
+{
+ "duration": 120.03,
+ "size": [
+  1080,
+  1920
+ ],
+ "questions": [
+  3,
+  6,
+  8
+ ],
+ "levels": [
+  "初級",
+  "初級",
+  "中級"
+ ],
+ "voice": {
+  "c1_intro": {
+   "clipped": 0,
+   "rms_db": -14.7
+  },
+  "tap": {
+   "clipped": 0,
+   "rms_db": -14.6
+  },
+  "q3_ans0": {
+   "clipped": 0,
+   "rms_db": -14.7
+  },
+  "q3_ans1": {
+   "clipped": 0,
+   "rms_db": -14.5
+  },
+  "q3_ans2": {
+   "clipped": 0,
+   "rms_db": -15.7
+  },
+  "q3_ans3": {
+   "clipped": 0,
+   "rms_db": -14.4
+  },
+  "c2_intro": {
+   "clipped": 0,
+   "rms_db": -15.3
+  },
+  "q6_ans0": {
+   "clipped": 0,
+   "rms_db": -15.3
+  },
+  "q6_ans1": {
+   "clipped": 0,
+   "rms_db": -14.3
+  },
+  "q6_ans2": {
+   "clipped": 0,
+   "rms_db": -15.1
+  },
+  "q6_ans3": {
+   "clipped": 0,
+   "rms_db": -15.4
+  },
+  "c3_intro": {
+   "clipped": 0,
+   "rms_db": -14.2
+  },
+  "q8_ans0": {
+   "clipped": 0,
+   "rms_db": -14.8
+  },
+  "q8_ans1": {
+   "clipped": 0,
+   "rms_db": -15.0
+  },
+  "q8_ans2": {
+   "clipped": 0,
+   "rms_db": -13.5
+  },
+  "q8_ans3": {
+   "clipped": 0,
+   "rms_db": -16.6
+  },
+  "reg": {
+   "clipped": 0,
+   "rms_db": -15.0
+  },
+  "all": {
+   "clipped": 0,
+   "rms_db": -15.8
+  }
+ },
+ "problems": []
+}

@@ -21,9 +21,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
+from koyomi_paths import WORK_ROOT
 
 FONTS = ['/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',
-         str(Path.home() / '.cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf')]
+         str(WORK_ROOT / 'fonts/package/900Black/NotoSansJP_900Black.ttf')]
 W, H = 1920, 1080
 DURATION = 20.0                 # 動画の最後の何秒を終了画面にするか
 MIN_VIDEO_SEC = 25.0            # 終了画面を付けられる動画の長さ（YouTube の条件）
@@ -40,8 +41,8 @@ SPEC = {
  "video_right": {"box": [1080, 160, 1720, 520], "studio": "再生リスト「間違い探し｜毎日の脳トレ」"},
  "label_left": {"box": [200, 540, 840, 600], "text": "次のおすすめ"},
  "label_right": {"box": [1080, 540, 1720, 600], "text": "ぜんぶまとめて"},
- "subscribe": {"center": [960, 762], "diameter": 300, "ring": 14, "studio": "チャンネル登録"},
- "subscribe_label": {"box": [1140, 730, 1760, 800], "text": "← チャンネル登録はここ"},
+ "subscribe": {"center": [960, 752], "diameter": 300, "ring": 14, "studio": "チャンネル登録"},
+ "subscribe_label": {"box": [1140, 720, 1760, 790], "text": "← チャンネル登録はここ"},
  "subtitle_zone": {"box": [120, 940, 1800, 1066], "note": "こよみ先生の声の字幕だけを置く。ほかの文字は置かない"},
  "duration_sec": 20,
  "studio_area": {"box": [45, 141, 1875, 916], "note": "Studio で要素を置ける範囲（1080p で実測）"},

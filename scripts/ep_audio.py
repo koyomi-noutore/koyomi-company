@@ -9,7 +9,8 @@ import ep_timeline as T
 
 SR = 48000
 N = int(T.TOTAL * SR)
-t_all = np.arange(N) / SR
+DT = np.float32 if N > 100_000_000 else np.float64     # 約35分より長い動画（超長尺）は、メモリ（15GB）に収めるため float32
+t_all = (np.arange(N) / SR).astype(DT)
 rng = np.random.default_rng(1)
 
 
@@ -45,7 +46,7 @@ def bgm():
             note *= (0.05 if k % 2 == 0 else 0.035) * env_adsr(nn, 0.004, 0.05)
             e = min(len(loop), st + nn); loop[st:e] += note[:e - st]
     reps = int(np.ceil(N / len(loop)))
-    return np.tile(loop, reps)[:N]
+    return np.tile(loop.astype(DT), reps)[:N]
 
 
 # ---------- 効果音 ----------
@@ -125,25 +126,25 @@ def read_wav(p):
 
 
 def main(voice_dir, out):
-    voice = np.zeros(N)
+    voice = np.zeros(N, dtype=DT)
     for lid, t0, *_ in T.lines():
         add(voice, read_wav(Path(voice_dir) / f"voice_{lid}.wav"), t0)
     voice *= 0.6 / np.abs(voice).max()
-    sfx = np.zeros(N)
+    sfx = np.zeros(N, dtype=DT)
     for at, x in sfx_events():
         add(sfx, x, at)
     music = bgm()
     # BGMの音量：出題中（黙って探す時間）は少し下げ、声が出ている間はさらに下げる
-    gain = np.ones(N)
+    gain = np.ones(N, dtype=DT)
     for s in T.Q_START.values():
         a, b = int((s + T.CARD) * SR), int((s + T.CARD + T.SOLVE) * SR)
         gain[a:b] = 0.6
-    act = (np.abs(voice) > 0.01).astype(float)
+    act = (np.abs(voice) > 0.01).astype(DT)
     win = int(0.3 * SR)
     # 移動平均は uniform_filter1d で（np.convolve は長尺の約3,000万サンプルで O(N×窓) になり、数十分かかった。2026-11-22）
     from scipy.ndimage import uniform_filter1d
     act = uniform_filter1d(act, win, mode="constant") > 0.02
-    duck = np.where(act, 0.45, 1.0)
+    duck = np.where(act, 0.45, 1.0).astype(DT)
     duck = uniform_filter1d(duck, int(0.15 * SR), mode="nearest")
     fade = np.clip(np.minimum(t_all / 1.5, (T.TOTAL - t_all) / 3.0), 0, 1)
     mix = voice + sfx + music * gain * duck * fade
@@ -153,7 +154,7 @@ def main(voice_dir, out):
     st = np.repeat((mix * 32767).astype(np.int16)[:, None], 2, axis=1)
     with wave.open(str(out), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes())
-    rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
+    rms = lambda x: float(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12))
     speak = act > 0
     print(json.dumps({"peak_before_norm": round(float(peak), 3),
                       "voice_rms_db_while_speaking": round(rms(voice[speak]), 1),

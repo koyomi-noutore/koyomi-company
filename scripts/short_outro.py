@@ -3,6 +3,7 @@
 答え合わせのあと、
   ① コメントの呼びかけ（声＋大きな文字・約2秒）
   ② ほかの動画への呼びかけ（「左下をクリック」＋左下を指す矢印）
+  ③ 登録の呼びかけ（約3秒。「『こよみ先生』で探して、チャンネル登録してね。」2026-12-13 CEO決定。文は scripts/cta.py の SHORT）
 の順にする。間違い探し・文字の脳トレ・ちがうのどれ？ すべて共通。
 
 使い方（呼ぶ側が、自分の「声を作る」「幕をかける」「こよみ先生を置く」「矢印を描く」を渡す）：
@@ -15,6 +16,7 @@
   arrow    ：arrow(絵, 秒) -> 矢印を描いた絵
   comment  ："text"＝「わかったら、コメントで…」（文字の脳トレ・ちがうのどれ？）／"find"＝「いくつ見つかったか、コメントで…」（間違い探し）
 戻り値：frames＝[(絵, 秒)]（矢印は0.1秒ごと）、length＝全体の秒数。
+③は答えの絵のまま、こよみ先生と吹き出し（字幕）だけ。ほかに大きな文字は出さない。subscribe=False で③を省ける（ふつうは省かない）。
 text_shorts.py・ep_short.py の動きは変えていない。呼べる形にしただけ（今回の作り直しは「ちがうのどれ？」3本だけ）。
 """
 COMMENT = {
@@ -28,9 +30,11 @@ CTA = ("左下をクリックして、ほかの脳トレにも挑戦してくだ
 WHITE, YELLOW = (255, 255, 255), (255, 205, 40)
 CTA_VEIL = [("ほかの脳トレにも", 100, WHITE), ("挑戦！", 110, WHITE), ("左下をクリック", 120, YELLOW)]
 COMMENT_MIN, CTA_MIN = 2.0, 5.0
+import cta as _C
+SUBSCRIBE = _C.SHORT
 
 
-def build_outro(base, say, veil, speaker, arrow, comment="text", cta=None, cta_veil=None):
+def build_outro(base, say, veil, speaker, arrow, comment="text", cta=None, cta_veil=None, subscribe=True):
     """comment は "text"／"find" のほか、{"line": (字幕, 声), "veil": [(文字, 大きさ), ...]} の辞書でもよい。cta・cta_veil で②の言い方も変えられる。
     ②（左下をクリック＋矢印）は吹き出しを出さない（矢印と重なるため。2026-11-25 CEO）。こよみ先生は今の位置のまま。"""
     c = COMMENT[comment] if isinstance(comment, str) else comment
@@ -47,4 +51,10 @@ def build_outro(base, say, veil, speaker, arrow, comment="text", cta=None, cta_v
     b2 = speaker(veil(base, cta_veil or CTA_VEIL), "wink", None)
     for i in range(int(end * 10)):
         frames.append((arrow(b2.copy(), i / 10), 0.1))
-    return frames, off + end
+    off += end
+    # ③ 登録の呼びかけ（約3秒。2026-12-13 CEO決定）：答えの絵＋こよみ先生＋吹き出しだけ
+    if subscribe:
+        d = say("subscribe", SUBSCRIBE, off)
+        n = max(_C.SHORT_MIN, d + 0.6)
+        frames.append((speaker(base.copy(), "smile", SUBSCRIBE[0]), n)); off += n
+    return frames, off

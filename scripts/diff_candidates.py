@@ -2,13 +2,15 @@
 使い方：python3 scripts/diff_candidates.py <作業フォルダ/pictures> <出力.jpg> <版> [問 ...]
 各候補に「問#番号 x0,y0,x1,y1 w=変わった所の幅px」を書く。box と object_w の目安にする（object_w は物そのものの幅を目で確かめて決める）。
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from koyomi_paths import WORK_ROOT   # 作業ファイルの置き場所（2026-12-20）
 import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-FONT = Path.home() / ".cache/koyomi/fonts/package/900Black/NotoSansJP_900Black.ttf"
+FONT = WORK_ROOT / "fonts/package/900Black/NotoSansJP_900Black.ttf"
 
 
 def candidates(a, e, min_area=800, top=6):

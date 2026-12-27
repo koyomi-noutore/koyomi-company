@@ -1,0 +1,1167 @@
+{
+ "id": "xlong_mushi_002",
+ "kind": "mushi_long",
+ "series": "虫めがねクイズ 超長尺 その2：全40問（やさしい・ふつう・むずかしい）",
+ "season": "冬",
+ "count": 40,
+ "header_style": "of_total",
+ "chapter_every": 10,
+ "cta_after_qs": [
+  16,
+  33
+ ],
+ "opening": {
+  "title": "虫めがねクイズ",
+  "count": "全40問",
+  "sub": "何が出てくるかな？",
+  "line": [
+   "虫めがねクイズ、全部で40問。さっそく、1問目です。",
+   "むしめがねくいず、ぜんぶで、よんじゅうもん。さっそく、いちもんめです。"
+  ]
+ },
+ "breaks": {
+  "13": {
+   "title": "ここから「ふつう」",
+   "sub": "虫めがねが少し小さくなります",
+   "line": [
+    "ここからは、ふつうの問題です。虫めがねが、少し小さくなります。",
+    "ここからは、ふつうの、もんだいです。むしめがねが、すこし、ちいさくなります。"
+   ]
+  },
+  "29": {
+   "title": "ここから「むずかしい」",
+   "sub": "虫めがねがもっと小さくなります",
+   "line": [
+    "ここからは、むずかしい問題です。虫めがねが、もっと小さくなります。",
+    "ここからは、むずかしい、もんだいです。むしめがねが、もっと、ちいさくなります。"
+   ]
+  }
+ },
+ "ending": {
+  "title": "おつかれさまでした",
+  "sub": "40問、いくつわかりましたか？",
+  "note": "ほかの脳トレもどうぞ",
+  "cta_last": true,
+  "lines": [
+   [
+    "いくつ、わかりましたか？",
+    "いくつ、わかりましたか？"
+   ],
+   [
+    "つぎの問題は、画面の左から。",
+    "つぎのもんだいは、がめんのひだりから。"
+   ]
+  ]
+ },
+ "thumbnail": {
+  "type": "A",
+  "q": 16,
+  "hook": [
+   "全40問",
+   "わかる？"
+  ],
+  "band": "yellow",
+  "bottom_std": "虫めがねクイズ"
+ },
+ "description": {
+  "title": "【虫めがね】何が見える？全40問クイズ｜高齢者の脳トレ・認知症予防",
+  "body": "黒くかくれた絵を、虫めがねで少しずつのぞいて、何の絵かを当てるクイズです。全40問、約25分。食べ物・道具・生き物・植物・お正月の物などが出てきます。やさしい問題から始まり、ふつう、むずかしいの順に、虫めがねが小さくなります。\n1問ごとに、虫めがねが動いて、20秒あまり考える時間があります。そのあと、黒い覆いをめくって答えをお見せします。\n休みながら、好きなところから挑戦できます。下の目次から、見たい問題へ飛べます。\nシニアの方の脳トレ・頭の体操に。高齢者のレクリエーションやデイサービスでも、みんなで楽しめます。\n\n【あそびかた】\n・虫めがねが動いて、丸い所だけ絵が見えます。\n・何の絵か、声に出して、またはメモに書いて考えてください。\n・わかったら、コメントで何問わかったか教えてくださいね。\n\n音声：Fish Audio",
+  "tags": [
+   "虫めがねクイズ",
+   "なーんだクイズ",
+   "これなーんだ",
+   "絵当てクイズ",
+   "脳トレ",
+   "頭の体操",
+   "高齢者 脳トレ",
+   "シニア 脳トレ",
+   "高齢者 レクリエーション",
+   "デイサービス レクリエーション",
+   "レクリエーション",
+   "クイズ",
+   "虫眼鏡"
+  ]
+ },
+ "questions": [
+  {
+   "level": "やさしい",
+   "id": "banana",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "バナナ",
+   "answer_voice": "ばなな",
+   "prompt_subject": "a bunch of three ripe yellow bananas with small brown spots and dark stem tips, joined at a short brown stalk.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 138,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.35
+   ],
+   "finale": [
+    0.5,
+    0.35
+   ],
+   "intro_voice": "いち、もんめの、もんだいです。くろいところを、むしめがねで、のぞいていきます。このたべもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "panda",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "パンダ",
+   "answer_voice": "ぱんだ",
+   "prompt_subject": "a giant panda sitting upright facing the viewer, white face with two black eye patches, black round ears, black arms and legs, round white body.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 174,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "に、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "kirin",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "きりん",
+   "answer_voice": "きりん",
+   "prompt_subject": "the head and long neck of a giraffe seen from the side, orange-brown patchwork spots, two short horns with knobs, big eyes with long lashes.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 212,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.2
+   ],
+   "finale": [
+    0.5,
+    0.2
+   ],
+   "intro_voice": "さん、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "himawari",
+   "kind": "花",
+   "kind_voice": "はな",
+   "answer": "ひまわり",
+   "answer_voice": "ひまわり",
+   "prompt_subject": "one big sunflower facing the viewer with bright yellow petals, a large brown seed-filled center, and a green stem with two leaves.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 248,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "よん、もんめの、もんだいです。このはな、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "toumorokoshi",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "とうもろこし",
+   "answer_voice": "とうもろこし",
+   "prompt_subject": "one ear of corn with golden kernels in rows, partly wrapped in green husks, with pale silky tassels at the top.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 287,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "ご、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "suika",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "すいか",
+   "answer_voice": "すいか",
+   "prompt_subject": "half of a round watermelon with red flesh and black seeds, thick green rind with dark stripes, plus one thin slice-wedge in front.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 322,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.45
+   ],
+   "finale": [
+    0.5,
+    0.45
+   ],
+   "intro_voice": "ろく、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "kasa",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "傘",
+   "answer_voice": "かさ",
+   "prompt_subject": "one open red umbrella seen from the front, with a long wooden handle and visible ribs, a few raindrops around it.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 363,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "なな、もんめの、もんだいです。このどうぐ、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "tokei",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "時計",
+   "answer_voice": "とけい",
+   "prompt_subject": "one round wall clock with a white face, black numbers one to twelve, black hour and minute hands and a red second hand, wooden frame.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 397,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.45
+   ],
+   "finale": [
+    0.5,
+    0.45
+   ],
+   "intro_voice": "はち、もんめの、もんだいです。このどうぐ、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "zou",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "ぞう",
+   "answer_voice": "ぞう",
+   "prompt_subject": "an elephant standing seen from the side, big grey ears, a long trunk raised up, white tusks and a small tail.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 437,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.45,
+    0.35
+   ],
+   "finale": [
+    0.45,
+    0.35
+   ],
+   "intro_voice": "きゅう、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "shortcake",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "ショートケーキ",
+   "answer_voice": "しょーとけーき",
+   "prompt_subject": "one slice of strawberry shortcake with white whipped cream, a big red strawberry on top and layers of sponge cake and cream.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 470,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "じゅう、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "neko",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "ねこ",
+   "answer_voice": "ねこ",
+   "prompt_subject": "a tabby cat sitting facing the viewer, striped orange-brown fur, pointy ears, long whiskers, green eyes, tail curled around its feet.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 107,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.28
+   ],
+   "finale": [
+    0.5,
+    0.28
+   ],
+   "intro_voice": "じゅういち、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "やさしい",
+   "id": "piano",
+   "kind": "楽器",
+   "kind_voice": "がっき",
+   "answer": "ピアノ",
+   "answer_voice": "ぴあの",
+   "prompt_subject": "a black upright piano seen from the front with the lid open showing a row of white and black keys and a small music stand.",
+   "lens": 0.36,
+   "think": 23,
+   "seed": 146,
+   "grid": 4,
+   "skip": 4,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.6
+   ],
+   "finale": [
+    0.5,
+    0.6
+   ],
+   "intro_voice": "じゅうに、もんめの、もんだいです。このがっき、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "onigiri",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "おにぎり",
+   "answer_voice": "おにぎり",
+   "prompt_subject": "two triangular rice balls (onigiri) wrapped with black nori seaweed on the bottom half, one with a pickled red plum on top.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 181,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "じゅうさん、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "nasu",
+   "kind": "野菜",
+   "kind_voice": "やさい",
+   "answer": "なす",
+   "answer_voice": "なす",
+   "prompt_subject": "two glossy deep purple Japanese eggplants with green calyx and short stems.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 218,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.25
+   ],
+   "finale": [
+    0.5,
+    0.25
+   ],
+   "intro_voice": "じゅうよん、もんめの、もんだいです。このやさい、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "kabocha",
+   "kind": "野菜",
+   "kind_voice": "やさい",
+   "answer": "かぼちゃ",
+   "answer_voice": "かぼちゃ",
+   "prompt_subject": "one whole Japanese kabocha squash with dark green bumpy skin with pale green stripes, a short cork-like stem, and a cut wedge showing orange flesh and seeds.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 255,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.45,
+    0.35
+   ],
+   "finale": [
+    0.45,
+    0.35
+   ],
+   "intro_voice": "じゅうご、もんめの、もんだいです。このやさい、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "tomato",
+   "kind": "野菜",
+   "kind_voice": "やさい",
+   "answer": "トマト",
+   "answer_voice": "とまと",
+   "prompt_subject": "three ripe round red tomatoes with green star-shaped calyx and stems, one cut in half showing seeds.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 292,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "じゅうろく、もんめの、もんだいです。このやさい、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "kame",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "かめ",
+   "answer_voice": "かめ",
+   "prompt_subject": "a turtle seen from above-side, a domed green-brown shell with hexagonal patterns, four stubby legs, small head stretched out.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 330,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "じゅうなな、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "boushi",
+   "kind": "身につける物",
+   "kind_voice": "みにつけるもの",
+   "answer": "麦わらぼうし",
+   "answer_voice": "むぎわらぼうし",
+   "prompt_subject": "one straw hat with a wide round brim and a red ribbon band around the crown, woven straw texture.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 366,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "じゅうはち、もんめの、もんだいです。このみにつけるもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "houki",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "ほうき",
+   "answer_voice": "ほうき",
+   "prompt_subject": "one traditional Japanese broom with a long wooden handle and a bundle of dried grass straw bristles tied with string.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 404,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.8
+   ],
+   "finale": [
+    0.5,
+    0.8
+   ],
+   "intro_voice": "じゅうきゅう、もんめの、もんだいです。このどうぐ、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "katatsumuri",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "かたつむり",
+   "answer_voice": "かたつむり",
+   "prompt_subject": "a snail with a spiral brown shell on its back, soft grey body, two long eye-stalk tentacles, crawling on a green leaf.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 440,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.4,
+    0.45
+   ],
+   "finale": [
+    0.4,
+    0.45
+   ],
+   "intro_voice": "にじゅう、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "kuri",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "くり",
+   "answer_voice": "くり",
+   "prompt_subject": "three chestnuts with shiny brown skin, one still inside its green spiky burr that has opened, a pale scar at the base of each nut.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 477,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "にじゅういち、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "tonbo",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "とんぼ",
+   "answer_voice": "とんぼ",
+   "prompt_subject": "a red dragonfly with a long thin red body, four large transparent veined wings spread out, and big round compound eyes, perched on a twig.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 116,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "にじゅうに、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "kazaguruma",
+   "kind": "おもちゃ",
+   "kind_voice": "おもちゃ",
+   "answer": "風車",
+   "answer_voice": "かざぐるま",
+   "prompt_subject": "one colorful toy pinwheel (kazaguruma) with red, yellow, blue and green paper vanes on a thin wooden stick.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 151,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.3
+   ],
+   "finale": [
+    0.5,
+    0.3
+   ],
+   "intro_voice": "にじゅうさん、もんめの、もんだいです。このおもちゃ、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "harmonica",
+   "kind": "楽器",
+   "kind_voice": "がっき",
+   "answer": "ハーモニカ",
+   "answer_voice": "はーもにか",
+   "prompt_subject": "one silver harmonica with a row of small square holes on the front and metal cover plates, seen from the front.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 188,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.5
+   ],
+   "finale": [
+    0.5,
+    0.5
+   ],
+   "intro_voice": "にじゅうよん、もんめの、もんだいです。このがっき、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "geta",
+   "kind": "はきもの",
+   "kind_voice": "はきもの",
+   "answer": "げた",
+   "answer_voice": "げた",
+   "prompt_subject": "a pair of Japanese wooden geta sandals with two raised wooden teeth underneath and red cloth thongs.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 225,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "にじゅうご、もんめの、もんだいです。このはきもの、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "mishin",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "ミシン",
+   "answer_voice": "みしん",
+   "prompt_subject": "an old black sewing machine with a gold decorative pattern, a needle, a thread spool on top, a hand wheel and a small piece of cloth.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 262,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "にじゅうろく、もんめの、もんだいです。このどうぐ、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "ajisai",
+   "kind": "花",
+   "kind_voice": "はな",
+   "answer": "あじさい",
+   "answer_voice": "あじさい",
+   "prompt_subject": "one hydrangea (ajisai) flower cluster, a round ball of many small blue and purple four-petal florets, with big green leaves around it.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 300,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "にじゅうなな、もんめの、もんだいです。このはな、なーんだ？"
+  },
+  {
+   "level": "ふつう",
+   "id": "budou",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "ぶどう",
+   "answer_voice": "ぶどう",
+   "prompt_subject": "one bunch of purple grapes with a green stem and a curly tendril and a green leaf.",
+   "lens": 0.3,
+   "think": 25,
+   "seed": 337,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.45
+   ],
+   "finale": [
+    0.5,
+    0.45
+   ],
+   "intro_voice": "にじゅうはち、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "pineapple",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "パイナップル",
+   "answer_voice": "ぱいなっぷる",
+   "prompt_subject": "one whole pineapple with a diamond-patterned yellow-orange skin and a crown of spiky green leaves.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 373,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.2
+   ],
+   "finale": [
+    0.5,
+    0.2
+   ],
+   "intro_voice": "にじゅうきゅう、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "sazae",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "さざえ",
+   "answer_voice": "さざえ",
+   "prompt_subject": "one turban shell (sazae) with a spiral grey-brown shell covered in horn-like spines, with the round lid showing on the opening.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 410,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "さんじゅう、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "kujaku",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "くじゃく",
+   "answer_voice": "くじゃく",
+   "prompt_subject": "a peacock with its tail feathers fanned out wide, each feather showing a blue-green eye pattern, with a blue neck and small crest on its head.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 448,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.35
+   ],
+   "finale": [
+    0.5,
+    0.35
+   ],
+   "intro_voice": "さんじゅういち、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "hyoutan",
+   "kind": "植物",
+   "kind_voice": "しょくぶつ",
+   "answer": "ひょうたん",
+   "answer_voice": "ひょうたん",
+   "prompt_subject": "two gourds (hyotan) shaped like a figure eight with a narrow waist, pale green skin, hanging from a vine with curly tendrils.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 484,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.5
+   ],
+   "finale": [
+    0.5,
+    0.5
+   ],
+   "intro_voice": "さんじゅうに、もんめの、もんだいです。このしょくぶつ、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "furin",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "風鈴",
+   "answer_voice": "ふうりん",
+   "prompt_subject": "one Japanese glass wind chime (furin) painted with red goldfish, a small clapper, and a paper strip hanging from the bottom.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 123,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "さんじゅうさん、もんめの、もんだいです。このどうぐ、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "soroban",
+   "kind": "道具",
+   "kind_voice": "どうぐ",
+   "answer": "そろばん",
+   "answer_voice": "そろばん",
+   "prompt_subject": "one Japanese abacus (soroban) with a wooden frame, vertical rods and rows of dark wooden beads.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 158,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.5
+   ],
+   "finale": [
+    0.5,
+    0.5
+   ],
+   "intro_voice": "さんじゅうよん、もんめの、もんだいです。このどうぐ、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "kabutomushi",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "かぶとむし",
+   "answer_voice": "かぶとむし",
+   "prompt_subject": "a rhinoceros beetle (kabutomushi) seen from above-side, shiny dark brown body, a long curved horn on the head, six legs.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 195,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.25
+   ],
+   "finale": [
+    0.5,
+    0.25
+   ],
+   "intro_voice": "さんじゅうご、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "hozuki",
+   "kind": "植物",
+   "kind_voice": "しょくぶつ",
+   "answer": "ほおずき",
+   "answer_voice": "ほおずき",
+   "prompt_subject": "a branch of Chinese lantern plant (hozuki) with orange paper-like lantern-shaped husks and green leaves.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 232,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "さんじゅうろく、もんめの、もんだいです。このしょくぶつ、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "uni",
+   "kind": "食べ物",
+   "kind_voice": "たべもの",
+   "answer": "うに",
+   "answer_voice": "うに",
+   "prompt_subject": "a sea urchin with a round dark purple body covered with long sharp spines and a small open mouth underneath.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 269,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "さんじゅうなな、もんめの、もんだいです。このたべもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "kokeshi",
+   "kind": "おもちゃ",
+   "kind_voice": "おもちゃ",
+   "answer": "こけし",
+   "answer_voice": "こけし",
+   "prompt_subject": "two Japanese kokeshi wooden dolls with round heads, cylindrical bodies, painted red and black hair lines, face, and flower patterns on the body.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 306,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.13
+   ],
+   "feature": [
+    0.5,
+    0.25
+   ],
+   "finale": [
+    0.5,
+    0.25
+   ],
+   "intro_voice": "さんじゅうはち、もんめの、もんだいです。このおもちゃ、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "harinezumi",
+   "kind": "生き物",
+   "kind_voice": "いきもの",
+   "answer": "はりねずみ",
+   "answer_voice": "はりねずみ",
+   "prompt_subject": "a hedgehog seen from the side with a back covered in brown and cream spines, a small pointed snout, black nose and tiny feet.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 343,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.13,
+    0.87
+   ],
+   "feature": [
+    0.45,
+    0.4
+   ],
+   "finale": [
+    0.45,
+    0.4
+   ],
+   "intro_voice": "さんじゅうきゅう、もんめの、もんだいです。このいきもの、なーんだ？"
+  },
+  {
+   "level": "むずかしい",
+   "id": "matsubokkuri",
+   "kind": "植物",
+   "kind_voice": "しょくぶつ",
+   "answer": "まつぼっくり",
+   "answer_voice": "まつぼっくり",
+   "prompt_subject": "three pine cones with overlapping brown scales, lying with a few green pine needles.",
+   "lens": 0.25,
+   "think": 28,
+   "seed": 380,
+   "grid": 4,
+   "skip": 2,
+   "start": [
+    0.87,
+    0.87
+   ],
+   "feature": [
+    0.5,
+    0.4
+   ],
+   "finale": [
+    0.5,
+    0.4
+   ],
+   "intro_voice": "よんじゅう、もんめの、もんだいです。このしょくぶつ、なーんだ？"
+  }
+ ]
+}

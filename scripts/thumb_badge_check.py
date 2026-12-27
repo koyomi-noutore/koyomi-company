@@ -76,8 +76,9 @@ def check_std(r, sw, sh):
     if r.get("kind") not in ("spot", "quiz"):
         why.append(f"種類（kind）が spot／quiz でない（{r.get('kind')}）")
     t = r.get("bottom_text", "")
-    if not t or len(t) > STD_BOTTOM_MAX:
-        why.append(f"下の段「{t}」が{len(t)}文字（1〜{STD_BOTTOM_MAX}文字）")
+    mx = r.get("bottom_max", STD_BOTTOM_MAX)     # 型B（2026-12-15 CEO：テストのため長い下の段を許す）は記録に bottom_max を書く
+    if not t or len(t) > mx:
+        why.append(f"下の段「{t}」が{len(t)}文字（1〜{mx}文字）")
     b = r.get("bottom_box")
     if not b:
         why.append("下の段の箱の記録がない")
@@ -107,7 +108,7 @@ def check_std(r, sw, sh):
 
 
 SAME_KINDS = ("kanji_long", "chigau_long")   # どれが違う系：サムネはすべて一致した絵（2026-11-30 CEO）
-HIDE_KINDS = ("kanji_long", "chigau_long", "pref_long", "sil_long", "cross_long", "mushi_long")
+HIDE_KINDS = ("yomi_long", "kanji_long", "chigau_long", "pref_long", "sil_long", "cross_long", "mushi_long")
 
 
 if __name__ == "__main__":
