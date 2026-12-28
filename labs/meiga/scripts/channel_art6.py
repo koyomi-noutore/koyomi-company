@@ -33,7 +33,7 @@ BGS = [("今の深緑", (36, 78, 70), (28, 64, 58), CREAM, (200, 214, 200)),
        ("黄土", (190, 140, 66), (160, 114, 50), (24, 30, 48), (60, 52, 40)),
        ("灰茶", (98, 90, 80), (80, 73, 65), CREAM, (214, 206, 194))]
 
-def banner(bg, shelf, fg, sub, on_wave=CREAM, sub_on_wave=(236, 230, 214), wy=CY + 80, ty=CY - 40, tagy=CY + 82, tags=40):
+def banner(bg, shelf, fg, sub, on_wave=CREAM, sub_on_wave=(236, 230, 214), wy=CY + 80, ty=CY - 40, tagy=CY + 82, tags=40, tagf=None):
     def dr(c):
         rgb(c, shelf); c.rectangle(0, CY + 175, BW, 26); c.fill()
         pearl(c, 90, CY + 160 - 200 - 6, 170, 200)
@@ -46,7 +46,7 @@ def banner(bg, shelf, fg, sub, on_wave=CREAM, sub_on_wave=(236, 230, 214), wy=CY
     wave = cairo_img(BW, BH, (0, 0, 0), lambda c: big_wave(c, 830, wy, 1.0, body=(255, 255, 255), foam=(255, 255, 255))).convert("L")
     m = Image.new("L", (BW, BH), 0); dm = ImageDraw.Draw(m)
     spaced(dm, BW / 2 + 60, ty, NAME, ImageFont.truetype(TF, 140), 255, 30)
-    ms = Image.new("L", (BW, BH), 0); spaced(ImageDraw.Draw(ms), BW / 2 + 60, tagy, TAG, ImageFont.truetype(SUBF, tags), 255, int(tags * 0.25))
+    ms = Image.new("L", (BW, BH), 0); spaced(ImageDraw.Draw(ms), BW / 2 + 60, tagy, TAG, ImageFont.truetype(tagf or SUBF, tags), 255, int(tags * 0.25))
     from PIL import ImageChops
     on_wave_m = ImageChops.multiply(m, wave); off_wave = ImageChops.subtract(m, on_wave_m)
     img.paste(fg, (0, 0), off_wave); img.paste(on_wave, (0, 0), on_wave_m)
