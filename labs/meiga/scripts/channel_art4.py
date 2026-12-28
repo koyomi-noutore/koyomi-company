@@ -19,11 +19,11 @@ FONTS = [("Zen Old Mincho（今の字体）", "ZenOldMincho-Black.ttf", 140), ("
 SUBF = os.path.join(FD, "ShipporiMincho-Medium.ttf")
 def F(name, s): return ImageFont.truetype(os.path.join(FD, name), s)
 
-def shelf_bg(extra=None):
+def shelf_bg(extra=None, items=(("wave", 70, 260, 175), ("starry", 400, 230, 160), ("portrait", 2090, 150, 210), ("scream", 2300, 170, 215))):
     """案4の背景：深緑の地と棚、左右に単純化した名画。"""
     def dr(c):
         rgb(c, (28, 64, 58)); c.rectangle(0, CY + 175, BW, 26); c.fill()
-        for kind, x, w, h in (("wave", 70, 260, 175), ("starry", 400, 230, 160), ("portrait", 2090, 150, 210), ("scream", 2300, 170, 215)):
+        for kind, x, w, h in items:
             mini(c, kind, x, CY + 160 - h - 6, w, h)
         if extra: extra(c)
     return cairo_img(BW, BH, GREEN, dr)
