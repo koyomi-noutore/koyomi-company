@@ -33,24 +33,24 @@ BGS = [("今の深緑", (36, 78, 70), (28, 64, 58), CREAM, (200, 214, 200)),
        ("黄土", (190, 140, 66), (160, 114, 50), (24, 30, 48), (60, 52, 40)),
        ("灰茶", (98, 90, 80), (80, 73, 65), CREAM, (214, 206, 194))]
 
-def banner(bg, shelf, fg, sub):
+def banner(bg, shelf, fg, sub, on_wave=CREAM, sub_on_wave=(236, 230, 214), wy=CY + 80, ty=CY - 40, tagy=CY + 82, tags=40):
     def dr(c):
         rgb(c, shelf); c.rectangle(0, CY + 175, BW, 26); c.fill()
         pearl(c, 90, CY + 160 - 200 - 6, 170, 200)
         mini(c, "starry", 400, CY + 160 - 160 - 6, 230, 160)
         mini(c, "portrait", 2090, CY + 160 - 210 - 6, 150, 210)
         mini(c, "scream", 2300, CY + 160 - 215 - 6, 170, 215)
-        big_wave(c, 830, CY + 80, 1.0, body=BLUE, foam=CREAM if fg == CREAM else (250, 248, 240))
+        big_wave(c, 830, wy, 1.0, body=BLUE, foam=CREAM if fg == CREAM else (250, 248, 240))
     img = cairo_img(BW, BH, bg, dr)
     # 文字が波に重なる所だけは生成りにする（明るい背景で文字が濃い色のとき、波の上でも読めるように）
-    wave = cairo_img(BW, BH, (0, 0, 0), lambda c: big_wave(c, 830, CY + 80, 1.0, body=(255, 255, 255), foam=(255, 255, 255))).convert("L")
+    wave = cairo_img(BW, BH, (0, 0, 0), lambda c: big_wave(c, 830, wy, 1.0, body=(255, 255, 255), foam=(255, 255, 255))).convert("L")
     m = Image.new("L", (BW, BH), 0); dm = ImageDraw.Draw(m)
-    spaced(dm, BW / 2 + 60, CY - 40, NAME, ImageFont.truetype(TF, 140), 255, 30)
-    ms = Image.new("L", (BW, BH), 0); spaced(ImageDraw.Draw(ms), BW / 2 + 60, CY + 82, TAG, ImageFont.truetype(SUBF, 40), 255, 10)
+    spaced(dm, BW / 2 + 60, ty, NAME, ImageFont.truetype(TF, 140), 255, 30)
+    ms = Image.new("L", (BW, BH), 0); spaced(ImageDraw.Draw(ms), BW / 2 + 60, tagy, TAG, ImageFont.truetype(SUBF, tags), 255, int(tags * 0.25))
     from PIL import ImageChops
-    on_wave = ImageChops.multiply(m, wave); off_wave = ImageChops.subtract(m, on_wave)
-    img.paste(fg, (0, 0), off_wave); img.paste(CREAM, (0, 0), on_wave)
-    s_on = ImageChops.multiply(ms, wave); img.paste(sub, (0, 0), ImageChops.subtract(ms, s_on)); img.paste((236, 230, 214), (0, 0), s_on)
+    on_wave_m = ImageChops.multiply(m, wave); off_wave = ImageChops.subtract(m, on_wave_m)
+    img.paste(fg, (0, 0), off_wave); img.paste(on_wave, (0, 0), on_wave_m)
+    s_on = ImageChops.multiply(ms, wave); img.paste(sub, (0, 0), ImageChops.subtract(ms, s_on)); img.paste(sub_on_wave, (0, 0), s_on)
     return img
 
 # ---------- アイコン ----------
