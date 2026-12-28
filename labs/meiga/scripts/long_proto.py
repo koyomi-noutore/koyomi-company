@@ -272,6 +272,54 @@ def title_card(fr, pn, ch, text, p):
     blit(fr, text_sprite(a + ("、" if b else ""), 76, F, TH["fg"]), W / 2, 500, ease(min(1, p * 2.5)))
     if b: blit(fr, text_sprite(b, 76, F, TH["fg"]), W / 2, 610, ease(min(1, p * 2.5)))
 
+
+# ---------------- 字幕の帯（2026-12-28 Ichiro：帯を付ける。見比べて決める） ----------------
+from PIL import ImageDraw, ImageFont
+SUB_STYLE = os.environ.get("SUB_STYLE", "")  # 空＝今までどおり（下の影だけ）
+SUB_STYLES = {
+    "1": "黒の帯（全幅・半透明）",
+    "2": "灰色の帯（全幅・半透明）＋金の細線",
+    "3": "黒の箱（文字の幅だけ・角丸）",
+    "4": "墨色の帯（全幅・不透明）＋上下に金の細線",
+    "5": "生成りの帯（全幅）＋濃い茶の文字",
+}
+_sub = {}
+def sub_band(lines, style):
+    key = (style, "\n".join(lines))
+    if key in _sub: return _sub[key]
+    font = ImageFont.truetype(SANS, 56); lh = 76; n = len(lines)
+    h = lh * n + 64
+    im = Image.new("RGBA", (W, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    fg, stroke, sw = (255, 255, 255, 255), (0, 0, 0, 255), 0
+    gold = (216, 184, 106, 255)
+    if style == "1":
+        d.rectangle([0, 0, W, h], fill=(0, 0, 0, 170))
+    elif style == "2":
+        d.rectangle([0, 0, W, h], fill=(48, 48, 48, 190)); d.rectangle([0, 0, W, 2], fill=gold)
+    elif style == "3":
+        tw = max(d.textlength(t, font=font) for t in lines)
+        bx0, bx1 = W / 2 - tw / 2 - 44, W / 2 + tw / 2 + 44
+        d.rounded_rectangle([bx0, 14, bx1, h - 22], radius=14, fill=(0, 0, 0, 185))
+    elif style == "4":
+        d.rectangle([0, 0, W, h], fill=(18, 15, 12, 255)); d.rectangle([0, 0, W, 2], fill=gold); d.rectangle([0, h - 3, W, h], fill=gold)
+    elif style == "5":
+        d.rectangle([0, 0, W, h], fill=(240, 232, 214, 235)); fg = (58, 40, 22, 255)
+    y0 = 32 + lh / 2 - (6 if style == "3" else 0)
+    for i, t in enumerate(lines):
+        d.text((W / 2, y0 + i * lh), t, font=font, fill=fg, stroke_width=sw, stroke_fill=stroke, anchor="mm")
+    a = np.asarray(im).astype(np.float32) / 255
+    if len(_sub) > 50: _sub.clear()
+    _sub[key] = (a[..., :3] * a[..., 3:4], a[..., 3:4]); return _sub[key]
+
+def sub_img(lines):
+    if not SUB_STYLE: return S.sub_img(lines)
+    pm, al = sub_band(lines, SUB_STYLE)
+    # 帯は画面の下に少し余白を残して置く
+    pad = 0 if SUB_STYLE in ("1", "2", "4", "5") else 18
+    if pad:
+        pm = np.concatenate([pm, np.zeros((pad, W, 3), np.float32)]); al = np.concatenate([al, np.zeros((pad, W, 1), np.float32)])
+    return pm, al
+
 # ---------------- 組み立て ----------------
 def build(out, stills=()):
     work = os.path.join(ROOT, "work", "long_proto"); os.makedirs(work, exist_ok=True)
@@ -318,7 +366,7 @@ def build(out, stills=()):
             a = 0.5 + (now - shots[i]["t0"]) / XF; f = cv2.addWeighted(draw(shots[i - 1], now), 1 - a, f, a, 0)
         s = next((x for x in subs if x[0] <= now < x[1]), None)
         if s:
-            pm, al = S.sub_img(s[2]); h = pm.shape[0]; roi = f[H - h:].astype(np.float32); f[H - h:] = (roi * (1 - al) + pm * 255).astype(np.uint8)
+            pm, al = sub_img(s[2]); h = pm.shape[0]; roi = f[H - h:].astype(np.float32); f[H - h:] = (roi * (1 - al) + pm * 255).astype(np.uint8)
         return f
 
     if stills:
