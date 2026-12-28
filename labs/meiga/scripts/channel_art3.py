@@ -109,7 +109,7 @@ def mini(c, kind, x, y, w, h):
         rgb(c, OLIVE); c.paint(); rgb(c, (150, 160, 120)); c.rectangle(x, y + h * 0.55, w, h * 0.45); c.fill()
         rgb(c, DARK); c.move_to(x + w * 0.12, y + h); c.curve_to(x + w * 0.15, y + h * 0.62, x + w * 0.85, y + h * 0.62, x + w * 0.88, y + h); c.fill()
         rgb(c, DARK); c.arc(x + w / 2, y + h * 0.36, w * 0.25, math.pi, 2 * math.pi); c.rectangle(x + w * 0.25, y + h * 0.36, w * 0.5, h * 0.3); c.fill()
-        rgb(c, CREAM); c.save(); c.translate(x + w / 2, y + h * 0.4); c.scale(w * 0.16, h * 0.15); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        rgb(c, CREAM); c.save(); c.translate(x + w / 2, y + h * 0.42); c.scale(w * 0.125, h * 0.13); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
     elif kind == "wave":
         rgb(c, CREAM); c.paint(); rgb(c, BLUE)
         c.move_to(x, y + h); c.curve_to(x + w * 0.1, y + h * 0.3, x + w * 0.55, y + h * 0.05, x + w * 0.62, y + h * 0.35)
