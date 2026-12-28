@@ -15,7 +15,7 @@ PLANS = [("生成り（直し）", (238, 229, 210), (214, 202, 178), (32, 30, 34
 for name, bg in (("墨（今までの濃さ）", (34, 32, 30)), ("消炭（少し明るい黒）", (48, 46, 44)), ("鈍色（灰に近い黒）", (64, 62, 60)),
                  ("藍墨（青みの黒）", (30, 36, 48)), ("焦茶墨（赤みの黒）", (48, 40, 36))):
     shelf = tuple(max(0, v - 12) for v in bg)
-    PLANS.append((name, bg, shelf, CREAM, (196, 190, 178), bg, bg))   # 波の上の字は背景の色で抜く
+    PLANS.append((name, bg, shelf, CREAM, (196, 190, 178), CREAM, (196, 190, 178)))   # 黒では、波の上の字も生成りのまま（12-28 Ichiro：抜きはやめて色を戻す）
 
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
