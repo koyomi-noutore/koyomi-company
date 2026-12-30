@@ -13,11 +13,12 @@
   "UuRjIDdwujQ": {
    "published": "2026-12-26",
    "kind": "間違い探し10問",
-   "stage": "kept",
+   "stage": "done",
    "imp48": 4194.0,
    "ctr48": 4.9,
    "base48": 4.2,
-   "judged": "2026-12-28"
+   "judged": "2026-12-28",
+   "ctr34": 2.3569832402234616
   },
   "purbv4Ch9tQ": {
    "published": "2026-12-27",
@@ -27,6 +28,15 @@
    "ctr48": 4.9,
    "base48": null,
    "judged": "2026-12-29"
+  },
+  "l2xcuQXD7Bs": {
+   "published": "2026-12-28",
+   "kind": "間違い探し10問",
+   "stage": "kept",
+   "imp48": 2919.0,
+   "ctr48": 4.9,
+   "base48": 4.4,
+   "judged": "2026-12-31"
   }
  }
 }
