@@ -1,5 +1,6 @@
 // こよみ：Studio画面作業の道具（2026-12-27 事業部長）。
 // 使い方：このファイルの中身を、そのまま Claude_Browser の javascript_tool に貼って1回実行する（KY が window に入る）。
+// 貼る前に window.KY_AUTH = '<こよみのGoogleアカウントのメール>' を入れておく（2アカウント運用。2026-12-30）。
 // その後は await KY.listRows('short') のように呼ぶ。studio.youtube.com のページで使うこと。
 // eval・外部の<script>は Studio の決まり（Trusted Types）で使えないので、必ず中身を貼る。
 (() => {
@@ -15,14 +16,16 @@
     while (Date.now() < e) { try { const v = fn(); if (v) return v; } catch (_) {} await sleep(step); }
     return null;
   };
-  const listUrl = tab => `https://studio.youtube.com/channel/${CH}/videos/${tab}?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D`;
+  const listUrl = tab => `https://studio.youtube.com/channel/${CH}/videos/${tab}?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D` + (window.KY_AUTH ? '&authuser=' + encodeURIComponent(window.KY_AUTH) : '');
 
   // 同じページの中に iframe で Studio のページを開く（ページ移動でスクリプトが切れないように）。
   async function frame(path, fid = 'ky1') {
     let f = document.getElementById(fid); if (f) f.remove();
     f = document.createElement('iframe'); f.id = fid;
     f.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:900px;opacity:0.01;z-index:-1';
-    document.body.appendChild(f); f.src = 'https://studio.youtube.com' + path;
+    document.body.appendChild(f);
+    const au = window.KY_AUTH ? (path.includes('?') ? '&' : '?') + 'authuser=' + encodeURIComponent(window.KY_AUTH) : '';
+    f.src = 'https://studio.youtube.com' + path + au;   // 2アカウントを同じブラウザで使うため、毎回アカウントを指定する
     await waitFor(() => f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.body.innerText.length > 50, 90000);
     return f.contentDocument;
   }

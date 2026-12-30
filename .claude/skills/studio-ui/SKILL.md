@@ -14,8 +14,10 @@ description: YouTube Studio を画面（CEOのPCの内蔵ブラウザ）で操�
 - コメントの返信、チャンネルの設定、収益化の設定には触らない。
 
 ## 準備（毎回）
-1. 内蔵ブラウザで `https://studio.youtube.com/channel/UCF9COsXCDK8Wb-RKVb38S2A/videos/upload` を開く（navigate）。
-2. `studio_helpers.js` の中身を **そのまま** javascript_tool に貼って実行する（`KY ready: …` と返れば準備完了）。
+**内蔵ブラウザには2つのGoogleアカウント（こよみ先生・名画見聞録）が同時にログインしている（2026-12-30〜）。** アカウントを指定せずに開くと、最後に使った方（名画のことがある）が開き、こよみのページは「このページを表示する権限がありません」（403）になる。必ずアカウントを指定して開く。
+1. 内蔵ブラウザで `https://studio.youtube.com/channel/UCF9COsXCDK8Wb-RKVb38S2A/videos/upload?authuser=<こよみのGoogleアカウントのメールアドレス>` を開く（navigate）。メールアドレスは定期のタスクの指示に書いてある（公開リポジトリには書かない）。番号（authuser=0 など）はログインの順で変わるので使わない。
+   - 開いたページの左上のチャンネル名が「こよみ先生のまいにち脳トレ」であることを確かめる。違えば止めて報告する。
+2. javascript_tool で `window.KY_AUTH = '<同じメールアドレス>'` を入れてから、`studio_helpers.js` の中身を **そのまま** 貼って実行する（`KY ready: …` と返れば準備完了）。KY の関数は、開くページすべてにこのアカウントを付ける。
    - リポジトリのファイルは Read で読んでから貼る。`eval` や外部の `<script>` は Studio の決まりで使えない。
    - ページを移動すると KY は消える。移動したら貼り直す（KY の関数は同じページの中の iframe で動くので、ふつうは移動しない）。
 3. **1回の javascript_tool は45秒で切れる。** 長い作業は、結果を `window` に入れる形で走らせ（`window.R = await …` を `(async()=>{…})()` で起動）、`Claude_Browser__computer` の `wait`、または Bash の `sleep` で待ってから `window.R` を読む。
@@ -62,6 +64,7 @@ description: YouTube Studio を画面（CEOのPCの内蔵ブラウザ）で操�
 | javascript_tool が45秒で切れる | 1回の実行時間の上限 | 結果を window に入れて起動し、wait で待ってから読む |
 | 「ページの読み込みに失敗」 | PCのスリープ・通信の切れ | navigate で開き直し、KY を貼り直す。済んだ分は `listRows` の thumb や記録で判断して、やり直さない |
 | ログイン画面が出る | ログイン切れ | 何も入力せず止めて、CEOに再ログインを頼む |
+| 「このページを表示する権限がありません」（403） | 別のアカウント（名画）で開いている | `?authuser=<こよみのメール>` を付けて開き直し、KY_AUTH を入れ直す。それでも出るなら、こよみのアカウントのログインが切れている（止めて報告） |
 | 「Daily custom thumbnail limit reached」 | サムネのアップロードの1日の上限 | その日は止め、翌日に続きをする |
 | 内蔵ブラウザに届かない | PCが寝ている／アプリが閉じている | 止めて報告。朝はアプリを開いたままにしてもらう |
 
