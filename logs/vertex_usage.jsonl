@@ -25,3 +25,4 @@
 {"time": "2026-12-31T14:16:24+09:00", "model": "gemini-3-pro-image", "channel": "meiga", "run": "L03 長尺 warehouse", "count": 1, "yen": 21.83, "usd": 0.14084, "fx": 155.0, "size": "1K", "prompt_tokens": 1350, "output_tokens": 1120}
 {"time": "2026-12-31T14:16:24+09:00", "model": "gemini-3-pro-image", "channel": "meiga", "run": "L03 長尺 auction", "count": 1, "yen": 21.88, "usd": 0.14118, "fx": 155.0, "size": "1K", "prompt_tokens": 1422, "output_tokens": 1120}
 {"time": "2026-12-31T14:16:25+09:00", "model": "gemini-3-pro-image", "channel": "meiga", "run": "L03 長尺 hidden_room", "count": 1, "yen": 22.07, "usd": 0.14239, "fx": 155.0, "size": "1K", "prompt_tokens": 1374, "output_tokens": 1120}
+{"time": "2026-12-31T14:17:17+09:00", "model": "gemini-3-pro-image", "channel": "meiga", "run": "L03 長尺 auction", "count": 1, "yen": 21.93, "usd": 0.14148, "fx": 155.0, "size": "1K", "prompt_tokens": 1439, "output_tokens": 1120}
