@@ -23,20 +23,31 @@
   "purbv4Ch9tQ": {
    "published": "2026-12-27",
    "kind": "文字のクイズ",
-   "stage": "kept",
+   "stage": "done",
    "imp48": 1822.0,
    "ctr48": 4.9,
    "base48": null,
-   "judged": "2026-12-29"
+   "judged": "2026-12-29",
+   "ctr34": 3.7254399999999963
   },
   "l2xcuQXD7Bs": {
    "published": "2026-12-28",
    "kind": "間違い探し10問",
-   "stage": "kept",
+   "stage": "done",
    "imp48": 2919.0,
    "ctr48": 4.9,
    "base48": 4.4,
-   "judged": "2026-12-31"
+   "judged": "2026-12-31",
+   "ctr34": 4.900000000000001
+  },
+  "tS7JzYyDEfA": {
+   "published": "2026-12-29",
+   "kind": "間違い探し10問",
+   "stage": "kept",
+   "imp48": 3484.0,
+   "ctr48": 5.0,
+   "base48": 4.6,
+   "judged": "2027-01-01"
   }
  }
 }
