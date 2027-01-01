@@ -43,11 +43,21 @@
   "tS7JzYyDEfA": {
    "published": "2026-12-29",
    "kind": "間違い探し10問",
-   "stage": "kept",
+   "stage": "done",
    "imp48": 3484.0,
    "ctr48": 5.0,
    "base48": 4.6,
-   "judged": "2027-01-01"
+   "judged": "2027-01-01",
+   "ctr34": 5.0
+  },
+  "IUGca30m8bM": {
+   "published": "2026-12-31",
+   "kind": "文字のクイズ",
+   "stage": "kept",
+   "imp48": 4104.0,
+   "ctr48": 3.8,
+   "base48": 4.9,
+   "judged": "2027-01-02"
   }
  }
 }
